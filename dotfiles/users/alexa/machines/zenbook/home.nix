@@ -5,7 +5,9 @@
     [ # Include zsh config
       ../../common.nix
       ../../gnome.nix
-      ../../work.nix
+      ../../office.nix
+      ../../dev.nix
+      ../../art.nix
     ];
 
   # This value determines the Home Manager release that your
