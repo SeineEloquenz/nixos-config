@@ -29,6 +29,7 @@ in {
   environment.systemPackages = with pkgs; [
     jetbrains.webstorm
     jetbrains.idea-ultimate
+    azul-mission-control
     dbeaver
     mytexlive
     nix-prefetch-git
