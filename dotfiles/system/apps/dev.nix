@@ -2,12 +2,7 @@
 
 let
 
-  texlive-juso-template.pkgs = [ pkgs.juso-motion-template ];
-
-  mytexlive = with pkgs; (texlive.combine {
-    inherit (texlive) scheme-full;
-    inherit texlive-juso-template;
-  });
+  user = "alexa";
 
 in {
 
@@ -18,20 +13,25 @@ in {
   programs.kubernetes = {
     enable = true;
     enable-helm = true;
-
-    user = "alexa";
+    inherit user;
 
     clusters = [
       "gaymops"
     ];
   };
 
+  programs.texlive = {
+    enable = true;
+    inherit user;
+    extraTexPackages = with pkgs; [
+      juso-motion-template
+    ];
+  };
+
   environment.systemPackages = with pkgs; [
-    jetbrains.webstorm
     jetbrains.idea-ultimate
     azul-mission-control
     dbeaver
-    mytexlive
     nix-prefetch-git
   ];
 }

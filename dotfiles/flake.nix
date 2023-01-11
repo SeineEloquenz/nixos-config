@@ -52,6 +52,7 @@
       ./modules/ssh-keys.nix
       ./modules/networks.nix
       ./modules/prismlauncher.nix
+      ./modules/texlive.nix
       # Our packages
       ./pkgs/steam-adwaita
       # Common Components
