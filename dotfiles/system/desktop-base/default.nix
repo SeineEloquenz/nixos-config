@@ -34,10 +34,6 @@
     xkbModel = "pc105";
   };
 
-  # Enable automatic login for the user. - we always use luks, therefore we don't want to enter pws twice
-  services.xserver.displayManager.autoLogin.enable = true;
-  services.xserver.displayManager.autoLogin.user = "alexa";
-
   # Enable touchpad support (enabled default in most desktopManager).
   services.xserver.libinput.enable = true;
 
