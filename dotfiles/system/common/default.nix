@@ -110,6 +110,8 @@
     git-lfs
     unrar
     unzip
+    # nix tools
+    nix-tree
     # networking
     dig
     tcpdump
