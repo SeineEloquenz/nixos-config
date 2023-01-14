@@ -27,7 +27,7 @@
       package = pkgs.layan-kde;
     };
     gtkTheme = {
-      name = "Orchis-Pink-Dark-Compact";
+      name = "Orchis-Pink-Dark";
       package = pkgs.orchis-gtk;
     };
     cursorTheme = {
