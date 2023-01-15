@@ -75,6 +75,7 @@
     iagno # go game
     hitori # sudoku game
     atomix # puzzle game
+    yelp # gnome help
   ]);
 
 }
