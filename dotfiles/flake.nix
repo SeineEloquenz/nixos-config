@@ -20,9 +20,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.sops-nix.follows = "sops-nix";
     };
+    java-mission-control = {
+      url = "github:SeineEloquenz/java-mission-control-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = inputs@{ self, nixpkgs, sops-nix, home-manager, juso-motion-template, idrac-6 }:
+  outputs = inputs@{ self, nixpkgs, sops-nix, home-manager, juso-motion-template, idrac-6, java-mission-control }:
   let
     system = "x86_64-linux";
     pkgs = import nixpkgs {
@@ -35,7 +39,8 @@
         (import ./overlays/nextcloud-client.nix)
         (import ./pkgs)
         ( self: super:  {
-          juso-motion-template = inputs.juso-motion-template.packages.${system}.juso-motion-template;
+          juso-motion-template = inputs.juso-motion-template.packages.${system}.default;
+          java-mission-control = inputs.java-mission-control.packages.${system}.default;
         })
       ];
     };
