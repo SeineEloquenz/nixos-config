@@ -30,7 +30,7 @@ in {
 
   environment.systemPackages = with pkgs; [
     jetbrains.idea-ultimate
-    azul-mission-control
+    java-mission-control
     dbeaver
     nix-prefetch-git
   ];
