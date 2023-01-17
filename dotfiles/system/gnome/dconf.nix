@@ -21,6 +21,10 @@
         current-workspace-only = true;
       };
 
+      "org/gnome/shell/extensions/espresso" = {
+        show-notifications = false;
+      };
+
       "org/gnome/shell/extensions/nothing-to-say" = {
         keybinding-toggle-mute= [ "<Super>dead_acute" ];
       };
