@@ -12,7 +12,6 @@
           "gsconnect@andyholmes.github.io"
           "espresso@coadmunkee.github.com"
           "appindicatorsupport@rgcjonas.gmail.com"
-          "ddterm@amezin.github.com"
           "nothing-to-say@extensions.gnome.wouter.bolsterl.ee"
         ];
       };
@@ -27,21 +26,6 @@
 
       "org/gnome/shell/extensions/nothing-to-say" = {
         keybinding-toggle-mute= [ "<Super>dead_acute" ];
-      };
-
-      "com/github/amezin/ddterm" = {
-        window-monitor = "primary";
-        window-size = 1.0;
-
-        # Hotkeys
-        ddterm-toggle-hotkey = [ "<Super>Return" ];
-        shortcut-next-tab = [ "<Shift>Right" ];
-        shortcut-prev-tab = [ "<Shift>Left" ];
-        shortcut-move-tab-next = [ "<Primary><Shift>Right" ];
-        shortcut-move-tab-prev = [ "<Primary><Shift>Left" ];
-        shortcut-win-new-tab = [ "<Primary><Shift>t" ];
-        shortcut-window-size-dec = [ "" ];
-        shortcut-window-size-inc = [ "" ];
       };
 
       "org/gnome/terminal/legacy" = {

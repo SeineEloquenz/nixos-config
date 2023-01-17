@@ -49,7 +49,6 @@
     gnomeExtensions.appindicator
     gnomeExtensions.espresso
     gnomeExtensions.gsconnect
-    gnomeExtensions.ddterm
     gnomeExtensions.vitals
     gnomeExtensions.nothing-to-say
     # Gnome Software
