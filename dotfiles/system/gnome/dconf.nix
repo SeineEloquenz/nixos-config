@@ -10,6 +10,7 @@
           "user-theme@gnome-shell-extensions.gcampax.github.com"
           "Vitals@CoreCoding.com"
           "gsconnect@andyholmes.github.io"
+          "grand-theft-focus@zalckos.github.com"
           "espresso@coadmunkee.github.com"
           "appindicatorsupport@rgcjonas.gmail.com"
           "nothing-to-say@extensions.gnome.wouter.bolsterl.ee"
