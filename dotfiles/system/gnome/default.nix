@@ -4,6 +4,7 @@
   imports = [
     ../desktop-base
     ./dconf.nix
+    ./extensions.nix
     ./theming.nix
   ];
 
@@ -45,13 +46,6 @@
   };
 
   environment.systemPackages = with pkgs; [
-    # Gnome Extensions
-    gnomeExtensions.appindicator
-    gnomeExtensions.espresso
-    gnomeExtensions.gsconnect
-    gnomeExtensions.grand-theft-focus
-    gnomeExtensions.vitals
-    gnomeExtensions.nothing-to-say
     # Gnome Software
     gnome.gnome-terminal
     gnome.gnome-tweaks
