@@ -27,7 +27,7 @@
         P10K_INSTANT_PROMPT="/home/alexa/.cache/p10k-instant-prompt-alexa.zsh"
         [[ ! -r "$P10K_INSTANT_PROMPT" ]] || source "$P10K_INSTANT_PROMPT"
         [[ ! -f ~/.config/zsh/.p10k.zsh ]] || source ~/.config/zsh/.p10k.zsh
-        setopt extendedglob                                             # Extended globbing. Allows using regular expressions with *
+        #setopt extendedglob                                             # Extended globbing. Allows using regular expressions with *
         setopt nocaseglob                                               # Case insensitive globbing
         setopt rcexpandparam                                            # Array expension with parameters
         setopt numericglobsort                                          # Sort filenames numerically when it makes sense
