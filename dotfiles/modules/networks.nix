@@ -6,17 +6,18 @@ let
   cfg = config.networking.networkmanager;
 
   createSecret = secretName: ssid: {
-    name = "network/${secretName}";
+    name = secretName;
     value = {
       owner = "root";
+      format = "binary";
       path = "/etc/NetworkManager/system-connections/${ssid}.nmconnection";
-      sopsFile = ./../secrets/networks.yaml;
+      sopsFile = ./../secrets/networks/${secretName}.nmconnection;
     };
   };
 
   createGeneric = ssid: createSecret ssid ssid;
 
-  createSpecific = name: createSecret ("${config.networking.hostName}-" + name) name;
+  createSpecific = name: createSecret ("${config.networking.hostName}/" + name) name;
 
 
   sopsGenerics = listToAttrs (map createGeneric config.networking.networkmanager.generic-networks);

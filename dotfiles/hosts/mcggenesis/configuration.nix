@@ -15,9 +15,6 @@
   powerManagement.cpuFreqGovernor = "performance";
 
   networking.networkmanager = {
-    generic-networks = [
-      "Wired connection 1"
-    ];
     specific-networks = [
       "MCG-VPN"
     ];

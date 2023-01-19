@@ -18,9 +18,6 @@
   powerManagement.cpuFreqGovernor = "schedutil";
 
   networking.networkmanager = {
-    generic-networks = [
-      "Wired connection 1"
-    ];
     specific-networks = [
       "MCG-VPN"
     ];
