@@ -31,11 +31,12 @@ let
   dirPath = dir: if stringLength dir > 0 then dir + "/" else dir;
 
   createPrivateKey = name: key: {
-    name = "ssh/${name}";
+    name = "ssh-" + name;
     value = {
       owner = "${key.owner}";
       path = "/home/${key.owner}/.ssh/${dirPath key.dir}${name}";
-      sopsFile = ./../secrets/ssh.yaml;
+      sopsFile = ./../secrets/ssh/${name};
+      format = "binary";
     };
   };
 
