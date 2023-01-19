@@ -9,7 +9,8 @@ let cfg = config.programs.kubernetes;
     value = {
       owner = user;
       path = path user configName;
-      sopsFile = ./../secrets/kubeconfig/${configName}.yaml;
+      sopsFile = ./../secrets/kubeconfig/${configName};
+      format = "binary";
     };
   };
 
