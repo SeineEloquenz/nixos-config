@@ -12,7 +12,7 @@
       enableAutosuggestions = true;
 
       shellAliases = {
-        dump-wifi = "sh ~/.dotfiles/scripts/dump-wifi.sh";
+        dump-network = "bash ~/.dotfiles/scripts/dump-network.sh";
       };
 
       initExtraFirst = ''
