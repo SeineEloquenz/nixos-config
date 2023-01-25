@@ -24,9 +24,13 @@
       url = "github:SeineEloquenz/java-mission-control-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    asus-fan-control = {
+      url = "github:SeineEloquenz/asus-fan-control-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = inputs@{ self, nixpkgs, sops-nix, home-manager, juso-motion-template, idrac-6, java-mission-control }:
+  outputs = inputs@{ self, nixpkgs, sops-nix, home-manager, juso-motion-template, idrac-6, java-mission-control, asus-fan-control }:
   let
     system = "x86_64-linux";
     pkgs = import nixpkgs {
@@ -39,8 +43,8 @@
         (import ./overlays/nextcloud-client.nix)
         (import ./pkgs)
         ( self: super:  {
-          juso-motion-template = inputs.juso-motion-template.packages.${system}.default;
-          java-mission-control = inputs.java-mission-control.packages.${system}.default;
+          juso-motion-template = juso-motion-template.packages.${system}.default;
+          java-mission-control = java-mission-control.packages.${system}.default;
         })
       ];
     };
@@ -48,6 +52,7 @@
     defaultModules = [
       sops-nix.nixosModules.sops
       idrac-6.nixosModules.idrac-6
+      asus-fan-control.nixosModules.asus-fan-control
       home-manager.nixosModules.home-manager {
         home-manager.useGlobalPkgs = true;
         home-manager.useUserPackages = true;
@@ -58,6 +63,7 @@
       ./modules/networks.nix
       ./modules/prismlauncher.nix
       ./modules/texlive.nix
+#      ./modules/module.nix
       # Our packages
       ./pkgs/steam-adwaita
       # Common Components

@@ -1,5 +1,25 @@
 {
   "nodes": {
+    "asus-fan-control": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1674661738,
+        "narHash": "sha256-Po9b6a+fJbJsnoyDLpzCwZNlTBFGRqRXF/fcSSSUzM4=",
+        "owner": "SeineEloquenz",
+        "repo": "asus-fan-control-nix",
+        "rev": "de535ece3ae41905727054833c874fb6f7e09d75",
+        "type": "github"
+      },
+      "original": {
+        "owner": "SeineEloquenz",
+        "repo": "asus-fan-control-nix",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -119,6 +139,7 @@
     },
     "root": {
       "inputs": {
+        "asus-fan-control": "asus-fan-control",
         "home-manager": "home-manager",
         "idrac-6": "idrac-6",
         "java-mission-control": "java-mission-control",

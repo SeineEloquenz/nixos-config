@@ -24,6 +24,8 @@
     "MCG-VPN"
   ];
 
+  services.asus-fan-control.enable = true;
+
   boot.initrd.luks.devices."luks-4cbdf9e0-1094-4d7d-af4c-e5134f160001".bypassWorkqueues = true;
 
   # Bootloader.
