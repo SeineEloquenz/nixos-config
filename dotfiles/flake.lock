@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1674661738,
-        "narHash": "sha256-Po9b6a+fJbJsnoyDLpzCwZNlTBFGRqRXF/fcSSSUzM4=",
+        "lastModified": 1674662876,
+        "narHash": "sha256-Z9CTNGsDslxdcgKaEuIRXkdMiQkoAKPlhnO63y9665s=",
         "owner": "SeineEloquenz",
         "repo": "asus-fan-control-nix",
-        "rev": "de535ece3ae41905727054833c874fb6f7e09d75",
+        "rev": "cf2d04cda9e7df43cf7e334451da9ec25df0f300",
         "type": "github"
       },
       "original": {
