@@ -4,14 +4,12 @@
 
   services.xserver.videoDrivers = [ "amdgpu" ];
 
+  environment.variables = {
+    DRI_PRIME = 1;
+  };
+
   systemd.tmpfiles.rules = [
     "L+    /opt/rocm/hip   -    -    -     -    ${pkgs.hip}"
-  ];
-
-  hardware.opengl.extraPackages = with pkgs; [
-    clinfo
-    rocm-opencl-icd
-    rocm-opencl-runtime
   ];
 
 }
