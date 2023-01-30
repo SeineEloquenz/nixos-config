@@ -28,6 +28,10 @@
     motherboard = "amd";
   };
 
+  boot.extraModprobeConfig = ''
+    options amd_gpu audio=0
+  '';
+
   hardware.opengl.enable = true;
   hardware.opengl.driSupport32Bit = true;
 
