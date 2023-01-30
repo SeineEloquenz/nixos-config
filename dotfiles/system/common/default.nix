@@ -10,7 +10,8 @@
   ];
 
 
-  boot.kernelPackages = pkgs.linuxPackages_latest;
+  boot.kernelPackages = pkgs.linuxPackages_xanmod_latest;
+
   nix = {
     settings.auto-optimise-store = true;
     package = pkgs.nixUnstable;
