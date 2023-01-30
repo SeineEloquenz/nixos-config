@@ -1,7 +1,9 @@
 { config, pkgs, ... }:
 let
-  staging = import (builtins.fetchTarball "https://github.com/nixos/nixpkgs/tarball/staging-next") { config = config.nixpkgs.config; };
-  llvm15 = import (builtins.fetchTarball "https://github.com/rrbutani/nixpkgs/tarball/feature/llvm-15") { config = config.nixpkgs.config; };
+  staging = import (builtins.fetchTarball {
+    url = "https://github.com/nixos/nixpkgs/tarball/staging-next";
+    sha256 = "0n6nr49pd05p4ismpl0mysm3fr5yhqsv77gyqvw9xw8gcxnq0lkv";
+  }) { config = config.nixpkgs.config; };
 in
 {
 
@@ -13,7 +15,7 @@ in
     "L+    /opt/rocm/hip   -    -    -     -    ${pkgs.hip}"
   ];
 
-  hardware.opengl.package = (staging.mesa.override { llvmPackages = llvm15.llvmPackages_15; enableOpenCL = false; }).drivers;
+  hardware.opengl.package = (pkgs.mesa.override { llvmPackages = staging.llvmPackages_15; enableOpenCL = false; }).drivers;
 
   hardware.opengl.extraPackages = with pkgs; [
     amdvlk
