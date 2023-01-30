@@ -5,8 +5,8 @@
       ./drives.nix
       ./audio.nix
       # Import base modules
+      ../../system/amd.nix
       ../../system/docker.nix
-      ../../system/nvidia.nix
       ../../system/gnome
       ../../system/gaming
       ../../system/idrac.nix
@@ -27,6 +27,9 @@
     enable = true;
     motherboard = "amd";
   };
+
+  hardware.opengl.enable = true;
+  hardware.opengl.driSupport32Bit = true;
 
   boot.initrd.luks.devices."luks-34b0b579-752b-42b4-80f6-785b31e71e62".bypassWorkqueues = true;
 
