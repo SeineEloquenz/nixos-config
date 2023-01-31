@@ -71,6 +71,7 @@
     gimp
     inkscape
     schildichat-desktop
+    webcord
     fragments
     AusweisApp2
     tor-browser-bundle-bin
