@@ -23,11 +23,6 @@
     ];
   };
 
-  services.hardware.openrgb = {
-    enable = true;
-    motherboard = "amd";
-  };
-
   boot.extraModprobeConfig = ''
     options amd_gpu audio=0
   '';
