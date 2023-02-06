@@ -9,6 +9,7 @@
       ../../system/docker.nix
       ../../system/gnome
       ../../system/gaming
+      ../../system/gaming/star-citizen.nix
       ../../system/idrac.nix
       ../../system/apps/office.nix
       ../../system/apps/dev.nix
