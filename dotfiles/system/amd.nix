@@ -9,4 +9,8 @@
     "L+    /opt/rocm/hip   -    -    -     -    ${pkgs.hip}"
   ];
 
+  environment.systemPackages = with pkgs; [
+    radeontop
+  ];
+
 }
