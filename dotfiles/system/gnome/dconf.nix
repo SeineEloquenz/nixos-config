@@ -38,6 +38,11 @@
         monospace-font-name = "RobotoMono Nerd Font Medium 10";
       };
 
+      "org/gnome/desktop/notifications/application/com-nextcloud-desktopclient-nextcloud" = {
+        application-id = "com.nextcloud.desktopclient.nextcloud.desktop";
+        enable = false;
+      };
+
       "org/gnome/desktop/wm/keybindings" = {
         close = [ "<Super>q" ];
         panel-run-dialog = [ "<Super>d" ];
