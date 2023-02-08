@@ -49,10 +49,6 @@
         ( self: super:  {
           juso-motion-template = juso-motion-template.packages.${system}.default;
           java-mission-control = java-mission-control.packages.${system}.default;
-          nix-index-database = pkgs.runCommandLocal "nix-index-database" {} ''
-            mkdir -p $out
-            ln -s ${nix-index-db.legacyPackages.${pkgs.system}.database} $out/files
-          '';
         })
       ];
     };

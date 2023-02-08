@@ -1,6 +1,11 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 
 let
+
+  nix-index-database = pkgs.runCommandLocal "nix-index-database" {} ''
+    mkdir -p $out
+    ln -s ${inputs.nix-index-db.legacyPackages.${pkgs.system}.database} $out/files
+  '';
 
   nix-locate = pkgs.writeShellScriptBin "nix-locate" ''
     exec ${pkgs.nix-index}/bin/nix-locate "$@"
@@ -17,7 +22,7 @@ let
 
 in {
   home-manager.users.alexa = {
-    home.file.".cache/nix-index".source = pkgs.nix-index-database;
+    home.file.".cache/nix-index".source = nix-index-database;
 
     programs.nix-index = {
       enable = true;
