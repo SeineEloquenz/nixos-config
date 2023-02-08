@@ -59,6 +59,10 @@
         sort-directories-first = true;
       };
 
+      "org/gtk/gtk4/settings/file-chooser" = {
+        sort-directories-first = true;
+      };
+
       "org/gnome/GWeather4" = {
         temperature-unit = "centigrade";
       };
