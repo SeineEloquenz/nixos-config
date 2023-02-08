@@ -11,6 +11,10 @@
       url = "github:nix-community/home-manager/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nix-index-db = {
+      url = "github:Mic92/nix-index-database";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     juso-motion-template = {
       url = "github:SeineEloquenz/juso-motion-template";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -30,7 +34,7 @@
     };
   };
 
-  outputs = inputs@{ self, nixpkgs, sops-nix, home-manager, juso-motion-template, idrac-6, java-mission-control, asus-fan-control }:
+  outputs = inputs@{ self, nixpkgs, sops-nix, home-manager, nix-index-db, juso-motion-template, idrac-6, java-mission-control, asus-fan-control }:
   let
     system = "x86_64-linux";
     pkgs = import nixpkgs {
@@ -45,6 +49,10 @@
         ( self: super:  {
           juso-motion-template = juso-motion-template.packages.${system}.default;
           java-mission-control = java-mission-control.packages.${system}.default;
+          nix-index-database = pkgs.runCommandLocal "nix-index-database" {} ''
+            mkdir -p $out
+            ln -s ${nix-index-db.legacyPackages.${pkgs.system}.database} $out/files
+          '';
         })
       ];
     };
@@ -78,6 +86,7 @@
           networking.hostName = name;
         }
       ];
+      specialArgs = { inherit inputs; };
     };
   in {
     nixosConfigurations = {

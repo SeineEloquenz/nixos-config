@@ -9,6 +9,7 @@
       ./networking.nix
       ./audio.nix
       ./firefox.nix
+      ./nix-index
     ];
 
   programs.firejail = {
