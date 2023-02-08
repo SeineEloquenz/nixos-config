@@ -67,7 +67,7 @@
       ./modules/networks.nix
       ./modules/prismlauncher.nix
       ./modules/texlive.nix
-#      ./modules/module.nix
+      ./modules/nix-index
       # Our packages
       ./pkgs/steam-adwaita
       # Common Components

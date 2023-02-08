@@ -9,11 +9,15 @@
       ./networking.nix
       ./audio.nix
       ./firefox.nix
-      ./nix-index
     ];
 
   programs.firejail = {
     enable = true;
+  };
+
+  programs.nix-index = {
+   enable = true;
+   user = "alexa";
   };
 
   environment.sessionVariables = rec {
