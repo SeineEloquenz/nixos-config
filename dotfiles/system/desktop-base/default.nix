@@ -65,7 +65,6 @@
   environment.systemPackages = with pkgs; [
     # Utils
     scanmem
-    jdk
     # Desktop apps
     neofetch
     nextcloud-client
