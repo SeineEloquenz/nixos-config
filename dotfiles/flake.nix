@@ -44,7 +44,6 @@
       };  
       overlays = [
         (import ./overlays/layan.nix)
-        (import ./overlays/nextcloud-client.nix)
         (import ./pkgs)
         ( self: super:  {
           juso-motion-template = juso-motion-template.packages.${system}.default;
