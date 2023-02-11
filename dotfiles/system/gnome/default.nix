@@ -62,6 +62,7 @@
   environment.gnome.excludePackages = (with pkgs; [
     gnome-tour
     gnome-console
+    orca
   ]) ++ (with pkgs.gnome; [
     gnome-music
     epiphany # web browser
