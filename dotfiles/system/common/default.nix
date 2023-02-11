@@ -103,8 +103,6 @@
     nano
     tree
     htop
-    iotop
-    btop
     curl
     wget
     git
