@@ -68,7 +68,6 @@
       ./modules/texlive.nix
       ./modules/nix-index
       # Our packages
-      ./pkgs/steam-adwaita
       # Common Components
       ./system/common
     ];
