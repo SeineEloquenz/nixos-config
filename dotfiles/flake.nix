@@ -52,7 +52,9 @@
         })
       ];
     };
+
     lib = nixpkgs.lib;
+
     defaultModules = [
       sops-nix.nixosModules.sops
       idrac-6.nixosModules.idrac-6
@@ -60,19 +62,28 @@
       home-manager.nixosModules.home-manager {
         home-manager.useGlobalPkgs = true;
         home-manager.useUserPackages = true;
+        home-manager.extraSpecialArgs = { inherit inputs; };
       }
       # Our modules
-      ./modules/kubernetes.nix
-      ./modules/ssh-keys.nix
-      ./modules/networks.nix
-      ./modules/prismlauncher.nix
-      ./modules/texlive.nix
-      ./modules/nix-index
+      ./modules/system/kubernetes.nix
+      ./modules/system/ssh-keys.nix
+      ./modules/system/networks.nix
       # Our packages
       ./pkgs/steam-adwaita
       # Common Components
       ./system/common
     ];
+
+    mkHome = name: system: {
+      imports = [
+        ./modules/home/prismlauncher.nix
+        ./modules/home/texlive.nix
+        ./modules/home/nix-index
+        ./home/default.nix
+        ./hosts/${system}/home.nix
+      ];
+    };
+
     mkSystem = name: nixpkgs.lib.nixosSystem {
       inherit system pkgs;
       modules = defaultModules ++ [
@@ -80,6 +91,9 @@
         ./hosts/${name}/hardware-configuration.nix
         {
           networking.hostName = name;
+        }
+        {
+          home-manager.users.alexa = mkHome "alexa" name;
         }
       ];
       specialArgs = { inherit inputs; };

@@ -20,14 +20,6 @@ in {
     ];
   };
 
-  programs.texlive = {
-    enable = true;
-    inherit user;
-    extraTexPackages = with pkgs; [
-      juso-motion-template
-    ];
-  };
-
   environment.systemPackages = with pkgs; [
     jetbrains.idea-ultimate
     java-mission-control

@@ -15,11 +15,6 @@
     enable = true;
   };
 
-  programs.nix-index = {
-   enable = true;
-   user = "alexa";
-  };
-
   environment.sessionVariables = rec {
     # XDG variables
     XDG_CACHE_HOME  = "\${HOME}/.cache";

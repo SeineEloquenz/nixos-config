@@ -34,29 +34,13 @@ in
 
 {
 
-  options.programs.nix-index = with lib; {
-    user = mkOption {
-      type = types.str;
-    };
-  };
-
   config = lib.mkIf cfg.enable {
 
     
     programs.nix-index = {
       package = nix-index;
-      enableBashIntegration = false;
-      enableZshIntegration = false;
-      enableFishIntegration = false;
     };
 
-    home-manager.users.${cfg.user} = {
-      home.file.".cache/nix-index".source = nix-index-database;
-
-      programs.nix-index = {
-        enable = true;
-        package = nix-index;
-      };
-    };
+    home.file.".cache/nix-index".source = nix-index-database;
   };
 }
