@@ -7,6 +7,7 @@
     ../../home/apps/office.nix
     ../../home/apps/dev.nix
     ../../home/apps/art.nix
+    ../../home/idrac.nix
   ];
 
   programs.prismlauncher.enable = true;

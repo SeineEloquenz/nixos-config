@@ -11,8 +11,6 @@
       ../../system/iio.nix
       ../../system/gnome
       ../../system/gnome/disable-tracker.nix
-      # Apps
-      ../../system/idrac.nix
     ];
 
   networking.networkmanager.specific-networks = [

@@ -13,8 +13,6 @@
       ../../system/iio.nix
       ../../system/gnome
       ../../system/gnome/disable-tracker.nix
-      # Apps
-      ../../system/idrac.nix
     ];
 
   powerManagement.cpuFreqGovernor = "performance";

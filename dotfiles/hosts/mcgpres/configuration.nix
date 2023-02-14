@@ -9,7 +9,6 @@
       ../../system/docker.nix
       ../../system/gnome
       ../../system/gaming
-      ../../system/idrac.nix
     ];
 
   powerManagement.cpuFreqGovernor = "schedutil";

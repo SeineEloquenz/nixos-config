@@ -4,9 +4,6 @@
     host = "192.168.178.61";
     port = "5900";
     user = "root";
-    secret = {
-      name = "idrac-6";
-      owner = "alexa";
-    };
+    secret = "idrac-6";
   };
 }

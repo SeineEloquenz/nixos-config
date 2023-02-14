@@ -61,9 +61,9 @@
         # NixOS system-wide home-manager configuration
         home-manager.sharedModules = [
           sops-nix.homeManagerModules.sops
+          idrac-6.homeManagerModules.idrac-6
         ];
       }
-      idrac-6.nixosModules.idrac-6
       asus-fan-control.nixosModules.asus-fan-control
       home-manager.nixosModules.home-manager {
         home-manager.useGlobalPkgs = true;
