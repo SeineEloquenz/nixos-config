@@ -66,8 +66,6 @@
     firefox
     neofetch
     nextcloud-client
-    gimp
-    inkscape
     schildichat-desktop
     webcord
     fragments
