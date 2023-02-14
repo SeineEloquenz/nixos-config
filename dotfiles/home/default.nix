@@ -26,5 +26,15 @@
     defaultSopsFile = ./../secrets/secrets.yaml;
   };
 
+  home.packages = with pkgs; [
+    scanmem
+    nextcloud-client
+    schildichat-desktop
+    webcord
+    fragments
+    AusweisApp2
+    tor-browser-bundle-bin
+  ];
+
   programs.nix-index.enable = true;
 }

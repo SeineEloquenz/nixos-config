@@ -60,17 +60,9 @@
   ];
 
   environment.systemPackages = with pkgs; [
-    # Utils
-    scanmem
-    # Desktop apps
     firefox
     neofetch
-    nextcloud-client
-    schildichat-desktop
-    webcord
     fragments
-    AusweisApp2
-    tor-browser-bundle-bin
   ];
 }
 
