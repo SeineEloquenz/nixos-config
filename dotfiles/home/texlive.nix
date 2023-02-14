@@ -2,8 +2,9 @@
 {
   programs.texlive = {
     enable = true;
-    extraTexPackages = with pkgs; [
-      juso-motion-template
-    ];
+    extraPackages = tpkgs: {
+      inherit (tpkgs) scheme-full;
+      juso-motion-template.pkgs = [ pkgs.juso-motion-template ];
+    };
   };
 }
