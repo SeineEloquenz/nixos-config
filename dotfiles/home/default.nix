@@ -2,6 +2,7 @@
 {
 
   imports = [
+    ./gnome
     ./ssh.nix
   ];
 

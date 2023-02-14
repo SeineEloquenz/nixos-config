@@ -86,6 +86,7 @@
         ./modules/home/texlive.nix
         ./modules/home/nix-index
         ./modules/home/ssh-keys.nix
+        ./modules/home/theming.nix
         # Always included settings
         ./home/default.nix
         # Host specific settings
