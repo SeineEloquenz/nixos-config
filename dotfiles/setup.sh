@@ -24,9 +24,6 @@ read -p "Log into the password manager in the upcoming prompts. Understood? (y/n
 nix-shell bootstrap.nix --run "bash ~/.dotfiles/setup-sops.sh"
 
 echo "Applying system configuration"
-# Workaround to ensure correct ownership on directory
-mkdir -p ~/.ssh/keys
-# Actually apply
 sh ~/.dotfiles/scripts/apply-system.sh
 
 echo "Changing upstream to ssh url"
