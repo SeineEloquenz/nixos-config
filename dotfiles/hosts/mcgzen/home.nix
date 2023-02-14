@@ -4,6 +4,9 @@
 {
   imports = [
 #    ../../home/texlive.nix
+    ../../home/apps/office.nix
+    ../../home/apps/dev.nix
+    ../../home/apps/art.nix
   ];
 
   programs.prismlauncher.enable = true;

@@ -57,6 +57,12 @@
 
     defaultModules = [
       sops-nix.nixosModules.sops
+      {
+        # NixOS system-wide home-manager configuration
+        home-manager.sharedModules = [
+          sops-nix.homeManagerModules.sops
+        ];
+      }
       idrac-6.nixosModules.idrac-6
       asus-fan-control.nixosModules.asus-fan-control
       home-manager.nixosModules.home-manager {
@@ -65,7 +71,6 @@
         home-manager.extraSpecialArgs = { inherit inputs; };
       }
       # Our modules
-      ./modules/system/kubernetes.nix
       ./modules/system/ssh-keys.nix
       ./modules/system/networks.nix
       # Our packages
@@ -76,6 +81,7 @@
 
     mkHome = name: system: {
       imports = [
+        ./modules/home/kubernetes.nix
         ./modules/home/prismlauncher.nix
         ./modules/home/texlive.nix
         ./modules/home/nix-index
