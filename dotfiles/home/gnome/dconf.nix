@@ -44,6 +44,10 @@
     "org/gnome/desktop/wm/keybindings" = {
       close = [ "<Super>q" ];
       panel-run-dialog = [ "<Super>d" ];
+      switch-applications = [];
+      switch-applications-backward = [];
+      switch-windows = [ "<Alt>Tab" ];
+      switch-windows-backward = [ "<Shift><Alt>Tab" ];
     };
 
     "org/gnome/shell/tweaks" = { show-extensions-notice = false; };
