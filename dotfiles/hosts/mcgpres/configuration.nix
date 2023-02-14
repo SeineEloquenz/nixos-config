@@ -3,7 +3,6 @@
 {
   imports = [
       ./drives.nix
-      ./audio.nix
       # Import base modules
       ../../system/amd.nix
       ../../system/docker.nix

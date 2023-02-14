@@ -7,7 +7,6 @@
 {
   imports = [
       ./drives.nix
-      ./scaling.nix
       # Import base modules
       ../../system/thermald.nix
       ../../system/iio.nix
