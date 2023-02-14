@@ -100,7 +100,6 @@
     tcpdump
     iputils
     # tools
-    imagemagick
     ncdu
     tldr
   ];

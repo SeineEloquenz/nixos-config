@@ -20,5 +20,6 @@
     java-mission-control
     dbeaver
     nix-prefetch-git
+    imagemagick
   ];
 }
