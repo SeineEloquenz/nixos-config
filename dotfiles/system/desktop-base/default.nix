@@ -4,11 +4,9 @@
   imports =
     [
       ./android.nix
-      ./bitwarden.nix
       ./printing.nix
       ./networking.nix
       ./audio.nix
-      ./firefox.nix
     ];
 
   programs.firejail = {
@@ -65,6 +63,7 @@
     # Utils
     scanmem
     # Desktop apps
+    firefox
     neofetch
     nextcloud-client
     gimp

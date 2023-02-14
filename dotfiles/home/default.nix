@@ -2,6 +2,8 @@
 {
 
   imports = [
+    ./bitwarden.nix
+    ./firefox.nix
     ./git.nix
     ./gnome
     ./ssh.nix
