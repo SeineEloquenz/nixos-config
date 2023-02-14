@@ -27,7 +27,6 @@
   };
 
   home.packages = with pkgs; [
-    scanmem
     nextcloud-client
     schildichat-desktop
     webcord
