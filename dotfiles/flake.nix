@@ -62,6 +62,12 @@
         home-manager.sharedModules = [
           sops-nix.homeManagerModules.sops
           idrac-6.homeManagerModules.idrac-6
+          ./modules/home/kubernetes.nix
+          ./modules/home/prismlauncher.nix
+          ./modules/home/texlive.nix
+          ./modules/home/nix-index
+          ./modules/home/ssh-keys.nix
+          ./modules/home/theming.nix
         ];
       }
       asus-fan-control.nixosModules.asus-fan-control
@@ -79,13 +85,6 @@
 
     mkHome = name: system: {
       imports = [
-        # Custom home-manager modules
-        ./modules/home/kubernetes.nix
-        ./modules/home/prismlauncher.nix
-        ./modules/home/texlive.nix
-        ./modules/home/nix-index
-        ./modules/home/ssh-keys.nix
-        ./modules/home/theming.nix
         # Always included settings
         ./home/default.nix
         # Host specific settings
