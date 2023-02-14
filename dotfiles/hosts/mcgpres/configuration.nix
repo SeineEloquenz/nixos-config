@@ -9,11 +9,7 @@
       ../../system/docker.nix
       ../../system/gnome
       ../../system/gaming
-      ../../system/gaming/star-citizen.nix
       ../../system/idrac.nix
-      ../../system/apps/office.nix
-      ../../system/apps/dev.nix
-      ../../system/apps/art.nix
     ];
 
   powerManagement.cpuFreqGovernor = "schedutil";
@@ -54,7 +50,4 @@
   # Before changing this value read the documentation for this option
   # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
   system.stateVersion = "22.11"; # Did you read the comment?
-  home-manager.users.alexa = {
-    home.stateVersion = "22.11";
-  };
 }

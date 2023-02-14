@@ -52,26 +52,47 @@
         })
       ];
     };
+
     lib = nixpkgs.lib;
+
     defaultModules = [
       sops-nix.nixosModules.sops
+      {
+        # NixOS system-wide home-manager configuration
+        home-manager.sharedModules = [
+          sops-nix.homeManagerModules.sops
+        ];
+      }
       idrac-6.nixosModules.idrac-6
       asus-fan-control.nixosModules.asus-fan-control
       home-manager.nixosModules.home-manager {
         home-manager.useGlobalPkgs = true;
         home-manager.useUserPackages = true;
+        home-manager.extraSpecialArgs = { inherit inputs; };
       }
       # Our modules
-      ./modules/kubernetes.nix
-      ./modules/ssh-keys.nix
-      ./modules/networks.nix
-      ./modules/prismlauncher.nix
-      ./modules/texlive.nix
-      ./modules/nix-index
+      ./modules/system/networks.nix
       # Our packages
       # Common Components
       ./system/common
     ];
+
+    mkHome = name: system: {
+      imports = [
+        # Custom home-manager modules
+        ./modules/home/kubernetes.nix
+        ./modules/home/prismlauncher.nix
+        ./modules/home/texlive.nix
+        ./modules/home/nix-index
+        ./modules/home/ssh-keys.nix
+        ./modules/home/theming.nix
+        # Always included settings
+        ./home/default.nix
+        # Host specific settings
+        ./hosts/${system}/home.nix
+      ];
+    };
+
     mkSystem = name: nixpkgs.lib.nixosSystem {
       inherit system pkgs;
       modules = defaultModules ++ [
@@ -79,6 +100,9 @@
         ./hosts/${name}/hardware-configuration.nix
         {
           networking.hostName = name;
+        }
+        {
+          home-manager.users.alexa = mkHome "alexa" name;
         }
       ];
       specialArgs = { inherit inputs; };

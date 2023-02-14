@@ -1,10 +1,6 @@
 { config, pkgs, ... }:
 
-let
-
-  user = "alexa";
-
-in {
+{
 
   imports = [
     ./vscode.nix
@@ -13,22 +9,13 @@ in {
   programs.kubernetes = {
     enable = true;
     enable-helm = true;
-    inherit user;
 
     clusters = [
       "gaymops"
     ];
   };
 
-  programs.texlive = {
-    enable = true;
-    inherit user;
-    extraTexPackages = with pkgs; [
-      juso-motion-template
-    ];
-  };
-
-  environment.systemPackages = with pkgs; [
+  home.packages = with pkgs; [
     jetbrains.idea-ultimate
     java-mission-control
     dbeaver

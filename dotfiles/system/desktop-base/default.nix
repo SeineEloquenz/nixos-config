@@ -4,20 +4,13 @@
   imports =
     [
       ./android.nix
-      ./bitwarden.nix
       ./printing.nix
       ./networking.nix
       ./audio.nix
-      ./firefox.nix
     ];
 
   programs.firejail = {
     enable = true;
-  };
-
-  programs.nix-index = {
-   enable = true;
-   user = "alexa";
   };
 
   environment.sessionVariables = rec {
@@ -70,6 +63,7 @@
     # Utils
     scanmem
     # Desktop apps
+    firefox
     neofetch
     nextcloud-client
     gimp

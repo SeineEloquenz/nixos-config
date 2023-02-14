@@ -11,7 +11,7 @@ let
       owner = "root";
       format = "binary";
       path = "/etc/NetworkManager/system-connections/${ssid}.nmconnection";
-      sopsFile = ./../secrets/networks/${secretName}.nmconnection;
+      sopsFile = ./../../secrets/networks/${secretName}.nmconnection;
     };
   };
 
