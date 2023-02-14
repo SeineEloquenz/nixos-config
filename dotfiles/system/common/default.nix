@@ -4,7 +4,6 @@
   imports = [
     ./sops.nix
     ./systemd.nix
-    ./ssh.nix
     ./zsh.nix
     ./git.nix
   ];

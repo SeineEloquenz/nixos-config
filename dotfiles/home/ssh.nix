@@ -32,132 +32,129 @@
     };
   };
 
-  home-manager.users.alexa = {
+  programs.ssh = {
 
-    programs.ssh = {
-
-      enable = true;
+    enable = true;
     
-      extraConfig = ''
-        AddKeysToAgent yes
-      '';
+    extraConfig = ''
+      AddKeysToAgent yes
+    '';
 
-      matchBlocks = {
-        "nix-cache" = {
-          identityFile = "~/.ssh/id_ecdsa";
-          user = "alexa";
-          hostname = "nix-cache.internal.mondcarion.group";
-        };
+    matchBlocks = {
+      "nix-cache" = {
+        identityFile = "~/.ssh/id_ecdsa";
+        user = "alexa";
+        hostname = "nix-cache.internal.mondcarion.group";
+      };
 
-        "aur.archlinux.org" = {
-          user = "aur";
-          identityFile = "~/.ssh/keys/aur";
-        };
+      "aur.archlinux.org" = {
+        user = "aur";
+        identityFile = "~/.ssh/keys/aur";
+      };
 
-        "git.scc.kit.edu" = {
-          identityFile = "~/.ssh/keys/scc";
-         };
+      "git.scc.kit.edu" = {
+        identityFile = "~/.ssh/keys/scc";
+      };
 
-         "github.com" = {
-           user = "git";
-           identityFile = "~/.ssh/keys/id_rsa";
-         };
+      "github.com" = {
+        user = "git";
+        identityFile = "~/.ssh/keys/id_rsa";
+      };
 
-        "gaymops.mondcarion.group" = {
-          identityFile = "~/.ssh/id_ecdsa";
-        };
+      "gaymops.mondcarion.group" = {
+        identityFile = "~/.ssh/id_ecdsa";
+      };
 
-        "mail.mondcarion.group" = {
-          identityFile = "~/.ssh/id_ecdsa";
-        };
+      "mail.mondcarion.group" = {
+        identityFile = "~/.ssh/id_ecdsa";
+      };
 
-        "genie.internal.mondcarion.group" = {
-          user = "pi";
-          identityFile = "~/.ssh/id_ecdsa";
-        };
+      "genie.internal.mondcarion.group" = {
+        user = "pi";
+        identityFile = "~/.ssh/id_ecdsa";
+      };
 
-        "rack-0.pve.internal.mondcarion.group" = {
-          user = "root";
-          identityFile = "~/.ssh/keys/rack-0";
-        };
+      "rack-0.pve.internal.mondcarion.group" = {
+        user = "root";
+        identityFile = "~/.ssh/keys/rack-0";
+      };
 
-        "gate.internal.mondcarion.group" = {
-          identityFile = "~/.ssh/keys/guests";
-        };
+      "gate.internal.mondcarion.group" = {
+        identityFile = "~/.ssh/keys/guests";
+      };
 
-        "docker.internal.mondcarion.group" = {
-          identityFile = "~/.ssh/keys/guests";
-        };
+      "docker.internal.mondcarion.group" = {
+        identityFile = "~/.ssh/keys/guests";
+      };
 
-        "dns.internal.mondcarion.group" = {
-          user = "root";
-          identityFile = "~/.ssh/keys/guests";
-        };
+      "dns.internal.mondcarion.group" = {
+        user = "root";
+        identityFile = "~/.ssh/keys/guests";
+      };
 
-        "postgres.internal.mondcarion.group" = {
-          user = "root";
-          identityFile = "~/.ssh/keys/guests";
-        };
+      "postgres.internal.mondcarion.group" = {
+        user = "root";
+        identityFile = "~/.ssh/keys/guests";
+      };
 
-        "cloud.internal.mondcarion.group" = {
-          user = "root";
-          identityFile = "~/.ssh/keys/guests";
-        };
+      "cloud.internal.mondcarion.group" = {
+        user = "root";
+        identityFile = "~/.ssh/keys/guests";
+      };
 
-        "fancontrol-0.internal.mondcarion.group" = {
-          user = "root";
-          identityFile = "~/.ssh/keys/guests";
-        };
+      "fancontrol-0.internal.mondcarion.group" = {
+        user = "root";
+        identityFile = "~/.ssh/keys/guests";
+      };
 
-        "navidrome.internal.mondcarion.group" = {
-          user = "root";
-          identityFile = "~/.ssh/keys/guests";
-        };
+      "navidrome.internal.mondcarion.group" = {
+        user = "root";
+        identityFile = "~/.ssh/keys/guests";
+      };
 
-        "mumble.internal.mondcarion.group" = {
-          user = "root";
-          identityFile = "~/.ssh/keys/guests";
-        };
+      "mumble.internal.mondcarion.group" = {
+        user = "root";
+        identityFile = "~/.ssh/keys/guests";
+      };
 
-        "matrix.internal.mondcarion.group" = {
-          user = "root";
-          identityFile = "~/.ssh/keys/guests";
-        };
+      "matrix.internal.mondcarion.group" = {
+        user = "root";
+        identityFile = "~/.ssh/keys/guests";
+      };
 
-        "tts.internal.mondcarion.group" = {
-          user = "root";
-          identityFile = "~/.ssh/keys/guests";
-        };
+      "tts.internal.mondcarion.group" = {
+        user = "root";
+        identityFile = "~/.ssh/keys/guests";
+      };
 
-        "nix-cache.internal.mondcarion.group" = {
-          user = "root";
-          identityFile = "~/.ssh/keys/guests";
-        };
+      "nix-cache.internal.mondcarion.group" = {
+        user = "root";
+        identityFile = "~/.ssh/keys/guests";
+      };
 
-        "pc.internal.mondcarion.group" = {
-          user = "alexa";
-          identityFile = "~/.ssh/id_ecdsa";
-        };
+      "pc.internal.mondcarion.group" = {
+        user = "alexa";
+        identityFile = "~/.ssh/id_ecdsa";
+      };
 
-        "pc.offsite.mondcarion.group" = {
-          user = "alexa";
-          identityFile = "~/.ssh/id_ecdsa";
-        };
+      "pc.offsite.mondcarion.group" = {
+        user = "alexa";
+        identityFile = "~/.ssh/id_ecdsa";
+      };
 
-        "zenbook.internal.mondcarion.group" = {
-          user = "alexa";
-          identityFile = "~/.ssh/id_ecdsa";
-        };
+      "zenbook.internal.mondcarion.group" = {
+        user = "alexa";
+        identityFile = "~/.ssh/id_ecdsa";
+      };
 
-        "zenbook.offsite.mondcarion.group" = {
-          user = "alexa";
-          identityFile = "~/.ssh/id_ecdsa";
-        };
+      "zenbook.offsite.mondcarion.group" = {
+        user = "alexa";
+        identityFile = "~/.ssh/id_ecdsa";
+      };
 
-        "genesis.offsite.mondcarion.group" = {
-          user = "alexa";
-          identityFile = "~/.ssh/id_ecdsa";
-        };
+      "genesis.offsite.mondcarion.group" = {
+        user = "alexa";
+        identityFile = "~/.ssh/id_ecdsa";
       };
     };
   };

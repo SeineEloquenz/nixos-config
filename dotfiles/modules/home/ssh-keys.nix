@@ -5,13 +5,6 @@ with lib;
 let
   sshKey = types.submodule ({config, ... }: {
     options = {
-      owner = mkOption {
-        type = types.str;
-        default = "alexa";
-        description = ''
-          User owning this key
-        '';
-      };
       dir = mkOption {
         type = types.str;
         default = "";
@@ -33,22 +26,21 @@ let
   createPrivateKey = name: key: {
     name = "ssh-" + name;
     value = {
-      owner = "${key.owner}";
-      path = "/home/${key.owner}/.ssh/${dirPath key.dir}${name}";
+      path = "/home/${config.home.username}/.ssh/${dirPath key.dir}${name}";
       sopsFile = ./../../secrets/ssh/${name};
       format = "binary";
     };
   };
 
   createPublicKey = name: key: {
-    name = key.owner;
+    name = ".ssh/${dirPath key.dir}${name}.pub";
     value = {
-      home.file.".ssh/${dirPath key.dir}${name}.pub".text = key.pub;
+      text = key.pub;
     };
   };
 
   privateKeys = mapAttrs' createPrivateKey config.ssh.keys;
-  publicKeys = (key: {${key.name} = key.value;}) (foldl recursiveUpdate {} (mapAttrsToList createPublicKey config.ssh.keys));
+  publicKeys = mapAttrs' createPublicKey config.ssh.keys;
 
 in {
 
@@ -61,6 +53,6 @@ in {
 
   config = {
     sops.secrets = privateKeys;
-    home-manager.users = publicKeys;
+    home.file = publicKeys;
   };
 }

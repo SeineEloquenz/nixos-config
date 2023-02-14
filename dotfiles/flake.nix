@@ -71,7 +71,6 @@
         home-manager.extraSpecialArgs = { inherit inputs; };
       }
       # Our modules
-      ./modules/system/ssh-keys.nix
       ./modules/system/networks.nix
       # Our packages
       ./pkgs/steam-adwaita
@@ -81,11 +80,15 @@
 
     mkHome = name: system: {
       imports = [
+        # Custom home-manager modules
         ./modules/home/kubernetes.nix
         ./modules/home/prismlauncher.nix
         ./modules/home/texlive.nix
         ./modules/home/nix-index
+        ./modules/home/ssh-keys.nix
+        # Always included settings
         ./home/default.nix
+        # Host specific settings
         ./hosts/${system}/home.nix
       ];
     };
