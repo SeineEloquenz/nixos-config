@@ -2,18 +2,18 @@
 
 {
 
-  options.theming = with types; {
+  options.theming = with lib; {
     enable = mkOption {
-      type = bool;
+      type = types.bool;
     };
   };
 
-  config = mkIf config.theming.enable {
+  config = lib.mkIf config.theming.enable {
 
     environment = {
       systemPackages = with pkgs; [ qt5ct libsForQt5.qtstyleplugin-kvantum ];
 
-      variables = mkForce {
+      variables = lib.mkForce {
         QT_STYLE_OVERRIDE = "kvantum";
         QT_QPA_PLATFORMTHEME = "qt5ct";
       };
