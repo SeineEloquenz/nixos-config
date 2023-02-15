@@ -10,8 +10,6 @@
   ];
 
 
-  boot.kernelPackages = pkgs.linuxPackages_xanmod_latest;
-
   environment.sessionVariables = {
     EDITOR = "nano";
   };
@@ -31,8 +29,6 @@
   console.keyMap = "de";
 
   users.defaultUserShell = pkgs.zsh;
-
-  services.fwupd.enable = true;
 
   users.users.alexa = {
     isNormalUser = true;

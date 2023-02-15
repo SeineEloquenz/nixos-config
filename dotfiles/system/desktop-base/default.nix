@@ -9,6 +9,9 @@
       ./audio.nix
     ];
 
+  boot.kernelPackages = pkgs.linuxPackages_xanmod_latest;
+  services.fwupd.enable = true;
+
   programs.firejail = {
     enable = true;
   };
