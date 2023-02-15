@@ -1,14 +1,6 @@
 { config, lib, pkgs, ... }:
 
-with lib;
-
-let
-  buildVars = themeName: {
-    QT_STYLE_OVERRIDE = "kvantum";
-#    GTK_THEME = themeName;
-  };
-
-in {
+{
 
   options.theming = with types; {
     enable = mkOption {

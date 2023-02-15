@@ -79,6 +79,7 @@
       }
       # Our modules
       ./modules/system/networks.nix
+      ./modules/system/theming.nix
       # Our packages
       # Common Components
       ./system/common

@@ -3,7 +3,6 @@
 {
   imports = [
     ../desktop-base
-    ./theming.nix
   ];
 
   # Enable the GNOME Desktop Environment.
@@ -18,9 +17,7 @@
   systemd.services."getty@tty1".enable = false;
   systemd.services."autovt@tty1".enable = false;
 
-  theming = {
-    enable = true;
-  };
+  theming.enable = true;
 
   environment.systemPackages = with pkgs; [
     # Gnome Software
