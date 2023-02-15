@@ -2,6 +2,7 @@
 
 {
   imports = [
+    ./fonts.nix
     ./nix.nix
     ./sops.nix
     ./systemd.nix
@@ -11,39 +12,28 @@
 
   boot.kernelPackages = pkgs.linuxPackages_xanmod_latest;
 
-  # Set nano as EDITOR
   environment.sessionVariables = {
     EDITOR = "nano";
   };
 
-  # Set zsh as shell
   environment.shells = [ pkgs.zsh ];
 
-  # Enable the OpenSSH daemon.
   services.openssh.enable = true;
 
-  # Enable ssh agent
   programs.ssh.startAgent = true;
 
-  # Open ports in the firewall.
   networking.firewall.enable = false;
 
-  # Set your time zone.
   time.timeZone = "Europe/Berlin";
 
-  # Select internationalisation properties.
   i18n.defaultLocale = "en_US.utf8";
 
-  # Configure console keymap
   console.keyMap = "de";
 
-  # Make zsh default shell
   users.defaultUserShell = pkgs.zsh;
 
-  # Firmware
   services.fwupd.enable = true;
 
-  # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.alexa = {
     isNormalUser = true;
     description = "Alexander Linder";
@@ -54,10 +44,7 @@
     ];
   };
 
-  # Common packages
-
   environment.systemPackages = with pkgs; [
-    # base
     lm_sensors
     nano
     tree
@@ -68,31 +55,11 @@
     git-lfs
     unrar
     unzip
-    # nix tools
     nix-tree
-    # networking
     dig
     tcpdump
     iputils
-    # tools
     ncdu
     tldr
   ];
-
-  # Fonts
-
-  fonts.fonts = with pkgs; [
-    noto-fonts
-    roboto
-    roboto-mono
-    emojione
-    montserrat
-    (nerdfonts.override { fonts = ["RobotoMono"]; })
-  ];
-  fonts.enableDefaultFonts = true;
-  fonts.fontconfig.defaultFonts = {
-    monospace = ["RobotoMono Nerd Font"];
-    sansSerif = ["Montserrat Bold"];
-    serif = ["Noto Serif"];
-  };
 }
