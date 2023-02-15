@@ -4,7 +4,7 @@
   imports = [
       ./drives.nix
       # Import base modules
-      ../../system/amd.nix
+      ../../system/graphics/amd.nix
       ../../system/docker.nix
       ../../system/gnome
       ../../system/gaming
