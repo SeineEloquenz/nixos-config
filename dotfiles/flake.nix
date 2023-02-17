@@ -3,6 +3,10 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    mesa-git-src = {
+      url = "github:chaotic-aur/mesa-mirror/main";
+      flake = false;
+    };
     sops-nix = {
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -35,7 +39,7 @@
     };
   };
 
-  outputs = inputs@{ self, nixpkgs, sops-nix, home-manager, nix-index-db, juso-motion-template, idrac-6, java-mission-control, asus-fan-control }:
+  outputs = inputs@{ self, nixpkgs, mesa-git-src, sops-nix, home-manager, nix-index-db, juso-motion-template, idrac-6, java-mission-control, asus-fan-control }:
   let
     system = "x86_64-linux";
     pkgs = import nixpkgs {

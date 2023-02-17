@@ -105,6 +105,23 @@
         "type": "github"
       }
     },
+    "mesa-git-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1676590319,
+        "narHash": "sha256-HCmvsiJ9W4+uX6iueFq8OL+Q+JXKQ9vIdETtKXPLNJ8=",
+        "owner": "chaotic-aur",
+        "repo": "mesa-mirror",
+        "rev": "34e11963faad90108988212d14415ea75732e619",
+        "type": "github"
+      },
+      "original": {
+        "owner": "chaotic-aur",
+        "ref": "main",
+        "repo": "mesa-mirror",
+        "type": "github"
+      }
+    },
     "nix-index-db": {
       "inputs": {
         "nixpkgs": [
@@ -148,6 +165,7 @@
         "idrac-6": "idrac-6",
         "java-mission-control": "java-mission-control",
         "juso-motion-template": "juso-motion-template",
+        "mesa-git-src": "mesa-git-src",
         "nix-index-db": "nix-index-db",
         "nixpkgs": "nixpkgs",
         "sops-nix": "sops-nix"
