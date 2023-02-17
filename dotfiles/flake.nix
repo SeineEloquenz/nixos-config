@@ -4,7 +4,7 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     mesa-git-src = {
-      url = "github:chaotic-aur/mesa-mirror/main";
+      url = "git+https://gitlab.freedesktop.org/mesa/mesa";
       flake = false;
     };
     sops-nix = {
