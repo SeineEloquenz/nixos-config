@@ -90,7 +90,7 @@ in {
     home.packages = with pkgs; [
       libsForQt5.qtstyleplugin-kvantum
       theming.qtTheme.package
-      qt5ct
+      libsForQt5.qt5ct
     ];
 
     dconf.settings = {
