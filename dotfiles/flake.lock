@@ -105,22 +105,6 @@
         "type": "github"
       }
     },
-    "mesa-git-src": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1676644561,
-        "narHash": "sha256-SG+eztRxmL/hzOu0IGL3WErnwsNrbHsNSc8JOhuZ4Ng=",
-        "ref": "refs/heads/main",
-        "rev": "fc30fe5bc5e744dd1cdb7a69cc8a5c382e940fbe",
-        "revCount": 166847,
-        "type": "git",
-        "url": "https://gitlab.freedesktop.org/mesa/mesa"
-      },
-      "original": {
-        "type": "git",
-        "url": "https://gitlab.freedesktop.org/mesa/mesa"
-      }
-    },
     "nix-index-db": {
       "inputs": {
         "nixpkgs": [
@@ -164,7 +148,6 @@
         "idrac-6": "idrac-6",
         "java-mission-control": "java-mission-control",
         "juso-motion-template": "juso-motion-template",
-        "mesa-git-src": "mesa-git-src",
         "nix-index-db": "nix-index-db",
         "nixpkgs": "nixpkgs",
         "sops-nix": "sops-nix"
