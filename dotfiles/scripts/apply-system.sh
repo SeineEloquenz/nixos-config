@@ -4,7 +4,12 @@ nocolor='\033[0m'
 if [ "$1" == "-c" ]; then
   arg="--option extra-substituters http://nix-cache.internal.mondcarion.group:5000"
   echo -e "${color}Syncing nix-cache from upstream...$nocolor"
-  nix copy -s --from https://cache.nixos.org --to ssh://nix-cache $(nixos-rebuild dry-build --flake . |& sed '0,/^these .* paths will be fetched .*$/d')
+  packages=$(nixos-rebuild dry-build --flake . |& sed '0,/^these .* paths will be fetched .*$/d')
+  if [ "$packages" != "" ]; then
+    nix copy -s --from https://cache.nixos.org --to ssh://nix-cache $packages
+  else
+    echo -e "${color}Nothing to sync.${nocolor}"
+  fi
   echo -e "${color}Finished.$nocolor"
 else
   arg=""
