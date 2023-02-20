@@ -3,7 +3,6 @@
 , ...}:
 {
   imports = [
-    ./audio.nix
     ../../home/texlive.nix
     ../../home/apps/office.nix
     ../../home/apps/dev.nix
