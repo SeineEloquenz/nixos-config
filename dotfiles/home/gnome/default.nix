@@ -5,6 +5,7 @@
   imports = [
     ./dconf.nix
     ./extensions.nix
+    ./scaling.nix
   ];
 
   theming = {

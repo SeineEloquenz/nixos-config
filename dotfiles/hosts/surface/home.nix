@@ -3,7 +3,6 @@
 , ...}:
 {
   imports = [
-    ./scaling.nix
     ../../home/apps/office.nix
     ../../home/idrac.nix
   ];
