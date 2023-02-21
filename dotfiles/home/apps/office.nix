@@ -1,6 +1,7 @@
 { config, pkgs, ... }:{
   home.packages = with pkgs; [
-    libreoffice-fresh
+    abiword
+    gnumeric
     pdfarranger
     xournalpp
   ];
