@@ -1,5 +1,18 @@
 { pkgs, config, ... }:
 
+let
+
+  extraExtensions = pkgs.vscode-utils.extensionsFromVscodeMarketplace [
+    {
+      name = "sqltools";
+      publisher = "mtxr";
+      version = "0.27.1";
+      sha256 = "01bha7xcbad55lacxcrvvqdn5vcvhcw2h4jcbz42plrb3imlyy75";
+    }
+  ];
+
+in
+
 {
   programs.vscode = {
     enable = true;
@@ -13,7 +26,7 @@
       haskell.haskell
       jnoortheen.nix-ide
       arrterian.nix-env-selector
-    ];
+    ] ++ extraExtensions;
 
     userSettings = {
       "redhat.telemetry.enabled" = false;
