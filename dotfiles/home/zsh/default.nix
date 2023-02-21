@@ -9,6 +9,7 @@
 
     shellAliases = {
       dump-network = "bash ~/.dotfiles/scripts/dump-network.sh";
+      ls = "ls --color=auto";
     };
 
     initExtraFirst = ''
