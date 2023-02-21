@@ -18,7 +18,7 @@
   home.packages = with pkgs; [
     jetbrains.idea-ultimate
     java-mission-control
-    dbeaver
+    beekeeper-studio
     nix-prefetch-git
     imagemagick
   ];
