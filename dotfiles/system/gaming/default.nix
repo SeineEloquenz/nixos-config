@@ -1,5 +1,6 @@
 { config, pkgs, ...}:{
   imports = [
+    ./mangohud.nix
     ./wine.nix
     ./lutris.nix
     ./steam.nix
@@ -16,6 +17,5 @@
   environment.systemPackages = with pkgs; [
     scanmem
     gamescope
-    mangohud
   ];
 }
