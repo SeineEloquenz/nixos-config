@@ -6,7 +6,7 @@
       time
       fps
     '';
-    variables = {
+    sessionVariables = {
       MANGOHUD_CONFIGFILE = "/etc/MangoHud.conf";
     };
   };
