@@ -38,7 +38,6 @@
     gnome-console
     orca
   ]) ++ (with pkgs.gnome; [
-    gnome-music
     epiphany # web browser
     tali # poker game
     iagno # go game
