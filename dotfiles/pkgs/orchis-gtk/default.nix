@@ -21,7 +21,7 @@ assert lib.assertMsg (unknownTweaks == [ ]) ''
 
 stdenvNoCC.mkDerivation rec {
   pname = "orchis-theme";
-  version = "82c7a4dce57a0ab4fc4adce15dab0f670635d085";
+  version = "0h1xib5214qp9h3l4ysdzf42d416y8b3rp27l7fc9zvfcgd1shp4";
 
   src = fetchFromGitHub {
     repo = "Orchis-theme";
