@@ -29,6 +29,7 @@
   home.packages = with pkgs; [
     nextcloud-client
     schildichat-desktop
+    sublime-music
     webcord
     fragments
     AusweisApp2

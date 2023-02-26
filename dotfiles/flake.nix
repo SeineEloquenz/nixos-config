@@ -45,6 +45,7 @@
       };  
       overlays = [
         (import ./overlays/layan.nix)
+        (import ./overlays/sublime-music.nix)
         (import ./pkgs)
         ( self: super:  {
           juso-motion-template = juso-motion-template.packages.${system}.default;
