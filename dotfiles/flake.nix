@@ -79,6 +79,7 @@
         home-manager.extraSpecialArgs = { inherit inputs; };
       }
       # Our modules
+      ./modules/system/graphics
       ./modules/system/networks.nix
       ./modules/system/theming.nix
       # Our packages

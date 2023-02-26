@@ -4,7 +4,6 @@
   imports = [
       ./drives.nix
       # Import base modules
-      ../../system/graphics/amd.nix
       ../../system/docker.nix
       ../../system/gnome
       ../../system/gaming
@@ -18,15 +17,14 @@
     ];
   };
 
+  system.graphics.amd = true;
+
   # Disable sound on the hdmi outs
   # Change uvcvideo quirks to account for buggy webcam driver
   boot.extraModprobeConfig = ''
     options amd_gpu audio=0
     options uvcvideo quirks=1
   '';
-
-  hardware.opengl.enable = true;
-  hardware.opengl.driSupport32Bit = true;
 
   boot.initrd.luks.devices."luks-34b0b579-752b-42b4-80f6-785b31e71e62".bypassWorkqueues = true;
 
