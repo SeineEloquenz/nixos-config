@@ -18,8 +18,11 @@
     ];
   };
 
+  # Disable sound on the hdmi outs
+  # Change uvcvideo quirks to account for buggy webcam driver
   boot.extraModprobeConfig = ''
     options amd_gpu audio=0
+    options uvcvideo quirks=1
   '';
 
   hardware.opengl.enable = true;
