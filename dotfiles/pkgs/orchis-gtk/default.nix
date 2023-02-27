@@ -21,13 +21,13 @@ assert lib.assertMsg (unknownTweaks == [ ]) ''
 
 stdenvNoCC.mkDerivation rec {
   pname = "orchis-theme";
-  version = "0h1xib5214qp9h3l4ysdzf42d416y8b3rp27l7fc9zvfcgd1shp4";
+  version = "bff9a7c343a2a1afac7da9a11230d56f88c9c701";
 
   src = fetchFromGitHub {
     repo = "Orchis-theme";
     owner = "vinceliuice";
     rev = version;
-    sha256 = "0y08iix7x1bfgrh8ls0rr5gvd5g4gz3zwrw861cascijgf61ywa0";
+    sha256 = "0m2llw2zdq598kknp2pi91xq6l4z07lj28q9w19npyzf6ldz3bdr";
   };
 
   nativeBuildInputs = [ gtk3 sassc ];
