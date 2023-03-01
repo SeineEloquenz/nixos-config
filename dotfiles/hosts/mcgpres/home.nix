@@ -8,6 +8,7 @@
     ../../home/apps/dev.nix
     ../../home/apps/art.nix
     ../../home/idrac.nix
+    ../../home/gaming
   ];
 
   programs.prismlauncher.enable = true;

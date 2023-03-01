@@ -1,6 +1,5 @@
 { config, pkgs, ...}:{
   imports = [
-    ./mangohud.nix
     ./wine.nix
     ./lutris.nix
     ./steam.nix
