@@ -42,6 +42,7 @@
 
   environment.systemPackages = with pkgs; [
     lm_sensors
+    usbutils
     nano
     tree
     htop
@@ -50,6 +51,7 @@
     git
     git-lfs
     unrar
+    zip
     unzip
     nix-tree
     dig
