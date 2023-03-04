@@ -3,7 +3,8 @@
 {
 
   imports = [
-    ./dconf.nix
+    ./dconf/shell.nix
+    ./dconf/apps.nix
     ./extensions.nix
     ./scaling.nix
   ];
