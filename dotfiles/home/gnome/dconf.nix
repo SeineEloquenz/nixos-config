@@ -1,5 +1,8 @@
-{ config, pkgs, ... }:
+{ config, pkgs, inputs, ... }:
 
+let
+  hm = inputs.home-manager.lib.hm;
+in
 {
   dconf.settings = {
     "org/gnome/shell" = {
@@ -67,6 +70,10 @@
 
     "org/gnome/GWeather4" = {
       temperature-unit = "centigrade";
+    };
+
+    "org/gnome/evince" = {
+      page-cache-size = hm.gvariant.mkUint32 1000;
     };
   };
   
