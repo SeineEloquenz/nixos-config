@@ -11,7 +11,7 @@ let
   binPath = with pkgs; lib.makeBinPath [ bash git nix ];
 
 in stdenv.mkDerivation {
-  name = "config";
+  name = "configHelper";
 
   src = ./.;
 

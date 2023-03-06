@@ -63,6 +63,7 @@
         home-manager.sharedModules = [
           sops-nix.homeManagerModules.sops
           idrac-6.homeManagerModules.idrac-6
+          ./modules/home/config
           ./modules/home/kubernetes.nix
           ./modules/home/prismlauncher.nix
           ./modules/home/texlive.nix

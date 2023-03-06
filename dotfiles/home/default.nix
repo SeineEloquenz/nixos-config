@@ -26,6 +26,13 @@
     defaultSopsFile = ./../secrets/secrets.yaml;
   };
 
+  programs.configHelper = {
+    enable = true;
+    dotfilesDir = "~/.dotfiles";
+    cacheHost = "nix-cache";
+    cacheUrl = "http://nix-cache.internal.mondcarion.group:5000";
+  };
+
   home.packages = with pkgs; [
     nextcloud-client
     schildichat-desktop

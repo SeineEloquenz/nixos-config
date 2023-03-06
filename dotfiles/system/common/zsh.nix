@@ -3,6 +3,5 @@
 {
 
   environment.pathsToLink = [ "/share/zsh" ];  
-  environment.systemPackages = [ pkgs.configurationhelper ];
 
 }
