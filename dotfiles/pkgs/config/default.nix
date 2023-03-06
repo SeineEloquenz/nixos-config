@@ -1,19 +1,24 @@
-{ lib, pkgs }:
+{ lib
+, pkgs
+}:
 
-pkgs.runCommand "config" {
-  preferLocalBuild = true;
+let
+
+  lib = ./lib;
+
+  dependencies = with pkgs; [ bash git nix ];
+
+  pkgname = "config";
+  
+in pkgs.symlinkJoin rec {
+  name = pkgname;
+  paths = [ ./config lib ] ++ dependencies;
+  buildInputs = [ pkgs.makeWrapper ];
+  postBuild = "wrapProgram $out/bin/${pkgname} --prefix PATH : $out/bin";
+
   meta = with lib; {
     mainProgram = "config";
     description = "NixOS configuration manager";
     platforms = platforms.unix;
   };
-} ''
-  install -v -D -m755  ${./config} $out/bin/config
-
-  substituteInPlace $out/bin/config \
-    --subst-var-by bash "${pkgs.bash}" \
-    --subst-var-by git "${pkgs.git}"
-
-  install -D -m755 ${./completion.zsh} \
-    $out/share/zsh/site-functions/_config
-''
+}
