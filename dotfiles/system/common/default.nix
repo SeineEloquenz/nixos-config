@@ -6,15 +6,12 @@
     ./nix.nix
     ./sops.nix
     ./systemd.nix
-    ./zsh.nix
   ];
 
 
   environment.sessionVariables = {
     EDITOR = "nano";
   };
-
-  environment.shells = [ pkgs.zsh ];
 
   services.openssh.enable = true;
 
@@ -28,6 +25,8 @@
 
   console.keyMap = "de";
 
+  environment.shells = [ pkgs.zsh ];
+  environment.pathsToLink = [ "/share/zsh" ];
   users.defaultUserShell = pkgs.zsh;
 
   users.users.alexa = {
