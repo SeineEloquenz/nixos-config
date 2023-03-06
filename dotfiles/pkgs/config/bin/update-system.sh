@@ -1,5 +1,5 @@
 #!/bin/sh
-pushd ~/.dotfiles > /dev/null
+pushd $DOTFILES_DIR  > /dev/null
 git pull
 nix flake update
 git add flake.nix

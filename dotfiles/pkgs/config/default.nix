@@ -1,20 +1,34 @@
 { lib
 , pkgs
+, stdenv
+, dotfilesDir
+, cacheHost
+, cacheUrl
 }:
 
 let
 
-  lib = ./lib;
+  binPath = with pkgs; lib.makeBinPath [ bash git nix ];
 
-  dependencies = with pkgs; [ bash git nix ];
+in stdenv.mkDerivation {
+  name = "config";
 
-  pkgname = "config";
-  
-in pkgs.symlinkJoin rec {
-  name = pkgname;
-  paths = [ ./config lib ] ++ dependencies;
-  buildInputs = [ pkgs.makeWrapper ];
-  postBuild = "wrapProgram $out/bin/${pkgname} --prefix PATH : $out/bin";
+  src = ./.;
+
+  buildInputs = with pkgs; [
+    makeWrapper
+  ];
+
+  installPhase = ''
+    mkdir -p $out/bin
+    cp -r $src/bin $out
+    chmod +x $out/bin/config
+    wrapProgram $out/bin/config \
+       --prefix PATH : "${binPath}" \
+       --set DOTFILES_DIR ${dotfilesDir} \
+       --set CACHE_HOST ${cacheHost} \
+       --set CACHE_URL ${cacheUrl}
+  '';
 
   meta = with lib; {
     mainProgram = "config";
