@@ -4,7 +4,7 @@ let
 
   cfg = config.programs.configHelper;
 
-  configHelper = pkgs.callPackage ./pkg { dotfilesDir = cfg.dotfilesDir; cacheHost = cfg.cacheHost; cacheUrl = cfg.cacheUrl; };
+  configHelper = pkgs.callPackage ./configHelper { dotfilesDir = cfg.dotfilesDir; cacheHost = cfg.cacheHost; cacheUrl = cfg.cacheUrl; };
 
 in
 
