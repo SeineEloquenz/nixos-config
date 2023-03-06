@@ -6,7 +6,7 @@ if [ "$1" == "-c" ]; then
   echo -e "${color}Syncing nix-cache from upstream...$nocolor"
   packages=$(nixos-rebuild dry-build --flake . |& sed '0,/^these .* paths will be fetched .*$/d')
   if [ "$packages" != "" ]; then
-    nix copy -s --from https://cache.nixos.org --to ssh://nix-cache $packages
+    nix copy --from https://cache.nixos.org --to ssh://nix-cache $packages
   else
     echo -e "${color}Nothing to sync.${nocolor}"
   fi
