@@ -1,7 +1,7 @@
 #!/bin/sh
 color='\033[0;32m'
 nocolor='\033[0m'
-pwd=$(pwd -P)
+pwd=$(dirname "$0")
 if [ "$1" == "-c" ]; then
   arg="--option extra-substituters $CACHE_URL"
   echo -e "${color}Syncing $CACHE_HOST from upstream...$nocolor"

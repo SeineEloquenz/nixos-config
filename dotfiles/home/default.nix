@@ -28,7 +28,7 @@
 
   programs.configHelper = {
     enable = true;
-    dotfilesDir = "~/.dotfiles";
+    dotfilesDir = config.home.homeDirectory + "/.dotfiles";
     cacheHost = "nix-cache";
     cacheUrl = "http://nix-cache.internal.mondcarion.group:5000";
   };

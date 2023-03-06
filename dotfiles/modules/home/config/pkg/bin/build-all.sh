@@ -1,5 +1,5 @@
 #!/bin/sh
-pwd=$(pwd -P)
+pwd=$(dirname "$0")
 hosts=$(ls /hosts)
 for host in $hosts
 do

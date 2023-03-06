@@ -1,6 +1,6 @@
 color='\033[0;32m'
 nocolor='\033[0m'
-pwd=$(pwd -P)
+pwd=$(dirname "$0")
 pushd $DOTFILES_DIR > /dev/null
 echo -e "${color}Building System \"$1\"...${nocolor}"
 nix build .\#nixosConfigurations.$1.config.system.build.toplevel
