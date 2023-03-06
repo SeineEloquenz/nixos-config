@@ -20,8 +20,9 @@ in stdenv.mkDerivation {
   ];
 
   installPhase = ''
-    mkdir -p $out/bin
+    mkdir -p $out/{bin,share}
     cp -r $src/bin $out
+    cp -r $src/share $out
     chmod +x $out/bin/config
     wrapProgram $out/bin/config \
        --prefix PATH : "${binPath}" \
