@@ -4,7 +4,8 @@ let
 
   cfg = config.programs.configHelper;
 
-  configHelper = pkgs.callPackage ./configHelper { dotfilesDir = cfg.dotfilesDir; cacheHost = cfg.cacheHost; cacheUrl = cfg.cacheUrl; };
+  configHelper = pkgs.callPackage ./config-helper { dotfilesDir = cfg.dotfilesDir; cacheHost = cfg.cacheHost; cacheUrl = cfg.cacheUrl; };
+  vscodeUpdateHelper = pkgs.callPackage ./vscode-update-helper {};
 
 in
 
@@ -30,6 +31,6 @@ in
     
     home.packages = [
       configHelper
-    ];
+    ] ++ (if config.programs.vscode.enable then [ vscodeUpdateHelper ] else []);
   };
 }
