@@ -1,4 +1,4 @@
-{ osConfig, ... }:
+{ osConfig, lib, ... }:
 {
   config = lib.mkIf osConfig.profiles.gaming.enable {
     programs.mangohud = {
