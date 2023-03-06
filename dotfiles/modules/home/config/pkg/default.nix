@@ -29,8 +29,9 @@ in stdenv.mkDerivation {
   ];
 
   installPhase = ''
-    mkdir -p $out/{bin,share}
+    mkdir -p $out/{bin,lib,share}
     cp -r $src/bin $out
+    cp -r $src/lib $out
     cp -r $src/share $out
     ${wrap "config"}
     ${wrap "dump-network"}

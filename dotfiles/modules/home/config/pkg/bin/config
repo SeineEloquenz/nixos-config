@@ -1,4 +1,4 @@
-pwd=$(dirname "$0")
+libdir=$(dirname "$0")/../lib
 
 showSyntax() {
     cat <<EOF
@@ -57,15 +57,15 @@ done
 if [ -z "$action" ]; then showSyntax; fi
 
 if [ "$action" = apply ]; then
-    bash $pwd/apply-system.sh $cache
+    bash $libdir/apply-system.sh $cache
 elif [ "$action" = test ]; then
     sudo nixos-rebuild test --flake .
 elif [ "$action" = cache ]; then
-    bash $pwd/cache-system.sh
+    bash $libdir/cache-system.sh
 elif [ "$action" = build ]; then
-    bash $pwd/build-system.sh $(hostname) $cache
+    bash $libdir/build-system.sh $(hostname) $cache
 elif [ "$action" = build-all ]; then
-    bash $pwd/build-all.sh $cache
+    bash $libdir/build-all.sh $cache
 elif [ "$action" = pull ]; then
     git pull
 elif [ "$action" = push ]; then
@@ -73,9 +73,9 @@ elif [ "$action" = push ]; then
 elif [ "$action" = status ]; then
     git status
 elif [ "$action" = repair ]; then
-    bash $pwd/repair-store.sh
+    bash $libdir/repair-store.sh
 elif [ "$action" = update ]; then
-    bash $pwd/update-system.sh $push
+    bash $libdir/update-system.sh $push
 elif [ "$action" = reset ]; then
     git reset origin/HEAD --hard
 else
