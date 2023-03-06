@@ -1,5 +1,9 @@
 #!/bin/sh
 result="$DOTFILES_DIR/secrets/networks"
+if [ "$1" = "" ]; then
+	echo "You need to pass a network name. Aborting."
+	exit 1
+fi
 if [ "$2" = -s ]; then
 	result="${result}/$(hostname)/$1"
 else
