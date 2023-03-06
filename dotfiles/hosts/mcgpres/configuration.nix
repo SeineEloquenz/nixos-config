@@ -6,8 +6,13 @@
       # Import base modules
       ../../system/docker.nix
       ../../system/gnome
-      ../../system/gaming
     ];
+
+  profiles.gaming = {
+    enable = true;
+    wine = true;
+    steam = true;
+  };
 
   powerManagement.cpuFreqGovernor = "schedutil";
 

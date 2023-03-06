@@ -64,6 +64,7 @@
           sops-nix.homeManagerModules.sops
           idrac-6.homeManagerModules.idrac-6
           ./modules/home/config
+          ./modules/home/gaming
           ./modules/home/kubernetes.nix
           ./modules/home/prismlauncher.nix
           ./modules/home/texlive.nix
@@ -80,6 +81,7 @@
         home-manager.extraSpecialArgs = { inherit inputs; };
       }
       # Our modules
+      ./modules/system/gaming
       ./modules/system/graphics
       ./modules/system/networks.nix
       ./modules/system/theming.nix
