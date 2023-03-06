@@ -24,7 +24,7 @@ read -p "Log into the password manager in the upcoming prompts. Understood? (y/n
 nix-shell bootstrap.nix --run "bash ~/.dotfiles/setup-sops.sh"
 
 echo "Applying system configuration"
-sh ~/.dotfiles/scripts/apply-system.sh
+sudo nixos-rebuild switch --flake '.#$hostname'
 
 echo "Changing upstream to ssh url"
 git remote set-url origin git@github.com:SeineEloquenz/nixos-config.git
