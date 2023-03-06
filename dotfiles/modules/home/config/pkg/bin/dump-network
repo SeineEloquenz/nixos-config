@@ -1,6 +1,5 @@
 #!/bin/sh
-result="${HOME}/.dotfiles/secrets/networks"
-echo result
+result="$DOTFILES_DIR/secrets/networks"
 if [ "$2" = -s ]; then
 	result="${result}/$(hostname)/$1"
 else

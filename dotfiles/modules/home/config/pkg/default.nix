@@ -10,6 +10,15 @@ let
 
   binPath = with pkgs; lib.makeBinPath [ bash git nix ];
 
+  wrap = program: ''
+    chmod +x $out/bin/${program}
+    wrapProgram $out/bin/${program} \
+       --prefix PATH : "${binPath}" \
+       --set DOTFILES_DIR ${dotfilesDir} \
+       --set CACHE_HOST ${cacheHost} \
+       --set CACHE_URL ${cacheUrl}
+  '';
+
 in stdenv.mkDerivation {
   name = "configHelper";
 
@@ -23,12 +32,8 @@ in stdenv.mkDerivation {
     mkdir -p $out/{bin,share}
     cp -r $src/bin $out
     cp -r $src/share $out
-    chmod +x $out/bin/config
-    wrapProgram $out/bin/config \
-       --prefix PATH : "${binPath}" \
-       --set DOTFILES_DIR ${dotfilesDir} \
-       --set CACHE_HOST ${cacheHost} \
-       --set CACHE_URL ${cacheUrl}
+    ${wrap "config"}
+    ${wrap "dump-network"}
   '';
 
   meta = with lib; {
