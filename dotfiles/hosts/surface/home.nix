@@ -3,9 +3,12 @@
 , ...}:
 {
   imports = [
-    ../../home/apps/office.nix
     ../../home/idrac.nix
   ];
+
+  profiles.apps = {
+    art = true;
+  };
 
   home.stateVersion = "22.05";
 }
