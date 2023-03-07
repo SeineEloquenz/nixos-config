@@ -4,7 +4,6 @@
 {
   imports = [
     ../../home/texlive.nix
-    ../../home/idrac.nix
   ];
 
   profiles.apps = {

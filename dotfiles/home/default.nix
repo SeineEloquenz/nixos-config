@@ -5,6 +5,7 @@
     ./bitwarden.nix
     ./firefox.nix
     ./git.nix
+    ./idrac.nix
     ./gnome
     ./ssh.nix
     ./zsh

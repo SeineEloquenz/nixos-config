@@ -2,9 +2,6 @@
 , pkgs
 , ...}:
 {
-  imports = [
-    ../../home/idrac.nix
-  ];
 
   profiles.apps = {
     art = true;
