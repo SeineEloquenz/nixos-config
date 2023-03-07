@@ -1,0 +1,23 @@
+{ config, lib, pkgs, ... }:
+{
+  config = lib.mkIf config.profiles.apps.texlive {
+    programs.texlive = {
+      enable = true;
+      extraPackages = tpkgs: {
+        inherit (tpkgs) scheme-full;
+        juso-motion-template.pkgs = [ pkgs.juso-motion-template ];
+      };
+    };
+
+    programs.vscode = if config.profiles.apps.dev then {
+
+      userSettings = {
+        "latex-workshop.latex.outDir" = "%DIR%/out";
+      };
+
+      extensions = [
+        pkgs.vscode-extensions.james-yu.latex-workshop
+      ];
+    } else {};
+  };
+}

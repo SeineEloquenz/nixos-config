@@ -2,14 +2,12 @@
 , pkgs
 , ...}:
 {
-  imports = [
-    ../../home/texlive.nix
-  ];
 
   profiles.apps = {
     art = true;
     dev = true;
     office = true;
+    texlive = true;
   };
 
   programs.prismlauncher.enable = true;

@@ -68,7 +68,6 @@
           ./modules/home/gaming
           ./modules/home/kubernetes.nix
           ./modules/home/prismlauncher.nix
-          ./modules/home/texlive.nix
           ./modules/home/nix-index
           ./modules/home/ssh-keys.nix
           ./modules/home/theming.nix

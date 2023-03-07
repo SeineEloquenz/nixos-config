@@ -13,11 +13,13 @@ in
     ./art.nix
     ./dev.nix
     ./office.nix
+    ./texlive.nix
   ];
 
   options.profiles.apps = {
     art = mkSetting;
     dev = mkSetting;
     office = mkSetting;
+    texlive = mkSetting;
   };
 }
