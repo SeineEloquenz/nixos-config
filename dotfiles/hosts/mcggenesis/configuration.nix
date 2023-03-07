@@ -4,8 +4,9 @@
   imports = [
       # Import base modules
       ../../system/docker.nix
-      ../../system/gnome
     ];
+
+  profiles.desktop.gnome.enable = true;
 
   profiles.gaming = {
     enable = true;

@@ -82,6 +82,7 @@
       }
       # Our modules
       ./modules/system/gaming
+      ./modules/system/gnome
       ./modules/system/graphics
       ./modules/system/networks.nix
       ./modules/system/theming.nix

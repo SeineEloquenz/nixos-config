@@ -9,9 +9,12 @@
       # Import base modules
       ../../system/thermald.nix
       ../../system/iio.nix
-      ../../system/gnome
-      ../../system/gnome/disable-tracker.nix
     ];
+
+  profiles.desktop.gnome = {
+    enable = true;
+    trackers = false;
+  };
 
   networking.networkmanager.specific-networks = [
     "MCG-VPN"
