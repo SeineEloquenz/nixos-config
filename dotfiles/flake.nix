@@ -55,6 +55,7 @@
     };
 
     lib = nixpkgs.lib;
+    mylib = super.callPackage ./lib
 
     defaultModules = [
       sops-nix.nixosModules.sops
@@ -78,7 +79,7 @@
         home-manager.backupFileExtension = "hm-backup";
         home-manager.useGlobalPkgs = true;
         home-manager.useUserPackages = true;
-        home-manager.extraSpecialArgs = { inherit inputs; };
+        home-manager.extraSpecialArgs = { inherit inputs mylib; };
       }
       # Our modules
       ./modules/system/gaming
@@ -112,7 +113,7 @@
           home-manager.users.alexa = mkHome "alexa" name;
         }
       ];
-      specialArgs = { inherit inputs; };
+      specialArgs = { inherit inputs mylib; };
     };
   in {
     nixosConfigurations = {

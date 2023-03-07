@@ -1,13 +1,8 @@
-{ config, pkgs, lib, ...}:
+{ config, pkgs, lib, mylib, ...}:
 
 let
 
   cfg = config.profiles.gaming;
-
-  mkSetting = lib.mkOption {
-    type = lib.types.bool;
-    default = false;
-  };
 
 in
 {
@@ -16,10 +11,10 @@ in
     ./steam.nix
   ];
 
-  options.profiles.gaming = {
-    enable = mkSetting;
-    wine = mkSetting;
-    steam = mkSetting;
+  options.profiles.gaming = with mylib; {
+    enable = mkSetting false;
+    wine = mkSetting false;
+    steam = mkSetting false;
   };
 
   config = lib.mkIf cfg.enable {
