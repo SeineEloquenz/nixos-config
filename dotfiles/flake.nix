@@ -54,8 +54,11 @@
       ];
     };
 
-    lib = nixpkgs.lib;
-    mylib = super.callPackage ./lib
+    mkLib = import ./lib;
+
+    lib = nixpkgs.lib.extend(self: super: {
+      mine = mkLib { lib = self; };
+    } // home-manager.lib);
 
     defaultModules = [
       sops-nix.nixosModules.sops
@@ -79,7 +82,7 @@
         home-manager.backupFileExtension = "hm-backup";
         home-manager.useGlobalPkgs = true;
         home-manager.useUserPackages = true;
-        home-manager.extraSpecialArgs = { inherit inputs mylib; };
+        home-manager.extraSpecialArgs = { inherit inputs lib; };
       }
       # Our modules
       ./modules/system/gaming
@@ -102,7 +105,7 @@
     };
 
     mkSystem = name: nixpkgs.lib.nixosSystem {
-      inherit system pkgs;
+      inherit system pkgs lib;
       modules = defaultModules ++ [
         ./hosts/${name}/configuration.nix
         ./hosts/${name}/hardware-configuration.nix
@@ -113,7 +116,7 @@
           home-manager.users.alexa = mkHome "alexa" name;
         }
       ];
-      specialArgs = { inherit inputs mylib; };
+      specialArgs = { inherit inputs lib; };
     };
   in {
     nixosConfigurations = {

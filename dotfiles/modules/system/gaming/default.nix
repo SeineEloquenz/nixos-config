@@ -1,4 +1,4 @@
-{ config, pkgs, lib, mylib, ...}:
+{ config, pkgs, lib, ...}:
 
 let
 
@@ -11,7 +11,7 @@ in
     ./steam.nix
   ];
 
-  options.profiles.gaming = with mylib; {
+  options.profiles.gaming = with lib.mine; {
     enable = mkSetting false;
     wine = mkSetting false;
     steam = mkSetting false;
