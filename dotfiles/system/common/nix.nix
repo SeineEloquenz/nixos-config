@@ -1,6 +1,7 @@
-{ config, pkgs, ... }:
+{ config, pkgs, inputs, ... }:
 {
   nix = {
+    registry.me.flake = inputs.self;
     settings.auto-optimise-store = true;
     package = pkgs.nixUnstable;
     # for nix-direnv, flakes
