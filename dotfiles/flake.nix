@@ -119,6 +119,8 @@
       specialArgs = { inherit inputs lib; };
     };
   in {
+    pkgs = pkgs;
+
     nixosConfigurations = {
       mcggenesis = mkSystem "mcggenesis";
       mcgpres = mkSystem "mcgpres";
