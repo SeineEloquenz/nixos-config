@@ -34,7 +34,7 @@ in
       switch-windows-backward = [ "<Shift><Alt>Tab" ];
     };
 
-    "org/gnome/shell/tweaks" = { show-extensions-notice = false; };
+    "org/gnome/tweaks" = { show-extensions-notice = false; };
 
     "org/gnome/desktop/peripherals/touchpad" = {
       natural-scroll = false;
