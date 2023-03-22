@@ -9,6 +9,12 @@
         name = "default";
         isDefault = true;
 
+        search = {
+          default = "DuckDuckGo";
+          force = true;
+          order = [ "DuckDuckGo" "Google" ];
+        };
+
         settings = let
           newTab = let
             activityStream = "browser.newtabpage.activity-stream";
