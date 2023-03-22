@@ -5,6 +5,7 @@
       base_url = "https://pass.mondcarion.group";
       email = "alexander.linder@mondcarion.group";
       lock_timeout = 300;
+      pinentry = "curses";
     };
   };
 }
