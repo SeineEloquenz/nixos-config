@@ -34,8 +34,12 @@
     cacheUrl = "http://nix-cache.internal.mondcarion.group:5000";
   };
 
+  services.nextcloud-client = {
+    enable = true;
+    startInBackground = true;
+  };
+
   home.packages = with pkgs; [
-    nextcloud-client
     schildichat-desktop
     sublime-music
     webcord

@@ -71,6 +71,7 @@
           ./modules/home/config
           ./modules/home/gaming
           ./modules/home/kubernetes.nix
+          ./modules/home/nextcloud.nix
           ./modules/home/prismlauncher.nix
           ./modules/home/nix-index
           ./modules/home/ssh-keys.nix
