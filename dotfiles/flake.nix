@@ -67,15 +67,7 @@
         home-manager.sharedModules = [
           sops-nix.homeManagerModules.sops
           idrac-6.homeManagerModules.idrac-6
-          ./modules/home/apps
-          ./modules/home/config
-          ./modules/home/gaming
-          ./modules/home/kubernetes.nix
-          ./modules/home/nextcloud.nix
-          ./modules/home/prismlauncher.nix
-          ./modules/home/nix-index
-          ./modules/home/ssh-keys.nix
-          ./modules/home/theming.nix
+          ./modules/home
         ];
       }
       asus-fan-control.nixosModules.asus-fan-control
@@ -86,12 +78,7 @@
         home-manager.extraSpecialArgs = { inherit inputs lib; };
       }
       # Our modules
-      ./modules/system/gaming
-      ./modules/system/gnome
-      ./modules/system/graphics
-      ./modules/system/networks.nix
-      ./modules/system/theming.nix
-      # Our packages
+      ./modules/system
       # Common Components
       ./system/common
     ];
