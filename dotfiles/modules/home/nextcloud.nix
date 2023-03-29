@@ -7,11 +7,15 @@ in
   options.services.nextcloud-client = {
     symlink = lib.mkOption { type = lib.types.str; default = ""; };
   };
+  config = {
 
-  config = lib.mkIf (cfg.symlink != "") {
-    home.file."Nextcloud" = {
+    home.packages = [ pkgs.nextcloud-client ];
+
+    gnome.autostart = [ pkgs.nextcloud-client ];
+
+    home.file."Nextcloud" = if (cfg.symlink != "") then {
       target = "Nextcloud";
       source = config.lib.file.mkOutOfStoreSymlink cfg.symlink;
-    };
+    } else {};
   };
 }
