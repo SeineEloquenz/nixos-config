@@ -13,9 +13,9 @@ in
 
     gnome.autostart = [ pkgs.nextcloud-client ];
 
-    home.file."Nextcloud" = if (cfg.symlink != "") then {
+    home.file."Nextcloud" = lib.mkIf (cfg.symlink != "") {
       target = "Nextcloud";
       source = config.lib.file.mkOutOfStoreSymlink cfg.symlink;
-    } else {};
+    };
   };
 }
