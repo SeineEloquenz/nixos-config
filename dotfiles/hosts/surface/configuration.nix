@@ -12,10 +12,7 @@
       ../../system/iio.nix
     ];
 
-  profiles.desktop.gnome = {
-    enable = true;
-    trackers = false;
-  };
+  desktop-settings.gnome.trackers = false;
 
   powerManagement.cpuFreqGovernor = "performance";
 

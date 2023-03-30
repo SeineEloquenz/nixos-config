@@ -1,4 +1,4 @@
-{ ... }:{
+{ lib, ... }:{
 
   imports = [
     ./gaming
@@ -7,5 +7,13 @@
     ./networks.nix
     ./theming.nix
   ];
+
+  options = {
+    desktop = lib.mkOption {
+      type = with lib.types; enum [ "gnome" ];
+      default = "gnome";
+      description = "Which desktop to use";
+    };
+  };
 
 }

@@ -11,10 +11,7 @@
       ../../system/iio.nix
     ];
 
-  profiles.desktop.gnome = {
-    enable = true;
-    trackers = false;
-  };
+  desktop-settings.gnome.trackers = false;
 
   networking.networkmanager.specific-networks = [
     "MCG-VPN"

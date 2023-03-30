@@ -7,8 +7,6 @@
       ../../system/docker.nix
     ];
 
-  profiles.desktop.gnome.enable = true;
-
   profiles.gaming = {
     enable = true;
     wine = true;
