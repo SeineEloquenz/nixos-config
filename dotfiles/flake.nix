@@ -33,9 +33,13 @@
       url = "github:SeineEloquenz/asus-fan-control-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    orchis-gtk = {
+      url = "github:vinceliuice/Orchis-theme";
+      flake = false;
+    };
   };
 
-  outputs = inputs@{ self, nixpkgs, sops-nix, home-manager, nix-index-db, juso-motion-template, idrac-6, java-mission-control, asus-fan-control }:
+  outputs = inputs@{ self, nixpkgs, sops-nix, home-manager, nix-index-db, juso-motion-template, idrac-6, java-mission-control, asus-fan-control, orchis-gtk }:
   let
     system = "x86_64-linux";
     pkgs = import nixpkgs {
@@ -46,7 +50,7 @@
       overlays = [
         (import ./overlays/layan.nix)
         (import ./overlays/sublime-music.nix)
-        (import ./pkgs)
+        (import ./pkgs { inputs = inputs; })
         ( self: super:  {
           juso-motion-template = juso-motion-template.packages.${system}.default;
           java-mission-control = java-mission-control.packages.${system}.default;

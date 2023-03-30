@@ -1,4 +1,5 @@
 { lib
+, src
 , stdenvNoCC
 , fetchFromGitHub
 , gtk3
@@ -23,12 +24,7 @@ stdenvNoCC.mkDerivation rec {
   pname = "orchis-theme";
   version = "8b5b038bfa918114d0d8f33367b35ba290aa4bfc";
 
-  src = fetchFromGitHub {
-    repo = "Orchis-theme";
-    owner = "vinceliuice";
-    rev = version;
-    sha256 = "0xyqvbghpp79cjwb77vbqz0hc5dkjlxb623sfsx7v3jc6nwad6m5";
-  };
+  inherit src;
 
   nativeBuildInputs = [ gtk3 sassc ];
 

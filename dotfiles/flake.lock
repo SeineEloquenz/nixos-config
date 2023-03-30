@@ -141,6 +141,22 @@
         "type": "github"
       }
     },
+    "orchis-gtk": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1679847030,
+        "narHash": "sha256-dsrJzzoDJpDBNFVk4nTTdbPNXa6jN7Bte/EtcrtziLw=",
+        "owner": "vinceliuice",
+        "repo": "Orchis-theme",
+        "rev": "ec38a73155ced6f908b99b96fd030ce5df5fc545",
+        "type": "github"
+      },
+      "original": {
+        "owner": "vinceliuice",
+        "repo": "Orchis-theme",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "asus-fan-control": "asus-fan-control",
@@ -150,6 +166,7 @@
         "juso-motion-template": "juso-motion-template",
         "nix-index-db": "nix-index-db",
         "nixpkgs": "nixpkgs",
+        "orchis-gtk": "orchis-gtk",
         "sops-nix": "sops-nix"
       }
     },
