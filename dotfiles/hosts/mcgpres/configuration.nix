@@ -23,7 +23,7 @@
     ];
   };
 
-  system.graphics.amd = true;
+  system.graphics.vendor = "amd";
 
   # Change uvcvideo quirks to account for buggy webcam driver
   boot.extraModprobeConfig = ''

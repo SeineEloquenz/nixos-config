@@ -2,21 +2,11 @@
 {
 
   options.system.graphics = with lib; {
-    amd = mkOption {
-      type = types.bool;
-      default = false;
+    vendor = mkOption {
+      type = with lib.types; nullOr (enum [ "amd" "nvidia" ]);
+      default = null;
       description = ''
-        Whether to load AMD graphics configuration.
-        Mutually exclusive with NVIDIA.
-      '';
-    };
-
-    nvidia = mkOption {
-      type = types.bool;
-      default = false;
-      description = ''
-        Whether to load NVIDIA graphics configuration.
-        Mutually exclusive with AMD.
+        Which graphics configuration to load.
       '';
     };
 
@@ -37,7 +27,6 @@
   config = {
     hardware.opengl.enable = true;
     hardware.opengl.driSupport32Bit = config.system.graphics.multilib;
-
   };
 
 }

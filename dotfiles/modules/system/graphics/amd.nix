@@ -1,7 +1,7 @@
 { config, pkgs, lib, inputs, ... }:
 
 {
-  config = lib.mkIf config.system.graphics.amd {
+  config = lib.mkIf (config.system.graphics.vendor == "amd") {
     services.xserver.videoDrivers = [ "modesetting" ];
 
     systemd.tmpfiles.rules = [
