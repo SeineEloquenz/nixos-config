@@ -3,14 +3,16 @@
 with lib;
 
 let
-  wallpaper = ../../files/wallpaper.png;
+
+  theming = config.theming;
+
   themeEnv = theme: pkgs.buildEnv {
     name = "${theme.name}-env";
     paths = [
       theme.package
       (pkgs.runCommand "wallpaper" {} ''
         mkdir -p $out/share/themes/${theme.name}/gnome-shell/assets
-        ln -s ${wallpaper} $out/share/themes/${theme.name}/gnome-shell/assets/background.png
+        ln -s ${theming.wallpaper} $out/share/themes/${theme.name}/gnome-shell/assets/background.png
       '')
     ];
   };
@@ -28,13 +30,17 @@ let
     };
   };
 
-  theming = config.theming;
-
 in {
 
   options.theming = with types; {
     enable = mkOption {
       type = bool;
+    };
+    avatar = mkOption {
+      type = path;
+    };
+    wallpaper = mkOption {
+      type = path;
     };
     gtkTheme = themeOption;
     cursorTheme = themeOption;
@@ -64,7 +70,7 @@ in {
       name = "kvantum";
     };
 
-    home.file.".face".source = ./../../files/obiwan.jpg;
+    home.file.".face".source = theming.avatar;
 
     xdg.configFile."Kvantum/kvantum.kvconfig".text = ''
       [General]
@@ -99,8 +105,8 @@ in {
       };
 
       "org/gnome/desktop/background" = {
-        picture-uri = "file:///home/alexa/.dotfiles/files/wallpaper.png";
-        picture-uri-dark = "file:///home/alexa/.dotfiles/files/wallpaper.png";
+        picture-uri = "file://${theming.wallpaper}";
+        picture-uri-dark = "file://${theming.wallpaper}";
       };
 
       "org/gnome/desktop/wm/preferences" = {
