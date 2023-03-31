@@ -5,9 +5,8 @@
 { config, pkgs, ... }:
 
 {
-  imports = [
-      ../../system/iio.nix
-    ];
+
+  hardware.sensor.iio.enable = true;
 
   desktop-settings.gnome.trackers = false;
 
