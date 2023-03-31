@@ -6,8 +6,6 @@
 
 {
   imports = [
-      # Import base modules
-      ../../system/thermald.nix
       ../../system/iio.nix
     ];
 
