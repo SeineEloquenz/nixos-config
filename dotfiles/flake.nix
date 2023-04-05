@@ -41,8 +41,7 @@
 
   outputs = inputs@{ self, nixpkgs, sops-nix, home-manager, nix-index-db, juso-motion-template, idrac-6, java-mission-control, asus-fan-control, orchis-gtk }:
   let
-    system = "x86_64-linux";
-    pkgs = import nixpkgs {
+    mkPkgs = system: import nixpkgs {
       inherit system;
       config = {
         allowUnfree = true;
@@ -96,8 +95,9 @@
       ];
     };
 
-    mkSystem = name: nixpkgs.lib.nixosSystem {
-      inherit system pkgs lib;
+    mkSystem = name: system: nixpkgs.lib.nixosSystem {
+      inherit system lib;
+      pkgs = mkPkgs system;
       modules = defaultModules ++ [
         ./hosts/${name}/configuration.nix
         ./hosts/${name}/hardware-configuration.nix
@@ -111,13 +111,13 @@
       specialArgs = { inherit inputs lib; };
     };
   in {
-    pkgs = pkgs;
+    pkgs64 = mkPkgs "x86_64-linux";
 
     nixosConfigurations = {
-      mcggenesis = mkSystem "mcggenesis";
-      mcgpres = mkSystem "mcgpres";
-      mcgzen = mkSystem "mcgzen";
-      surface = mkSystem "surface";
+      mcggenesis = mkSystem "mcggenesis" "x86_64-linux";
+      mcgpres = mkSystem "mcgpres" "x86_64-linux";
+      mcgzen = mkSystem "mcgzen" "x86_64-linux";
+      surface = mkSystem "surface" "x86_64-linux";
     };
   };
 }
