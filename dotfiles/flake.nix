@@ -107,8 +107,6 @@
         ./hosts/${hostname}/hardware-configuration.nix
         {
           networking.hostName = hostname;
-        }
-        {
           home-manager.users = hmConfigs;
           users.users = userConfigs;
         }
