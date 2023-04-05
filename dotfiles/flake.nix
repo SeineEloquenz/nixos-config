@@ -86,19 +86,19 @@
       ./system/common
     ];
 
-    mkHome = { name, host }: {
+    mkHome = { username, hostname }: {
       imports = [
         # Always included settings
         ./home/default.nix
         # Host specific settings
-        ./hosts/${host}/users/${name}.nix
+        ./hosts/${hostname}/users/${username}.nix
       ];
     };
 
     mkSystem = { hostname, system, users }:
     let
       userConfigs = lib.listToAttrs (map (username: { name = username; value = (import ./users/${username}.nix); }) users);
-      hmConfigs   = lib.listToAttrs (map (username: { name = username; value = mkHome { name = username; host = hostname; }; }) users);
+      hmConfigs   = lib.listToAttrs (map (username: { name = username; value = mkHome { inherit username hostname; }; }) users);
     in nixpkgs.lib.nixosSystem {
       inherit system lib;
       pkgs = mkPkgs system;
