@@ -86,16 +86,16 @@
       ./system/common
     ];
 
-    mkHome = name: system: {
+    mkHome = { name, host }: {
       imports = [
         # Always included settings
         ./home/default.nix
         # Host specific settings
-        ./hosts/${system}/home.nix
+        ./hosts/${host}/home.nix
       ];
     };
 
-    mkSystem = name: system: nixpkgs.lib.nixosSystem {
+    mkSystem = { name, system }: nixpkgs.lib.nixosSystem {
       inherit system lib;
       pkgs = mkPkgs system;
       modules = defaultModules ++ [
@@ -105,7 +105,7 @@
           networking.hostName = name;
         }
         {
-          home-manager.users.alexa = mkHome "alexa" name;
+          home-manager.users.alexa = mkHome { name = "alexa"; host = name; };
         }
       ];
       specialArgs = { inherit inputs lib; };
@@ -114,10 +114,10 @@
     pkgs64 = mkPkgs "x86_64-linux";
 
     nixosConfigurations = {
-      mcggenesis = mkSystem "mcggenesis" "x86_64-linux";
-      mcgpres = mkSystem "mcgpres" "x86_64-linux";
-      mcgzen = mkSystem "mcgzen" "x86_64-linux";
-      surface = mkSystem "surface" "x86_64-linux";
+      mcggenesis = mkSystem { name = "mcggenesis"; system = "x86_64-linux"; };
+      mcgpres = mkSystem { name = "mcgpres"; system = "x86_64-linux"; };
+      mcgzen = mkSystem { name = "mcgzen"; system = "x86_64-linux"; };
+      surface = mkSystem { name = "surface"; system = "x86_64-linux"; };
     };
   };
 }
