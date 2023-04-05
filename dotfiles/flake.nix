@@ -91,21 +91,26 @@
         # Always included settings
         ./home/default.nix
         # Host specific settings
-        ./hosts/${host}/home.nix
+        ./hosts/${host}/users/${name}.nix
       ];
     };
 
-    mkSystem = { name, system }: nixpkgs.lib.nixosSystem {
+    mkSystem = { hostname, system, users }:
+    let
+      userConfigs = lib.listToAttrs (map (username: { name = username; value = (import ./users/${username}.nix); }) users);
+      hmConfigs   = lib.listToAttrs (map (username: { name = username; value = mkHome { name = username; host = hostname; }; }) users);
+    in nixpkgs.lib.nixosSystem {
       inherit system lib;
       pkgs = mkPkgs system;
       modules = defaultModules ++ [
-        ./hosts/${name}/configuration.nix
-        ./hosts/${name}/hardware-configuration.nix
+        ./hosts/${hostname}/configuration.nix
+        ./hosts/${hostname}/hardware-configuration.nix
         {
-          networking.hostName = name;
+          networking.hostName = hostname;
         }
         {
-          home-manager.users.alexa = mkHome { name = "alexa"; host = name; };
+          home-manager.users = hmConfigs;
+          users.users = userConfigs;
         }
       ];
       specialArgs = { inherit inputs lib; };
@@ -114,10 +119,10 @@
     pkgs64 = mkPkgs "x86_64-linux";
 
     nixosConfigurations = {
-      mcggenesis = mkSystem { name = "mcggenesis"; system = "x86_64-linux"; };
-      mcgpres = mkSystem { name = "mcgpres"; system = "x86_64-linux"; };
-      mcgzen = mkSystem { name = "mcgzen"; system = "x86_64-linux"; };
-      surface = mkSystem { name = "surface"; system = "x86_64-linux"; };
+      mcggenesis = mkSystem { hostname = "mcggenesis"; system = "x86_64-linux"; users = [ "alexa" ]; };
+      mcgpres = mkSystem { hostname = "mcgpres"; system = "x86_64-linux"; users = [ "alexa" ]; };
+      mcgzen = mkSystem { hostname = "mcgzen"; system = "x86_64-linux"; users = [ "alexa" ]; };
+      surface = mkSystem { hostname = "surface"; system = "x86_64-linux"; users = [ "alexa" ]; };
     };
   };
 }
