@@ -127,11 +127,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1680487167,
-        "narHash": "sha256-9FNIqrxDZgSliGGN2XJJSvcDYmQbgOANaZA4UWnTdg4=",
+        "lastModified": 1680669251,
+        "narHash": "sha256-AVNE+0u4HlI3v96KCXE9risH7NKqj0QDLLfSckYXIbA=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "53dad94e874c9586e71decf82d972dfb640ef044",
+        "rev": "9c8ff8b426a8b07b9e0a131ac3218740dc85ba1e",
         "type": "github"
       },
       "original": {
@@ -144,11 +144,11 @@
     "orchis-gtk": {
       "flake": false,
       "locked": {
-        "lastModified": 1680685371,
-        "narHash": "sha256-Bcycw1J6KdCsOum3tpF9TO0u6GaZ+FcY2TkR2ZFw2QU=",
+        "lastModified": 1680758053,
+        "narHash": "sha256-nGN7qGCifeOYXHlwC1SQPL2EMq/ilmDXN8vIoUOtmJ0=",
         "owner": "vinceliuice",
         "repo": "Orchis-theme",
-        "rev": "057d437a4092f86faff845591285ce6b066b83d1",
+        "rev": "3edf92acea7998683601dcf4fc49c2fad5528610",
         "type": "github"
       },
       "original": {
