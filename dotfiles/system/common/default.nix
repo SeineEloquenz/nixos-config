@@ -40,6 +40,7 @@
     autosuggestions.enable = true;
   };
   users.defaultUserShell = pkgs.zsh;
+  environment.shells = with pkgs; [ zsh ];
 
   environment.systemPackages = with pkgs; [
     lm_sensors
