@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1674662876,
-        "narHash": "sha256-Z9CTNGsDslxdcgKaEuIRXkdMiQkoAKPlhnO63y9665s=",
+        "lastModified": 1681555587,
+        "narHash": "sha256-6FcdYpAb2BIIKpJC5QuhQS3xFtkq1j09TrXWaIM995A=",
         "owner": "SeineEloquenz",
         "repo": "asus-fan-control-nix",
-        "rev": "cf2d04cda9e7df43cf7e334451da9ec25df0f300",
+        "rev": "8889d023338cd6497d22b146c3a67e6e491cf3f7",
         "type": "github"
       },
       "original": {
@@ -24,15 +24,14 @@
       "inputs": {
         "nixpkgs": [
           "nixpkgs"
-        ],
-        "utils": "utils"
+        ]
       },
       "locked": {
-        "lastModified": 1681250798,
-        "narHash": "sha256-fQMROyKzPFBPqJy9J4ffywm02ZuqAI0GW1O1QibVpdQ=",
+        "lastModified": 1681468923,
+        "narHash": "sha256-+X2oO4juRVhQRs002mn8km6PODccIRiz09c2K1xtSpY=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "28698126bd825aff21cae9ffd15cf83e169051b0",
+        "rev": "17198cf5ae27af5b647c7dac58d935a7d0dbd189",
         "type": "github"
       },
       "original": {
@@ -52,11 +51,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1677347651,
-        "narHash": "sha256-2CoY0+k+gpJkcKWvJQKbEQV/by5UdkTwwUUfRO+B1pA=",
+        "lastModified": 1681558639,
+        "narHash": "sha256-IXCbNdWnF9MWTmmLo2zZpa2dW+9e9ovHe+UyvIS777E=",
         "owner": "SeineEloquenz",
         "repo": "idrac-6-nix",
-        "rev": "2ef48814cd785855d5baca53d373668cb7070e97",
+        "rev": "0ca459248df630157903fa6095c4cc0c1c947db0",
         "type": "github"
       },
       "original": {
@@ -112,11 +111,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1679224439,
-        "narHash": "sha256-QkvcuC4b67FUkkxlMsLTMPbwoD7yZr0UvJpu6jkFuLo=",
+        "lastModified": 1681460490,
+        "narHash": "sha256-uA5IvXUPV3LboIyjGrPYvNuaShxWR7hDjZC6aXY5z4o=",
         "owner": "Mic92",
         "repo": "nix-index-database",
-        "rev": "2f5e6e915d70c04d673a8930f94591595c73eb84",
+        "rev": "375ed1ce48ee67f528fda03acdf99fd542df41c6",
         "type": "github"
       },
       "original": {
@@ -127,11 +126,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1681217261,
-        "narHash": "sha256-RbxCHWN3Vhyv/WEsXcJlDwF7bpvZ9NxDjfSouQxXEKo=",
+        "lastModified": 1681465517,
+        "narHash": "sha256-EasJh15/jcJNAHtq2SGbiADRXteURAnQbj1NqBoKkzU=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "3fb8eedc450286d5092e4953118212fa21091b3b",
+        "rev": "abe7316dd51a313ce528972b104f4f04f56eefc4",
         "type": "github"
       },
       "original": {
@@ -144,11 +143,11 @@
     "orchis-gtk": {
       "flake": false,
       "locked": {
-        "lastModified": 1681014565,
-        "narHash": "sha256-/X4Hr2M/7pf6JxTUvPoG5VkQd+rweEPeTNe9glSLh78=",
+        "lastModified": 1681366609,
+        "narHash": "sha256-h63TOahxcA/lQvfD6SZMXb3nYQHGaq1qsyOmPX6w79I=",
         "owner": "vinceliuice",
         "repo": "Orchis-theme",
-        "rev": "59b18bd0773628d030929e2a80b0bf2c33ee5ad1",
+        "rev": "be0064f8e13cdc2970c38aaa4a00f15fa5934e60",
         "type": "github"
       },
       "original": {
@@ -190,21 +189,6 @@
       "original": {
         "owner": "Mic92",
         "repo": "sops-nix",
-        "type": "github"
-      }
-    },
-    "utils": {
-      "locked": {
-        "lastModified": 1678901627,
-        "narHash": "sha256-U02riOqrKKzwjsxc/400XnElV+UtPUQWpANPlyazjH0=",
-        "owner": "numtide",
-        "repo": "flake-utils",
-        "rev": "93a2b84fc4b70d9e089d029deacc3583435c2ed6",
-        "type": "github"
-      },
-      "original": {
-        "owner": "numtide",
-        "repo": "flake-utils",
         "type": "github"
       }
     }
