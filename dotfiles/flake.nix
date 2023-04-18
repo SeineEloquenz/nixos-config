@@ -66,7 +66,6 @@
     defaultModules = [
       sops-nix.nixosModules.sops
       {
-        # NixOS system-wide home-manager configuration
         home-manager.sharedModules = [
           sops-nix.homeManagerModules.sops
           idrac-6.homeManagerModules.idrac-6
@@ -80,17 +79,13 @@
         home-manager.useUserPackages = true;
         home-manager.extraSpecialArgs = { inherit inputs lib; };
       }
-      # Our modules
       ./modules/system
-      # Common Components
       ./system/common
     ];
 
     mkHome = { username, hostname }: {
       imports = [
-        # Always included settings
         ./home/default.nix
-        # Host specific settings
         ./hosts/${hostname}/users/${username}.nix
       ];
     };
