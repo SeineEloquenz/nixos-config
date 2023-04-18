@@ -5,13 +5,6 @@ with lib;
 let
   sshKey = types.submodule ({config, ... }: {
     options = {
-      dir = mkOption {
-        type = types.str;
-        default = "";
-        description = ''
-          Directory under which the key should be put
-        '';
-      };
       pub = mkOption {
         type = types.str;
         description = ''
@@ -21,19 +14,17 @@ let
     };
   });
 
-  dirPath = dir: if stringLength dir > 0 then dir + "/" else dir;
-
   createPrivateKey = name: key: {
     name = "ssh-" + name;
     value = {
-      path = "/home/${config.home.username}/.ssh/${dirPath key.dir}${name}";
+      path = "/home/${config.home.username}/.ssh/${name}";
       sopsFile = ./../../secrets/ssh/${name};
       format = "binary";
     };
   };
 
   createPublicKey = name: key: {
-    name = ".ssh/${dirPath key.dir}${name}.pub";
+    name = ".ssh/${name}.pub";
     value = {
       text = key.pub;
     };
