@@ -3,18 +3,8 @@
 with lib;
 
 let
-  sshKey = types.submodule ({config, ... }: {
-    options = {
-      pub = mkOption {
-        type = types.str;
-        description = ''
-          Associated public key
-        '';
-      };
-    };
-  });
 
-  createPrivateKey = name: key: {
+  createKey = name: {
     name = "ssh-" + name;
     value = {
       path = "/home/${config.home.username}/.ssh/${name}";
@@ -23,27 +13,19 @@ let
     };
   };
 
-  createPublicKey = name: key: {
-    name = ".ssh/${name}.pub";
-    value = {
-      text = key.pub;
-    };
-  };
-
-  privateKeys = mapAttrs' createPrivateKey config.ssh.keys;
-  publicKeys = mapAttrs' createPublicKey config.ssh.keys;
+  privateKeys = listToAttrs (map (name: createKey name) config.ssh.keys);
+  publicKeys = listToAttrs (map (name: createKey "${name}.pub") config.ssh.keys);
 
 in {
 
   options.ssh = {
     keys = mkOption {
-      type = types.attrsOf sshKey;
+      type = types.listOf types.str;
       default = {};
     };
   };
 
   config = {
-    sops.secrets = privateKeys;
-    home.file = publicKeys;
+    sops.secrets = recursiveUpdate privateKeys publicKeys;
   };
 }
