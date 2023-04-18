@@ -15,6 +15,7 @@
     enable = true;
     
     extraConfig = ''
+      IdentityFile /home/${config.home.username}/.ssh/keys/id_ecdsa
       AddKeysToAgent yes
     '';
 
