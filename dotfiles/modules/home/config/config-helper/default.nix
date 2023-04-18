@@ -35,6 +35,7 @@ in stdenv.mkDerivation {
     cp -r $src/share $out
     ${wrap "config"}
     ${wrap "dump-network"}
+    ${wrap "mkssh"}
   '';
 
   meta = with lib; {
