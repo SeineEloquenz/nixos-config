@@ -16,6 +16,10 @@
       dir = "keys";
       pub = "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQCyqssBq785IG2rtvOBQFLXOidPiskEZ6036rZCKKF65TeLkTg3DX8L4y6M5z3Sl3xq0flzxJ1DFm6xxg4D2PCDvL/KNx802DGJUkmA8Gc+4pDHMX2qARhhrgI0VsnxfWnMVFtHtTWlYE43xb+M+p6B8yNTyjIEv7Mh7qOSCzPv3p/f2AzEvmlyGJ1wfw9/c96IDhTz9n692ptHY1xah7i7VrpyJk4QSOHIvkFBvrNlwT5u7ErQLDrfWf+9IGGUcsgFEd+zTt3QBCCJuxSMaQskfC4juACSlK0iJUoAko87SdlSptxdkmbg/Zii7C+xwWlLO1AYVaSrUq+HkbgGpd9Zh6+nR4pgsbAJesQ1S8CZs+AAkmD6fFu/SrSI2SpKVstxw44wZVZXOx5V/CyYyvoXiB3cv8RfsYHbqAbo312AsyCaP46ZRbNyeyqg+m2drnHe2M7VUN5a3bXjhO3a3U3ZKpz+2t5ACO4snnAjdeBdZ3NjTsH5peTMTcQhooLfkvE= alexa@mcg-pres";
     };
+    "ps_tm" = {
+      dir = "keys";
+      pub = "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBFgqRfGExFlzbLa/xCxvb2P+qHDV2pLB9LpF9K6bqsdFPvrb7V4Y7VCrak8C/IK96b8CouqEwY1nBh4wOLGjIIA= alexa@mcg-pres";
+    };
     "guests" = {
       dir = "keys";
       pub = "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQCzloMPPwrWcLT3XyC65U5lSFNDJBsPQmukb67FgJjvCo+NXuuLfZ5tQd3EMiSTTFFvWkZ+awI+9+uDBhUyRy91aglmmDycZ1DzMVwPzDGO8QGg7d0NvK1mZaeFRjyvNOGy4L9xbsl9L2FLiGHIP0ddazxqp2xjzMYqOO2n8vPVicGWrftfLV5IAg3bnC9xMxAhiBjX1MUHcPy9qZAuLz3aAPBskWXLU3A7wsVMZAAHAGuqS8MgVxPcIDyvFoelBSkLX4vY2W0taU6SZxcbBlxNlq2fCz5MFDYsmtlXs5JE7q3FQ1ssAikSe1mB+trTnUuWVT1rOpUQch6ncGHG9ccyKoXmZEijYQ3xMuGtjeZ2N6V3JeqMHJ/r9045zE8qf5YDh5ptAYtSJP/FwTRH4+rFG3wWnMmV5VojRt+kxaNlhpIfkdU63rlmCWU46KXVitrPNTKkd50OtkRySvcTqXsT1eTlu0PQePet869hNDlKI+gDCdA1DNNxBVygk3OkQHPhDU+vxCH+b3PTamicS6jX+sdAWM8pKwTCHCLq0FVYXw6tikTHSuQLMrdjHeE6hHE949emATsFyMMsWemfUGNCaodhkQxTt+l/LckcVWyn6OKqwFD6FtDr9XdI0LoJf7BVG+RkUsNoPBRZFc5FvaQ4Sj7IVURaimosV2fkeB60LQ== alexa@mcg-pres";
