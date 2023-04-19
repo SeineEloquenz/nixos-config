@@ -8,6 +8,11 @@
     delta.enable = true;
     extraConfig = {
       pull.rebase = true;
+      url = {
+        "git@git.scc.kit.edu:" = {
+          insteadOf = "https://git.scc.kit.edu/";
+        };
+      };
     };
   };
 }
