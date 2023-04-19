@@ -13,6 +13,7 @@
       java-mission-control
       nix-prefetch-git
       imagemagick
+      watson
     ];
   };
 }
