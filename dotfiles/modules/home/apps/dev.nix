@@ -4,6 +4,7 @@
 
   imports = [
     ./vscode.nix
+    ./ps_tm.nix
   ];
 
   config = lib.mkIf config.profiles.apps.dev {
