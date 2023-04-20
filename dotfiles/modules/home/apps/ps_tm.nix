@@ -11,5 +11,15 @@
         };
       };
     };
+
+    programs.ssh = {
+      matchBlocks = {
+        "mixlab" = {
+          identityFile = "~/.ssh/keys/ps_tm";
+          user = "linder";
+          hostname = "i63mixlab.tm.kit.edu";
+        };
+      };
+    };
   };
 }
