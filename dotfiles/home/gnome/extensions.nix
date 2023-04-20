@@ -2,7 +2,6 @@
 
 {
   home.packages = with pkgs.gnomeExtensions; [
-    appindicator
     espresso
     gsconnect
     grand-theft-focus
@@ -18,7 +17,6 @@
         "gsconnect@andyholmes.github.io"
         "grand-theft-focus@zalckos.github.com"
         "espresso@coadmunkee.github.com"
-        "appindicatorsupport@rgcjonas.gmail.com"
         "nothing-to-say@extensions.gnome.wouter.bolsterl.ee"
       ];
     };
