@@ -59,6 +59,7 @@
     dig
     tcpdump
     iputils
+    traceroute
     ncdu
     tldr
   ];
