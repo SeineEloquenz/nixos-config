@@ -5,12 +5,7 @@ pwd=$(dirname "$0")
 if [ "$1" == "-c" ]; then
   arg="--option extra-substituters $CACHE_URL"
   echo -e "${color}Syncing $CACHE_HOST from upstream...$nocolor"
-  packages=$(nixos-rebuild dry-build --flake . |& sed '0,/^these .* paths will be fetched .*$/d')
-  if [ "$packages" != "" ]; then
-    nix copy --from https://cache.nixos.org --to ssh://$CACHE_HOST $packages
-  else
-    echo -e "${color}Nothing to sync.${nocolor}"
-  fi
+  nix copy --from https://cache.nixos.org --to ssh://$CACHE_HOST $(nixos-rebuild dry-build --flake . |& sed '0,/^these .* paths will be fetched .*$/d')
   echo -e "${color}Finished.$nocolor"
 else
   arg=""
