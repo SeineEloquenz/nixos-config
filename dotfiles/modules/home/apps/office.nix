@@ -5,7 +5,7 @@
       abiword
       gnumeric
       pdfarranger
-      xournalpp
+      rnote
     ];
   };
 }
