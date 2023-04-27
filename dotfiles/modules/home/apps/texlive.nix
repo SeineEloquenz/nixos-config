@@ -13,6 +13,7 @@
 
       userSettings = {
         "latex-workshop.latex.outDir" = "%DIR%/out";
+        "latex-workshop.intellisense.citation.backend" = "biblatex";
       };
 
       extensions = [
