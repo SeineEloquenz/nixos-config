@@ -16,8 +16,9 @@
         "latex-workshop.intellisense.citation.backend" = "biblatex";
       };
 
-      extensions = [
-        pkgs.vscode-extensions.james-yu.latex-workshop
+      extensions = with pkgs; [
+        vscode-extensions.james-yu.latex-workshop
+        vscode-extensions.valentjn.vscode-ltex
       ];
     } else {};
   };
