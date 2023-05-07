@@ -12,6 +12,10 @@
       };
     };
 
+    home.sessionVariables = {
+      JAVA_SPHINX_TOKEN = "FiFPm_LmVtH3aqWvUsrF";
+    };
+
     programs.ssh = {
       matchBlocks = {
         "mixlab" = {
