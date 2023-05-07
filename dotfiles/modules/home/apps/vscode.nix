@@ -27,6 +27,7 @@ in
         haskell.haskell
         jnoortheen.nix-ide
         arrterian.nix-env-selector
+        gitlab.gitlab-workflow
       ] ++ extraExtensions;
 
       userSettings = {
