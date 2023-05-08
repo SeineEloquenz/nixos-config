@@ -13,7 +13,7 @@
     };
 
     home.sessionVariables = {
-      JAVA_SPHINX_TOKEN = "FiFPm_LmVtH3aqWvUsrF";
+      JAVA_SPHINX_ACCESS_TOKEN = "FiFPm_LmVtH3aqWvUsrF";
     };
 
     programs.ssh = {
