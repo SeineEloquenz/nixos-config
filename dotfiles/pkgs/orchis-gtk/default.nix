@@ -6,6 +6,7 @@
 , gnome-themes-extra
 , gtk-engine-murrine
 , sassc
+, variant ? "all"
 , border-radius ? null # Suggested: 2 < value < 16
 , tweaks ? [ ] # can be "solid" "compact" "black" "primary" "macos" "submenu"
 , withWallpapers ? false
@@ -38,7 +39,7 @@ stdenvNoCC.mkDerivation rec {
 
   installPhase = ''
     runHook preInstall
-    bash install.sh -d $out/share/themes -t all \
+    bash install.sh -d $out/share/themes -t ${variant} \
       ${lib.optionalString (tweaks != []) "--tweaks " + builtins.toString tweaks} \
       ${lib.optionalString (!isNull border-radius) ("--round " + builtins.toString border-radius + "px")}
     ${lib.optionalString withWallpapers ''

@@ -1,8 +1,15 @@
-{ inputs, ... }:
+{ lib, inputs, ... }:
 self: super:
 
+let
+  mkOrchis = variant: super.callPackage ./orchis-gtk {
+    inherit variant;
+    src = inputs.orchis-gtk;
+    tweaks = [ "solid" "compact" "primary" "macos" "submenu" ];
+  };
+in
 {
-  orchis-gtk = super.callPackage ./orchis-gtk { src = inputs.orchis-gtk; tweaks = [ "solid" "compact" "primary" "macos" "submenu" ]; };
+  orchis-gtk = lib.listToAttrs (map (variant: { name = variant; value = mkOrchis variant; }) [ "default" "purple" "pink" "red" "orange" "yellow" "green" "teal" "grey" ]); 
   orchis-kde = super.callPackage ./orchis-kde {};
   ubports = super.callPackage ./ubports.nix {};
 }

@@ -23,7 +23,7 @@
 
     gtkTheme = {
       name = "Orchis-Pink-Dark-Compact";
-      package = pkgs.orchis-gtk;
+      package = pkgs.orchis-gtk.pink;
     };
 
     cursorTheme = {
