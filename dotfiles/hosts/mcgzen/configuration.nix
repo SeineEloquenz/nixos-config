@@ -6,6 +6,8 @@
 
 {
 
+  imports = [ ../../system/docker.nix ];
+
   hardware.sensor.iio.enable = true;
 
   desktop-settings.gnome.trackers = false;
