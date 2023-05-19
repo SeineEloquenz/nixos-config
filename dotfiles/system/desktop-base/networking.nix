@@ -14,5 +14,6 @@
     "KIT"
     "eduroam"
     "KIT-VPN"
+    "Vodafone-4424"
   ];
 }
