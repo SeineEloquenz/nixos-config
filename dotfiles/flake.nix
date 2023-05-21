@@ -41,6 +41,9 @@
 
   outputs = inputs@{ self, nixpkgs, sops-nix, home-manager, nix-index-db, juso-motion-template, idrac-6, java-mission-control, asus-fan-control, orchis-gtk }:
   let
+
+  forAllSystems = lib.genAttrs lib.systems.flakeExposed;
+
     mkPkgs = system: import nixpkgs {
       inherit system;
       config = {
@@ -112,7 +115,7 @@
       specialArgs = { inherit inputs lib; };
     };
   in {
-    pkgs64 = mkPkgs "x86_64-linux";
+    legacyPackages = forAllSystems (system: mkPkgs system);
 
     nixosConfigurations = {
       mcggenesis = mkSystem { hostname = "mcggenesis"; system = "x86_64-linux"; users = [ "alexa" ]; };
