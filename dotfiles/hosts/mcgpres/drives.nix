@@ -21,14 +21,4 @@
     device = "/dev/disk/by-uuid/106a5e3c-09e7-4b76-9fb8-fc1d6bc04e35";
     bypassWorkqueues = true;
   };
-
-  # Data
-  fileSystems."/run/media/alexa/Data" = {
-      device = "/dev/disk/by-uuid/29aea319-492f-4a78-99e0-85d2147cb727";
-      fsType = "ext4";
-    };
-
-  boot.initrd.luks.devices."luks-1ed6e501-d8f1-4fe6-919b-6fabad7a646e" = {
-    device = "/dev/disk/by-uuid/1ed6e501-d8f1-4fe6-919b-6fabad7a646e";
-  };
 }

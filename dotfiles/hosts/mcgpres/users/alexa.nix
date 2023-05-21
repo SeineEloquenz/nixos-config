@@ -10,7 +10,7 @@
     texlive = true;
   };
 
-  services.nextcloud-client.symlink = "/run/media/alexa/Data/Nextcloud";
+  services.nextcloud-client.symlink = "/run/media/alexa/IData/Nextcloud";
 
   programs.prismlauncher.enable = true;
 
