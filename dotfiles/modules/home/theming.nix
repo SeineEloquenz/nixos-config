@@ -1,4 +1,4 @@
-{ config, lib, pkgs, ... }:
+{ config, osConfig, lib, pkgs, ... }:
 
 with lib;
 
@@ -36,9 +36,6 @@ in {
     enable = mkOption {
       type = bool;
     };
-    avatar = mkOption {
-      type = path;
-    };
     wallpaper = mkOption {
       type = path;
     };
@@ -70,7 +67,7 @@ in {
       name = "kvantum";
     };
 
-    home.file.".face".source = theming.avatar;
+    home.file.".face".source = osConfig.users.users.${config.home.username}.icon;
 
     xdg.configFile."Kvantum/kvantum.kvconfig".text = ''
       [General]

@@ -13,7 +13,6 @@
     enable = true;
 
     wallpaper = ../../files/wallpaper.png;
-    avatar = ../../files/obiwan.jpg;
 
     qtTheme = {
       name = "Layan-Dark";
