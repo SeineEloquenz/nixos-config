@@ -13,9 +13,9 @@ let
     SystemAccount=false
   '';
 
-  userList = with lib; filter (entry: entry.value != null) (mapAttrsToList (name: value: { inherit name; value = value.icon; }) config.users.users);
+  userList = with lib; filter (entry: entry.icon != null) (mapAttrsToList (name: value: { inherit name; icon = value.icon; }) config.users.users);
 
-  mkBootCommand = entry: "echo -e '${mkGdmUserConf entry.value}' > /var/lib/AccountsService/users/${entry.name}\n";
+  mkBootCommand = entry: "echo -e '${mkGdmUserConf entry.icon}' > /var/lib/AccountsService/users/${entry.name}\n";
 
   bootCommands = map mkBootCommand userList;
 in
