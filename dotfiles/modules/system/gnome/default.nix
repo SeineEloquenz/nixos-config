@@ -31,6 +31,7 @@
       # Gnome Software
       gnome.gnome-terminal
       gnome.gnome-tweaks
+      gnome.gnome-sound-recorder
       gnome-firmware
       # Third Party software
       baobab
