@@ -52,6 +52,7 @@
       overlays = [
         (import ./overlays/layan.nix)
         (import ./overlays/sublime-music.nix)
+        (import ./overlays/steam.nix)
         (import ./pkgs { inherit lib; inputs = inputs; })
         ( self: super:  {
           juso-motion-template = juso-motion-template.packages.${system}.default;
