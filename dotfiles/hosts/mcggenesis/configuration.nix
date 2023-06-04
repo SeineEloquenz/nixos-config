@@ -1,16 +1,14 @@
 { config, pkgs, ... }:
 
 {
-  imports = [
-      # Import base modules
-      ../../system/docker.nix
-    ];
 
   profiles.gaming = {
     enable = true;
     wine = true;
     steam = true;
   };
+
+  virtualisation.docker.enable = true;
 
   powerManagement.cpuFreqGovernor = "performance";
 

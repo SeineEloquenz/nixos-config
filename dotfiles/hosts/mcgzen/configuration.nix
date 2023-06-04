@@ -6,7 +6,7 @@
 
 {
 
-  imports = [ ../../system/docker.nix ];
+  virtualisation.docker.enable = true;
 
   hardware.sensor.iio.enable = true;
 

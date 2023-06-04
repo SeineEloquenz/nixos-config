@@ -1,6 +1,7 @@
 { lib, ... }:{
 
   imports = [
+    ./docker.nix
     ./gaming
     ./gnome
     ./graphics
