@@ -11,7 +11,9 @@
 
     home.packages = with pkgs; [
       jetbrains.idea-ultimate
+      maven
       java-mission-control
+      android-studio
       nix-prefetch-git
       imagemagick
       watson
