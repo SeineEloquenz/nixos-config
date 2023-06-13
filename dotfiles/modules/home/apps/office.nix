@@ -2,8 +2,7 @@
 {
   config = lib.mkIf config.profiles.apps.office {
     home.packages = with pkgs; [
-      abiword
-      gnumeric
+      libreoffice
       pdfarranger
       rnote
     ];
