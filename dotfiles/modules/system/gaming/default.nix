@@ -19,7 +19,7 @@ in
 
   config = lib.mkIf cfg.enable {
 
-    environment.variables = {
+    environment.sessionVariables = {
       SDL_VIDEO_MINIMIZE_ON_FOCUS_LOSS = "0";
     };
 
