@@ -52,7 +52,6 @@
       overlays = [
         (import ./overlays/layan.nix)
         (import ./overlays/nextcloud-client.nix)
-        (import ./overlays/sublime-music.nix)
         (import ./overlays/steam.nix)
         (import ./pkgs { inherit lib; inputs = inputs; })
         ( self: super:  {
