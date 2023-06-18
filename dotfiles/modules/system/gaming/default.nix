@@ -25,6 +25,7 @@ in
 
     boot.kernel.sysctl = {
       "vm.max_map_count" = 16777216;
+      "net.ipv4.tcp_mtu_probing" = 1;
     };
 
     environment.systemPackages = with pkgs; [
