@@ -53,7 +53,6 @@
     schildichat-desktop
     sublime-music
     webcord
-    fragments
     AusweisApp2
     tor-browser-bundle-bin
   ];
