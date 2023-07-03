@@ -20,7 +20,7 @@
       # Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
       # Initialization code that may require console input (password prompts, [y/n]
       # confirmations, etc.) must go above this block; everything else may go below.
-      P10K_INSTANT_PROMPT="/home/alexa/.cache/p10k-instant-prompt-alexa.zsh"
+      P10K_INSTANT_PROMPT="/home/${config.home.username}/.cache/p10k-instant-prompt-${config.home.username}.zsh"
       [[ ! -r "$P10K_INSTANT_PROMPT" ]] || source "$P10K_INSTANT_PROMPT"
       [[ ! -f ~/.config/zsh/.p10k.zsh ]] || source ~/.config/zsh/.p10k.zsh
       #setopt extendedglob                                             # Extended globbing. Allows using regular expressions with *
