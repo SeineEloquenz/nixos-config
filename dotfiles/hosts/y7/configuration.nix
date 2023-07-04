@@ -14,6 +14,8 @@
     "MCG-VPN"
   ];
 
+  system.graphics.vendor = "amd";
+
   boot.initrd.luks.devices."luks-7f9ffdbc-214f-4120-9cfa-50188ec486de".bypassWorkqueues = true;
 
   # Enable swap on luks
