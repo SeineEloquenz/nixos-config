@@ -5,6 +5,7 @@
     ./apps
     ./config
     ./gaming
+    ./geary.nix
     ./gnome
     ./kubernetes.nix
     ./nextcloud.nix

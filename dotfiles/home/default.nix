@@ -4,6 +4,7 @@
   imports = [
     ./bitwarden.nix
     ./firefox.nix
+    ./geary.nix
     ./git.nix
     ./idrac.nix
     ./gnome
