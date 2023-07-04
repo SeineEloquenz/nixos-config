@@ -120,6 +120,7 @@
       mcgpres = mkSystem { hostname = "mcgpres"; system = "x86_64-linux"; users = [ "alexa" ]; };
       mcgzen = mkSystem { hostname = "mcgzen"; system = "x86_64-linux"; users = [ "alexa" ]; };
       surface = mkSystem { hostname = "surface"; system = "x86_64-linux"; users = [ "alexa" ]; };
+      y7 = mkSystem { hostname = "y7"; system = "x86_64-linux"; users = [ "alexa" ]; };
     };
   };
 }
