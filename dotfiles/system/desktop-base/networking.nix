@@ -3,6 +3,8 @@
   # Enable NetworkManager
   networking.networkmanager.enable = true;
 
+  networking.usePredictableInterfaceNames = false;
+
   # Secrets
   networking.networkmanager.generic-networks = [
     "MondcarionGroup"
