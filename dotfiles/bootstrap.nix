@@ -7,6 +7,7 @@ let
 in mkShell {
   buildInputs = [
     rbw
+    pinentry
   ];
   shellHook = ''
     rbw config set "email" "${email}"
