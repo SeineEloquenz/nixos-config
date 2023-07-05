@@ -20,7 +20,10 @@ let
 
 in
 {
-  options.gnome.autostart = lib.mkOption { type = lib.types.listOf lib.types.package; };
+  options.gnome.autostart = with lib; mkOption {
+    type = types.listOf types.package;
+    default = [];
+  };
 
   config = {
     xdg.configFile = builtins.listToAttrs (map mkAutoStart config.gnome.autostart);
