@@ -48,10 +48,6 @@
         identityFile = "~/.ssh/keys/id_ecdsa";
       };
 
-      "pi.internal.mondcarion.group" = {
-        identityFile = "~/.ssh/keys/id_ecdsa";
-      };
-
       "rack-0.pve.internal.mondcarion.group" = {
         user = "root";
         identityFile = "~/.ssh/keys/rack-0";
@@ -66,8 +62,7 @@
       };
 
       "dns.internal.mondcarion.group" = {
-        user = "root";
-        identityFile = "~/.ssh/keys/guests";
+        identityFile = "~/.ssh/keys/id_ecdsa";
       };
 
       "postgres.internal.mondcarion.group" = {
