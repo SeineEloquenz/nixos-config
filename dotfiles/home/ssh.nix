@@ -48,8 +48,7 @@
         identityFile = "~/.ssh/keys/id_ecdsa";
       };
 
-      "genie.internal.mondcarion.group" = {
-        user = "pi";
+      "pi.internal.mondcarion.group" = {
         identityFile = "~/.ssh/keys/id_ecdsa";
       };
 
