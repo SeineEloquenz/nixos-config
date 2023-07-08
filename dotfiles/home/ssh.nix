@@ -40,10 +40,6 @@
         identityFile = "~/.ssh/keys/id_rsa";
       };
 
-      "gaymops.mondcarion.group" = {
-        identityFile = "~/.ssh/keys/id_ecdsa";
-      };
-
       "mail.mondcarion.group" = {
         identityFile = "~/.ssh/keys/id_ecdsa";
       };
@@ -65,11 +61,6 @@
         identityFile = "~/.ssh/keys/id_ecdsa";
       };
 
-      "postgres.internal.mondcarion.group" = {
-        user = "root";
-        identityFile = "~/.ssh/keys/guests";
-      };
-
       "cloud.internal.mondcarion.group" = {
         identityFile = "~/.ssh/keys/guests";
       };
@@ -84,18 +75,12 @@
         identityFile = "~/.ssh/keys/guests";
       };
 
-      "mumble.internal.mondcarion.group" = {
-        user = "root";
-        identityFile = "~/.ssh/keys/guests";
-      };
-
       "matrix.internal.mondcarion.group" = {
         user = "root";
         identityFile = "~/.ssh/keys/guests";
       };
 
-      "tts.internal.mondcarion.group" = {
-        user = "root";
+      "vault.internal.mondcarion.group" = {
         identityFile = "~/.ssh/keys/guests";
       };
 
