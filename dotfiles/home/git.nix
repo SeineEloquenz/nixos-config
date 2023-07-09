@@ -1,5 +1,10 @@
 { config, pkgs, ... }:
 {
+
+  home.packages = [
+    pkgs.git-crypt
+  ];
+
   programs.git = {
     enable = true;
     lfs.enable = true;
