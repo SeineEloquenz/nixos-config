@@ -1,0 +1,136 @@
+{ config
+, pkgs
+, options
+, ... }:
+
+let
+
+  user = "alexa";
+
+  secretDir = "/etc";
+
+  mkCloudSecret = { name, keyFile }: {
+    name = name;
+    destDir = secretDir;
+    user = "nextcloud";
+    group = "nextcloud";
+    keyFile = "/home/${user}/.fleet/secrets/${keyFile}";
+  };
+
+  localhost = config.networking.hostName;
+  host = "cloud.mondcarion.group";
+
+  proxy = "192.168.178.100";
+
+  datamnt = "/mnt/data";
+
+  adminuser = "admin";
+
+in {
+  deployment.keys = {
+    admin-pass = mkCloudSecret {
+      name = "nextcloud-admin-pass";
+      keyFile = "nextcloud/admin-pass";
+    };
+    secrets-json = mkCloudSecret {
+      name = "nextcloud-secrets.json";
+      keyFile = "nextcloud/secrets.json";
+    };
+  };
+
+  fileSystems."${datamnt}" = {
+    device = "/dev/sdb";
+    fsType = "ext4";
+  };
+
+  networking.firewall.allowedTCPPorts = [
+    80
+  ];
+
+  services.nextcloud = {
+    enable = true;
+    package = pkgs.nextcloud27;
+
+    caching.redis = true;
+    configureRedis = true;
+
+    hostName = host;
+
+    webfinger = true;
+
+    datadir = "${datamnt}/nextcloud";
+
+    maxUploadSize = "16G";
+
+    config = {
+      adminpassFile = "${secretDir}/nextcloud-admin-pass";
+      dbtype = "mysql";
+      dbuser = "nextcloud";
+      dbname = "nextcloud";
+      dbtableprefix = "oc_";
+
+      overwriteProtocol = "https";
+      
+      extraTrustedDomains = [
+        localhost
+      ];
+
+      trustedProxies = [
+        proxy
+      ];
+    };
+
+    database.createLocally = true;
+
+    autoUpdateApps.enable = true;
+
+    extraOptions = {
+      
+      mail_smtpmode = "smtp";
+      mail_smtpsecure = "tls";
+      mail_sendmailmode = "smtp";
+      mail_from_address = "no-reply";
+      mail_domain = host;
+      mail_smtpauthtype = "PLAIN";
+      mail_smtpauth = 1;
+      mail_smtphost = "mail.${host}";
+      mail_smtpport = "587";
+      mail_smtpname = "no-reply@${host}";
+
+      preview_max_memory = 4096;
+      preview_max_filesize_image = 256;
+      enabledPreviewProviders = [
+        "OC\\Preview\\Image"
+        "OC\\Preview\\HEIC"
+        "OC\\Preview\\TIFF"
+        "OC\\Preview\\Movie"
+        "OC\\Preview\\MKV"
+        "OC\\Preview\\MP4"
+        "OC\\Preview\\AVI"
+      ];
+    };
+
+    phpOptions = options.services.nextcloud.phpOptions.default // {
+      post_max_size = "16G";
+
+      "opcache.jit" = "tracing";
+      "opcache.jit_buffer_size" = "100M";
+      "opcache.interned_strings_buffer" = "16";
+    };
+
+    secretFile = "${secretDir}/nextcloud-secrets.json";
+  };
+
+  systemd.services."nextcloud-setup" = {
+    requires = [ "mysql.service" ];
+    after = [ "mysql.service" ];
+  };
+
+  services.mysqlBackup = {
+    enable = true;
+    location = "${datamnt}/mysqlbackup";
+    databases = [
+      "nextcloud"
+    ];
+  };
+}

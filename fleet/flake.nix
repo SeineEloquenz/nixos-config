@@ -74,6 +74,14 @@
         hwProfile = ./profiles/raspi3b;
         sv = "23.05";
       };      
+
+      cloud = mkHost {
+        name = "cloud";
+        service = ./services/nextcloud;
+        targetHost = "192.168.178.253";
+        tags = [ "public" ];
+        sv = "23.05";
+      };
     };
 
     colmena = {
