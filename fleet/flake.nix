@@ -82,6 +82,14 @@
         tags = [ "public" ];
         sv = "23.05";
       };
+
+      vault = mkHost {
+        name = "vault";
+        service = ./services/vaultwarden;
+        targetHost = "192.168.178.252";
+        tags = [ "public" ];
+        sv = "23.05";
+      };
     };
 
     colmena = {
