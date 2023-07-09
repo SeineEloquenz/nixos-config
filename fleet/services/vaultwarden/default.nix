@@ -1,6 +1,7 @@
 { ... }:
 let
 
+  user = "alexa";
   host = "mondcarion.group";
 
 in {
