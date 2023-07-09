@@ -24,8 +24,6 @@
 
   services.openssh.enable = true;
 
-  programs.ssh.startAgent = true;
-
   networking.firewall.enable = false;
 
   time.timeZone = "Europe/Berlin";
