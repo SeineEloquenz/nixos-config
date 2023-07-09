@@ -58,7 +58,7 @@
       };
 
       "dns.internal.mondcarion.group" = {
-        identityFile = "~/.ssh/keys/id_ecdsa";
+        identityFile = "~/.ssh/keys/guests";
       };
 
       "cloud.internal.mondcarion.group" = {
@@ -116,3 +116,4 @@
     };
   };
 }
+
