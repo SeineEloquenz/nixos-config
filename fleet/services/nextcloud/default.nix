@@ -18,7 +18,9 @@ let
   };
 
   localhost = config.networking.hostName;
-  host = "cloud.mondcarion.group";
+  domain = "mondcarion.group";
+
+  host = "cloud.${domain}";
 
   proxy = "192.168.178.100";
 
@@ -90,12 +92,12 @@ in {
       mail_smtpsecure = "tls";
       mail_sendmailmode = "smtp";
       mail_from_address = "no-reply";
-      mail_domain = host;
+      mail_domain = domain;
       mail_smtpauthtype = "PLAIN";
       mail_smtpauth = 1;
-      mail_smtphost = "mail.${host}";
+      mail_smtphost = "mail.${domain}";
       mail_smtpport = "587";
-      mail_smtpname = "no-reply@${host}";
+      mail_smtpname = "no-reply@${domain}";
 
       preview_max_memory = 4096;
       preview_max_filesize_image = 256;
