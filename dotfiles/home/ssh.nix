@@ -1,4 +1,16 @@
-{ config, pkgs, ... }:{
+{ config, pkgs, ... }:
+let
+
+  mainId = {
+    user = "alexa";
+    identityFile = "~/.ssh/keys/id_ecdsa";
+  };
+
+  guest = {
+    user = "alexa";
+    identityFile = "~/.ssh/keys/guests";
+  };
+in {
 
   ssh.keys = [
     "id_ecdsa"
@@ -35,30 +47,17 @@
         identityFile = "~/.ssh/keys/id_rsa";
       };
 
-      "mail.mondcarion.group" = {
-        identityFile = "~/.ssh/keys/id_ecdsa";
-      };
+      "mail.mondcarion.group" = mainId;
 
       "rack-0.pve.internal.mondcarion.group" = {
         user = "root";
         identityFile = "~/.ssh/keys/rack-0";
       };
 
-      "gate.internal.mondcarion.group" = {
-        identityFile = "~/.ssh/keys/guests";
-      };
-
-      "docker.internal.mondcarion.group" = {
-        identityFile = "~/.ssh/keys/guests";
-      };
-
-      "dns.internal.mondcarion.group" = {
-        identityFile = "~/.ssh/keys/guests";
-      };
-
-      "cloud.internal.mondcarion.group" = {
-        identityFile = "~/.ssh/keys/guests";
-      };
+      "gate.internal.mondcarion.group" = guest;
+      "docker.internal.mondcarion.group" = guest;
+      "dns.internal.mondcarion.group" = guest;
+      "cloud.internal.mondcarion.group" = guest;
 
       "fancontrol-0.internal.mondcarion.group" = {
         user = "root";
@@ -74,38 +73,17 @@
         identityFile = "~/.ssh/keys/guests";
       };
 
-      "vault.internal.mondcarion.group" = {
-        identityFile = "~/.ssh/keys/guests";
-      };
+      "vault.internal.mondcarion.group" = guest;
 
       "nix-cache.internal.mondcarion.group" = {
         identityFile = "~/.ssh/keys/guests";
       };
 
-      "pc.internal.mondcarion.group" = {
-        user = "alexa";
-        identityFile = "~/.ssh/keys/id_ecdsa";
-      };
-
-      "pc.offsite.mondcarion.group" = {
-        user = "alexa";
-        identityFile = "~/.ssh/keys/id_ecdsa";
-      };
-
-      "zenbook.internal.mondcarion.group" = {
-        user = "alexa";
-        identityFile = "~/.ssh/keys/id_ecdsa";
-      };
-
-      "zenbook.offsite.mondcarion.group" = {
-        user = "alexa";
-        identityFile = "~/.ssh/keys/id_ecdsa";
-      };
-
-      "genesis.offsite.mondcarion.group" = {
-        user = "alexa";
-        identityFile = "~/.ssh/keys/id_ecdsa";
-      };
+      "pc.internal.mondcarion.group" = mainId;
+      "pc.offsite.mondcarion.group" = mainId;
+      "zenbook.internal.mondcarion.group" = mainId;
+      "zenbook.offsite.mondcarion.group" = mainId;
+      "genesis.offsite.mondcarion.group" = mainId;
     };
   };
 }
