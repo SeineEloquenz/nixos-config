@@ -5,11 +5,16 @@
       url = "github:zhaofengli/colmena";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    dyndns-nc = {
+      url = "github:SeineEloquenz/dyndns-nc-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   description = "Fleet Configuration";
 
-  outputs = inputs@{ self, nixpkgs, colmena }:
+  outputs = inputs@{ self, nixpkgs, colmena, dyndns-nc }:
   let
 
     mkPkgs = system: import nixpkgs {
@@ -21,9 +26,13 @@
 
     lib = nixpkgs.lib;
 
+    foreignModules = [
+      dyndns-nc.nixosModules.default
+    ];
+
     mkHost =
     { name
-    , service
+    , services ? []
     , targetUser ? "alexa"
     , targetHost
     , tags
@@ -34,11 +43,10 @@
     }: nixpkgs.lib.nixosSystem {
       inherit system lib;
       pkgs = mkPkgs system;
-      modules = [
+      modules = foreignModules ++ services ++ [
         ./modules
         ./defaults
         hwProfile
-        service
         {
           deployment = {
             targetUser = targetUser;
@@ -65,9 +73,17 @@
   {
 
     nixosConfigurations = {
+      cloud = mkHost {
+        name = "cloud";
+        services = [ ./services/nextcloud ];
+        targetHost = "192.168.178.253";
+        tags = [ "public" ];
+        sv = "23.05";
+      };
+
       dns = mkHost {
         name = "dns";
-        service = ./services/dns;
+        services = [ ./services/dns ./services/dyndns ];
         targetHost = "192.168.178.24";
         tags = [ "infra" ];
         system = "aarch64-linux";
@@ -75,17 +91,9 @@
         sv = "23.05";
       };      
 
-      cloud = mkHost {
-        name = "cloud";
-        service = ./services/nextcloud;
-        targetHost = "192.168.178.253";
-        tags = [ "public" ];
-        sv = "23.05";
-      };
-
       vault = mkHost {
         name = "vault";
-        service = ./services/vaultwarden;
+        services = [ ./services/vaultwarden ];
         targetHost = "192.168.178.252";
         tags = [ "public" ];
         sv = "23.05";
