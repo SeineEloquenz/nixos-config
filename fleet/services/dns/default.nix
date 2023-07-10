@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+args@{ pkgs, ... }:
 
 let
 
@@ -19,8 +19,10 @@ let
     '';
   };
 
+  routingConf = import ./routing.nix args;
+
   hosts = [
-    "\"${./routing.conf}\""
+    "\"${routingConf}\""
     "\"${adblockLocalZones}\""
   ];
 
