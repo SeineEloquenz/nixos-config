@@ -93,7 +93,7 @@
 
       navidrome = mkHost {
         name = "navidrome";
-        services = [];
+        services = [ ./services/navidrome ];
         targetHost = "192.168.178.254";
         tags = [ "public" ];
         sv = "23.05";
