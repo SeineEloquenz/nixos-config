@@ -91,6 +91,14 @@
         sv = "23.05";
       };      
 
+      navidrome = mkHost {
+        name = "navidrome";
+        services = [];
+        targetHost = "192.168.178.254";
+        tags = [ "public" ];
+        sv = "23.05";
+      };
+
       vault = mkHost {
         name = "vault";
         services = [ ./services/vaultwarden ];
