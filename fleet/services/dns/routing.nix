@@ -20,7 +20,7 @@ let
     matrix = 124;
     mcgmobile = 32;
     navidrome = 254;
-    nix-cache = 126;
+    nix-cache = 250;
     pc = 20;
     phone = 25;
     print = 28;
