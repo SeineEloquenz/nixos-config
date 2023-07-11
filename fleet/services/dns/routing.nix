@@ -19,7 +19,7 @@ let
     idrac-0 = 61;
     matrix = 124;
     mcgmobile = 32;
-    navidrome = 122;
+    navidrome = 254;
     nix-cache = 126;
     pc = 20;
     phone = 25;
