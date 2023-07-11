@@ -105,6 +105,14 @@
         sv = "23.05";
       };
 
+      nix-cache = mkHost {
+        name = "nix-cache";
+        services = [ ./services/nix-cache ];
+        targetHost = "192.168.178.250";
+        tags = [ "infra" ];
+        sv = "23.05";
+      };
+
       vault = mkHost {
         name = "vault";
         services = [ ./services/vaultwarden ];
