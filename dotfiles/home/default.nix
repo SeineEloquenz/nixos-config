@@ -32,8 +32,8 @@
   programs.configHelper = {
     enable = true;
     dotfilesDir = config.home.homeDirectory + "/.dotfiles";
-    cacheHost = "nix-cache";
-    cacheUrl = "http://nix-cache.internal.mondcarion.group:5000";
+    cacheHost = "nix-cache.internal.mondcarion.group";
+    cacheUrl = "http://nix-cache.internal.mondcarion.group";
   };
 
   services.nextcloud-client = {

@@ -20,11 +20,6 @@
     '';
 
     matchBlocks = {
-      "nix-cache" = {
-        identityFile = "~/.ssh/keys/id_ecdsa";
-        user = "alexa";
-        hostname = "nix-cache.internal.mondcarion.group";
-      };
 
       "aur.archlinux.org" = {
         user = "aur";
@@ -85,7 +80,6 @@
       };
 
       "nix-cache.internal.mondcarion.group" = {
-        user = "root";
         identityFile = "~/.ssh/keys/guests";
       };
 
