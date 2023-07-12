@@ -89,7 +89,7 @@
 
       dns = mkHost {
         name = "dns";
-        services = [ ./services/dns ./services/dyndns ];
+        services = [ ./services/dns ./services/dyndns ./services/wireguard ];
         targetHost = "192.168.178.24";
         tags = [ "infra" ];
         system = "aarch64-linux";
