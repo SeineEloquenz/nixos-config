@@ -104,6 +104,14 @@
         sv = "23.05";
       };
 
+      matrix = mkHost {
+        name = "matrix";
+        services = [ ./services/matrix ];
+        targetHost = "192.168.178.249";
+        tags = [ "public" ];
+        sv = "23.05";
+      };
+
       navidrome = mkHost {
         name = "navidrome";
         services = [ ./services/navidrome ];
