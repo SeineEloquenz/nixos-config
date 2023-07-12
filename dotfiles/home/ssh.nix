@@ -66,7 +66,6 @@
       };
 
       "navidrome.internal.mondcarion.group" = {
-        user = "root";
         identityFile = "~/.ssh/keys/guests";
       };
 
