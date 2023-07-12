@@ -41,7 +41,7 @@
     , services ? []
     , targetUser ? "alexa"
     , targetHost
-    , tags
+    , tags ? []
     , tz ? "Europe/Berlin"
     , system ? "x86_64-linux"
     , hwProfile ? ./profiles/vm
@@ -96,6 +96,13 @@
         hwProfile = ./profiles/raspi3b;
         sv = "23.05";
       };      
+
+      freeepic = mkHost {
+        name = "freeepic";
+        services = [ ./services/freeepic ];
+        targetHost = "192.168.178.251";
+        sv = "23.05";
+      };
 
       navidrome = mkHost {
         name = "navidrome";
