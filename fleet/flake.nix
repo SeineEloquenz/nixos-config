@@ -83,7 +83,7 @@
         name = "cloud";
         services = [ ./services/nextcloud ];
         targetHost = "192.168.178.253";
-        tags = [ "public" ];
+        tags = [ "public" "stateful" ];
         sv = "23.05";
       };
 
@@ -108,7 +108,7 @@
         name = "matrix";
         services = [ ./services/matrix ];
         targetHost = "192.168.178.249";
-        tags = [ "public" ];
+        tags = [ "public" "stateful" ];
         sv = "23.05";
       };
 
@@ -116,7 +116,7 @@
         name = "navidrome";
         services = [ ./services/navidrome ];
         targetHost = "192.168.178.254";
-        tags = [ "public" ];
+        tags = [ "public" "stateful" ];
         sv = "23.05";
       };
 
@@ -128,11 +128,19 @@
         sv = "23.05";
       };
 
+      rproxy = mkHost {
+        name = "rproxy";
+        services = [ ./services/rproxy ];
+        targetHost = "192.168.178.128";
+        tags = [ "infra" "public" ];
+        sv = "23.05";
+      };
+
       vault = mkHost {
         name = "vault";
         services = [ ./services/vaultwarden ];
         targetHost = "192.168.178.252";
-        tags = [ "public" ];
+        tags = [ "public" "stateful" ];
         sv = "23.05";
       };
     };
