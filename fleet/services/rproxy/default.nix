@@ -1,1 +1,79 @@
-{}
+{ ... }:
+{
+  security.acme = {
+    acceptTerms = true;
+    email = "alexander.linder@mondcarion.group";
+#    defaults.server = "https://acme-staging-v02.api.letsencrypt.org/directory";
+  };
+
+  networking.firewall.allowedTCPPorts = [ 80 443 8448 ];
+
+  services.nginx = {
+    enable = true;
+
+    recommendedGzipSettings = true;
+    recommendedOptimisation = true;
+    recommendedProxySettings = true;
+    recommendedTlsSettings = true;
+
+    virtualHosts =
+    let
+      mkProxy = locations: {
+        inherit locations;
+
+        kTLS = true;
+        forceSSL = true;
+        enableACME = true;
+      };
+
+      proxy = target: "http://${target}";
+      proxyWithReq = target: "http://${target}\$request_uri";
+      redirect = target: "301 \$scheme://\$host/${target}";
+    in {
+      "cloud.mondcarion.group" = mkProxy {
+        "/".proxyPass = proxyWithReq "192.168.178.253";
+        "/.well-known/carddav".return = redirect "remote.php/dav";
+        "/.well-known/caldav".return = redirect "remote.php/dav";
+        "/.well-known/webfinger".return = redirect "index.php/.well-known/webfinger";
+        "/.well-known/nodeinfo".return = redirect "index.php/.well-known/nodeinfo";
+      };
+
+      "ha.mondcarion.group" = mkProxy {
+        "/".proxyPass = proxy "192.168.178.31:8123";
+        "/api/websocket" = {
+          proxyPass = proxy "192.168.178.31:8123";
+          proxyWebsockets = true;
+        };
+      };
+
+      "matrix.mondcarion.group" = mkProxy {
+        "/".proxyPass = proxy "192.168.178.124:8008";
+      } // {
+        listen = [
+          { addr = "0.0.0.0"; port = 443; ssl = true; }
+          { addr = "[::]"; port = 443; ssl = true; }
+          { addr = "0.0.0.0"; port = 8448; ssl = true; }
+          { addr = "[::]"; port = 8448; ssl = true; }
+        ];
+      };
+
+      "mondcarion.group" = mkProxy {
+        "/.well-known/matrix/server".return = "200 '{\"m.server\": \"matrix.mondcarion.group\"}'";
+        "/.well-known/matrix/client".return = "200 '{\"m.homeserver\": {\"base_url\": \"https://matrix.mondcarion.group\"}}'";
+      };
+
+      "navidrome.mondcarion.group" = mkProxy {
+        "/".proxyPass = proxy "192.168.178.254:4533";
+      };
+
+      "pass.mondcarion.group" = let vaultIp = "192.168.178.252"; in mkProxy {
+        "/".proxyPass = proxy "${vaultIp}:8000";
+        "/notifications/hub" = {
+          proxyPass = proxy "${vaultIp}:3012";
+          proxyWebsockets = true;
+        };
+        "/notifications/hub/negotiate".proxyPass = proxy "${vaultIp}:8000";
+      };
+    };
+  };
+}
