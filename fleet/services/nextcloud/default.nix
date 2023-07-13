@@ -1,3 +1,5 @@
+{ rproxy }:
+
 { config
 , pkgs
 , lib
@@ -20,8 +22,6 @@ let
   domain = "mondcarion.group";
 
   host = "cloud.${domain}";
-
-  proxy = "192.168.178.128";
 
   datamnt = "/mnt/data";
 
@@ -77,7 +77,7 @@ in {
       ];
 
       trustedProxies = [
-        proxy
+        rproxy
       ];
     };
 

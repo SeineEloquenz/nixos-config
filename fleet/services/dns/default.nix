@@ -1,3 +1,6 @@
+{ ip
+, allowedSubnets ? [] }:
+
 { pkgs, ... }:
 
 let
@@ -37,11 +40,10 @@ in {
     settings = {
 
       server = {
-        interface = [ "127.0.0.1" "192.168.178.24" ];
-        access-control = [
+        interface = [ "127.0.0.1" ip ];
+        access-control = (map (net: "${net}:0/24 allow") allowedSubnets) ++ [
           "127.0.0.0/24 allow"
-          "192.168.178.0/24 allow"
-          "10.100.0.0/24 allow"
+          "${ip}/24 allow"
         ];
         include = hosts; 
       };

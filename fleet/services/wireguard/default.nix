@@ -1,12 +1,11 @@
+{ interface
+, port
+, subnet }:
+
 { pkgs
 , lib
 , ... }:
 let
-
-  subnet = "10.100.0";
-
-  interface = "enu1u1u1";
-  port = 51820;
 
   ipt = "${pkgs.iptables}/bin/iptables";
 

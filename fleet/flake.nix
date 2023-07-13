@@ -42,16 +42,20 @@
       hosts = {
         cloud = {
           name = "cloud";
-          services = [ ./services/nextcloud ];
+          services = [ (import ./services/nextcloud { rproxy = lib.fleet.hostIp "rproxy"; }) ];
           targetHost = "192.168.178.253";
           tags = [ "public" "stateful" ];
           sv = "23.05";
         };
 
-        dns = {
+        dns = let ip = "192.168.178.24"; in {
           name = "dns";
-          services = [ ./services/dns ./services/dyndns ./services/wireguard ];
-          targetHost = "192.168.178.24";
+          services = [
+            (import ./services/dns { ip = ip; allowedSubnets = [ "10.100.0" ]; })
+            ./services/dyndns
+            (import ./services/wireguard { interface = "enu1u1u1"; port = 51820; subnet = "10.100.0"; })
+          ];
+          targetHost = ip;
           tags = [ "infra" ];
           system = "aarch64-linux";
           hwProfile = ./profiles/raspi3b;
@@ -81,7 +85,7 @@
 
         matrix-old = {
           name = "matrix-old";
-          taretHost = "192.68.178.124";
+          targetHost = "192.68.178.124";
           sv = "foreign";
         };
 
