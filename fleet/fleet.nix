@@ -70,7 +70,7 @@
 
     matrix-old = {
       name = "matrix-old";
-      targetHost = "192.68.178.124";
+      targetHost = "192.168.178.124";
       sv = "foreign";
     };
 
