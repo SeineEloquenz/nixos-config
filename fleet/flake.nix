@@ -65,12 +65,24 @@
           sv = "23.05";
         };
 
+        hass = {
+          name = "hass";
+          targetHost = "192.168.178.31";
+          sv = "foreign";
+        };
+
         matrix = {
           name = "matrix";
           services = [ ./services/matrix ];
           targetHost = "192.168.178.249";
           tags = [ "public" "stateful" ];
           sv = "23.05";
+        };
+
+        matrix-old = {
+          name = "matrix-old";
+          taretHost = "192.68.178.124";
+          sv = "foreign";
         };
 
         navidrome = {
@@ -154,7 +166,7 @@
   in
   {
 
-    nixosConfigurations = lib.mapAttrs (name: value: mkHost value) fleetInfo.hosts;
+    nixosConfigurations = lib.mapAttrs (name: value: mkHost value) (lib.filterAttrs (name: value: value.sv != "foreign") fleetInfo.hosts);
 
     colmena = {
       meta = {

@@ -1,4 +1,5 @@
-{ ... }:
+{ lib
+, ... }:
 {
   security.acme = {
     acceptTerms = true;
@@ -31,23 +32,23 @@
       redirect = target: "301 \$scheme://\$host/${target}";
     in {
       "cloud.mondcarion.group" = mkProxy {
-        "/".proxyPass = proxyWithReq "192.168.178.253";
+        "/".proxyPass = proxyWithReq (lib.fleet.hostIp "cloud");
         "/.well-known/carddav".return = redirect "remote.php/dav";
         "/.well-known/caldav".return = redirect "remote.php/dav";
         "/.well-known/webfinger".return = redirect "index.php/.well-known/webfinger";
         "/.well-known/nodeinfo".return = redirect "index.php/.well-known/nodeinfo";
       };
 
-      "ha.mondcarion.group" = mkProxy {
-        "/".proxyPass = proxy "192.168.178.31:8123";
+      "ha.mondcarion.group" = let hassIp = lib.fleet.hostIp "hass"; in mkProxy {
+        "/".proxyPass = proxy "${hassIp}:8123";
         "/api/websocket" = {
-          proxyPass = proxy "192.168.178.31:8123";
+          proxyPass = proxy "${hassIp}:8123";
           proxyWebsockets = true;
         };
       };
 
       "matrix.mondcarion.group" = mkProxy {
-        "/".proxyPass = proxy "192.168.178.124:8008";
+        "/".proxyPass = proxy "${lib.fleet.hostIp "matrix-old"}:8008";
       } // {
         listen = [
           { addr = "0.0.0.0"; port = 443; ssl = true; }
@@ -63,10 +64,10 @@
       };
 
       "navidrome.mondcarion.group" = mkProxy {
-        "/".proxyPass = proxy "192.168.178.254:4533";
+        "/".proxyPass = proxy "${lib.fleet.hostIp "navidrome"}:4533";
       };
 
-      "pass.mondcarion.group" = let vaultIp = "192.168.178.252"; in mkProxy {
+      "pass.mondcarion.group" = let vaultIp = lib.fleet.hostIp "vault"; in mkProxy {
         "/".proxyPass = proxy "${vaultIp}:8000";
         "/notifications/hub" = {
           proxyPass = proxy "${vaultIp}:3012";
