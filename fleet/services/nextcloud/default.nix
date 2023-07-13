@@ -21,7 +21,7 @@ let
 
   host = "cloud.${domain}";
 
-  proxy = "192.168.178.100";
+  proxy = "192.168.178.128";
 
   datamnt = "/mnt/data";
 
