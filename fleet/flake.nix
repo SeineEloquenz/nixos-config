@@ -39,6 +39,72 @@
 
     fleetInfo = {
       deployingUser = "alexa";
+      hosts = {
+        cloud = {
+          name = "cloud";
+          services = [ ./services/nextcloud ];
+          targetHost = "192.168.178.253";
+          tags = [ "public" "stateful" ];
+          sv = "23.05";
+        };
+
+        dns = {
+          name = "dns";
+          services = [ ./services/dns ./services/dyndns ./services/wireguard ];
+          targetHost = "192.168.178.24";
+          tags = [ "infra" ];
+          system = "aarch64-linux";
+          hwProfile = ./profiles/raspi3b;
+          sv = "23.05";
+        };      
+
+        freeepic = {
+          name = "freeepic";
+          services = [ ./services/freeepic ];
+          targetHost = "192.168.178.251";
+          sv = "23.05";
+        };
+
+        matrix = {
+          name = "matrix";
+          services = [ ./services/matrix ];
+          targetHost = "192.168.178.249";
+          tags = [ "public" "stateful" ];
+          sv = "23.05";
+        };
+
+        navidrome = {
+          name = "navidrome";
+          services = [ ./services/navidrome ];
+          targetHost = "192.168.178.254";
+          tags = [ "public" "stateful" ];
+          sv = "23.05";
+        };
+
+        nix-cache = {
+          name = "nix-cache";
+          services = [ ./services/nix-cache ];
+          targetHost = "192.168.178.250";
+          tags = [ "infra" ];
+          sv = "23.05";
+        };
+
+        rproxy = {
+          name = "rproxy";
+          services = [ ./services/rproxy ];
+          targetHost = "192.168.178.128";
+          tags = [ "infra" "public" ];
+          sv = "23.05";
+        };
+
+        vault = {
+          name = "vault";
+          services = [ ./services/vaultwarden ];
+          targetHost = "192.168.178.252";
+          tags = [ "public" "stateful" ];
+          sv = "23.05";
+        };
+      };
     };
 
     foreignModules = [
@@ -88,72 +154,7 @@
   in
   {
 
-    nixosConfigurations = {
-      cloud = mkHost {
-        name = "cloud";
-        services = [ ./services/nextcloud ];
-        targetHost = "192.168.178.253";
-        tags = [ "public" "stateful" ];
-        sv = "23.05";
-      };
-
-      dns = mkHost {
-        name = "dns";
-        services = [ ./services/dns ./services/dyndns ./services/wireguard ];
-        targetHost = "192.168.178.24";
-        tags = [ "infra" ];
-        system = "aarch64-linux";
-        hwProfile = ./profiles/raspi3b;
-        sv = "23.05";
-      };      
-
-      freeepic = mkHost {
-        name = "freeepic";
-        services = [ ./services/freeepic ];
-        targetHost = "192.168.178.251";
-        sv = "23.05";
-      };
-
-      matrix = mkHost {
-        name = "matrix";
-        services = [ ./services/matrix ];
-        targetHost = "192.168.178.249";
-        tags = [ "public" "stateful" ];
-        sv = "23.05";
-      };
-
-      navidrome = mkHost {
-        name = "navidrome";
-        services = [ ./services/navidrome ];
-        targetHost = "192.168.178.254";
-        tags = [ "public" "stateful" ];
-        sv = "23.05";
-      };
-
-      nix-cache = mkHost {
-        name = "nix-cache";
-        services = [ ./services/nix-cache ];
-        targetHost = "192.168.178.250";
-        tags = [ "infra" ];
-        sv = "23.05";
-      };
-
-      rproxy = mkHost {
-        name = "rproxy";
-        services = [ ./services/rproxy ];
-        targetHost = "192.168.178.128";
-        tags = [ "infra" "public" ];
-        sv = "23.05";
-      };
-
-      vault = mkHost {
-        name = "vault";
-        services = [ ./services/vaultwarden ];
-        targetHost = "192.168.178.252";
-        tags = [ "public" "stateful" ];
-        sv = "23.05";
-      };
-    };
+    nixosConfigurations = lib.mapAttrs (name: value: mkHost value) fleetInfo.hosts;
 
     colmena = {
       meta = {
