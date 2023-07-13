@@ -1,8 +1,6 @@
 { config, pkgs, lib, ... }:
 let
 
-  user = "alexa";
-
   domain = "matrix.mondcarion.group";
 
   spotdlDataFolder = "/var/lib/matrix-spotdl";
@@ -20,7 +18,7 @@ in
     user = "navidrome";
     group = "navidrome";
     destDir = spotdlDataFolder;
-    keyFile = "/home/${user}/.fleet/secrets/navidrome/matrix-spotdl-secrets.yaml";
+    keyFile = lib.fleet.mkKeyFile "navidrome/matrix-spotdl-secrets.yaml";
   };
 
   networking.firewall.allowedTCPPorts = [ 4533 ];

@@ -1,7 +1,5 @@
-{ ... }:
+{ lib, ... }:
 let
-  user = "alexa";
-
   configName = "dyndns.php";
   configDir = "/var/lib/dyndns-nc";
 in
@@ -9,7 +7,7 @@ in
   deployment.keys.dyndns-nc = {
     name = configName;
     destDir = configDir;
-    keyFile = "/home/${user}/.fleet/secrets/dyndns.php";
+    keyFile = lib.fleet.mkKeyFile "dyndns.php";
   };
 
   services.dyndns-nc = {

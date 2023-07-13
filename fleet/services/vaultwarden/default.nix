@@ -1,7 +1,6 @@
-{ ... }:
+{ lib, ... }:
 let
 
-  user = "alexa";
   host = "mondcarion.group";
 
 in {
@@ -10,7 +9,7 @@ in {
     destDir = "/etc";
     user = "vaultwarden";
     group = "vaultwarden";
-    keyFile = "/home/${user}/.fleet/secrets/vaultwarden.env";
+    keyFile = lib.fleet.mkKeyFile "vaultwarden.env";
   };
 
   networking.firewall.allowedTCPPorts = [ 8000 3012 ];

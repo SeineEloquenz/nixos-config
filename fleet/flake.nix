@@ -29,7 +29,17 @@
       };  
     };
 
-    lib = nixpkgs.lib;
+    mkLib = import ./lib;
+    lib = nixpkgs.lib.extend(self: super: {
+      fleet = mkLib {
+        lib = self;
+        inherit fleetInfo;
+      };
+    });
+
+    fleetInfo = {
+      deployingUser = "alexa";
+    };
 
     foreignModules = [
       dyndns-nc.nixosModules.default
@@ -70,7 +80,7 @@
       extraModules = [
         colmena.nixosModules.deploymentOptions
       ];
-      specialArgs = { inherit inputs lib; };
+      specialArgs = { inherit inputs lib fleetInfo; };
     };
 
     conf = self.nixosConfigurations;

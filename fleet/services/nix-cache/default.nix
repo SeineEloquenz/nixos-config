@@ -1,12 +1,9 @@
-{ ... }:
-let
-  user = "alexa";
-in
+{ lib, ... }:
 {
   deployment.keys.cache-sk = {
     name = "cache.sk";
     destDir = "/var";
-    keyFile = "/home/${user}/.fleet/secrets/cache.sk";
+    keyFile = lib.fleet.mkKeyFile "cache.sk";
   };
 
   services.nix-serve = {

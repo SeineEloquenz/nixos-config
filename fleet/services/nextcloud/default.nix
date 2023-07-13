@@ -1,11 +1,10 @@
 { config
 , pkgs
+, lib
 , options
 , ... }:
 
 let
-
-  user = "alexa";
 
   secretDir = "/etc";
 
@@ -14,7 +13,7 @@ let
     destDir = secretDir;
     user = "nextcloud";
     group = "nextcloud";
-    keyFile = "/home/${user}/.fleet/secrets/${keyFile}";
+    keyFile = lib.fleet.mkKeyFile "${keyFile}";
   };
 
   localhost = config.networking.hostName;

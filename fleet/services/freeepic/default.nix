@@ -1,12 +1,9 @@
-{ ... }:
-let
-  user = "alexa";
-in
+{ lib, ... }:
 {
   deployment.keys.freeepic = {
     name = "config.json";
     destDir = "/var/lib/freeepic";
-    keyFile = "/home/${user}/.fleet/secrets/epic.json";
+    keyFile = lib.fleet.mkKeyFile "epic.json";
   };
 
   networking.firewall.allowedTCPPorts = [ 80 ];

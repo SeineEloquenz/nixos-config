@@ -1,8 +1,7 @@
 { pkgs
+, lib
 , ... }:
 let
-
-  user = "alexa";
 
   subnet = "10.100.0";
 
@@ -18,7 +17,7 @@ in
   deployment.keys.wg-private = {
     name = "private";
     destDir = "/etc/wireguard";
-    keyFile = "/home/${user}/.fleet/secrets/wireguard/private";
+    keyFile = lib.fleet.mkKeyFile "wireguard/private";
   };
 
   networking.nat.enable = true;
