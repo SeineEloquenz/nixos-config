@@ -41,6 +41,7 @@ in {
         access-control = [
           "127.0.0.0/24 allow"
           "192.168.178.0/24 allow"
+          "10.100.0.0/24 allow"
         ];
         include = hosts; 
       };
