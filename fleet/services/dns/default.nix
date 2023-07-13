@@ -44,9 +44,9 @@ in {
 
       server = {
         interface = [ "127.0.0.1" ip ];
-        access-control = (map (net: "${net}:0/24 allow") allowedSubnets) ++ [
+        access-control = (map (net: "${net}.0/24 allow") allowedSubnets) ++ [
           "127.0.0.0/24 allow"
-          "${ip}/24 allow"
+          "${subnet}.0/24 allow"
         ];
         include = hosts; 
       };
