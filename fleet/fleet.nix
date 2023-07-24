@@ -24,6 +24,7 @@
             dns = 24;
             fancontrol-0 = 103;
             freeepic = 251;
+            grafana = 129;
             ha = 31;
             idrac-0 = 61;
             matrix = 124;
@@ -51,6 +52,14 @@
       name = "freeepic";
       services = [ ./services/freeepic ];
       targetHost = "192.168.178.251";
+      sv = "23.05";
+    };
+
+    grafana = {
+      name = "grafana";
+      services = [ ./services/grafana ];
+      targetHost = "192.168.178.129";
+      tags = [ "infra" ];
       sv = "23.05";
     };
 

@@ -1,0 +1,130 @@
+{ lib
+, config
+, fleetInfo
+, ... }:
+let
+  domain = "internal.mondcarion.group";
+  grafanaPort = 2342;
+
+  prometheusPort = 9001;
+  nodeExporterPort = config.services.prometheus.exporters.node.port;
+  lokiPort = 3100;
+
+  scrapeConfigs = lib.mapAttrsToList (name: value: {
+    job_name = "${name} system";
+    static_configs = [ { targets = [ "${(lib.getAttr name fleetInfo.hosts).targetHost}:${toString nodeExporterPort}" ]; } ];
+  });
+in
+{
+  networking.firewall.allowedTCPPorts = [ grafanaPort lokiPort ];
+
+  services.grafana = {
+    enable = true;
+    settings.server = {
+      domain = "grafana.${domain}";
+      http_port = grafanaPort;
+      http_addr = "0.0.0.0";
+    };
+    provision = {
+      enable = true;
+      datasources.settings.datasources = [
+        {
+          name = "Prometheus";
+          type = "prometheus";
+          isDefault = true;
+          url = "http://127.0.0.1:${toString prometheusPort}";
+        }
+        {
+          name = "Loki";
+          type = "loki";
+          url = "http://127.0.0.1:${toString lokiPort}";
+        }
+      ];
+    };
+  };
+
+  services.prometheus = {
+    enable = true;
+    port = prometheusPort;
+    extraFlags = [ "--storage.tsdb.retention.time=30d" ];
+
+    scrapeConfigs = scrapeConfigs fleetInfo.hosts ++ [
+      {
+        job_name = "Loki";
+        static_configs = [ { targets = [ "127.0.0.1:${toString lokiPort}" ]; } ];
+      }
+    ];
+  };
+
+  services.loki = {
+    enable = true;
+    configuration = {
+      auth_enabled = false;
+      server.http_listen_address = "0.0.0.0";
+      server.http_listen_port = lokiPort;
+
+      ingester = {
+        lifecycler = {
+          address = "0.0.0.0";
+          ring = {
+            kvstore.store = "inmemory";
+            replication_factor = 1;
+          };
+          final_sleep = "0s";
+        };
+        chunk_idle_period = "5m";
+        chunk_retain_period = "30s";
+      };
+
+      schema_config = {
+        configs = [{
+          from = "2023-06-06";
+          store = "boltdb-shipper";
+          object_store = "filesystem";
+          schema = "v11";
+          index = {
+            prefix = "index_";
+            period = "24h";
+          };
+        }];
+      };
+
+      storage_config = {
+        boltdb_shipper = {
+          active_index_directory = "/var/lib/loki/boltdb-shipper-active";
+          cache_location = "/var/lib/loki/boltdb-shipper-cache";
+          cache_ttl = "24h";
+          shared_store = "filesystem";
+        };
+
+        filesystem = {
+          directory = "/var/lib/loki/chunks";
+        };
+      };
+
+      limits_config = {
+        reject_old_samples = true;
+        reject_old_samples_max_age = "168h";
+      };
+
+      chunk_store_config = {
+        max_look_back_period = "0s";
+      };
+
+      table_manager = {
+        retention_deletes_enabled = false;
+        retention_period = "0s";
+      };
+
+      compactor = {
+        working_directory = "/var/lib/loki";
+        shared_store = "filesystem";
+        compactor_ring = {
+          kvstore = {
+            store = "inmemory";
+          };
+        };
+      };
+    };
+  };
+}
