@@ -1,6 +1,6 @@
 { config, pkgs, ...}:
 {
-  fonts.fonts = with pkgs; [
+  fonts.packages = with pkgs; [
     noto-fonts
     roboto
     roboto-mono
@@ -9,7 +9,7 @@
     (nerdfonts.override { fonts = ["RobotoMono"]; })
   ];
 
-  fonts.enableDefaultFonts = true;
+  fonts.enableDefaultPackages = true;
 
   fonts.fontconfig.defaultFonts = {
     monospace = ["RobotoMono Nerd Font"];
