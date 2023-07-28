@@ -14,6 +14,6 @@
 
   nix.gc = {
     automatic = true;
-    dates = "monthly";
+    dates = lib.mkForce "monthly";
   };
 }

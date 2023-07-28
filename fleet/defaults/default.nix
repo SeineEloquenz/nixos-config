@@ -3,13 +3,12 @@
 {
   imports = [
     ./logging.nix
+    ./nix.nix
   ];
 
   i18n.defaultLocale = "en_US.UTF-8";
 
   console.keyMap = "de";
-
-  nix.gc.automatic = true;
 
   security.sudo.wheelNeedsPassword = false;
 
@@ -21,8 +20,6 @@
     ];
     extraGroups = [ "wheel" ];
   };
-
-  nixpkgs.config.allowUnfree = true;
 
   environment.systemPackages = with pkgs; [
     htop
