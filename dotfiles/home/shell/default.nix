@@ -17,6 +17,15 @@
     { name = "sponge"; src = sponge; }
     { name = "done"; src = done; }
     { name = "grc"; src = grc; }
+    {
+      name = "tide-transient-prompt";
+      src = pkgs.fetchFromGitHub {
+        owner = "zzhaolei";
+        repo = "transient.fish";
+        rev = "a4a1998e26b78e109a49205b06fb1a67cc05c8be";
+        hash = "sha256-xDBTOFr20wTqb4Y1nfRxOqSE/npQIrAVQGkh/nqeKQc=";
+      };
+    }
   ];
 
   home.activation = {
