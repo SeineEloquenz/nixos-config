@@ -6,6 +6,7 @@
     ./dconf/shell.nix
     ./dconf/apps.nix
     ./extensions.nix
+    ./terminal.nix
   ];
 
   theming = {

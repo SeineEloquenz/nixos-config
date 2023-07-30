@@ -4,13 +4,13 @@
   imports = [
     ./bitwarden.nix
     ./firefox.nix
+    ./shell
     ./fleet.nix
     ./geary.nix
     ./git.nix
     ./idrac.nix
     ./gnome
     ./ssh.nix
-    ./zsh
   ];
 
   home.username = "alexa";

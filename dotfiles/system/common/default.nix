@@ -4,6 +4,7 @@
   imports = [
     ./fonts.nix
     ./nix.nix
+    ./shell.nix
     ./sops.nix
     ./systemd.nix
   ];
@@ -31,14 +32,6 @@
   i18n.defaultLocale = "en_US.utf8";
 
   console.keyMap = "de";
-
-  programs.zsh = {
-    enable = true;
-    enableBashCompletion = true;
-    autosuggestions.enable = true;
-  };
-  users.defaultUserShell = pkgs.zsh;
-  environment.shells = with pkgs; [ zsh ];
 
   environment.systemPackages = with pkgs; [
     lm_sensors
