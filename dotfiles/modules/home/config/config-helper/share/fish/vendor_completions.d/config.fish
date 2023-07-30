@@ -1,0 +1,17 @@
+
+complete -c config -n "__fish_use_subcommand" -f -a "apply" -d "Apply Configuration"
+complete -c config -n "__fish_use_subcommand" -f -a "diff" -d "Show Configuration Diff"
+complete -c config -n "__fish_use_subcommand" -f -a "test" -d "Apply Configuration - Don't set Boot Entry"
+complete -c config -n "__fish_use_subcommand" -f -a "cache" -d "Sync to Binary Cache"
+complete -c config -n "__fish_use_subcommand" -f -a "build" -d "Build specified hostname"
+complete -c config -n "__fish_use_subcommand" -f -a "build-all" -d "Build all hosts"
+complete -c config -n "__fish_use_subcommand" -f -a "pull" -d "Pull Configuration from Remote"
+complete -c config -n "__fish_use_subcommand" -f -a "push" -d "Push Configuration to Remote"
+complete -c config -n "__fish_use_subcommand" -f -a "status" -d "Show Configuration Repo Status"
+complete -c config -n "__fish_use_subcommand" -f -a "repair" -d "Repair Nix-Store"
+complete -c config -n "__fish_use_subcommand" -f -a "update" -d "Update Inputs and commit"
+complete -c config -n "__fish_use_subcommand" -f -a "reset" -d "Reset Configuration to HEAD"
+complete -c config -n "__fish_use_subcommand" -f -a "help" -d "Show Help"
+
+complete -c config -n "__fish_seen_subcommand_from apply build build-all" -f -a "--cache" -d "Use our binary cache for the operation"
+complete -c config -n "__fish_seen_subcommand_from update" -f -a "--push" -d "Push update to Remote"
