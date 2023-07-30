@@ -33,6 +33,10 @@
 
   console.keyMap = "de";
 
+  programs.fish.enable = true;
+  users.defaultUserShell = pkgs.fish;
+  environment.shells = [ pkgs.fish ];
+
   environment.systemPackages = with pkgs; [
     lm_sensors
     usbutils

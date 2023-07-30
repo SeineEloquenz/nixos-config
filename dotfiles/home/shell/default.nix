@@ -1,8 +1,6 @@
 { pkgs, lib, ... }:
 
 {
-  programs.gnome-terminal.profile."b1dcc9dd-5262-4d8d-a863-c897e6d979b9".customCommand = "fish";
-
   programs.fish.enable = true;
 
   # Crude fix until tide supports declarative configuration
