@@ -1,4 +1,4 @@
-
+complete -c config -f -d "Manage System Configuration"
 complete -c config -n "__fish_use_subcommand" -f -a "apply" -d "Apply Configuration"
 complete -c config -n "__fish_use_subcommand" -f -a "diff" -d "Show Configuration Diff"
 complete -c config -n "__fish_use_subcommand" -f -a "test" -d "Apply Configuration - Don't set Boot Entry"
@@ -13,5 +13,5 @@ complete -c config -n "__fish_use_subcommand" -f -a "update" -d "Update Inputs a
 complete -c config -n "__fish_use_subcommand" -f -a "reset" -d "Reset Configuration to HEAD"
 complete -c config -n "__fish_use_subcommand" -f -a "help" -d "Show Help"
 
-complete -c config -n "__fish_seen_subcommand_from apply build build-all" -f -a "--cache" -d "Use our binary cache for the operation"
-complete -c config -n "__fish_seen_subcommand_from update" -f -a "--push" -d "Push update to Remote"
+complete -c config -n "__fish_seen_subcommand_from apply build build-all" -f -l "cache" -d "Use our binary cache for the operation"
+complete -c config -n "__fish_seen_subcommand_from update" -l "push" -f -d "Push update to Remote"
