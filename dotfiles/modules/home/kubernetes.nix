@@ -14,7 +14,7 @@ let cfg = config.programs.kubernetes;
   };
 
   buildKubeconfigVariable = configs: {
-    KUBECONFIG = lib.fold (first: second: first + ":" + second) "" (map path configs);
+    KUBECONFIG = lib.concatMapStringsSep ":" path configs;
   };
 
   kubeConfigs = lib.listToAttrs (map createKubeconfig config.programs.kubernetes.clusters);
