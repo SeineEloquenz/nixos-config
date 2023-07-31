@@ -4,6 +4,7 @@
   imports = [
     ./apps
     ./config
+    ./classes
     ./gaming
     ./geary.nix
     ./gnome
