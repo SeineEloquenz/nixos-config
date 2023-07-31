@@ -61,7 +61,7 @@ in {
 
     datadir = "${datamnt}/nextcloud";
 
-    maxUploadSize = "16G";
+    maxUploadSize = "25G";
 
     config = {
       adminpassFile = "${secretDir}/nextcloud-admin-pass";

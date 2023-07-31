@@ -17,6 +17,8 @@
     recommendedProxySettings = true;
     recommendedTlsSettings = true;
 
+    clientMaxBodySize = "25G";
+
     virtualHosts =
     let
       mkProxy = locations: {
