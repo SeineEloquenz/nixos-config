@@ -5,11 +5,7 @@
 { config, pkgs, ... }:
 
 {
-  hardware.sensor.iio.enable = true;
-
   desktop-settings.gnome.trackers = false;
-
-  powerManagement.cpuFreqGovernor = "performance";
 
   networking.networkmanager.specific-networks = [
     "MCG-VPN"

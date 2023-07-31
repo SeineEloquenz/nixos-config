@@ -94,7 +94,7 @@
       ];
     };
 
-    mkSystem = { hostname, system, users }:
+    mkSystem = { hostname, system, users, deviceClass ? "desktop" }:
     let
       userConfigs = lib.listToAttrs (map (username: { name = username; value = (import ./users/${username}.nix); }) users);
       hmConfigs   = lib.listToAttrs (map (username: { name = username; value = mkHome { inherit username hostname; }; }) users);
@@ -105,6 +105,7 @@
         ./hosts/${hostname}/configuration.nix
         ./hosts/${hostname}/hardware-configuration.nix
         {
+          deviceClass = deviceClass;
           networking.hostName = hostname;
           home-manager.users = hmConfigs;
           users.users = userConfigs;
@@ -118,9 +119,9 @@
     nixosConfigurations = {
       mcggenesis = mkSystem { hostname = "mcggenesis"; system = "x86_64-linux"; users = [ "alexa" ]; };
       mcgpres = mkSystem { hostname = "mcgpres"; system = "x86_64-linux"; users = [ "alexa" ]; };
-      mcgzen = mkSystem { hostname = "mcgzen"; system = "x86_64-linux"; users = [ "alexa" ]; };
-      surface = mkSystem { hostname = "surface"; system = "x86_64-linux"; users = [ "alexa" ]; };
-      y7 = mkSystem { hostname = "y7"; system = "x86_64-linux"; users = [ "alexa" ]; };
+      mcgzen = mkSystem { hostname = "mcgzen"; system = "x86_64-linux"; users = [ "alexa" ]; deviceClass = "mobile"; };
+      surface = mkSystem { hostname = "surface"; system = "x86_64-linux"; users = [ "alexa" ]; deviceClass = "mobile"; };
+      y7 = mkSystem { hostname = "y7"; system = "x86_64-linux"; users = [ "alexa" ]; deviceClass = "mobile"; };
     };
   };
 }

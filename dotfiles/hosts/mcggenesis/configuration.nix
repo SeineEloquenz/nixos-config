@@ -10,8 +10,6 @@
 
   virtualisation.docker.enable = true;
 
-  powerManagement.cpuFreqGovernor = "performance";
-
   networking.networkmanager = {
     specific-networks = [
       "MCG-VPN"
