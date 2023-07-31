@@ -38,13 +38,11 @@ in {
   config = lib.mkIf cfg.enable {
     sops.secrets = kubeConfigs;
 
-    programs = {
-      bash.sessionVariables = buildKubeconfigVariable cfg.clusters;
-      zsh.sessionVariables = buildKubeconfigVariable cfg.clusters;
-      vscode.extensions = (if config.programs.vscode.enable then [
-        pkgs.vscode-extensions.ms-kubernetes-tools.vscode-kubernetes-tools
-      ] else []);
-    };
+    home.sessionVariables = buildKubeconfigVariable cfg.clusters;
+
+    programs.vscode.extensions = if config.programs.vscode.enable then [
+      pkgs.vscode-extensions.ms-kubernetes-tools.vscode-kubernetes-tools
+    ] else [];
 
     home.packages = with pkgs; [
       kubectl
