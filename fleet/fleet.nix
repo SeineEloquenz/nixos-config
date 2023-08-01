@@ -5,7 +5,7 @@
     cloud = {
       name = "cloud";
       services = [ (import ./services/nextcloud { rproxy = lib.fleet.hostIp "rproxy"; }) ];
-      targetHost = "192.168.178.253";
+      targetHost = "10.0.0.253";
       tags = [ "public" "stateful" ];
       sv = "23.05";
     };
@@ -51,14 +51,14 @@
     freeepic = {
       name = "freeepic";
       services = [ ./services/freeepic ];
-      targetHost = "192.168.178.251";
+      targetHost = "10.0.0.251";
       sv = "23.05";
     };
 
     grafana = {
       name = "grafana";
       services = [ ./services/grafana ];
-      targetHost = "192.168.178.129";
+      targetHost = "10.0.0.129";
       tags = [ "infra" ];
       sv = "23.05";
     };
@@ -72,21 +72,21 @@
     matrix = {
       name = "matrix";
       services = [ ./services/matrix ];
-      targetHost = "192.168.178.249";
+      targetHost = "10.0.0.249";
       tags = [ "public" "stateful" ];
       sv = "23.05";
     };
 
     matrix-old = {
       name = "matrix-old";
-      targetHost = "192.168.178.124";
+      targetHost = "10.0.0.124";
       sv = "foreign";
     };
 
     navidrome = {
       name = "navidrome";
       services = [ ./services/navidrome ];
-      targetHost = "192.168.178.254";
+      targetHost = "10.0.0.254";
       tags = [ "public" "stateful" ];
       sv = "23.05";
     };
@@ -94,7 +94,7 @@
     nix-cache = {
       name = "nix-cache";
       services = [ ./services/nix-cache ];
-      targetHost = "192.168.178.250";
+      targetHost = "10.0.0.250";
       tags = [ "infra" ];
       sv = "23.05";
     };
@@ -102,7 +102,7 @@
     rproxy = {
       name = "rproxy";
       services = [ ./services/rproxy ];
-      targetHost = "192.168.178.128";
+      targetHost = "10.0.0.128";
       tags = [ "infra" "public" ];
       sv = "23.05";
     };
@@ -110,7 +110,7 @@
     vault = {
       name = "vault";
       services = [ ./services/vaultwarden ];
-      targetHost = "192.168.178.252";
+      targetHost = "10.0.0.252";
       tags = [ "public" "stateful" ];
       sv = "23.05";
     };
@@ -118,7 +118,7 @@
     wg = {
       name = "wg";
       services = [ (import ./services/wireguard { interface = "ens18"; port = 51820; subnet = "10.0.1"; }) ];
-      targetHost = "192.168.178.130";
+      targetHost = "10.0.0.130";
       tags = [ "public" "infra" ];
       sv = "23.05";
     };
