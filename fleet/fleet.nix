@@ -1,4 +1,9 @@
 { lib, ... }:
+
+let
+  domain = "internal.mondcarion.group";
+in
+
 rec {
   deployingUser = "alexa";
   hosts = {
@@ -53,8 +58,7 @@ rec {
       name = "dns";
       services = [
         (import ./services/dns {
-          ip = ip;
-          domain = "internal.mondcarion.group";
+          inherit ip domain;
           adBlock = true;
           routing = lib.mapAttrs (name: value: value.targetHost) hosts;
           allowedSubnets = [ "192.168.178" "10.100.0" ];
@@ -78,7 +82,7 @@ rec {
 
     grafana = {
       name = "grafana";
-      services = [ ./services/grafana ];
+      services = [ (import ./services/grafana { inherit domain; }) ];
       targetHost = "10.0.0.129";
       tags = [ "infra" ];
       sv = "23.05";

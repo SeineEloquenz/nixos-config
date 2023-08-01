@@ -1,9 +1,10 @@
+{ domain }:
+
 { lib
 , config
 , fleetInfo
 , ... }:
 let
-  domain = "internal.mondcarion.group";
   grafanaPort = 2342;
 
   prometheusPort = 9001;
