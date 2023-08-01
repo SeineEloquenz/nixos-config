@@ -114,5 +114,13 @@
       tags = [ "public" "stateful" ];
       sv = "23.05";
     };
+
+    wg = {
+      name = "wg";
+      services = [ (import ./services/wireguard { interface = "ens18"; port = 51820; subnet = "10.0.1"; }) ];
+      targetHost = "192.168.178.130";
+      tags = [ "public" "infra" ];
+      sv = "23.05";
+    };
   };
 }
