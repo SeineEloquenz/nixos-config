@@ -1,7 +1,7 @@
 { ip
 , domain
-, subnet
 , routing
+, adBlock ? false
 , allowedSubnets ? [] }:
 
 { pkgs, ... }:
@@ -29,8 +29,7 @@ let
 
   hosts = [
     "\"${routingConf}\""
-    "\"${adblockLocalZones}\""
-  ];
+  ] ++ (if adBlock then [ "\"${adblockLocalZones}\"" ] else []);
 
 in {
 
@@ -46,7 +45,6 @@ in {
         interface = [ "127.0.0.1" ip ];
         access-control = (map (net: "${net}.0/24 allow") allowedSubnets) ++ [
           "127.0.0.0/24 allow"
-          "${subnet}.0/24 allow"
         ];
         include = hosts; 
       };

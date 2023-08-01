@@ -55,9 +55,9 @@ rec {
         (import ./services/dns {
           ip = ip;
           domain = "internal.mondcarion.group";
-          subnet = "192.168.178";
+          adBlock = true;
           routing = lib.mapAttrs (name: value: value.targetHost) hosts;
-          allowedSubnets = [ "10.100.0" ];
+          allowedSubnets = [ "192.168.178" "10.100.0" ];
         })
         ./services/dyndns
         (import ./services/wireguard { interface = "enu1u1u1"; port = 51820; subnet = "10.100.0"; })
