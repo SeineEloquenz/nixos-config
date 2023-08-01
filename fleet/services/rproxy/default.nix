@@ -41,14 +41,6 @@
         "/.well-known/nodeinfo".return = redirect "index.php/.well-known/nodeinfo";
       };
 
-      "ha.mondcarion.group" = let hassIp = lib.fleet.hostIp "hass"; in mkProxy {
-        "/".proxyPass = proxy "${hassIp}:8123";
-        "/api/websocket" = {
-          proxyPass = proxy "${hassIp}:8123";
-          proxyWebsockets = true;
-        };
-      };
-
       "matrix.mondcarion.group" = mkProxy {
         "/".proxyPass = proxy "${lib.fleet.hostIp "matrix-old"}:8008";
       } // {
