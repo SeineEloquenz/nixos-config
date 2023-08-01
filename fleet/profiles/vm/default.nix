@@ -14,7 +14,7 @@
   services.qemuGuest.enable = true;
 
   networking.defaultGateway = { address = lib.fleet.hostGateway config.networking.hostName; interface = "ens18"; };
-  networking.nameservers = [ "8.8.8.8" ];
+  networking.nameservers = [ "1.1.1.1" ];
   networking.interfaces.ens18.ipv4 = {
     addresses = [ { address = lib.fleet.hostIp config.networking.hostName; prefixLength = 32; } ];
   };
