@@ -19,22 +19,12 @@
           subnet = "192.168.178";
           routing = {
             bridge = 59;
-            cloud = 253;
             core = 1;
             dns = 24;
-            fancontrol-0 = 103;
-            freeepic = 251;
-            grafana = 129;
             ha = 31;
             idrac-0 = 61;
-            matrix = 124;
-            navidrome = 254;
-            nix-cache = 250;
-            pc = 20;
             "rack-0.pve" = 62;
             switch = 60;
-            vault = 252;
-            zenbook = 21;
           };
           allowedSubnets = [ "10.100.0" ];
         })
