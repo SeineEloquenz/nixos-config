@@ -1,5 +1,5 @@
 { lib, ... }:
-{
+rec {
   deployingUser = "alexa";
   hosts = {
     cloud = {
@@ -10,6 +10,45 @@
       sv = "23.05";
     };
 
+    ## Foreign hosts
+    bridge = {
+      name = "bridge";
+      targetHost = "192.168.178.60";
+      sv = "foreign";
+    };
+
+    core = {
+      name = "core";
+      targetHost = "192.168.178.1";
+      sv = "foreign";
+    };
+
+    hass = {
+      name = "hass";
+      targetHost = "192.168.178.31";
+      sv = "foreign";
+    };
+
+    idrac-0 = {
+      name = "idrac-0";
+      targetHost = "192.168.178.61";
+      sv = "foreign";
+    };
+
+    matrix-old = {
+      name = "matrix-old";
+      targetHost = "10.0.0.124";
+      sv = "foreign";
+    };
+
+    "rack-0.pve" = {
+      name = "rack-0.pve";
+      targetHost = "192.168.178.62";
+      sv = "foreign";
+    };
+
+    ## Nix hosts
+
     dns = let ip = "192.168.178.24"; in {
       name = "dns";
       services = [
@@ -17,15 +56,7 @@
           ip = ip;
           domain = "internal.mondcarion.group";
           subnet = "192.168.178";
-          routing = {
-            bridge = 59;
-            core = 1;
-            dns = 24;
-            ha = 31;
-            idrac-0 = 61;
-            "rack-0.pve" = 62;
-            switch = 60;
-          };
+          routing = lib.mapAttrs (name: value: value.targetHost) hosts;
           allowedSubnets = [ "10.100.0" ];
         })
         ./services/dyndns
@@ -53,24 +84,12 @@
       sv = "23.05";
     };
 
-    hass = {
-      name = "hass";
-      targetHost = "192.168.178.31";
-      sv = "foreign";
-    };
-
     matrix = {
       name = "matrix";
       services = [ ./services/matrix ];
       targetHost = "10.0.0.249";
       tags = [ "public" "stateful" ];
       sv = "23.05";
-    };
-
-    matrix-old = {
-      name = "matrix-old";
-      targetHost = "10.0.0.124";
-      sv = "foreign";
     };
 
     navidrome = {

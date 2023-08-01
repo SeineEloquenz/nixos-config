@@ -25,7 +25,7 @@ let
     '';
   };
 
-  routingConf = pkgs.callPackage ./routing.nix { inherit domain subnet routing; };
+  routingConf = pkgs.callPackage ./routing.nix { inherit domain routing; };
 
   hosts = [
     "\"${routingConf}\""

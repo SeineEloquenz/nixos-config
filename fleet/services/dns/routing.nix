@@ -1,12 +1,11 @@
 { domain
-, subnet
 , routing
 , pkgs
 , lib
 , ... }:
 
 let
-  mkEntry = subdomain: host: "local-data: \"${subdomain}.${domain} A ${subnet}.${toString host}\"";
+  mkEntry = subdomain: host: "local-data: \"${subdomain}.${domain} A ${toString host}\"";
   entries = lib.mapAttrsToList mkEntry routing;
   text = lib.concatStringsSep "\n" entries;
 
