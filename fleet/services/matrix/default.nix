@@ -144,7 +144,9 @@ in
         format = "mautrix-go";
         package = pkgs.mautrix-whatsapp;
         settings = {
-          bridge = bridgeSettings;
+          bridge = bridgeSettings // {
+            displayname_template = "{{if .FullName}}{{.FullName}}{{else if .PushName}}{{.PushName}}{{else if .BusinessName}}{{.BusinessName}}{{else}}{{.JID}}{{end}} (WA)";
+          };
         };
       };
 
@@ -157,7 +159,9 @@ in
           SupplementaryGroups = [ "signald" ];
         };
         settings = {
-          bridge = bridgeSettings;
+          bridge = bridgeSettings // {
+            displayname_preference = [ "full_name" "phone" ];
+          };
           signal = {
             socket_path = config.services.signald.socketPath;
             outgoing_attachment_dir = "/var/lib/signald/tmp";
@@ -190,6 +194,12 @@ in
         };
       };
       bridge = bridgeSettings // {
+        displayname_preference = [
+          "full name"
+          "username"
+          "phone number"
+        ];
+
         relaybot.authless_portals = false;
         backfill.normal_groups = true;
 
