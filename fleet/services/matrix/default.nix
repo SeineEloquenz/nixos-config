@@ -14,6 +14,17 @@ let
   user = "matrix-synapse";
   secretDir = "/etc/matrix-secrets";
   baseUrl = "https://matrix.${domain}";
+
+  bridgeSettings = {
+    encryption = {
+      allow = true;
+      default = true;
+      allow_key_sharing = true;
+    };
+    permissions = {
+      "@seine:${domain}" = "admin";
+    };
+  };
 in
 {
   deployment.keys = {
@@ -130,9 +141,7 @@ in
         format = "mautrix-go";
         package = pkgs.mautrix-whatsapp;
         settings = {
-          bridge.permissions = {
-            "@seine:${domain}" = "admin";
-          };
+          bridge = bridgeSettings;
         };
       };
 
@@ -145,9 +154,7 @@ in
           SupplementaryGroups = [ "signald" ];
         };
         settings = {
-          bridge.permissions = {
-            "@seine:${domain}" = "admin";
-          };
+          bridge = bridgeSettings;
           signal = {
             socket_path = config.services.signald.socketPath;
             outgoing_attachment_dir = "/var/lib/signald/tmp";
@@ -179,11 +186,8 @@ in
           external = "http://${domain}:8080/public";
         };
       };
-      bridge = {
+      bridge = bridgeSettings // {
         relaybot.authless_portals = false;
-        permissions = {
-          "@seine:${domain}" = "admin";
-        };
 
         # Animated stickers conversion requires additional packages in the
         # service's path.
