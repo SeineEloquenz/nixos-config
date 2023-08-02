@@ -1,11 +1,8 @@
 { lib, ... }:
 
-let
-  internalDomain = "internal.mondcarion.group";
-in
-
 rec {
   deployingUser = "alexa";
+  internalDomain = "internal.mondcarion.group";
   hosts = {
     cloud = {
       name = "cloud";

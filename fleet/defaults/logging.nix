@@ -1,7 +1,5 @@
-{ config, ... }:
+{ config, fleetInfo, ... }:
 let
-  domain = "internal.mondcarion.group";
-
   nodeExporterPort = 9002;
   lokiPort = 3100;
 in
@@ -26,7 +24,7 @@ in
 
       clients = [
         {
-          url = "http://grafana.${domain}:${toString lokiPort}/loki/api/v1/push";
+          url = "http://grafana.${fleetInfo.internalDomain}:${toString lokiPort}/loki/api/v1/push";
         }
       ];
 
