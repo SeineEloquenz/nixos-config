@@ -1,9 +1,8 @@
+{ domain }:
+
 { lib, ... }:
-let
 
-  host = "mondcarion.group";
-
-in {
+{
   deployment.keys.vaultwarden = {
     name = "vaultwarden.env";
     destDir = "/etc";
@@ -22,12 +21,12 @@ in {
       ROCKET_LOG = "critical";
       WEBSOCKET_ENABLED = true;
       SIGNUPS_ALLOWED = false;
-      DOMAIN = "https://pass.${host}";
-      SMTP_HOST = "mail.${host}";
-      SMTP_FROM = "no-reply@${host}";
+      DOMAIN = "https://pass.${domain}";
+      SMTP_HOST = "mail.${domain}";
+      SMTP_FROM = "no-reply@${domain}";
       SMTP_PORT = 587;
       SMTP_SECURITY = "starttls";
-      SMTP_USERNAME = "no-reply@${host}";
+      SMTP_USERNAME = "no-reply@${domain}";
     };
     environmentFile = "/etc/vaultwarden.env";
 

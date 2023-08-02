@@ -122,7 +122,7 @@ rec {
 
     vault = {
       name = "vault";
-      services = [ ./services/vaultwarden ];
+      services = [ (import ./services/vaultwarden { domain = "mondcarion.group"; }) ];
       targetHost = "10.0.0.252";
       tags = [ "public" "stateful" ];
       sv = "23.05";
