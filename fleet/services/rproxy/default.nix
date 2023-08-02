@@ -33,6 +33,7 @@
       proxyWithReq = target: "http://${target}\$request_uri";
       redirect = target: "301 \$scheme://\$host/${target}";
     in {
+      # mondcarion.group
       "cloud.mondcarion.group" = mkProxy {
         "/".proxyPass = proxyWithReq (lib.fleet.hostIp "cloud");
         "/.well-known/carddav".return = redirect "remote.php/dav";
@@ -68,6 +69,23 @@
           proxyWebsockets = true;
         };
         "/notifications/hub/negotiate".proxyPass = proxy "${vaultIp}:8000";
+      };
+
+      # eloque.nz
+      "matrix.eloque.nz" = mkProxy {
+        "/".proxyPass = proxy "${lib.fleet.hostIp "matrix"}:8008";
+      } // {
+        listen = [
+          { addr = "0.0.0.0"; port = 443; ssl = true; }
+          { addr = "[::]"; port = 443; ssl = true; }
+          { addr = "0.0.0.0"; port = 8448; ssl = true; }
+          { addr = "[::]"; port = 8448; ssl = true; }
+        ];
+      };
+
+      "eloque.nz" = mkProxy {
+        "/.well-known/matrix/server".return = "200 '{\"m.server\": \"matrix.eloque.nz\"}'";
+        "/.well-known/matrix/client".return = "200 '{\"m.homeserver\": {\"base_url\": \"https://matrix.eloque.nz\"}}'";
       };
     };
   };

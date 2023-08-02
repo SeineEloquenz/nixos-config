@@ -90,7 +90,7 @@ rec {
 
     matrix = {
       name = "matrix";
-      services = [ ./services/matrix ];
+      services = [ (import ./services/matrix { domain = "eloque.nz"; }) ];
       targetHost = "10.0.0.249";
       tags = [ "public" "stateful" ];
       sv = "23.05";

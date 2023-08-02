@@ -15,11 +15,16 @@
       url = "gitlab:a-0/matrix-spotdl";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    matrix-appservices = {
+      url = "gitlab:coffeetables/nix-matrix-appservices";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   description = "Fleet Configuration";
 
-  outputs = inputs@{ self, nixpkgs, colmena, dyndns-nc, matrix-spotdl }:
+  outputs = inputs@{ self, nixpkgs, colmena, dyndns-nc, matrix-spotdl, matrix-appservices }:
   let
 
     mkPkgs = system: import nixpkgs {
@@ -42,6 +47,7 @@
     foreignModules = [
       dyndns-nc.nixosModules.default
       matrix-spotdl.nixosModules.default
+      matrix-appservices.nixosModule
     ];
 
     mkHost =
