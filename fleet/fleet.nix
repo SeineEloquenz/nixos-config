@@ -1,7 +1,7 @@
 { lib, ... }:
 
 let
-  domain = "internal.mondcarion.group";
+  internalDomain = "internal.mondcarion.group";
 in
 
 rec {
@@ -58,7 +58,8 @@ rec {
       name = "dns";
       services = [
         (import ./services/dns {
-          inherit ip domain;
+          inherit ip;
+          domain = internalDomain;
           adBlock = true;
           routing = lib.mapAttrs (name: value: value.targetHost) hosts;
           allowedSubnets = [ "192.168.178" "10.100.0" ];
@@ -82,7 +83,7 @@ rec {
 
     grafana = {
       name = "grafana";
-      services = [ (import ./services/grafana { inherit domain; }) ];
+      services = [ (import ./services/grafana { domain = internalDomain; }) ];
       targetHost = "10.0.0.129";
       tags = [ "infra" ];
       sv = "23.05";
