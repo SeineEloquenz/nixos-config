@@ -21,6 +21,9 @@ let
       default = true;
       allow_key_sharing = true;
     };
+
+    backfill.enable = true;
+
     permissions = {
       "@seine:${domain}" = "admin";
     };
