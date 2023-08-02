@@ -191,6 +191,7 @@ in
       };
       bridge = bridgeSettings // {
         relaybot.authless_portals = false;
+        backfill.normal_groups = true;
 
         # Animated stickers conversion requires additional packages in the
         # service's path.
