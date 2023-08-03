@@ -2,7 +2,7 @@
 
 rec {
   deployingUser = "alexa";
-  internalDomain = "internal.mondcarion.group";
+  internalDomain = "i.eloque.nz";
   hosts = {
     cloud = {
       name = "cloud";
