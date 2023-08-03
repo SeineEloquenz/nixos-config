@@ -25,8 +25,8 @@ rec {
       sv = "foreign";
     };
 
-    fan-control-0 = {
-      name = "fan-control-0";
+    fancontrol-0 = {
+      name = "fancontrol-0";
       targetHost = "10.0.0.103";
       sv = "foreign";
     };
