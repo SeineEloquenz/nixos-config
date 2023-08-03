@@ -86,6 +86,13 @@ rec {
       sv = "23.05";
     };
 
+    hassio = {
+      name = "hassio";
+      services = [ ./services/home-assistant ];
+      targetHost = "10.0.0.102";
+      sv = "23.05";
+    };
+
     matrix = {
       name = "matrix";
       services = [ (import ./services/matrix { domain = "eloque.nz"; }) ];
