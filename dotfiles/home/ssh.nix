@@ -1,6 +1,8 @@
 { config, pkgs, ... }:
 let
 
+  internalDomain = "i.eloque.nz";
+
   mainId = {
     user = "alexa";
     identityFile = "~/.ssh/keys/id_ecdsa";
@@ -49,25 +51,22 @@ in {
 
       "mail.mondcarion.group" = mainId;
 
-      "rack-0.pve.internal.mondcarion.group" = {
+      "rack-0.pve.${internalDomain}" = {
         user = "root";
         identityFile = "~/.ssh/keys/rack-0";
       };
 
-      "fancontrol-0.internal.mondcarion.group" = {
+      "fancontrol-0.${internalDomain}" = {
         user = "root";
         identityFile = "~/.ssh/keys/guests";
       };
 
-      "matrix-old.internal.mondcarion.group" = {
+      "matrix-old.${internalDomain}" = {
         user = "root";
         identityFile = "~/.ssh/keys/guests";
       };
 
       "10.0.0.*" = guest;
-
-      "pc.internal.mondcarion.group" = mainId;
-      "zenbook.internal.mondcarion.group" = mainId;
     };
   };
 }
