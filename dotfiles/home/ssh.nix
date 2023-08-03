@@ -59,7 +59,7 @@ in {
         identityFile = "~/.ssh/keys/guests";
       };
 
-      "matrix.internal.mondcarion.group" = {
+      "matrix-old.internal.mondcarion.group" = {
         user = "root";
         identityFile = "~/.ssh/keys/guests";
       };
