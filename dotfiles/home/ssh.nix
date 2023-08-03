@@ -54,25 +54,17 @@ in {
         identityFile = "~/.ssh/keys/rack-0";
       };
 
-      "freeepic.internal.mondcarion.group" = guest;
-      "gate.internal.mondcarion.group" = guest;
-      "docker.internal.mondcarion.group" = guest;
-      "dns.internal.mondcarion.group" = guest;
-      "cloud.internal.mondcarion.group" = guest;
-
       "fancontrol-0.internal.mondcarion.group" = {
         user = "root";
         identityFile = "~/.ssh/keys/guests";
       };
-      "navidrome.internal.mondcarion.group" = guest;
 
       "matrix.internal.mondcarion.group" = {
         user = "root";
         identityFile = "~/.ssh/keys/guests";
       };
 
-      "vault.internal.mondcarion.group" = guest;
-      "nix-cache.internal.mondcarion.group" = guest;
+      "10.0.0.*" = guest;
 
       "pc.internal.mondcarion.group" = mainId;
       "zenbook.internal.mondcarion.group" = mainId;
