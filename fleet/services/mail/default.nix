@@ -1,7 +1,8 @@
 { serverDomain
 , acmeEmail
 , mailDomains
-, accounts }:
+, accounts
+, forwards }:
 
 { config, lib, fleetInfo, ... }:
 let
@@ -34,6 +35,7 @@ in
     };
     indexDir = "/var/lib/dovecot/indices";
 
+    forwards = forwards;
     loginAccounts = accounts;
 
     certificateScheme = "acme-nginx";
