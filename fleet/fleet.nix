@@ -110,7 +110,7 @@ rec {
           };
         };
       }) ];
-      targetHost = "10.0.0.249";
+      targetHost = "10.0.0.102";
       tags = [ "public" "stateful" ];
       sv = "23.05";
     };
