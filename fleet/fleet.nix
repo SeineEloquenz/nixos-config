@@ -92,6 +92,29 @@ rec {
       sv = "23.05";
     };
 
+    mailtest = {
+      name = "mailtest";
+      services = [ (import ./services/mail {
+        serverDomain = "mondcarion.group";
+        mailDomains = [ "mondcarion.group" "eloque.nz" ];
+        acmeEmail = "alexander.linder@mondcarion.group";
+        accounts = {
+          "alexander.linder@mondcarion.group" = {
+            hashedPasswordFile = "/etc/mailserver/alexander.linder";
+            aliases = [ "admin@mondcarion.group" ];
+          };
+          "ops@mondcarion.group".hashedPasswordFile = "/etc/mailserver/ops";
+          "no-reply@mondcarion.group" = {
+            hashedPasswordFile = "/etc/mailserver/no-reply";
+            sendOnly = true;
+          };
+        };
+      }) ];
+      targetHost = "10.0.0.249";
+      tags = [ "public" "stateful" ];
+      sv = "23.05";
+    };
+
     matrix = {
       name = "matrix";
       services = [ (import ./services/matrix { domain = "eloque.nz"; }) ];
