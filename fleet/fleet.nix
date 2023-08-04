@@ -103,7 +103,6 @@ rec {
             hashedPasswordFile = "/etc/mailserver/alexander.linder@mondcarion.group";
             aliases = [ "admin@mondcarion.group" "abuse@mondcarion.group" "postmaster@mondcarion.group" ];
           };
-          "ops@mondcarion.group".hashedPasswordFile = "/etc/mailserver/ops@mondcarion.group";
           "no-reply@mondcarion.group" = {
             hashedPasswordFile = "/etc/mailserver/no-reply@mondcarion.group";
             sendOnly = true;
