@@ -98,7 +98,8 @@
   in
   {
 
-    nixosConfigurations = lib.mapAttrs (name: value: mkHost value) (lib.filterAttrs (name: value: value.sv != "foreign") fleetInfo.hosts);
+    nixosConfigurations = with lib; let targetHosts = (lib.mapAttrsToList (name: value: value.targetHost) fleetInfo.hosts);
+    in assert length targetHosts == length (unique targetHosts); lib.mapAttrs (name: value: mkHost value) (lib.filterAttrs (name: value: value.sv != "foreign") fleetInfo.hosts);
 
     colmena = {
       meta = {
