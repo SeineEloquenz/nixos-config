@@ -1,9 +1,11 @@
-{ config, fleetInfo, ... }:
+{ config
+, lib
+, fleetInfo
+, ... }:
 let
   nodeExporterPort = 9002;
   lokiPort = 3100;
-in
-{
+in lib.mkIf false {
   networking.firewall.allowedTCPPorts = [ nodeExporterPort ];
 
   services.prometheus.exporters = {

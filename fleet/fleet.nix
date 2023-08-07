@@ -92,6 +92,15 @@ rec {
       sv = "23.05";
     };
 
+    mail = {
+      name = "mail";
+      services = [];
+      targetHost = "mail.eloque.nz";
+      tags = [ "public" "netcup" ];
+      hwProfile = ./profiles/netcupvm;
+      sv = "23.05";
+    };
+
     mailtest = {
       name = "mailtest";
       services = [ (import ./services/mail {
