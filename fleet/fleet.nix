@@ -95,14 +95,25 @@ rec {
     mail = {
       name = "mail";
       services = [ (import ./services/mail {
-        serverDomain = "eloque.nz";
-        mailDomains = [ "eloque.nz" ];
+        serverDomain = "mail.mondcarion.group";
+        mailDomains = [ "mondcarion.group" "eloque.nz" ];
         acmeEmail = "alexander.linder@mondcarion.group";
         accounts = {
+          "alexander.linder@mondcarion.group" = {
+            hashedPasswordFile = "/etc/mailserver/alexander.linder@mondcarion.group";
+            aliases = [ "admin@mondcarion.group" "abuse@mondcarion.group" "postmaster@mondcarion.group" ];
+          };
           "seine@eloque.nz" = {
             hashedPasswordFile = "/etc/mailserver/seine@eloque.nz";
             aliases = [ "abuse@eloque.nz" "postmaster@eloque.nz" ];
           };
+          "no-reply@mondcarion.group" = {
+            hashedPasswordFile = "/etc/mailserver/no-reply@mondcarion.group";
+            sendOnly = true;
+          };
+        };
+        forwards = {
+          "ops@mondcarion.group" = [ "alexander.linder@mondcarion.group" "me@cojo.sh" ];          
         };
       }) ];
       targetHost = "89.58.52.13";
