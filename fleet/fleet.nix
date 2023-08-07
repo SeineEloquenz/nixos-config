@@ -105,7 +105,7 @@ rec {
           };
         };
       }) ];
-      targetHost = "mail.eloque.nz";
+      targetHost = "89.58.52.13";
       tags = [ "public" "netcup" ];
       hwProfile = ./profiles/netcupvm;
       sv = "23.05";
