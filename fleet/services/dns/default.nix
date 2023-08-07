@@ -4,7 +4,7 @@
 , adBlock ? false
 , allowedSubnets ? [] }:
 
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 
 let
 
@@ -25,11 +25,14 @@ let
     '';
   };
 
-  routingConf = pkgs.callPackage ./routing.nix { inherit domain routing; };
-
   hosts = [
     "\"${routingConf}\""
   ] ++ (if adBlock then [ "\"${adblockLocalZones}\"" ] else []);
+
+  routingConf = let
+    mkEntry = subdomain: host: "local-data: \"${subdomain}.${domain} A ${toString host}\"";
+    entries = lib.mapAttrsToList mkEntry (lib.filterAttrs (name: value: lib.fleet.isIp value) routing);
+  in pkgs.writeText "routing" (lib.concatStringsSep "\n" entries);
 
 in {
 

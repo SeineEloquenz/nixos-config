@@ -2,7 +2,7 @@
 , acmeEmail
 , mailDomains
 , accounts
-, forwards }:
+, forwards ? {} }:
 
 { config, lib, fleetInfo, ... }:
 let
@@ -42,7 +42,7 @@ in
   };
   security.acme.acceptTerms = true;
   security.acme.defaults.email = acmeEmail;
-  security.acme.defaults.server = "https://acme-staging-v02.api.letsencrypt.org/directory";
+#  security.acme.defaults.server = "https://acme-staging-v02.api.letsencrypt.org/directory";
 
   services.roundcube = {
     enable = true;

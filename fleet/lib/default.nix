@@ -5,6 +5,7 @@ in
 rec {
   mkKeyFile = secret: "/home/${fleetInfo.deployingUser}/.fleet/secrets/${secret}";
 
+  isIp = host: 4 == lib.length (lib.filter lib.isInt (lib.splitString "." host));
   updateIp = newHost: host: lib.concatStringsSep "." (firstIpOctets host ++ [ (toString newHost) ]);
 
   hostIp = host: fleetInfo.hosts.${host}.targetHost;

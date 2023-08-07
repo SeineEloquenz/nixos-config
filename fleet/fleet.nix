@@ -94,35 +94,20 @@ rec {
 
     mail = {
       name = "mail";
-      services = [];
+      services = [ (import ./services/mail {
+        serverDomain = "eloque.nz";
+        mailDomains = [ "eloque.nz" ];
+        acmeEmail = "alexander.linder@mondcarion.group";
+        accounts = {
+          "seine@eloque.nz" = {
+            hashedPasswordFile = "/etc/mailserver/seine@eloque.nz";
+            aliases = [ "abuse@eloque.nz" "postmaster@eloque.nz" ];
+          };
+        };
+      }) ];
       targetHost = "mail.eloque.nz";
       tags = [ "public" "netcup" ];
       hwProfile = ./profiles/netcupvm;
-      sv = "23.05";
-    };
-
-    mailtest = {
-      name = "mailtest";
-      services = [ (import ./services/mail {
-        serverDomain = "mondcarion.group";
-        mailDomains = [ "mondcarion.group" "eloque.nz" ];
-        acmeEmail = "alexander.linder@mondcarion.group";
-        accounts = {
-          "alexander.linder@mondcarion.group" = {
-            hashedPasswordFile = "/etc/mailserver/alexander.linder@mondcarion.group";
-            aliases = [ "admin@mondcarion.group" "abuse@mondcarion.group" "postmaster@mondcarion.group" ];
-          };
-          "no-reply@mondcarion.group" = {
-            hashedPasswordFile = "/etc/mailserver/no-reply@mondcarion.group";
-            sendOnly = true;
-          };
-        };
-        forwards = {
-          "ops@mondcarion.group" = [ "alexander.linder@mondcarion.group" ];
-        };
-      }) ];
-      targetHost = "10.0.0.102";
-      tags = [ "public" "stateful" ];
       sv = "23.05";
     };
 
