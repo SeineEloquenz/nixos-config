@@ -101,7 +101,7 @@ rec {
         accounts = {
           "alexander.linder@mondcarion.group" = {
             hashedPasswordFile = "/etc/mailserver/alexander.linder@mondcarion.group";
-            aliases = [ "admin@mondcarion.group" "abuse@mondcarion.group" "postmaster@mondcarion.group" ];
+            aliases = [ "abuse@mondcarion.group" "postmaster@mondcarion.group" ];
           };
           "seine@eloque.nz" = {
             hashedPasswordFile = "/etc/mailserver/seine@eloque.nz";
