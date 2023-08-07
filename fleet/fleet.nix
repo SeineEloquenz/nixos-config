@@ -95,7 +95,7 @@ rec {
     mail = {
       name = "mail";
       services = [ (import ./services/mail {
-        serverDomain = "mail.mondcarion.group";
+        serverDomain = "mondcarion.group";
         mailDomains = [ "mondcarion.group" "eloque.nz" ];
         acmeEmail = "alexander.linder@mondcarion.group";
         accounts = {
