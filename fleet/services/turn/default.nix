@@ -15,5 +15,10 @@
     realm = realm;
     use-auth-secret = true;
     static-auth-secret-file = "/etc/coturn-static-secret";
+    extraConfig = ''
+      fingerprint
+      stale-nonce
+      no-multicast-peers
+    '';
   };
 }
