@@ -168,6 +168,7 @@ in
         settings = {
           bridge = bridgeSettings // {
             displayname_preference = [ "full_name" "phone" ];
+            contact_list_names = "allow";
           };
           signal = {
             socket_path = config.services.signald.socketPath;
