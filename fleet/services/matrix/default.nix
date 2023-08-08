@@ -129,6 +129,11 @@ in
     path = [
       pkgs.ffmpeg # voice messages need `ffmpeg`
     ];
+    serviceConfig = {
+      # Work around https://gitlab.com/coffeetables/nix-matrix-appservices/-/issues/13
+      User = lib.mkForce config.services.signald.user;
+      Group = lib.mkForce config.services.signald.group;
+    };
   };
 
   services.matrix-appservices = {
