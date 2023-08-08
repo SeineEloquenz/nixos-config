@@ -94,29 +94,32 @@ rec {
 
     mail = {
       name = "mail";
-      services = [ (import ./services/mail {
-        serverDomain = "mondcarion.group";
-        mailDomains = [ "mondcarion.group" "eloque.nz" ];
-        acmeEmail = "alexander.linder@mondcarion.group";
-        accounts = {
-          "alexander.linder@mondcarion.group" = {
-            hashedPasswordFile = "/etc/mailserver/alexander.linder@mondcarion.group";
-            aliases = [ "abuse@mondcarion.group" "postmaster@mondcarion.group" ];
+      services = [
+        (import ./services/turn { realm = "turn.mondcarion.group"; })
+        (import ./services/mail {
+          serverDomain = "mondcarion.group";
+          mailDomains = [ "mondcarion.group" "eloque.nz" ];
+          acmeEmail = "alexander.linder@mondcarion.group";
+          accounts = {
+            "alexander.linder@mondcarion.group" = {
+              hashedPasswordFile = "/etc/mailserver/alexander.linder@mondcarion.group";
+              aliases = [ "abuse@mondcarion.group" "postmaster@mondcarion.group" ];
+            };
+            "a.linder.spd@mondcarion.group".hashedPasswordFile = "/etc/mailserver/a.linder.spd@mondcarion.group";
+            "seine@eloque.nz" = {
+              hashedPasswordFile = "/etc/mailserver/seine@eloque.nz";
+              aliases = [ "abuse@eloque.nz" "postmaster@eloque.nz" ];
+            };
+            "no-reply@mondcarion.group" = {
+              hashedPasswordFile = "/etc/mailserver/no-reply@mondcarion.group";
+              sendOnly = true;
+            };
           };
-          "a.linder.spd@mondcarion.group".hashedPasswordFile = "/etc/mailserver/a.linder.spd@mondcarion.group";
-          "seine@eloque.nz" = {
-            hashedPasswordFile = "/etc/mailserver/seine@eloque.nz";
-            aliases = [ "abuse@eloque.nz" "postmaster@eloque.nz" ];
+          forwards = {
+            "ops@mondcarion.group" = [ "alexander.linder@mondcarion.group" "me@cojo.sh" ];          
           };
-          "no-reply@mondcarion.group" = {
-            hashedPasswordFile = "/etc/mailserver/no-reply@mondcarion.group";
-            sendOnly = true;
-          };
-        };
-        forwards = {
-          "ops@mondcarion.group" = [ "alexander.linder@mondcarion.group" "me@cojo.sh" ];          
-        };
-      }) ];
+        })
+      ];
       targetHost = "89.58.52.13";
       tags = [ "public" "netcup" ];
       hwProfile = ./profiles/netcupvm;
