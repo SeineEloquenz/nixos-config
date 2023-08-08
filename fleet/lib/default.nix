@@ -1,7 +1,7 @@
 { lib, fleetInfo }:
 let
   firstIpOctets = host: lib.take 3 (lib.splitString "."  host);
-  isInt = string: lib.all (c: lib.hasInfix c "123456789") (lib.stringToCharacters string);
+  isInt = string: lib.all (c: lib.hasInfix c "0123456789") (lib.stringToCharacters string);
 in
 rec {
   mkKeyFile = secret: "/home/${fleetInfo.deployingUser}/.fleet/secrets/${secret}";
