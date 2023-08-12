@@ -51,22 +51,6 @@
         "/.well-known/nodeinfo".return = redirect "index.php/.well-known/nodeinfo";
       };
 
-      "matrix.mondcarion.group" = mkProxy {
-        "/".proxyPass = proxy "${lib.fleet.hostIp "matrix-old"}:8008";
-      } // {
-        listen = [
-          { addr = "0.0.0.0"; port = 443; ssl = true; }
-          { addr = "[::]"; port = 443; ssl = true; }
-          { addr = "0.0.0.0"; port = 8448; ssl = true; }
-          { addr = "[::]"; port = 8448; ssl = true; }
-        ];
-      };
-
-      "mondcarion.group" = mkProxy {
-        "/.well-known/matrix/server".return = "200 '{\"m.server\": \"matrix.mondcarion.group\"}'";
-        "/.well-known/matrix/client".return = "200 '{\"m.homeserver\": {\"base_url\": \"https://matrix.mondcarion.group\"}}'";
-      };
-
       "navidrome.mondcarion.group" = mkProxy {
         "/".proxyPass = proxy "${lib.fleet.hostIp "navidrome"}:4533";
       };

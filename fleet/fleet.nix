@@ -43,12 +43,6 @@ rec {
       sv = "foreign";
     };
 
-    matrix-old = {
-      name = "matrix-old";
-      targetHost = "10.0.0.124";
-      sv = "foreign";
-    };
-
     "rack-0.pve" = {
       name = "rack-0.pve";
       targetHost = "192.168.178.62";
