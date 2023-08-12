@@ -49,7 +49,7 @@ in {
         identityFile = "~/.ssh/keys/id_rsa";
       };
 
-      "mail.mondcarion.group" = mainId;
+      "mail.mondcarion.group" = guest;
 
       "rack-0.pve.${internalDomain}" = {
         user = "root";
@@ -61,12 +61,10 @@ in {
         identityFile = "~/.ssh/keys/guests";
       };
 
-      "matrix-old.${internalDomain}" = {
-        user = "root";
-        identityFile = "~/.ssh/keys/guests";
-      };
-
       "10.0.0.*" = guest;
+
+      "*.${internalDomain}" = guest;
+
     };
   };
 }
