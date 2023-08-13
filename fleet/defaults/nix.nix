@@ -5,6 +5,7 @@
   nix = {
     registry.nixpkgs.flake = inputs.nixpkgs;
     settings.auto-optimise-store = true;
+    settings.trusted-users = [ "alexa" ];
     # for nix-direnv, flakes
     extraOptions = ''
       experimental-features = nix-command flakes ca-derivations
