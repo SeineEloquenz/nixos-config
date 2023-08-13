@@ -24,6 +24,8 @@ let
 
     backfill.enable = true;
 
+    bridge_matrix_leave = false;
+
     permissions = {
       "@seine:${domain}" = "admin";
     };
