@@ -130,11 +130,6 @@
         users = [ "alexa" ];
         deviceClass = "mobile";
       };
-      surface = mkSystem {
-        hostname = "surface";
-        users = [ "alexa" ];
-        deviceClass = "mobile";
-      };
       y7 = mkSystem {
         hostname = "y7";
         users = [ "alexa" ];
