@@ -135,6 +135,7 @@ in
       Group = lib.mkForce config.services.signald.group;
     };
   };
+  users.users.matrix-synapse.extraGroups = [ "signald" ];
 
   services.matrix-appservices = {
     addRegistrationFiles = true;
