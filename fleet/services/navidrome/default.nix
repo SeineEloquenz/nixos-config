@@ -1,7 +1,7 @@
+{ homeserverUrl }:
+
 { config, pkgs, lib, ... }:
 let
-
-  domain = "matrix.mondcarion.group";
 
   spotdlDataFolder = "/var/lib/matrix-spotdl";
   musicFolder = "${datamnt}/music";
@@ -51,8 +51,8 @@ in
     enable = true;
     user = "navidrome";
     config = {
-      homeserver = "https://${domain}";
-      localpart = "matrix-spotdl";
+      homeserver = "https://${homeserverUrl}";
+      localpart = "spotdl";
       account_storage_path = "${spotdlDataFolder}/account";
       output = "${musicFolder}/{artist}/{album}/{title} - {artist}.{output-ext}";
       num_threads = 12;
