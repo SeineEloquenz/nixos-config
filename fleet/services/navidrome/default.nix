@@ -52,7 +52,7 @@ in
     user = "navidrome";
     config = {
       homeserver = "https://${homeserverUrl}";
-      localpart = "spotdl";
+      localpart = "matrix-spotdl";
       account_storage_path = "${spotdlDataFolder}/account";
       output = "${musicFolder}/{artist}/{album}/{title} - {artist}.{output-ext}";
       num_threads = 12;
