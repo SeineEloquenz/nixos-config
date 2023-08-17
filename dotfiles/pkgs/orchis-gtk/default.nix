@@ -27,6 +27,10 @@ stdenvNoCC.mkDerivation rec {
 
   inherit src;
 
+  patches = [
+    ./0001-Fix-wayland-electron.patch
+  ];
+
   nativeBuildInputs = [ gtk3 sassc ];
 
   buildInputs = [ gnome-themes-extra ];

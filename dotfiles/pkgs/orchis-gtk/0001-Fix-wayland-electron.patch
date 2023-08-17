@@ -1,0 +1,25 @@
+From f88db62ee6a921ef66731ab539fd51bd0b4deda7 Mon Sep 17 00:00:00 2001
+From: Alexander Linder <alexander.linder@mondcarion.group>
+Date: Thu, 17 Aug 2023 23:35:48 +0200
+Subject: [PATCH] Fix wayland electron
+
+---
+ src/_sass/gtk/_common-3.20.scss | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/_sass/gtk/_common-3.20.scss b/src/_sass/gtk/_common-3.20.scss
+index 9786ca27..f690af55 100644
+--- a/src/_sass/gtk/_common-3.20.scss
++++ b/src/_sass/gtk/_common-3.20.scss
+@@ -3873,7 +3873,7 @@ decoration {
+   .tiled-top &,
+   .tiled-right &,
+   .tiled-bottom &,
+-  .tiled-left & { border-radius: 0; }
++  .tiled-left & { border-radius: 0; box-shadow: none; }
+ 
+   .popup & { box-shadow: none; }
+ 
+-- 
+2.41.0
+

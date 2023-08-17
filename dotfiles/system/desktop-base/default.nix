@@ -33,6 +33,8 @@
     PATH = [ 
       "\${XDG_BIN_HOME}"
     ];
+
+    NIXOS_OZONE_WL = "1";
   };
 
   # Enable the X11 windowing system.
