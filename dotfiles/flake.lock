@@ -143,11 +143,11 @@
     "orchis-gtk": {
       "flake": false,
       "locked": {
-        "lastModified": 1691656550,
-        "narHash": "sha256-csKHcrg0gre8Yv3gqHF2NeqNmHsjjlK87Mfbb9MBeY4=",
+        "lastModified": 1692430588,
+        "narHash": "sha256-p/KVl/gIU7kwrm1U4AvLOL/qJCOP56TpaP5g2dfbSsM=",
         "owner": "vinceliuice",
         "repo": "Orchis-theme",
-        "rev": "dbc2e8cd38e2287c4f39692dc6dba94b87963188",
+        "rev": "d72d728559d57263a350428547605cf0bfd85549",
         "type": "github"
       },
       "original": {
