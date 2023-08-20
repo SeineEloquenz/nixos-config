@@ -52,7 +52,6 @@
 
   home.packages = with pkgs; [
     neofetch
-    schildichat-desktop
     sublime-music
     webcord
     AusweisApp2
