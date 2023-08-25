@@ -37,12 +37,16 @@
   users.defaultUserShell = pkgs.fish;
   environment.shells = [ pkgs.fish ];
 
+  programs.htop.enable = true;
+  programs.htop.settings = {
+    show_program_path = false;
+  };
+
   environment.systemPackages = with pkgs; [
     lm_sensors
     usbutils
     nano
     tree
-    htop
     curl
     wget
     git
