@@ -21,9 +21,10 @@
     extraGroups = [ "wheel" ];
   };
 
-  environment.systemPackages = with pkgs; [
-    htop
-  ];
+  programs.htop.enable = true;
+  programs.htop.settings = {
+    show_program_path = false;
+  };
 
   services.openssh.enable = true;
 
