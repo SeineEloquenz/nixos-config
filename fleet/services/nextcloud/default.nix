@@ -111,7 +111,7 @@ in {
 
       "opcache.jit" = "tracing";
       "opcache.jit_buffer_size" = "100M";
-      "opcache.interned_strings_buffer" = "16";
+      "opcache.interned_strings_buffer" = "32";
     };
 
     secretFile = "${secretDir}/nextcloud-secrets.json";
