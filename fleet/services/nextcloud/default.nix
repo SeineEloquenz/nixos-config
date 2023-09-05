@@ -23,7 +23,7 @@ let
 
   host = "cloud.${domain}";
 
-  datamnt = "/mnt/data";
+  datapath = "/data";
 
   adminuser = "admin";
 
@@ -37,11 +37,6 @@ in {
       name = "nextcloud-secrets.json";
       keyFile = "nextcloud/secrets.json";
     };
-  };
-
-  fileSystems."${datamnt}" = {
-    device = "/dev/sdb";
-    fsType = "ext4";
   };
 
   networking.firewall.allowedTCPPorts = [
@@ -59,7 +54,7 @@ in {
 
     webfinger = true;
 
-    datadir = "${datamnt}/nextcloud";
+    datadir = "${datapath}/nextcloud";
 
     maxUploadSize = "25G";
 
@@ -129,7 +124,7 @@ in {
 
   services.mysqlBackup = {
     enable = true;
-    location = "${datamnt}/mysqlbackup";
+    location = "${datapath}/mysqlbackup";
     databases = [
       "nextcloud"
     ];
