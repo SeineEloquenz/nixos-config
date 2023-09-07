@@ -1,7 +1,9 @@
-{ config, pkgs, ... }:
+{ config, pkgs, lib, ... }:
 let
 
   internalDomain = "i.eloque.nz";
+
+  beforeInternalWildcard = lib.hm.dag.entryBefore [ "*.${internalDomain}" ];
 
   mainId = {
     user = "alexa";
@@ -51,12 +53,12 @@ in {
 
       "mail.mondcarion.group" = guest;
 
-      "rack-0.pve.${internalDomain}" = {
+      "rack-0.pve.${internalDomain}" = beforeInternalWildcard {
         user = "root";
         identityFile = "~/.ssh/keys/rack-0";
       };
 
-      "fancontrol-0.${internalDomain}" = {
+      "fancontrol-0.${internalDomain}" = beforeInternalWildcard {
         user = "root";
         identityFile = "~/.ssh/keys/guests";
       };
