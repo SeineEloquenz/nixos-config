@@ -29,17 +29,13 @@
       url = "github:SeineEloquenz/java-mission-control-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    asus-fan-control = {
-      url = "github:SeineEloquenz/asus-fan-control-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     orchis-gtk = {
       url = "github:vinceliuice/Orchis-theme";
       flake = false;
     };
   };
 
-  outputs = inputs@{ self, nixpkgs, sops-nix, home-manager, nix-index-db, juso-motion-template, idrac-6, java-mission-control, asus-fan-control, orchis-gtk }:
+  outputs = inputs@{ self, nixpkgs, sops-nix, home-manager, nix-index-db, juso-motion-template, idrac-6, java-mission-control, orchis-gtk }:
   let
 
   forAllSystems = lib.genAttrs lib.systems.flakeExposed;
@@ -76,7 +72,6 @@
           ./modules/home
         ];
       }
-      asus-fan-control.nixosModules.asus-fan-control
       home-manager.nixosModules.home-manager {
         home-manager.backupFileExtension = "hm-backup";
         home-manager.useGlobalPkgs = true;
