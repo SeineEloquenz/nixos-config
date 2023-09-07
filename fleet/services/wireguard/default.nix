@@ -41,10 +41,7 @@ in
 
     peers = [
       (mkPeer "pres" 2 "dcibHPcaQeICuZPVzCSAdSMWFfhMu0Bm4l5jpfx6iGM=")
-      (mkPeer "zen" 3 "Fdn3jWhvrJpb8ER8egV7BhlxXVk3ON22B+7jfc/zo2g=")
-      (mkPeer "surface" 4 "LukmjXesZDR6YMcUHp1uiRfzFMuxXnXElaylImGoxEI=")
       (mkPeer "op8t" 5 "qjLD3aZKtlPOIHFMIhOI2bdqqeawoFpqJHVnBvPiHjc=")
-      (mkPeer "genesis" 6 "Gv2J9mS6ofiLCcAz345PnesTqCqSnwsrzEg1A41rDB0=")
       (mkPeer "y7" 7 "j9DoTZm9VBxNtzUMhCW/h/428ADJcPa8Z+sZ7V0XeHg=")
     ];
   };
