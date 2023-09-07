@@ -117,18 +117,9 @@
     legacyPackages = forAllSystems (system: mkPkgs system);
 
     nixosConfigurations = {
-      mcggenesis = mkSystem {
-        hostname = "mcggenesis";
-        users = [ "alexa" ];
-      };
       mcgpres = mkSystem {
         hostname = "mcgpres";
         users = [ "alexa" ];
-      };
-      mcgzen = mkSystem {
-        hostname = "mcgzen";
-        users = [ "alexa" ];
-        deviceClass = "mobile";
       };
       y7 = mkSystem {
         hostname = "y7";
