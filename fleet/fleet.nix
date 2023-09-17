@@ -115,7 +115,7 @@ rec {
         })
       ];
       targetHost = "89.58.52.13";
-      tags = [ "public" "netcup" ];
+      tags = [ "public" "netcup" "stateful" ];
       hwProfile = ./profiles/netcupvm;
       sv = "23.05";
     };
