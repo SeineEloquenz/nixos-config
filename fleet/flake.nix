@@ -6,6 +6,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    dell-fan-control = {
+      url = "github:SeineEloquenz/dell-r710-fan-control-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     dyndns-nc = {
       url = "github:SeineEloquenz/dyndns-nc-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -24,7 +29,7 @@
 
   description = "Fleet Configuration";
 
-  outputs = inputs@{ self, nixpkgs, colmena, dyndns-nc, matrix-spotdl, nixos-mail }:
+  outputs = inputs@{ self, nixpkgs, colmena, dell-fan-control, dyndns-nc, matrix-spotdl, nixos-mail }:
   let
 
     mkPkgs = system: import nixpkgs {
@@ -45,6 +50,7 @@
     fleetInfo = import ./fleet.nix { inherit lib; };
 
     foreignModules = [
+      dell-fan-control.nixosModules.default
       dyndns-nc.nixosModules.default
       matrix-spotdl.nixosModules.default
       nixos-mail.nixosModules.default
