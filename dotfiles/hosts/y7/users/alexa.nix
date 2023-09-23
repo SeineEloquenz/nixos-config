@@ -12,5 +12,7 @@
 
   programs.prismlauncher.enable = true;
 
+  programs.vscode.zoom = 2;
+
   home.stateVersion = "23.05";
 }

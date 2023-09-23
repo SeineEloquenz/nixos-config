@@ -2,6 +2,8 @@
 
 let
 
+  cfg = config.programs.vscode;
+
   extraExtensions = pkgs.vscode-utils.extensionsFromVscodeMarketplace [
     {
       name = "sqltools";
@@ -14,6 +16,15 @@ let
 in
 
 {
+  options = {
+    programs.vscode = with lib; {
+      zoom = mkOption {
+        type = types.int;
+        default = 1;
+      };
+    };
+  };
+
   config = lib.mkIf config.profiles.apps.dev {
     programs.vscode = {
       enable = true;
@@ -34,6 +45,7 @@ in
         "cwtools.cache.stellaris" = "/home/alexa/.steam/steam/steamapps/common/Stellaris";
         "git.autofetch" = true;
         "editor.renderWhitespace" = "all";
+        "window.zoomLevel" = cfg.zoom;
       };
     };
 
