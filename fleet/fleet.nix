@@ -80,7 +80,7 @@ rec {
 
     gitlab-runner = {
       name = "gitlab-runner";
-      services = [];
+      services = [ ./services/gitlab-runner ];
       targetHost = "10.0.0.248";
       tags = [ "infra" ];
       sv = "23.05";
