@@ -78,6 +78,14 @@ rec {
       sv = "23.05";
     };
 
+    gitlab-runner = {
+      name = "gitlab-runner";
+      services = [];
+      targetHost = "10.0.0.248";
+      tags = [ "infra" ];
+      sv = "23.05";
+    };
+
     grafana = {
       name = "grafana";
       services = [ (import ./services/grafana { domain = internalDomain; }) ];
