@@ -17,5 +17,6 @@
     "eduroam"
     "KIT-VPN"
     "Vodafone-4424"
+    "Girls Gone Wireless"
   ];
 }
