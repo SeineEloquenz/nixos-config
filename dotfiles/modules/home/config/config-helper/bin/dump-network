@@ -4,11 +4,8 @@ if [ "$1" = "" ]; then
     echo "You need to pass a network name. Aborting."
     exit 1
 fi
-if [ "$2" = -s ]; then
-    output_dir="$base_dir/$(hostname)"
-    mkdir -p $output_dir
-fi
-outfile="${output_dir}/$1.nmconnection"
-sudo grep -v '^[[:space:]]*$' /etc/NetworkManager/system-connections/$1.nmconnection > $outfile
-sops -e -i $outfile
+sanitized=$(echo $* | sed -e "s/ /-/g")
+outfile="${output_dir}/$sanitized.nmconnection"
+sudo grep -v '^[[:space:]]*$' "/etc/NetworkManager/system-connections/$*.nmconnection" > $outfile
+sops -e -i "$outfile"
 

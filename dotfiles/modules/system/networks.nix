@@ -6,14 +6,16 @@ let
   cfg = config.networking.networkmanager;
 
   createSecret = secretName: ssid: {
-    name = secretName;
+    name = sanitizeName secretName;
     value = {
       owner = "root";
       format = "binary";
       path = "/etc/NetworkManager/system-connections/${ssid}.nmconnection";
-      sopsFile = ./../../secrets/networks/${secretName}.nmconnection;
+      sopsFile = ./../../secrets/networks/${sanitizeName secretName}.nmconnection;
     };
   };
+
+  sanitizeName = name: lib.replaceStrings [" "] ["-"] name;
 
   createGeneric = ssid: createSecret ssid ssid;
 
