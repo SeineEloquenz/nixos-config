@@ -160,6 +160,14 @@ rec {
       sv = "23.05";
     };
 
+    rustdesk = {
+      name = "rustdesk";
+      services = [ ];
+      targetHost = "10.0.0.247";
+      tags = [ "infra" "public" ];
+      sv = "23.05";
+    };
+
     vault = {
       name = "vault";
       services = [ (import ./services/vaultwarden { domain = "mondcarion.group"; }) ];
