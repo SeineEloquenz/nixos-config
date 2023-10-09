@@ -124,6 +124,20 @@
       };
     } // builtins.mapAttrs (name: value: { imports = value._module.args.modules; }) conf;
 
-    packages."x86_64-linux".default = (mkPkgs "x86_64-linux").colmena;
+    packages."x86_64-linux" = let pkgs = mkPkgs "x86_64-linux"; in {
+      colmena = pkgs.colmena;
+      deploy-proxmox = pkgs.writeShellScriptBin "deploy-promox" ''
+        if [ "$#" -ne 3 ]; then
+          echo You need to pass the configuration name, the resulting vm id and target rack to deploy on
+          exit -1
+        fi
+        echo Building proxmox image for vm $1 to deploy on $2...
+        nix build .#nixosConfigurations.$1.config.formats.proxmox
+        result=$(readlink -f ./result)
+        target=root@$3.pve.${fleetInfo.internalDomain}
+        echo Transferring image for vm $1 to $2...
+        scp $result $target:/var/lib/vz/dump
+      '';
+    };
   };
 }
