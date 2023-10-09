@@ -5,6 +5,10 @@
       url = "github:zhaofengli/colmena";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nixos-generators = {
+      url = "github:nix-community/nixos-generators";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     dell-fan-control = {
       url = "github:SeineEloquenz/dell-r710-fan-control-nix";
@@ -29,7 +33,7 @@
 
   description = "Fleet Configuration";
 
-  outputs = inputs@{ self, nixpkgs, colmena, dell-fan-control, dyndns-nc, matrix-spotdl, nixos-mail }:
+  outputs = inputs@{ self, nixpkgs, colmena, nixos-generators, dell-fan-control, dyndns-nc, matrix-spotdl, nixos-mail }:
   let
 
     mkPkgs = system: import nixpkgs {
@@ -80,6 +84,10 @@
             tags = tags;
             buildOnTarget = system != "x86_64-linux";
           };
+        }
+        {
+          imports = [ nixos-generators.nixosModules.all-formats ];
+          formatConfigs.proxmox = { config, ... }: {};
         }
         {
           networking.hostName = name;
