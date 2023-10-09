@@ -39,6 +39,9 @@ in {
     };
   };
 
+  environment.etc."ffmpeg".source = "${pkgs.ffmpeg}/bin/ffmpeg";
+  environment.etc."ffprobe".source = "${pkgs.ffmpeg}/bin/ffprobe";
+
   networking.firewall.allowedTCPPorts = [
     80
   ];
