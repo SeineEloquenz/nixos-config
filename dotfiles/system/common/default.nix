@@ -22,6 +22,8 @@
   environment.sessionVariables = {
     EDITOR = "nano";
   };
+  programs.nano.enable = true;
+  programs.nano.syntaxHighlight = true;
 
   services.openssh.enable = true;
 
@@ -45,7 +47,6 @@
   environment.systemPackages = with pkgs; [
     lm_sensors
     usbutils
-    nano
     tree
     curl
     wget
