@@ -87,7 +87,13 @@
         }
         {
           imports = [ nixos-generators.nixosModules.all-formats ];
-          formatConfigs.proxmox = { config, ... }: {};
+          formatConfigs.proxmox = { modulesPath, config, ... }: {
+            imports = [ "${toString modulesPath}/virtualisation/proxmox-image.nix" ];
+            proxmox.qemuConf = {
+              name = name;
+              # additionalSpace = "2048M"; # Only viable after 23.11
+            };
+          };
         }
         {
           networking.hostName = name;
