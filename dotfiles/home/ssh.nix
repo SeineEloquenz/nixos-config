@@ -7,12 +7,12 @@ let
 
   mainId = {
     user = "alexa";
-    identityFile = "~/.ssh/keys/id_ecdsa";
+    identityFile = "~/.ssh/id_ecdsa";
   };
 
   guest = {
     user = "alexa";
-    identityFile = "~/.ssh/keys/guests";
+    identityFile = "~/.ssh/guests";
   };
 in {
 
@@ -31,7 +31,7 @@ in {
     enable = true;
     
     extraConfig = ''
-      IdentityFile /home/${config.home.username}/.ssh/keys/id_ecdsa
+      IdentityFile /home/${config.home.username}/.ssh/id_ecdsa
       AddKeysToAgent yes
     '';
 
@@ -39,28 +39,28 @@ in {
 
       "aur.archlinux.org" = {
         user = "aur";
-        identityFile = "~/.ssh/keys/aur";
+        identityFile = "~/.ssh/aur";
       };
 
       "git.scc.kit.edu" = {
-        identityFile = "~/.ssh/keys/scc";
+        identityFile = "~/.ssh/scc";
       };
 
       "github.com" = {
         user = "git";
-        identityFile = "~/.ssh/keys/id_rsa";
+        identityFile = "~/.ssh/id_rsa";
       };
 
       "mail.mondcarion.group" = guest;
 
       "rack-0.pve.${internalDomain}" = beforeInternalWildcard {
         user = "root";
-        identityFile = "~/.ssh/keys/rack-0";
+        identityFile = "~/.ssh/rack-0";
       };
 
       "fancontrol-0.${internalDomain}" = beforeInternalWildcard {
         user = "root";
-        identityFile = "~/.ssh/keys/guests";
+        identityFile = "~/.ssh/guests";
       };
 
       "10.0.0.*" = guest;
