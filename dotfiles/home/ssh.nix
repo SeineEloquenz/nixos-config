@@ -18,10 +18,7 @@ in {
 
   ssh.keys = [
     "id_ecdsa"
-    "id_rsa"
-    "aur"
     "scc"
-    "ps_tm"
     "guests"
     "rack-0"
   ];
@@ -37,18 +34,8 @@ in {
 
     matchBlocks = {
 
-      "aur.archlinux.org" = {
-        user = "aur";
-        identityFile = "~/.ssh/aur";
-      };
-
       "git.scc.kit.edu" = {
         identityFile = "~/.ssh/scc";
-      };
-
-      "github.com" = {
-        user = "git";
-        identityFile = "~/.ssh/id_rsa";
       };
 
       "mail.mondcarion.group" = guest;
