@@ -10,5 +10,9 @@
     enable = true;
     configFile = "/etc/gitlab-runner.toml";
   };
-  virtualisation.docker.enable = true;
+  virtualisation.docker = {
+    enable = true;
+    autoPrune.enable = true;
+    autoPrune.dates = "daily";
+  };
 }
