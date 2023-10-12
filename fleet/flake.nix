@@ -1,6 +1,7 @@
 {
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-23.05";
+    nixpkgsUnstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     colmena = {
       url = "github:zhaofengli/colmena";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -33,14 +34,17 @@
 
   description = "Fleet Configuration";
 
-  outputs = inputs@{ self, nixpkgs, colmena, nixos-generators, dell-fan-control, dyndns-nc, matrix-spotdl, nixos-mail }:
+  outputs = inputs@{ self, nixpkgs, nixpkgsUnstable, colmena, nixos-generators, dell-fan-control, dyndns-nc, matrix-spotdl, nixos-mail }:
   let
 
     mkPkgs = system: import nixpkgs {
       inherit system;
-      config = {
-        allowUnfree = true;
-      };  
+      config = { allowUnfree = true; };  
+    };
+
+    mkUnstable = system: import nixpkgsUnstable {
+      inherit system;
+      config = { allowUnfree = true; };
     };
 
     mkLib = import ./lib;
@@ -104,7 +108,7 @@
       extraModules = [
         colmena.nixosModules.deploymentOptions
       ];
-      specialArgs = { inherit inputs lib fleetInfo; };
+      specialArgs = { inherit inputs lib fleetInfo; pkgsUnstable = mkUnstable system; };
     };
 
     conf = self.nixosConfigurations;

@@ -1,5 +1,7 @@
-{ pkgs, ... }:
-
+{ pkgsUnstable, ... }:
+let
+  rustdesk-server = pkgsUnstable.rustdesk-server;
+in
 {
   networking.firewall.allowedTCPPorts = [
     21115 21116 21117 21118 21119
@@ -20,7 +22,7 @@
     serviceConfig = {
       Type = "simple";
       LimitNOFile = "1000000";
-      ExecStart = "${pkgs.rustdesk-server}/bin/hbbs -k _";
+      ExecStart = "${rustdesk-server}/bin/hbbs -k _";
       WorkingDirectory = "/var/lib/rustdesk";
       User = "rustdesk";
       Group = "rustdesk";
@@ -37,7 +39,7 @@
     serviceConfig = {
       Type = "simple";
       LimitNOFile = "1000000";
-      ExecStart = "${pkgs.rustdesk-server}/bin/hbbr -k _";
+      ExecStart = "${rustdesk-server}/bin/hbbr -k _";
       WorkingDirectory = "/var/lib/rustdesk";
       User = "rustdesk";
       Group = "rustdesk";

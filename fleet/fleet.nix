@@ -128,7 +128,7 @@ rec {
     };
 
     rustdesk = {
-      services = [ ];
+      services = [ ./services/rustdesk ];
       targetHost = "10.0.0.247";
       tags = [ "infra" "public" ];
       sv = "23.05";
