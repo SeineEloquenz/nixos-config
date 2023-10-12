@@ -4,13 +4,6 @@ rec {
   deployingUser = "alexa";
   internalDomain = "i.eloque.nz";
   hosts = {
-    cloud = {
-      name = "cloud";
-      services = [ (import ./services/nextcloud { rproxy = lib.fleet.hostIp "rproxy"; }) ];
-      targetHost = "10.0.0.253";
-      tags = [ "public" "stateful" ];
-      sv = "23.05";
-    };
 
     ## Foreign hosts
     bridge = {
@@ -50,6 +43,14 @@ rec {
     };
 
     ## Nix hosts
+
+    cloud = {
+      name = "cloud";
+      services = [ (import ./services/nextcloud { rproxy = lib.fleet.hostIp "rproxy"; }) ];
+      targetHost = "10.0.0.253";
+      tags = [ "public" "stateful" ];
+      sv = "23.05";
+    };
 
     dns = let ip = "192.168.178.24"; in {
       name = "dns";
