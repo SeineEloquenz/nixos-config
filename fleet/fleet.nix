@@ -1,7 +1,6 @@
 { lib, ... }:
 let
-  mkForeign = name: ip: {
-    inherit name;
+  mkForeign = ip: {
     targetHost = ip;
     sv = "foreign";
   };
@@ -9,20 +8,19 @@ in
 rec {
   deployingUser = "alexa";
   internalDomain = "i.eloque.nz";
-  hosts = {
+  hosts = lib.mapAttrs (name: value: (value // { inherit name; })) {
 
     ## Foreign hosts
-    bridge = mkForeign "bridge" "192.168.178.60";
-    core = mkForeign "core" "192.168.178.1";
-    fancontrol-0 = mkForeign "fancontrol-0" "10.0.0.103";
-    hass = mkForeign "hass" "192.168.178.31";
-    idrac-0 = mkForeign "idrac-0" "192.168.178.61";
-    "rack-0.pve" = mkForeign "rack-0.pve" "192.168.178.62";
+    bridge = mkForeign "192.168.178.60";
+    core = mkForeign "192.168.178.1";
+    fancontrol-0 = mkForeign "10.0.0.103";
+    hass = mkForeign "192.168.178.31";
+    idrac-0 = mkForeign "192.168.178.61";
+    "rack-0.pve" = mkForeign "192.168.178.62";
 
     ## Nix hosts
 
     cloud = {
-      name = "cloud";
       services = [ (import ./services/nextcloud { rproxy = lib.fleet.hostIp "rproxy"; }) ];
       targetHost = "10.0.0.253";
       tags = [ "public" "stateful" ];
@@ -30,7 +28,6 @@ rec {
     };
 
     dns = let ip = "192.168.178.24"; in {
-      name = "dns";
       services = [
         (import ./services/dns {
           inherit ip;
@@ -50,14 +47,12 @@ rec {
     };
 
     freeepic = {
-      name = "freeepic";
       services = [ ./services/freeepic ];
       targetHost = "10.0.0.251";
       sv = "23.05";
     };
 
     gitlab-runner = {
-      name = "gitlab-runner";
       services = [ ./services/gitlab-runner ];
       targetHost = "10.0.0.248";
       tags = [ "infra" ];
@@ -65,7 +60,6 @@ rec {
     };
 
     grafana = {
-      name = "grafana";
       services = [ (import ./services/grafana { domain = internalDomain; }) ];
       targetHost = "10.0.0.129";
       tags = [ "infra" ];
@@ -73,7 +67,6 @@ rec {
     };
 
     mail = {
-      name = "mail";
       services = [
         (import ./services/turn { realm = "turn.mondcarion.group"; })
         (import ./services/mail {
@@ -107,7 +100,6 @@ rec {
     };
 
     matrix = {
-      name = "matrix";
       services = [ (import ./services/matrix { domain = "eloque.nz"; }) ];
       targetHost = "10.0.0.249";
       tags = [ "public" "stateful" ];
@@ -115,7 +107,6 @@ rec {
     };
 
     navidrome = {
-      name = "navidrome";
       services = [ (import ./services/navidrome { homeserverUrl = "matrix.eloque.nz"; }) ];
       targetHost = "10.0.0.254";
       tags = [ "public" "stateful" ];
@@ -123,7 +114,6 @@ rec {
     };
 
     nix-cache = {
-      name = "nix-cache";
       services = [ ./services/nix-cache ];
       targetHost = "10.0.0.250";
       tags = [ "infra" ];
@@ -131,7 +121,6 @@ rec {
     };
 
     rproxy = {
-      name = "rproxy";
       services = [ ./services/rproxy ];
       targetHost = "10.0.0.128";
       tags = [ "infra" "public" ];
@@ -139,7 +128,6 @@ rec {
     };
 
     rustdesk = {
-      name = "rustdesk";
       services = [ ];
       targetHost = "10.0.0.247";
       tags = [ "infra" "public" ];
@@ -147,7 +135,6 @@ rec {
     };
 
     vault = {
-      name = "vault";
       services = [ (import ./services/vaultwarden { domain = "mondcarion.group"; }) ];
       targetHost = "10.0.0.252";
       tags = [ "public" "stateful" ];
@@ -155,7 +142,6 @@ rec {
     };
 
     wg = {
-      name = "wg";
       services = [ (import ./services/wireguard { interface = "ens18"; port = 51820; subnet = "10.0.1"; }) ];
       targetHost = "10.0.0.130";
       tags = [ "public" "infra" ];
