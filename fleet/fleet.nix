@@ -1,46 +1,23 @@
 { lib, ... }:
-
+let
+  mkForeign = name: ip: {
+    inherit name;
+    targetHost = ip;
+    sv = "foreign";
+  };
+in
 rec {
   deployingUser = "alexa";
   internalDomain = "i.eloque.nz";
   hosts = {
 
     ## Foreign hosts
-    bridge = {
-      name = "bridge";
-      targetHost = "192.168.178.60";
-      sv = "foreign";
-    };
-
-    core = {
-      name = "core";
-      targetHost = "192.168.178.1";
-      sv = "foreign";
-    };
-
-    fancontrol-0 = {
-      name = "fancontrol-0";
-      targetHost = "10.0.0.103";
-      sv = "foreign";
-    };
-
-    hass = {
-      name = "hass";
-      targetHost = "192.168.178.31";
-      sv = "foreign";
-    };
-
-    idrac-0 = {
-      name = "idrac-0";
-      targetHost = "192.168.178.61";
-      sv = "foreign";
-    };
-
-    "rack-0.pve" = {
-      name = "rack-0.pve";
-      targetHost = "192.168.178.62";
-      sv = "foreign";
-    };
+    bridge = mkForeign "bridge" "192.168.178.60";
+    core = mkForeign "core" "192.168.178.1";
+    fancontrol-0 = mkForeign "fancontrol-0" "10.0.0.103";
+    hass = mkForeign "hass" "192.168.178.31";
+    idrac-0 = mkForeign "idrac-0" "192.168.178.61";
+    "rack-0.pve" = mkForeign "rack-0.pve" "192.168.178.62";
 
     ## Nix hosts
 
