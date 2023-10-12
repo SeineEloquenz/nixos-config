@@ -7,7 +7,7 @@ let
 
   mainId = {
     user = "alexa";
-    identityFile = "~/.ssh/id_ecdsa";
+    identityFile = "~/.ssh/id_ed25519";
   };
 
   guest = {
@@ -17,7 +17,7 @@ let
 in {
 
   ssh.keys = [
-    "id_ecdsa"
+    "id_ed25519"
     "scc"
     "guests"
     "rack-0"
