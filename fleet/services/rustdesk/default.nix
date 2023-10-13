@@ -24,6 +24,7 @@ in
       LimitNOFile = "1000000";
       ExecStart = "${rustdesk-server}/bin/hbbs -k _";
       WorkingDirectory = "/var/lib/rustdesk";
+      StateDirectory = "rustdesk";
       User = "rustdesk";
       Group = "rustdesk";
       Restart = "always";
@@ -41,6 +42,7 @@ in
       LimitNOFile = "1000000";
       ExecStart = "${rustdesk-server}/bin/hbbr -k _";
       WorkingDirectory = "/var/lib/rustdesk";
+      StateDirectory = "rustdesk";
       User = "rustdesk";
       Group = "rustdesk";
       Restart = "always";
