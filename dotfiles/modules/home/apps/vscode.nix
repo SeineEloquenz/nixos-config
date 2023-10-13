@@ -20,7 +20,7 @@ in
     programs.vscode = with lib; {
       zoom = mkOption {
         type = types.int;
-        default = 1;
+        default = 0;
       };
     };
   };
