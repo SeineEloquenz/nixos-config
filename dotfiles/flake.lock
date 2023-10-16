@@ -30,11 +30,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1681558639,
-        "narHash": "sha256-IXCbNdWnF9MWTmmLo2zZpa2dW+9e9ovHe+UyvIS777E=",
+        "lastModified": 1697477705,
+        "narHash": "sha256-QgYU88jIEG9R4jeXJhkMyyt7aE7POcEg3ZvIp4qNZK0=",
         "owner": "SeineEloquenz",
         "repo": "idrac-6-nix",
-        "rev": "0ca459248df630157903fa6095c4cc0c1c947db0",
+        "rev": "de380fddfe0b647f0d1448736c3cd75154a23755",
         "type": "github"
       },
       "original": {
