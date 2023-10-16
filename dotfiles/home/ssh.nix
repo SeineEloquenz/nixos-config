@@ -18,7 +18,6 @@ in {
 
   ssh.keys = [
     "id_ed25519"
-    "scc"
     "guests"
     "rack-0"
   ];
@@ -28,15 +27,11 @@ in {
     enable = true;
     
     extraConfig = ''
-      IdentityFile /home/${config.home.username}/.ssh/id_ecdsa
+      IdentityFile /home/${config.home.username}/.ssh/id_ed25519
       AddKeysToAgent yes
     '';
 
     matchBlocks = {
-
-      "git.scc.kit.edu" = {
-        identityFile = "~/.ssh/scc";
-      };
 
       "mail.mondcarion.group" = guest;
 
