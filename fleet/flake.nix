@@ -131,6 +131,7 @@
     packages."x86_64-linux" = let pkgs = mkPkgs "x86_64-linux"; in {
       colmena = pkgs.colmena;
       deploy-proxmox = pkgs.callPackage ./tools/deploy-proxmox.nix { inherit fleetInfo; };
+      gen-overlay-keys = pkgs.callPackage ./tools/gen-overlay-keys { inherit lib; };
     };
   };
 }
