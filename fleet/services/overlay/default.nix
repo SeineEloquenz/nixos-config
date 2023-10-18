@@ -7,8 +7,10 @@
 , lib
 , ... }:
 let
+  sysctl = "${pkgs.procps}/bin/sysctl";
 
   myId = lib.fleet.toID config.networking.hostName;
+  isServer = config.networking.hostName == server.name;
 
   serverPeer = {
     publicKey = lib.readFile ../../secrets/overlay/${server.name}.pub;
@@ -32,10 +34,13 @@ in
   networking.wireguard.interfaces.wgMCG = {
     ips = [ "${subnet}.${toString myId}/24" ];
 
-    listenPort = port;
+    listenPort = if isServer then port else null;
+
+    postSetup = if isServer then "${sysctl} -w net.ipv4.ip_forward=1" else "";
+    postShutdown = if isServer then "${sysctl} -w net.ipv4.ip_forward=0" else "";
 
     privateKeyFile = "/etc/wireguard/overlay";
 
-    peers = if config.networking.hostName == server.name then peers else [ serverPeer ];
+    peers = if isServer then peers else [ serverPeer ];
   };
 }
