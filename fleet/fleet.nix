@@ -135,7 +135,7 @@ rec {
     };
 
     wg = {
-      services = [ (import ./services/wireguard { interface = "ens18"; port = 51820; subnet = "10.0.1"; }) ];
+      services = [ ];
       targetHost = "10.0.0.130";
       tags = [ "public" "infra" ];
       sv = "23.05";
