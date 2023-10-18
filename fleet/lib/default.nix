@@ -27,6 +27,7 @@ rec {
   updateIp = newHost: host: lib.concatStringsSep "." (firstIpOctets host ++ [ (toString newHost) ]);
 
   toID = host: findFirstIndex (current: current.name == host) null hosts;
+  privIp = host: "${fleetInfo.privSubnet}.${toString (toID host)}";
 
   hosts = lib.mapAttrsToList (name: value: value) fleetInfo.hosts;
   nixHosts = lib.filter (host: host.sv != "foreign") hosts;

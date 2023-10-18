@@ -5,6 +5,9 @@
 , fleetInfo
 , ... }:
 let
+
+  myPrivIp = lib.fleet.privIp config.networking.hostName;
+
   grafanaPort = 2342;
 
   prometheusPort = 9001;
@@ -13,11 +16,12 @@ let
 
   scrapeConfigs = lib.mapAttrsToList (name: value: {
     job_name = "${name} system";
-    static_configs = [ { targets = [ "${(lib.getAttr name fleetInfo.hosts).targetHost}:${toString nodeExporterPort}" ]; } ];
+    static_configs = [ { targets = [ "${lib.fleet.privIp name}:${toString nodeExporterPort}" ]; } ];
   });
 in
 {
-  networking.firewall.allowedTCPPorts = [ grafanaPort lokiPort ];
+  networking.firewall.allowedTCPPorts = [ grafanaPort ];
+  networking.firewall.interfaces.wgMCG.allowedTCPPorts = [ lokiPort ];
 
   services.grafana = {
     enable = true;
@@ -33,12 +37,12 @@ in
           name = "Prometheus";
           type = "prometheus";
           isDefault = true;
-          url = "http://127.0.0.1:${toString prometheusPort}";
+          url = "http://${myPrivIp}:${toString prometheusPort}";
         }
         {
           name = "Loki";
           type = "loki";
-          url = "http://127.0.0.1:${toString lokiPort}";
+          url = "http://${myPrivIp}:${toString lokiPort}";
         }
       ];
     };
@@ -52,7 +56,7 @@ in
     scrapeConfigs = scrapeConfigs fleetInfo.hosts ++ [
       {
         job_name = "Loki";
-        static_configs = [ { targets = [ "127.0.0.1:${toString lokiPort}" ]; } ];
+        static_configs = [ { targets = [ "${myPrivIp}:${toString lokiPort}" ]; } ];
       }
     ];
   };
@@ -61,12 +65,12 @@ in
     enable = true;
     configuration = {
       auth_enabled = false;
-      server.http_listen_address = "0.0.0.0";
+      server.http_listen_address = myPrivIp;
       server.http_listen_port = lokiPort;
 
       ingester = {
         lifecycler = {
-          address = "0.0.0.0";
+          address = myPrivIp;
           ring = {
             kvstore.store = "inmemory";
             replication_factor = 1;

@@ -3,16 +3,20 @@
 , fleetInfo
 , ... }:
 let
+  myPrivIp = lib.fleet.privIp config.networking.hostName;
+  grafanaPrivIp = lib.fleet.privIp "grafana";
+
   nodeExporterPort = 9002;
   lokiPort = 3100;
-in lib.mkIf false {
-  networking.firewall.allowedTCPPorts = [ nodeExporterPort ];
+in {
+  networking.firewall.interfaces.wgMCG.allowedTCPPorts = [ nodeExporterPort ];
 
   services.prometheus.exporters = {
     node = {
       enable = true;
       enabledCollectors = [ "systemd" ];
       port = nodeExporterPort;
+      listenAddress = myPrivIp;
     };
   };
 
@@ -21,12 +25,14 @@ in lib.mkIf false {
     configuration = {
       server.http_listen_port = 28183;
       server.grpc_listen_port = 0;
+      server.http_listen_address = myPrivIp;
+      server.grpc_listen_address = myPrivIp;
 
       positions.filename = "/tmp/positions.yaml";
 
       clients = [
         {
-          url = "http://grafana.${fleetInfo.internalDomain}:${toString lokiPort}/loki/api/v1/push";
+          url = "http://${grafanaPrivIp}:${toString lokiPort}/loki/api/v1/push";
         }
       ];
 

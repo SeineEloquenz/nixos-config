@@ -8,6 +8,9 @@ in
 rec {
   deployingUser = "alexa";
   internalDomain = "i.eloque.nz";
+
+  privSubnet = "10.100.0";
+
   hosts = lib.mapAttrs (name: value: (value // { inherit name; })) {
 
     ## Foreign hosts
