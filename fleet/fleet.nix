@@ -116,13 +116,6 @@ rec {
       sv = "23.05";
     };
 
-    nix-cache = {
-      services = [ ./services/nix-cache ];
-      targetHost = "10.0.0.250";
-      tags = [ "infra" ];
-      sv = "23.05";
-    };
-
     rproxy = {
       services = [ ./services/rproxy ];
       targetHost = "10.0.0.128";
