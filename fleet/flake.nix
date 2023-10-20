@@ -133,6 +133,7 @@
       colmena = pkgs.colmena;
       deploy-proxmox = pkgs.callPackage ./tools/deploy-proxmox.nix { inherit fleetInfo; };
       gen-overlay-keys = pkgs.callPackage ./tools/gen-overlay-keys { inherit lib; };
+      clean-overlay-keys = pkgs.callPackage ./tools/clean-overlay-keys { inherit lib; };
     };
   };
 }
