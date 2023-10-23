@@ -45,12 +45,9 @@
       config = {
         allowUnfree = true;
       };  
-      overlays = [
-        (import ./overlays/layan.nix)
-        (import ./overlays/nextcloud-client.nix)
-        (import ./overlays/steam.nix)
+      overlays = lib.mapAttrsToList (n: v: v) (import ./overlays) ++ [
         (import ./pkgs { inherit lib; inputs = inputs; })
-        ( self: super:  {
+        (self: super:  {
           juso-motion-template = juso-motion-template.packages.${system}.default;
           java-mission-control = java-mission-control.packages.${system}.default;
         })
