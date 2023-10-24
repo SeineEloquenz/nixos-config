@@ -6,8 +6,6 @@
     keyFile = lib.fleet.mkKeyFile "epic.json";
   };
 
-  networking.firewall.allowedTCPPorts = [ 80 ];
-
   virtualisation.oci-containers.containers = {
     freeepic = {
       image = "charlocharlie/epicgames-freegames:latest";
@@ -20,7 +18,6 @@
       volumes = [
         "/var/lib/freeepic:/usr/app/config:rw"
       ];
-      ports = [ "0.0.0.0:80:3000" ];
     };
   };
 }
