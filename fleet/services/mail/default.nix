@@ -59,4 +59,11 @@ in
   };
   services.nginx.enable = true;
   networking.firewall.allowedTCPPorts = [ 80 443 ];
+
+  services.rspamd.overrides."whitelist.conf".text = ''
+    whitelist_from {
+      mondcarion.group = true;
+      eloque.nz = true;
+    }
+  '';
 }
