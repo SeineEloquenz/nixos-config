@@ -1,13 +1,13 @@
 { config, pkgs, ... }:
 
 {
-  imports =
-    [
-      ./android.nix
-      ./printing.nix
-      ./networking.nix
-      ./sound.nix
-    ];
+  imports = [
+    ./android.nix
+    ./appimage.nix
+    ./printing.nix
+    ./networking.nix
+    ./sound.nix
+  ];
 
   services.earlyoom = {
     enable = true;
