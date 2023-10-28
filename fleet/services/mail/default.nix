@@ -61,8 +61,16 @@ in
   networking.firewall.allowedTCPPorts = [ 80 443 ];
 
   services.rspamd.overrides."whitelist.conf".text = ''
-    whitelist_from {
-      mondcarion.group = true;
+    whitelist {
+        rules {
+            WHITELIST_OWN = {
+                domains = [
+                    "mondcarion.group",
+                    "eloque.nz"  
+                ];
+                score = -3.0;
+            }
+        }
     }
   '';
 }
