@@ -13,7 +13,7 @@ let
     };
   };
 
-  privateKeys = listToAttrs (map (name: createKey name) config.ssh.keys);
+  privateKeys = listToAttrs (map createKey config.ssh.keys);
   publicKeys = listToAttrs (map (name: createKey "${name}.pub") config.ssh.keys);
 
 in {
