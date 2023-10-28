@@ -5,13 +5,6 @@
     ../../../system/desktop-base
   ];
 
-  options.desktop-settings.gnome = {
-    trackers = lib.mkOption {
-      type = lib.types.bool;
-      default = true;
-    };
-  };
-
   config = lib.mkIf (config.desktop == "gnome") {
     # Enable the GNOME Desktop Environment.
     services.xserver.displayManager.gdm.enable = true;
