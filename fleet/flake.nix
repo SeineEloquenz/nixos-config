@@ -16,6 +16,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    adLists = {
+      url = "github:StevenBlack/hosts";
+      flake = false;
+    };
+
     dyndns-nc = {
       url = "github:SeineEloquenz/dyndns-nc-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -34,7 +39,7 @@
 
   description = "Fleet Configuration";
 
-  outputs = inputs@{ self, nixpkgs, nixpkgsUnstable, colmena, nixos-generators, dell-fan-control, dyndns-nc, matrix-spotdl, nixos-mail }:
+  outputs = inputs@{ self, nixpkgs, nixpkgsUnstable, colmena, nixos-generators, dell-fan-control, adLists, dyndns-nc, matrix-spotdl, nixos-mail }:
   let
 
     mkPkgs = system: import nixpkgs {
