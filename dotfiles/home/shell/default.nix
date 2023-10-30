@@ -28,7 +28,21 @@
 
   home.activation = {
     configureTide = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-      $DRY_RUN_CMD bash -c 'set -o pipefail | (timeout 5 echo 2 1 3 2 2 2 1 2 2 4 3 2 2 y | ${pkgs.fish}/bin/fish -c "tide configure" &> /dev/null) | exit 0'
+      $DRY_RUN_CMD ${pkgs.fish}/bin/fish -c "tide configure --auto \
+        --style=Classic \
+        --prompt_colors='True color' \
+        --classic_prompt_color=Dark \
+        --show_time='24-hour format'\
+        --classic_prompt_separators=Vertical \
+        --powerline_prompt_heads=Sharp \
+        --powerline_prompt_tails=Flat \
+        --powerline_prompt_style='Two lines, frame' \
+        --prompt_connection=Dotted \
+        --powerline_right_prompt_frame=Yes \
+        --prompt_connection_andor_frame_color=Darkest \
+        --prompt_spacing=Sparse \
+        --icons='Many icons' \
+        --transient=Yes" &> /dev/null
     '';
   };
 
