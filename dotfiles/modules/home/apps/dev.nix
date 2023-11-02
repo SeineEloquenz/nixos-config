@@ -10,9 +10,6 @@
   config = lib.mkIf config.profiles.apps.dev {
 
     home.packages = with pkgs; [
-      jetbrains.idea-ultimate
-      maven
-      java-mission-control
       nix-prefetch-git
       imagemagick
       watson
