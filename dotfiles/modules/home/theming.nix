@@ -62,9 +62,10 @@ in {
 
   config = mkIf config.theming.enable {
 
-    qt.enable = true;
-    qt.style = {
-      name = "kvantum";
+    qt = {
+      enable = true;
+      style.name = "kvantum";
+      platformTheme = "qtct";
     };
 
     home.file.".face".source = osConfig.users.users.${config.home.username}.icon;
@@ -74,21 +75,17 @@ in {
       theme=${theming.qtTheme.kvantumName}
     '';
 
-    gtk.enable = true;
-
-    gtk.cursorTheme = theming.cursorTheme;
-
-    gtk.iconTheme = theming.iconTheme;
-
-    gtk.theme = theming.gtkTheme;
+    gtk = with theming; {
+      enable = true;
+      theme = gtkTheme;
+      inherit cursorTheme iconTheme font;
+    };
 
     xdg.configFile."gtk-4.0/gtk.css".source = "${themeEnv theming.gtkTheme}/share/themes/${theming.gtkTheme.name}/gtk-4.0/gtk.css";
     xdg.configFile."gtk-4.0/assets" = {
       source = "${themeEnv theming.gtkTheme}/share/themes/${theming.gtkTheme.name}/gtk-4.0/assets";
       recursive = true;
     };
-
-    gtk.font = theming.font;
 
     home.packages = with pkgs; [
       libsForQt5.qtstyleplugin-kvantum
