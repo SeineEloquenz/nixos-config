@@ -45,6 +45,8 @@ in
           url = "http://${myPrivIp}:${toString lokiPort}";
         }
       ];
+
+      dashboards.path = ./dashboards;
     };
   };
 
