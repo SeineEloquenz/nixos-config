@@ -22,6 +22,8 @@ in
     fqdn = "${subdomain}.${serverDomain}";
     domains = mailDomains;
 
+    enableManageSieve = true;
+
     monitoring.enable = true;
     monitoring.alertAddress = "darthalex1999@gmail.com";
 
@@ -49,7 +51,12 @@ in
     # this is the url of the vhost, not necessarily the same as the fqdn of
     # the mailserver
     hostName = "${config.mailserver.fqdn}";
+
+    plugins = [ "managesieve" ];
+
     extraConfig = ''
+      $config['managesieve_port'] = 4190;
+      $config['managesieve_host'] = "localhost";
       # starttls needed for authentication, so the fqdn required to match
       # the certificate
       $config['smtp_server'] = "tls://${config.mailserver.fqdn}";
