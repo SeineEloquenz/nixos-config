@@ -92,7 +92,6 @@
             targetUser = targetUser;
             targetHost = targetHost;
             tags = tags;
-            buildOnTarget = system != "x86_64-linux";
           };
         }
         {
