@@ -2,6 +2,7 @@
 
   imports = [
     ./classes
+    ./cross-compile.nix
     ./docker.nix
     ./gaming
     ./gnome
