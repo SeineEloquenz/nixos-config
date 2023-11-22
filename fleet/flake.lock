@@ -3,11 +3,11 @@
     "adLists": {
       "flake": false,
       "locked": {
-        "lastModified": 1700438903,
-        "narHash": "sha256-gPb9kYeekll9MavKPq6r43jMkmzQW3NLaTPss6VrM2Q=",
+        "lastModified": 1700623712,
+        "narHash": "sha256-jxOIhWmrog/iVt6GXhBICK/WOKQVuO9CYAKqzLMw1zo=",
         "owner": "StevenBlack",
         "repo": "hosts",
-        "rev": "72a33118126867df8661c342f7c64dda57172b0d",
+        "rev": "95de13f369b7d4aad49e86448ea46d61eef3ffd1",
         "type": "github"
       },
       "original": {
