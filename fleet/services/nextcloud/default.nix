@@ -39,9 +39,6 @@ in {
     };
   };
 
-  environment.etc."ffmpeg".source = "${pkgs.ffmpeg}/bin/ffmpeg";
-  environment.etc."ffprobe".source = "${pkgs.ffmpeg}/bin/ffprobe";
-
   networking.firewall.allowedTCPPorts = [
     80
   ];
@@ -106,7 +103,15 @@ in {
         "OC\\Preview\\MKV"
         "OC\\Preview\\MP4"
         "OC\\Preview\\AVI"
+        "OC\\Preview\\Imaginary"
       ];
+      preview_imaginary_url = "http://${config.services.imaginary.address}:${toString config.services.imaginary.port}";
+      preview_ffmpeg_path = "${pkgs.ffmpeg-headless}/bin/ffmpeg";
+
+      memories.exiftool = lib.getExe pkgs.exiftool;
+      memories.vod.ffmpeg = "${pkgs.ffmpeg-headless}/bin/ffmpeg";
+      memories.vod.ffprobe = "${pkgs.ffmpeg-headless}/bin/ffprobe";
+
     };
 
     phpOptions = options.services.nextcloud.phpOptions.default // {
@@ -123,6 +128,17 @@ in {
   systemd.services."nextcloud-setup" = {
     requires = [ "mysql.service" ];
     after = [ "mysql.service" ];
+  };
+
+  # Meeded for Memories App
+  systemd.services.nextcloud-cron = {
+    path = [ pkgs.perl ];
+  };
+
+  # For thumbnail generation
+  services.imaginary = {
+    enable = true;
+    settings.return-size = true;
   };
 
   services.mysqlBackup = {
