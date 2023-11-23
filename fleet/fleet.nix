@@ -7,6 +7,7 @@ let
 in
 rec {
   deployingUser = "alexa";
+  fleetDir = "/home/${deployingUser}/.fleet";
   internalDomain = "i.eloque.nz";
 
   privSubnet = "10.1.0";
