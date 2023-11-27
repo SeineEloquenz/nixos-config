@@ -53,6 +53,7 @@
   home.packages = with pkgs; [
     neofetch
     sublime-music
+    freetube
     webcord
     AusweisApp2
     tor-browser-bundle-bin
