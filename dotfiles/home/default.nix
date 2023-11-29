@@ -53,6 +53,7 @@
   home.packages = with pkgs; [
     neofetch
     sublime-music
+    fractal
     freetube
     webcord
     AusweisApp2
