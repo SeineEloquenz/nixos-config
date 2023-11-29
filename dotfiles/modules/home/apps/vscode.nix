@@ -8,8 +8,8 @@ let
     {
       name = "sqltools";
       publisher = "mtxr";
-      version = "0.27.1";
-      sha256 = "01bha7xcbad55lacxcrvvqdn5vcvhcw2h4jcbz42plrb3imlyy75";
+      version = "0.28.1";
+      sha256 = "0pdk7p4yl32w08dfpaisf8clv6m33g5kr92k63k8qy2qv8gxnc1z";
     }
   ];
 
