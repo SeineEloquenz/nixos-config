@@ -11,6 +11,7 @@ let
   };
 
   listenPort = 8008;
+  slidingSyncPort = 8009;
   user = "matrix-synapse";
   secretDir = "/etc/matrix-secrets";
   baseUrl = "https://matrix.${domain}";
@@ -28,6 +29,10 @@ in
     matrix-registration-shared-secret = mkMatrixSecret {
       name = "registration-shared-secret";
       keyFile = "matrix/registration-shared-secret";
+    };
+    matrix-sliding-sync-env = mkMatrixSecret {
+      name = "sliding-sync";
+      keyFile = "matrix/sliding-sync";
     };
   };
 
@@ -68,6 +73,15 @@ in
         "${secretDir}/mail.conf"
         "${secretDir}/turn.conf"
       ];
+    };
+
+    sliding-sync = {
+      enable = true;
+      environmentFile = "${secretDir}/sliding-sync";
+      settings = {
+        SYNCV3_SERVER = baseUrl;
+        SYNCV3_BINDADDR = "${lib.fleet.hostIp config.networking.hostName}:${toString slidingSyncPort}";
+      };
     };
   };
 
