@@ -82,7 +82,6 @@ rec {
               hashedPasswordFile = "/etc/mailserver/alexander.linder@mondcarion.group";
               aliases = [ "abuse@mondcarion.group" "postmaster@mondcarion.group" ];
             };
-            "a.linder.spd@mondcarion.group".hashedPasswordFile = "/etc/mailserver/a.linder.spd@mondcarion.group";
             "seine@eloque.nz" = {
               hashedPasswordFile = "/etc/mailserver/seine@eloque.nz";
               aliases = [ "abuse@eloque.nz" "postmaster@eloque.nz" ];
