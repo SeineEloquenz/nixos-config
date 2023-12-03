@@ -14,22 +14,6 @@ let
   user = "matrix-synapse";
   secretDir = "/etc/matrix-secrets";
   baseUrl = "https://matrix.${domain}";
-
-  bridgeSettings = {
-    encryption = {
-      allow = true;
-      default = true;
-      allow_key_sharing = true;
-    };
-
-    backfill.enable = true;
-
-    bridge_matrix_leave = false;
-
-    permissions = {
-      "@seine:${domain}" = "admin";
-    };
-  };
 in
 {
   deployment.keys = {
