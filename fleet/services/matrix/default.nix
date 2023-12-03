@@ -36,7 +36,7 @@ in
     };
   };
 
-  networking.firewall.allowedTCPPorts = [ listenPort ];
+  networking.firewall.allowedTCPPorts = [ listenPort slidingSyncPort ];
 
   services.matrix-synapse = {
     enable = true;
