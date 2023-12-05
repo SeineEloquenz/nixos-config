@@ -114,9 +114,7 @@ in {
 
     };
 
-    phpOptions = options.services.nextcloud.phpOptions.default // {
-      post_max_size = "16G";
-
+    phpOptions = {
       "opcache.jit" = "tracing";
       "opcache.jit_buffer_size" = "100M";
       "opcache.interned_strings_buffer" = "32";
