@@ -38,6 +38,8 @@ in
         haskell.haskell
         jnoortheen.nix-ide
         arrterian.nix-env-selector
+        serayuzgur.crates
+        rust-lang.rust-analyzer
       ] ++ extraExtensions;
 
       userSettings = {
