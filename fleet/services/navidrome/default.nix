@@ -56,8 +56,9 @@ in
       account_storage_path = "${spotdlDataFolder}/account";
       output = "${musicFolder}/{artist}/{album}/{title} - {artist}.{output-ext}";
       num_threads = 12;
+      subscription_update_timer = 15;
     };
     secretsFile = "${spotdlDataFolder}/secrets.yaml";
-    stateFile = "${spotdlDataFolder}/state.yaml";
+    stateDir = spotdlDataFolder;
   };
 }
