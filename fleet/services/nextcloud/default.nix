@@ -123,6 +123,10 @@ in {
     secretFile = "${secretDir}/nextcloud-secrets.json";
   };
 
+  services.nginx.virtualHosts."${host}".extraConfig = ''
+    proxy_buffering off;
+  '';
+
   systemd.services."nextcloud-setup" = {
     requires = [ "mysql.service" ];
     after = [ "mysql.service" ];

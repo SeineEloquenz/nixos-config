@@ -36,6 +36,9 @@
         kTLS = true;
         forceSSL = true;
         enableACME = true;
+        extraConfig = ''
+          proxy_buffering off;
+        '';
       };
 
       proxy = target: "http://${target}";
