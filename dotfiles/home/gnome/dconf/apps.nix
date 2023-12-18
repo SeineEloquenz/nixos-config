@@ -17,6 +17,12 @@ in
       prev-tab = "<Shift>Left";
     };
 
+    "org/gnome/TextEditor" = {
+      highlight-current-line = true;
+      show-map = true;
+      restore-session = false;
+    };
+
     "org/gnome/GWeather4" = {
       temperature-unit = "centigrade";
     };
