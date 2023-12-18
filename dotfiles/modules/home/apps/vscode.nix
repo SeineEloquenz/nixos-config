@@ -25,7 +25,7 @@ in
     };
   };
 
-  config = lib.mkIf config.profiles.apps.dev {
+  config = with lib; mkIf (elem "dev" config.profiles.apps) {
     programs.vscode = {
       enable = true;
       package = pkgs.vscodium;

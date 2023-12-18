@@ -3,11 +3,7 @@
 , ...}:
 {
 
-  profiles.apps = {
-    dev = true;
-    office = true;
-    texlive = true;
-  };
+  profiles.apps = [ "dev" "office" "texlive" ];
 
   programs.prismlauncher.enable = true;
 

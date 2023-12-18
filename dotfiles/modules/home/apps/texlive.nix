@@ -1,6 +1,6 @@
 { config, lib, pkgs, ... }:
 {
-  config = lib.mkIf config.profiles.apps.texlive {
+  config = with lib; mkIf (elem "texlive" config.profiles.apps) {
     programs.texlive = {
       enable = true;
       extraPackages = tpkgs: {
@@ -9,7 +9,7 @@
       };
     };
 
-    programs.vscode = if config.profiles.apps.dev then {
+    programs.vscode = if (elem "dev" config.profiles.apps) then {
 
       userSettings = {
         "latex-workshop.latex.outDir" = "%DIR%/out";

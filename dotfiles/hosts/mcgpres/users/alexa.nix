@@ -3,11 +3,7 @@
 , ...}:
 {
 
-  profiles.apps = {
-    dev = true;
-    office = true;
-    texlive = true;
-  };
+  profiles.apps = [ "dev" "office" "texlive" ];
 
   services.nextcloud-client.symlink = "/run/media/alexa/IData/Nextcloud";
 

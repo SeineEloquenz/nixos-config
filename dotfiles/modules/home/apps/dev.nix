@@ -6,7 +6,7 @@
     ./vscode.nix
   ];
 
-  config = lib.mkIf config.profiles.apps.dev {
+  config = with lib; mkIf (elem "dev" config.profiles.apps) {
 
     home.packages = with pkgs; [
       nix-prefetch-git

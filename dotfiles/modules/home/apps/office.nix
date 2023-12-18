@@ -1,6 +1,6 @@
 { config, lib, pkgs, ... }:
 {
-  config = lib.mkIf config.profiles.apps.office {
+  config = with lib; mkIf (elem "office" config.profiles.apps) {
     home.packages = with pkgs; [
       gimp
       inkscape
