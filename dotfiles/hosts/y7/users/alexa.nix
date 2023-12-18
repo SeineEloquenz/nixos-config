@@ -4,7 +4,6 @@
 {
 
   profiles.apps = {
-    art = true;
     dev = true;
     office = true;
     texlive = true;
