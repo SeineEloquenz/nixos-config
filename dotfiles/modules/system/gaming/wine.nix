@@ -1,6 +1,6 @@
 { config, pkgs, lib, ... }:
 {
-  config = lib.mkIf config.profiles.gaming.wine {
+  config = with lib; mkIf (elem "wine" config.profiles.gaming) {
 
     environment.systemPackages = with pkgs; [
       wineWowPackages.stagingFull

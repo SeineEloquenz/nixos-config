@@ -1,6 +1,6 @@
 { osConfig, lib, ... }:
 {
-  config = lib.mkIf osConfig.profiles.gaming.enable {
+  config = with lib; mkIf (length osConfig.profiles.gaming != 0) {
     programs.mangohud = {
       enable = true;
       settings = {

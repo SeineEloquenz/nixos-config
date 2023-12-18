@@ -5,11 +5,7 @@
     ./drives.nix
   ];
 
-  profiles.gaming = {
-    enable = true;
-    wine = true;
-    steam = true;
-  };
+  profiles.gaming = [ "wine" "steam" ];
 
   virtualisation.docker.enable = true;
 

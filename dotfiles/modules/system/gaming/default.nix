@@ -11,13 +11,13 @@ in
     ./steam.nix
   ];
 
-  options.profiles.gaming = with lib.mine; {
-    enable = mkSetting false;
-    wine = mkSetting false;
-    steam = mkSetting false;
+  options.profiles.gaming = with lib; mkOption {
+    type = with types; listOf str;
+    default = [];
+    description = "Gaming profiles to install";
   };
 
-  config = lib.mkIf cfg.enable {
+  config = with lib; mkIf (length config.profiles.gaming != 0) {
 
     environment.sessionVariables = {
       SDL_VIDEO_MINIMIZE_ON_FOCUS_LOSS = "0";

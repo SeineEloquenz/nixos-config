@@ -1,6 +1,6 @@
 { config, pkgs, lib, ... }:
 {
-  config = lib.mkIf config.profiles.gaming.steam {
+  config = with lib; mkIf (elem "steam" config.profiles.gaming) {
     programs.steam.enable = true;
     hardware.steam-hardware.enable = true;
 
