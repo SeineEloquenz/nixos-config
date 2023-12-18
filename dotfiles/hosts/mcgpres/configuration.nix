@@ -13,12 +13,6 @@
 
   virtualisation.docker.enable = true;
 
-  networking.networkmanager = {
-    specific-networks = [
-      "MCG-VPN"
-    ];
-  };
-
   system.graphics.vendor = "amd";
 
   # Change uvcvideo quirks to account for buggy webcam driver

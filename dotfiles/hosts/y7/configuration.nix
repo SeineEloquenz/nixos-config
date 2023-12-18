@@ -8,10 +8,6 @@
 
   virtualisation.docker.enable = true;
 
-  networking.networkmanager.specific-networks = [
-    "MCG-VPN"
-  ];
-
   system.graphics.vendor = "amd";
 
   boot.resumeDevice = "/dev/disk/by-partlabel/Swap";

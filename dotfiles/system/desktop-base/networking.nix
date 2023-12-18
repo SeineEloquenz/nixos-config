@@ -19,4 +19,8 @@
     "Vodafone-4424"
     "Girls Gone Wireless"
   ];
+
+  networking.networkmanager.specific-networks = [
+    "MCG-VPN"
+  ];
 }
