@@ -8,6 +8,8 @@
 
 let
 
+  package = pkgs.nextcloud28;
+
   secretDir = "/etc";
 
   mkCloudSecret = { name, keyFile }: {
@@ -45,7 +47,7 @@ in {
 
   services.nextcloud = {
     enable = true;
-    package = pkgs.nextcloud27;
+    inherit package;
 
     caching.redis = true;
     configureRedis = true;
