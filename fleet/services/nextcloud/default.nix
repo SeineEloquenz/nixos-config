@@ -120,6 +120,7 @@ in {
       "opcache.jit" = "tracing";
       "opcache.jit_buffer_size" = "100M";
       "opcache.interned_strings_buffer" = "32";
+      "opcache.memory_consumption" = "256";
     };
 
     secretFile = "${secretDir}/nextcloud-secrets.json";
