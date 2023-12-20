@@ -1,9 +1,10 @@
 { config, pkgs, lib, ... }:
 
 {
-  config = lib.mkIf config.virtualisation.docker.enable {
-    virtualisation.docker = {
+  config = lib.mkIf config.virtualisation.podman.enable {
+    virtualisation.podman = {
       enableNvidia = builtins.elem "nvidia" config.services.xserver.videoDrivers;
+      dockerCompat = true;
       autoPrune = {
         enable = true;
         dates = "weekly";
@@ -11,9 +12,9 @@
     };
 
     environment.systemPackages = [
-      pkgs.docker-compose
+      pkgs.podman-compose
     ];
 
-    users.users.alexa.extraGroups = [ "docker" ];
+    users.users.alexa.extraGroups = [ "podman" ];
   };
 }

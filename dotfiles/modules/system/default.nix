@@ -2,8 +2,8 @@
 
   imports = [
     ./classes
+    ./containers.nix
     ./cross-compile.nix
-    ./docker.nix
     ./gaming
     ./gnome
     ./graphics
