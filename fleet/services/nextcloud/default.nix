@@ -118,9 +118,10 @@ in {
 
     phpOptions = {
       "opcache.jit" = "tracing";
-      "opcache.jit_buffer_size" = "100M";
+      "opcache.jit_buffer_size" = "128M";
       "opcache.interned_strings_buffer" = "32";
       "opcache.memory_consumption" = "256";
+      "opcache.revalidate_freq" = "60";
     };
 
     secretFile = "${secretDir}/nextcloud-secrets.json";
