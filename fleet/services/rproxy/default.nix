@@ -20,15 +20,6 @@
 
     clientMaxBodySize = "25G";
 
-    commonHttpConfig = ''
-      # Add HSTS header with preloading to HTTPS requests.
-      # Adding this header to HTTP requests is discouraged
-      map $scheme $hsts_header {
-          https   "max-age=31536000; includeSubdomains; preload";
-      }
-      add_header Strict-Transport-Security $hsts_header;
-    '';
-
     virtualHosts =
     let
       mkProxy = locations: {
@@ -41,6 +32,7 @@
         http3_hq = true;
         extraConfig = ''
           proxy_buffering off;
+          add_header Strict-Transport-Security "max-age=31536000; includeSubdomains";
         '';
       };
 
