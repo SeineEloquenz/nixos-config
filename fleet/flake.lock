@@ -149,11 +149,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1702908205,
-        "narHash": "sha256-24AK02o0gUqVAZvQoMH0PWnmQBpbAI8+kuWibcQ9IlI=",
+        "lastModified": 1703173645,
+        "narHash": "sha256-iP1nDjgVCPOcTYwyzr2IYqZhiuXfSXwx/wOyxcNFE3Y=",
         "owner": "a-0",
         "repo": "matrix-spotdl",
-        "rev": "c80a769c32bc876adfd18744998dc036d644202c",
+        "rev": "71e9c609286d6b985d95f5198204928396d470c1",
         "type": "gitlab"
       },
       "original": {
