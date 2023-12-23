@@ -139,6 +139,22 @@ in {
     path = [ pkgs.perl ];
   };
 
+  systemd.timers.nextcloud-cron = {
+    wantedBy = [ "timers.target" ];
+    after = [ "nextcloud-setup.service" ];
+    timerConfig.OnBootSec = "5m";
+    timerConfig.OnUnitActiveSec = "5m";
+    timerConfig.Unit = "nextcloud-preview-cron.service";
+  };
+
+  nextcloud-preview-cron = {
+    after = [ "nextcloud-setup.service" ];
+    environment.NEXTCLOUD_CONFIG_DIR = "${datadir}/config";
+    serviceConfig.Type = "oneshot";
+    serviceConfig.ExecStart = "${config.services.nextcloud.occ}/bin/nextcloud-occ preview:pre-generate";
+    startAt = "";
+  };
+
   services.mysqlBackup = {
     enable = true;
     location = "${datapath}/mysqlbackup";
