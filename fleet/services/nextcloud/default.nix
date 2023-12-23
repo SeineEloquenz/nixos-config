@@ -95,7 +95,7 @@ in {
       mail_smtpport = "587";
       mail_smtpname = "no-reply@${domain}";
 
-      preview_max_memory = 4096;
+      preview_max_memory = 8192;
       preview_max_filesize_image = 256;
       enabledPreviewProviders = [
         "OC\\Preview\\Image"
