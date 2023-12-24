@@ -5,7 +5,7 @@
       gimp
       inkscape
       imagemagick
-      libreoffice
+      libreoffice-fresh
       pdfarranger
       rnote
     ];
