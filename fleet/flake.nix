@@ -2,39 +2,26 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-23.11";
     nixpkgsUnstable.url = "github:NixOS/nixpkgs/nixos-unstable";
-    colmena = {
-      url = "github:zhaofengli/colmena";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    nixos-generators = {
-      url = "github:nix-community/nixos-generators";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    colmena.url = "github:zhaofengli/colmena";
+    colmena.inputs.nixpkgs.follows = "nixpkgs";
 
-    dell-fan-control = {
-      url = "github:SeineEloquenz/dell-r710-fan-control-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    nixos-generators.url = "github:nix-community/nixos-generators";
+    nixos-generators.inputs.nixpkgs.follows = "nixpkgs";
 
-    adLists = {
-      url = "github:StevenBlack/hosts";
-      flake = false;
-    };
+    dell-fan-control.url = "github:SeineEloquenz/dell-r710-fan-control-nix";
+    dell-fan-control.inputs.nixpkgs.follows = "nixpkgs";
 
-    dyndns-nc = {
-      url = "github:SeineEloquenz/dyndns-nc-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    adLists.url = "github:StevenBlack/hosts";
+      adLists.flake = false;
 
-    matrix-spotdl = {
-      url = "gitlab:a-0/matrix-spotdl";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    dyndns-nc.url = "github:SeineEloquenz/dyndns-nc-nix";
+    dyndns-nc.inputs.nixpkgs.follows = "nixpkgs";
 
-    nixos-mail = {
-      url = "gitlab:simple-nixos-mailserver/nixos-mailserver";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    matrix-spotdl.url = "gitlab:a-0/matrix-spotdl";
+    matrix-spotdl.inputs.nixpkgs.follows = "nixpkgs";
+
+    nixos-mail.url = "gitlab:simple-nixos-mailserver/nixos-mailserver";
+    nixos-mail.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   description = "Fleet Configuration";
