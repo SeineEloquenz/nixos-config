@@ -29,6 +29,8 @@ let
 
   adminuser = "admin";
 
+  dataDir = "${datapath}/nextcloud";
+
 in {
   deployment.keys = {
     admin-pass = mkCloudSecret {
@@ -56,7 +58,7 @@ in {
 
     webfinger = true;
 
-    datadir = "${datapath}/nextcloud";
+    datadir = dataDir;
 
     maxUploadSize = "25G";
 
@@ -139,20 +141,12 @@ in {
     path = [ pkgs.perl ];
   };
 
-  systemd.timers.nextcloud-cron = {
-    wantedBy = [ "timers.target" ];
+  systemd.services.nextcloud-preview-cron = {
     after = [ "nextcloud-setup.service" ];
-    timerConfig.OnBootSec = "5m";
-    timerConfig.OnUnitActiveSec = "5m";
-    timerConfig.Unit = "nextcloud-preview-cron.service";
-  };
-
-  nextcloud-preview-cron = {
-    after = [ "nextcloud-setup.service" ];
-    environment.NEXTCLOUD_CONFIG_DIR = "${datadir}/config";
+    environment.NEXTCLOUD_CONFIG_DIR = "${dataDir}/config";
     serviceConfig.Type = "oneshot";
     serviceConfig.ExecStart = "${config.services.nextcloud.occ}/bin/nextcloud-occ preview:pre-generate";
-    startAt = "";
+    startAt = "60m";
   };
 
   services.mysqlBackup = {
