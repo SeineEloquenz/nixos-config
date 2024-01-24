@@ -33,5 +33,10 @@ in
       gamescope
       lutris
     ];
+
+    # CK3 fix
+    environment.etc = {
+      "ssl/certs/f387163d.0".source = "${pkgs.cacert.unbundled}/etc/ssl/certs/Starfield_Class_2_CA:0.crt";
+    };
   };
 }
