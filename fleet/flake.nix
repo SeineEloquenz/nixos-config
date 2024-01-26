@@ -20,7 +20,7 @@
     matrix-spotdl.url = "gitlab:a-0/matrix-spotdl";
     matrix-spotdl.inputs.nixpkgs.follows = "nixpkgs";
 
-    nixos-mail.url = "gitlab:simple-nixos-mailserver/nixos-mailserver";
+    nixos-mail.url = "gitlab:simple-nixos-mailserver/nixos-mailserver/nixos-23.11";
     nixos-mail.inputs.nixpkgs.follows = "nixpkgs";
   };
 
