@@ -63,5 +63,9 @@
     traceroute
     ncdu
     tldr
+    bat
+    ripgrep
+    fd
+    eza
   ];
 }
