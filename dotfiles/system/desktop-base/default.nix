@@ -43,10 +43,10 @@
   services.xserver.enable = true;
 
   # Configure keymap in X11
-  services.xserver = {
+  services.xserver.xkb = {
     layout = "de";
-    xkbVariant = "";
-    xkbModel = "pc105";
+    variant = "";
+    model = "pc105";
   };
 
   # Enable touchpad support (enabled default in most desktopManager).
