@@ -23,6 +23,7 @@
       gnome.gnome-terminal
       gnome.gnome-tweaks
       gnome.gnome-sound-recorder
+      gnome.gnome-music
       gnome-firmware
       # Third Party software
       baobab
