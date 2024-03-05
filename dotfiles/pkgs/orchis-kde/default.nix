@@ -6,18 +6,14 @@
 
 stdenv.mkDerivation rec {
   pname = "orchis-kde";
-  version = "5838ba2abaea02211198dcd3fbd011b2f175f97f";
+  version = "eb586a2f45b861996790de221599aff837629ed2";
 
   src = fetchFromGitHub {
     owner = "vinceliuice";
     repo = pname;
     rev = version;
-    sha256 = "1lwz0wzgv9yybcw5w4pag3xps37iqh4x9d52fl2b59y1936h3f71";
+    hash = "sha256-P+INJRbs7jraVOzl7rDP9nQbeLrd9m9OQwaGGywO/yw=";
   };
-
-  patches = [
-    ./0001-Make-theme-opaque.patch
-  ];
 
   postPatch = ''
     patchShebangs install.sh

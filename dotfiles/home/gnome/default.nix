@@ -16,9 +16,9 @@
     wallpaper = ../../files/wallpaper.png;
 
     qtTheme = {
-      name = "Layan-Dark";
-      kvantumName = "LayanSolidDark";
-      package = pkgs.layan-kde;
+      name = "Orchis-Dark-Solid";
+      kvantumName = "Orchis-dark-solid";
+      package = pkgs.orchis-kde;
     };
 
     gtkTheme = {
