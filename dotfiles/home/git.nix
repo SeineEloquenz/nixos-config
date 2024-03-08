@@ -13,6 +13,7 @@
     delta.enable = true;
     extraConfig = {
       pull.rebase = true;
+      init.defaultBranch = "main";
     };
   };
 }
