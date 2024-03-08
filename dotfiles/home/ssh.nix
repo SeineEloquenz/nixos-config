@@ -26,6 +26,7 @@ in {
   home.file.".ssh/config" = {
     target = ".ssh/config_source";
     onChange = ''
+      chmod 600 ~/.ssh/config
       cat ~/.ssh/config_source > ~/.ssh/config
       chmod 400 ~/.ssh/config
     '';
