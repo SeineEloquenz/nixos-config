@@ -5,6 +5,8 @@
 
   networking.usePredictableInterfaceNames = false;
 
+  environment.etc."ssl/certs/kit-v4-ca.pem".source = ./kit-v4-ca.pem;
+
   # Secrets
   networking.networkmanager.generic-networks = [
     "MondcarionGroup"
