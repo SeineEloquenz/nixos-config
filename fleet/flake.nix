@@ -22,11 +22,14 @@
 
     nixos-mail.url = "gitlab:simple-nixos-mailserver/nixos-mailserver/nixos-23.11";
     nixos-mail.inputs.nixpkgs.follows = "nixpkgs";
+
+    homepage.url = "git+ssh://git@github.com/SeineEloquenz/homepage.git?submodules=1";
+    homepage.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   description = "Fleet Configuration";
 
-  outputs = inputs@{ self, nixpkgs, nixpkgsUnstable, colmena, nixos-generators, dell-fan-control, adLists, dyndns-nc, matrix-spotdl, nixos-mail }:
+  outputs = inputs@{ self, nixpkgs, nixpkgsUnstable, colmena, nixos-generators, dell-fan-control, adLists, dyndns-nc, matrix-spotdl, nixos-mail, homepage }:
   let
 
     mkPkgs = system: import nixpkgs {

@@ -142,6 +142,28 @@
         "type": "github"
       }
     },
+    "homepage": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1710006782,
+        "narHash": "sha256-90gdOHcqKaJIcar4+Nvi2PYHcgcd+Z6VNUf5SIiuR10=",
+        "ref": "refs/heads/main",
+        "rev": "2d20a0d2777a673bca304d7dddc4f635f0bba53a",
+        "revCount": 9,
+        "submodules": true,
+        "type": "git",
+        "url": "ssh://git@github.com/SeineEloquenz/homepage.git"
+      },
+      "original": {
+        "submodules": true,
+        "type": "git",
+        "url": "ssh://git@github.com/SeineEloquenz/homepage.git"
+      }
+    },
     "matrix-spotdl": {
       "inputs": {
         "nixpkgs": [
@@ -292,6 +314,7 @@
         "colmena": "colmena",
         "dell-fan-control": "dell-fan-control",
         "dyndns-nc": "dyndns-nc",
+        "homepage": "homepage",
         "matrix-spotdl": "matrix-spotdl",
         "nixos-generators": "nixos-generators",
         "nixos-mail": "nixos-mail",

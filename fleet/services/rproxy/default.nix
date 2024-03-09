@@ -1,4 +1,5 @@
 { lib
+, inputs
 , ... }:
 {
   security.acme = {
@@ -82,11 +83,16 @@
         ];
       };
 
+      "seine.eloque.nz" = mkProxy {
+        "/".root = inputs.homepage.packages.x86_64-linux.default;
+      };
+
       "syncv3.eloque.nz" = mkProxy { "/".proxyPass = proxy "${lib.fleet.hostIp "matrix"}:8009"; };
 
       "eloque.nz" = mkProxy {
         "/.well-known/matrix/server".return = "200 '{\"m.server\": \"matrix.eloque.nz\"}'";
         "/.well-known/matrix/client".return = "200 '{\"m.homeserver\": {\"base_url\": \"https://matrix.eloque.nz\"}, \"org.matrix.msc3575.proxy\": {\"url\": \"https://syncv3.eloque.nz\"}}'";
+        "/".return = "301 $scheme://seine.eloque.nz$request_uri";
       };
     };
   };
