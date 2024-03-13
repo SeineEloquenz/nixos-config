@@ -50,10 +50,6 @@
         "/.well-known/nodeinfo".return = redirect "index.php/.well-known/nodeinfo";
       };
 
-      "navidrome.mondcarion.group" = mkProxy {
-        "/".proxyPass = proxy "${lib.fleet.hostIp "navidrome"}:4533";
-      };
-
       "pass.mondcarion.group" = let vaultIp = lib.fleet.hostIp "vault"; in mkProxy {
         "/".proxyPass = proxy "${vaultIp}:8000";
         "/notifications/hub" = {
@@ -81,6 +77,10 @@
           { addr = "0.0.0.0"; port = 8448; ssl = true; }
           { addr = "[::]"; port = 8448; ssl = true; }
         ];
+      };
+
+      "music.eloque.nz" = mkProxy {
+        "/".proxyPass = proxy "${lib.fleet.hostIp "navidrome"}:4533";
       };
 
       "seine.eloque.nz" = mkProxy {
