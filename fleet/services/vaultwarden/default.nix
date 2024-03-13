@@ -1,4 +1,5 @@
-{ domain }:
+{ domain
+, mailHost }:
 
 { lib, ... }:
 
@@ -21,12 +22,12 @@
       ROCKET_LOG = "critical";
       WEBSOCKET_ENABLED = true;
       SIGNUPS_ALLOWED = false;
-      DOMAIN = "https://pass.${domain}";
-      SMTP_HOST = "mail.${domain}";
-      SMTP_FROM = "no-reply@${domain}";
+      DOMAIN = "https://vault.${domain}";
+      SMTP_HOST = "mail.${mailHost}";
+      SMTP_FROM = "no-reply@${mailHost}";
       SMTP_PORT = 587;
       SMTP_SECURITY = "starttls";
-      SMTP_USERNAME = "no-reply@${domain}";
+      SMTP_USERNAME = "no-reply@${mailHost}";
     };
     environmentFile = "/etc/vaultwarden.env";
 

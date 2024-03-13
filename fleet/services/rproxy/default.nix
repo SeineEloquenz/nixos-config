@@ -50,15 +50,6 @@
         "/.well-known/nodeinfo".return = redirect "index.php/.well-known/nodeinfo";
       };
 
-      "pass.mondcarion.group" = let vaultIp = lib.fleet.hostIp "vault"; in mkProxy {
-        "/".proxyPass = proxy "${vaultIp}:8000";
-        "/notifications/hub" = {
-          proxyPass = proxy "${vaultIp}:3012";
-          proxyWebsockets = true;
-        };
-        "/notifications/hub/negotiate".proxyPass = proxy "${vaultIp}:8000";
-      };
-
       # eloque.nz
       "home.eloque.nz" = let hassIp = lib.fleet.hostIp "hass"; in mkProxy {
         "/".proxyPass = proxy "${hassIp}:8123";
@@ -93,6 +84,15 @@
         "/.well-known/matrix/server".return = "200 '{\"m.server\": \"matrix.eloque.nz\"}'";
         "/.well-known/matrix/client".return = "200 '{\"m.homeserver\": {\"base_url\": \"https://matrix.eloque.nz\"}, \"org.matrix.msc3575.proxy\": {\"url\": \"https://syncv3.eloque.nz\"}}'";
         "/".return = "301 $scheme://seine.eloque.nz$request_uri";
+      };
+
+      "vault.eloque.nz" = let vaultIp = lib.fleet.hostIp "vault"; in mkProxy {
+        "/".proxyPass = proxy "${vaultIp}:8000";
+        "/notifications/hub" = {
+          proxyPass = proxy "${vaultIp}:3012";
+          proxyWebsockets = true;
+        };
+        "/notifications/hub/negotiate".proxyPass = proxy "${vaultIp}:8000";
       };
     };
   };
