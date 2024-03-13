@@ -6,7 +6,7 @@
 
 {
 
-  virtualisation.podman.enable = true;
+  virtualisation.docker.enable = true;
 
   system.graphics.vendor = "amd";
 

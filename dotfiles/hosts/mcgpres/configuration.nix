@@ -7,7 +7,7 @@
 
   profiles.gaming = [ "wine" "steam" ];
 
-  virtualisation.podman.enable = true;
+  virtualisation.docker.enable = true;
 
   system.graphics.vendor = "amd";
 
