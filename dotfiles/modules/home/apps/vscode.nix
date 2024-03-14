@@ -11,6 +11,12 @@ let
       version = "0.28.1";
       sha256 = "0pdk7p4yl32w08dfpaisf8clv6m33g5kr92k63k8qy2qv8gxnc1z";
     }
+    {
+      name = "intellij-idea-keybindings";
+      publisher = "k--kato";
+      version = "1.6.0";
+      sha256 = "0sq9ga1xnnkzrvvnw54a3lqb1cy45b78v86j5mrx3g8jmqqnr03n";
+    }
   ];
 
 in
