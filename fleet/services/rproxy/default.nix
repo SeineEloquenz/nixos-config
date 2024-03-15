@@ -51,13 +51,6 @@
       };
 
       # eloque.nz
-      "home.eloque.nz" = let hassIp = lib.fleet.hostIp "hass"; in mkProxy {
-        "/".proxyPass = proxy "${hassIp}:8123";
-        "/api/websocket" = {
-          proxyPass = proxy "${hassIp}:8123";
-          proxyWebsockets = true;
-        };
-      };
 
       "matrix.eloque.nz" = mkProxy {
         "/".proxyPass = proxy "${lib.fleet.hostIp "matrix"}:8008";
