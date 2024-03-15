@@ -27,10 +27,6 @@
   };
 
   services.openssh.enable = true;
-  services.openssh.listenAddresses = [{
-    addr = lib.fleet.hostIp config.networking.hostName;
-    port = 22;
-  }];
   networking.firewall.allowedTCPPorts = [ 22 ];
   services.fail2ban.enable = true;
 
