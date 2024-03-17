@@ -63,6 +63,13 @@ rec {
       sv = "23.05";
     };
 
+    grocy = {
+      services = [ (import ./services/grocy { domain = "eloque.nz"; }) ];
+      targetHost = "10.0.0.250";
+      tags = [ "public" "stateful" ];
+      sv = "23.11";
+    };
+
     grafana = {
       services = [ (import ./services/grafana { domain = internalDomain; }) ];
       targetHost = "10.0.0.129";
