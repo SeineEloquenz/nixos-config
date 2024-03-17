@@ -85,6 +85,7 @@ in {
     autoUpdateApps.enable = true;
 
     extraOptions = {
+      maintenance_window_start = 3;
       
       mail_smtpmode = "smtp";
       mail_smtpsecure = "tls";
