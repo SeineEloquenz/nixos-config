@@ -52,10 +52,6 @@
 
       # eloque.nz
 
-      "grocy.eloque.nz" = mkProxy {
-        "/".proxyPass = proxy "${lib.fleet.hostIp "grocy"}:80";
-      };
-
       "matrix.eloque.nz" = mkProxy {
         "/".proxyPass = proxy "${lib.fleet.hostIp "matrix"}:8008";
       } // {
