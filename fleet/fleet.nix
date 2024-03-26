@@ -74,9 +74,9 @@ rec {
       services = [
         (import ./services/turn { realm = "turn.mondcarion.group"; })
         (import ./services/mail {
-          serverDomain = "mondcarion.group";
+          serverDomain = "eloque.nz";
           mailDomains = [ "mondcarion.group" "eloque.nz" "a-linder.de" ];
-          acmeEmail = "alexander.linder@mondcarion.group";
+          acmeEmail = "seine@eloque.nz";
           accounts = {
             "alexander.linder@mondcarion.group" = {
               hashedPasswordFile = "/etc/mailserver/alexander.linder@mondcarion.group";
