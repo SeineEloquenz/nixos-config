@@ -95,6 +95,10 @@ rec {
               hashedPasswordFile = "/etc/mailserver/no-reply@mondcarion.group";
               sendOnly = true;
             };
+            "no-reply@eloque.nz" = {
+              hashedPasswordFile = "/etc/mailserver/no-reply@eloque.nz";
+              sendOnly = true;
+            };
           };
           forwards = {
             "ops@mondcarion.group" = [ "alexander.linder@mondcarion.group" "me@cojo.sh" ];          
