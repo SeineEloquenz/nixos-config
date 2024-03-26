@@ -73,7 +73,8 @@ in
             WHITELIST_OWN = {
                 domains = [
                     "mondcarion.group",
-                    "eloque.nz"  
+                    "eloque.nz",
+                    "a-linder.de"
                 ];
                 score = -3.0;
             }
