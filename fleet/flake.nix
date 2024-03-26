@@ -76,7 +76,7 @@
         ./modules
         ./defaults
         hwProfile
-        (import services/overlay { server = { name = "wg"; fqdn = "mondcarion.group"; }; subnet = fleetInfo.privSubnet; port = 51821; })
+        (import services/overlay { server = { name = "wg"; fqdn = "eloque.nz"; }; subnet = fleetInfo.privSubnet; port = 51821; })
         {
           deployment = {
             targetUser = targetUser;
