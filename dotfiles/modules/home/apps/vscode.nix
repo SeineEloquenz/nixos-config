@@ -53,6 +53,8 @@ in
         "git.autofetch" = true;
         "editor.renderWhitespace" = "all";
         "window.zoomLevel" = cfg.zoom;
+        "nix.enableLanguageServer" = true;
+        "nix.serverPath" = "${pkgs.nil}/bin/nil";
       };
     };
 
