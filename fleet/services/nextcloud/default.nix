@@ -22,6 +22,7 @@ let
 
   localhost = config.networking.hostName;
   domain = "mondcarion.group";
+  mailDomain = "eloque.nz";
 
   host = "cloud.${domain}";
 
@@ -94,9 +95,9 @@ in {
       mail_domain = domain;
       mail_smtpauthtype = "PLAIN";
       mail_smtpauth = 1;
-      mail_smtphost = "mail.${domain}";
+      mail_smtphost = "mail.${mailDomain}";
       mail_smtpport = "587";
-      mail_smtpname = "no-reply@${domain}";
+      mail_smtpname = "no-reply@${mailDomain}";
 
       preview_max_memory = 8192;
       preview_max_filesize_image = 256;
