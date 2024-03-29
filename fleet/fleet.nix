@@ -133,7 +133,7 @@ rec {
     };
 
     vault = {
-      services = [ (import ./services/vaultwarden { domain = "eloque.nz"; mailHost = "mondcarion.group"; }) ];
+      services = [ (import ./services/vaultwarden { domain = "eloque.nz"; mailHost = "eloque.nz"; }) ];
       targetHost = "10.0.0.252";
       tags = [ "public" "stateful" ];
       sv = "23.05";
