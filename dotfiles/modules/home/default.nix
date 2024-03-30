@@ -2,7 +2,6 @@
 {
 
   imports = [
-    ./apps
     ./config
     ./classes
     ./gaming

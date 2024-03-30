@@ -3,6 +3,9 @@
 
   imports = [
     ./bitwarden.nix
+    ./dev
+    ./office
+    ./texlive
     ./firefox.nix
     ./shell
     ./fleet.nix
