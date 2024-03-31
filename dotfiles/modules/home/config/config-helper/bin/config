@@ -38,7 +38,7 @@ while [ "$#" -gt 0 ]; do
       help)
         showSyntax
         ;;
-      apply|diff|test|cache|build|build-all|pull|push|status|repair|update|reset)
+      apply|test|cache|build|build-all|pull|push|status|repair|update|reset)
         action="$i"
         ;;
       --cache)
@@ -58,8 +58,6 @@ if [ -z "$action" ]; then showSyntax; fi
 
 if [ "$action" = apply ]; then
     bash $libdir/apply-system.sh $cache
-elif [ "$action" = diff ]; then
-    bash $libdir/check-diff.sh
 elif [ "$action" = test ]; then
     sudo nixos-rebuild test --flake .
 elif [ "$action" = cache ]; then
