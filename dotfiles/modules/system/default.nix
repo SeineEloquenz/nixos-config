@@ -4,7 +4,6 @@
   imports = [
     ./classes
     ./containers.nix
-    ./cross-compile.nix
     ./gaming
     ./graphics
     ./networks.nix
