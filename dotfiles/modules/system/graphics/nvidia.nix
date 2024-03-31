@@ -5,5 +5,7 @@
       modesetting.enable = true;
       nvidiaPersistenced = true;
     };
+
+    virtualisation.docker.enableNvidia = true;
   };
 }

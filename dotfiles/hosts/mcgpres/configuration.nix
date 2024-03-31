@@ -7,8 +7,6 @@
 
   profiles.gaming = [ "wine" "steam" ];
 
-  virtualisation.docker.enable = true;
-
   system.graphics.vendor = "amd";
 
   # Change uvcvideo quirks to account for buggy webcam driver

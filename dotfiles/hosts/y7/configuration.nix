@@ -5,9 +5,6 @@
 { config, pkgs, ... }:
 
 {
-
-  virtualisation.docker.enable = true;
-
   system.graphics.vendor = "amd";
 
   boot.resumeDevice = "/dev/disk/by-partlabel/Swap";
