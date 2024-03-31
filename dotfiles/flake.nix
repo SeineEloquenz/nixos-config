@@ -79,7 +79,7 @@
       ./system
     ];
 
-    mkHome = { username, hostname }: {
+    mkHome = { username, hostname, ... }: {
       imports = [
         ./home/default.nix
         ./hosts/${hostname}/users/${username}.nix
