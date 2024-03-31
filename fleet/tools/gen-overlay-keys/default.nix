@@ -14,7 +14,7 @@ in writeShellScriptBin "gen-overlay-keys" ''
   do
     echo Generating key for $machine
     ${wireguard-tools}/bin/wg genkey > $machine.priv
-    ${wireguard-tools}/bin/wg pubkey < $machine.priv > $machine.pub
+    ${wireguard-tools}/bin/wg pubkey < $machine.priv > ~/.fleet/services/overlay/pubkeys/$machine.pub
   done
   popd > /dev/null
   echo Finished generating new keys
