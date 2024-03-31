@@ -8,8 +8,7 @@ let
 
 in writeShellScriptBin "gen-overlay-keys" ''
   umask 077
-  mkdir -pv ./secrets/overlay
-  pushd ./secrets/overlay > /dev/null
+  pushd ../.fleet-secrets/secrets/overlay > /dev/null
   machines="${lib.concatStringsSep " " (map (host: host.name) hosts)}"
   for machine in $machines;
   do

@@ -21,7 +21,7 @@ let
       resultIndex;
 in
 rec {
-  mkKeyFile = secret: "${fleetInfo.fleetDir}/secrets/${secret}";
+  mkKeyFile = secret: "${fleetInfo.fleetDir}/../.fleet-secrets/secrets/${secret}";
 
   isIp = host: 4 == lib.length (lib.filter isInt (lib.splitString "." host));
   updateIp = newHost: host: lib.concatStringsSep "." (firstIpOctets host ++ [ (toString newHost) ]);
