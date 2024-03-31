@@ -4,7 +4,6 @@
   imports = [
     ./config
     ./classes
-    ./gaming
     ./geary.nix
     ./gnome
     ./kubernetes.nix

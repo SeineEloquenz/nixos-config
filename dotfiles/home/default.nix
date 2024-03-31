@@ -4,6 +4,7 @@
   imports = [
     ./bitwarden.nix
     ./dev
+    ./gaming
     ./office
     ./texlive
     ./firefox.nix

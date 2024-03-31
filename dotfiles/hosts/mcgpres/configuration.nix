@@ -3,9 +3,8 @@
 {
   imports = [
     ./drives.nix
+    ./../../conditionals/gaming
   ];
-
-  profiles.gaming = [ "wine" "steam" ];
 
   system.graphics.vendor = "amd";
 
