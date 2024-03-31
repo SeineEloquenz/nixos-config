@@ -88,7 +88,7 @@
 
     mkSystem = { hostname, system ? "x86_64-linux", users, deviceClass ? "desktop" }:
     let
-      userConfigs = lib.listToAttrs (map (username: { name = username; value = (import ./users/${username}.nix); }) users);
+      mkUserConfigs = config: lib.listToAttrs (map (username: { name = username; value = (import ./users/${username}.nix { inherit config; }); }) users);
       hmConfigs   = lib.listToAttrs (map (username: { name = username; value = mkHome { inherit username hostname; }; }) users);
     in nixpkgs.lib.nixosSystem {
       inherit system lib;
@@ -96,12 +96,12 @@
       modules = defaultModules ++ [
         ./hosts/${hostname}/configuration.nix
         ./hosts/${hostname}/hardware-configuration.nix
-        {
+        ({ config, ... }: {
           deviceClass = deviceClass;
           networking.hostName = hostname;
           home-manager.users = hmConfigs;
-          users.users = userConfigs;
-        }
+          users.users = mkUserConfigs config;
+        })
       ];
       specialArgs = { inherit inputs lib; };
     };
