@@ -76,7 +76,7 @@
         home-manager.extraSpecialArgs = { inherit inputs lib; };
       }
       ./modules/system
-      ./system/common
+      ./system
     ];
 
     mkHome = { username, hostname }: {
