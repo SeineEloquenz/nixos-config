@@ -8,17 +8,17 @@ rec {
     default = default;
   };
 
-  mkHome = { username, hostname, ... }: {
+  mkHome = { username, hostname, stateVersion, ... }: {
     imports = [
-      ../home/default.nix
+      (import ../home/default.nix { inherit stateVersion; })
       ../hosts/${hostname}/users/${username}.nix
     ];
   };
 
-  mkSystem = { hostname, system ? "x86_64-linux", users, deviceClass ? "desktop" }:
+  mkSystem = { hostname, system ? "x86_64-linux", users, deviceClass ? "desktop", stateVersion }:
   let
     mkUserConfigs = config: lib.listToAttrs (map (username: { name = username; value = (import ../users/${username}.nix { inherit config; }); }) users);
-    hmConfigs   = lib.listToAttrs (map (username: { name = username; value = mkHome { inherit username hostname; }; }) users);
+    hmConfigs   = lib.listToAttrs (map (username: { name = username; value = mkHome { inherit username hostname stateVersion; }; }) users);
   in lib.nixosSystem {
     inherit system lib;
     pkgs = mkPkgs system;
@@ -26,7 +26,8 @@ rec {
       ../hosts/${hostname}/configuration.nix
       ../hosts/${hostname}/hardware-configuration.nix
       ({ config, ... }: {
-        deviceClass = deviceClass;
+        inherit deviceClass;
+        system.stateVersion = stateVersion;
         networking.hostName = hostname;
         home-manager.users = hmConfigs;
         users.users = mkUserConfigs config;

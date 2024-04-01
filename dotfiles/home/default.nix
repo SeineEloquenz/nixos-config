@@ -1,3 +1,5 @@
+{ stateVersion, ... }:
+
 { config, pkgs, ... }:
 {
 
@@ -16,6 +18,8 @@
     ./gnome
     ./ssh.nix
   ];
+
+  home.stateVersion = stateVersion;
 
   home.username = "alexa";
   home.homeDirectory = "/home/alexa";

@@ -83,11 +83,13 @@
       mcgpres = lib.mine.mkSystem {
         hostname = "mcgpres";
         users = [ "alexa" ];
+        stateVersion = "22.11";
       };
       y7 = lib.mine.mkSystem {
         hostname = "y7";
         users = [ "alexa" ];
         deviceClass = "mobile";
+        stateVersion = "23.05";
       };
     };
   };
