@@ -52,7 +52,7 @@ rec {
 
     docs = {
       additionalSpace = "8192M";
-      services = [ ./services/paperless ];
+      services = [ (import ./services/paperless { domain = "eloque.nz"; }) ];
       targetHost = "10.0.0.250";
       sv = "23.11";
     };
