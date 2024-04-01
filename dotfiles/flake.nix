@@ -54,10 +54,8 @@
       ];
     };
 
-    mkLib = import ./lib;
-
     lib = nixpkgs.lib.extend(self: super: {
-      mine = mkLib { lib = self; };
+      mine = import ./lib { inherit inputs mkPkgs defaultModules; lib = self; };
     } // home-manager.lib);
 
     defaultModules = [
@@ -78,42 +76,15 @@
       ./modules/system
       ./system
     ];
-
-    mkHome = { username, hostname, ... }: {
-      imports = [
-        ./home/default.nix
-        ./hosts/${hostname}/users/${username}.nix
-      ];
-    };
-
-    mkSystem = { hostname, system ? "x86_64-linux", users, deviceClass ? "desktop" }:
-    let
-      mkUserConfigs = config: lib.listToAttrs (map (username: { name = username; value = (import ./users/${username}.nix { inherit config; }); }) users);
-      hmConfigs   = lib.listToAttrs (map (username: { name = username; value = mkHome { inherit username hostname; }; }) users);
-    in nixpkgs.lib.nixosSystem {
-      inherit system lib;
-      pkgs = mkPkgs system;
-      modules = defaultModules ++ [
-        ./hosts/${hostname}/configuration.nix
-        ./hosts/${hostname}/hardware-configuration.nix
-        ({ config, ... }: {
-          deviceClass = deviceClass;
-          networking.hostName = hostname;
-          home-manager.users = hmConfigs;
-          users.users = mkUserConfigs config;
-        })
-      ];
-      specialArgs = { inherit inputs lib; };
-    };
   in {
     legacyPackages = forAllSystems (system: mkPkgs system);
 
     nixosConfigurations = {
-      mcgpres = mkSystem {
+      mcgpres = lib.mine.mkSystem {
         hostname = "mcgpres";
         users = [ "alexa" ];
       };
-      y7 = mkSystem {
+      y7 = lib.mine.mkSystem {
         hostname = "y7";
         users = [ "alexa" ];
         deviceClass = "mobile";
