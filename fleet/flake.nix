@@ -61,6 +61,7 @@
 
     mkHost =
     { name
+    , additionalSpace ? "2048M"
     , services ? []
     , targetUser ? "alexa"
     , targetHost
@@ -89,8 +90,7 @@
           formatConfigs.proxmox = { modulesPath, config, ... }: {
             imports = [ "${toString modulesPath}/virtualisation/proxmox-image.nix" ];
             proxmox.qemuConf = {
-              name = name;
-              additionalSpace = "2048M";
+              inherit name additionalSpace;
             };
           };
         }
