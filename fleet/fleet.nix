@@ -50,6 +50,13 @@ rec {
       sv = "23.05";
     };
 
+    docs = {
+      additionalSpace = "8192M";
+      services = [ ./services/paperless ];
+      targetHost = "10.0.0.250";
+      sv = "23.11";
+    };
+
     freeepic = {
       services = [ ./services/freeepic ];
       targetHost = "10.0.0.251";
