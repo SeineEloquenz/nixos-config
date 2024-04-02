@@ -9,7 +9,7 @@
     enable = true;
     lfs.enable = true;
     userName  = "Alexander Linder";
-    userEmail = "alexander.linder@mondcarion.group";
+    userEmail = "seine@eloque.nz";
     delta.enable = true;
     extraConfig = {
       pull.rebase = true;
