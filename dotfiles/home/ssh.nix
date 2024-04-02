@@ -43,7 +43,7 @@ in {
 
     matchBlocks = {
 
-      "mail.mondcarion.group" = guest;
+      "mail.eloque.nz" = guest;
 
       "i63linder.ps.kastel.kit.edu" = {
         user = "linder";
