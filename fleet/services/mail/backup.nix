@@ -8,6 +8,11 @@ in
 {
   mailserver.backup = {
     enable = true;
+    retain = {
+      daily = 2;
+      hourly = 1;
+      weekly = 12;
+    };
     cmdPostexec = "${pkgs.coreutils}/bin/chown -R backup:virtualMail /var/rsnapshot";
   };
 
