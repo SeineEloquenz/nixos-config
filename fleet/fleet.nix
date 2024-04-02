@@ -118,6 +118,14 @@ rec {
       sv = "23.05";
     };
 
+    mail-backup = {
+      additionalSpace = "8192M";
+      services = [ (import ./services/mailBackup { mailDomain = "mail.eloque.nz"; }) ];
+      targetHost = "10.0.0.247";
+      tags = [ "infra" "stateful" ];
+      sv = "23.11";
+    };
+
     matrix = {
       services = [ (import ./services/matrix { domain = "eloque.nz"; }) ];
       targetHost = "10.0.0.249";

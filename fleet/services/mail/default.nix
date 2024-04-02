@@ -11,6 +11,8 @@ let
 
 in
 {
+  imports = [ ./backup.nix ];
+
   deployment.keys = lib.mapAttrs (name: value: {
     name = name;
     destDir = "/etc/mailserver";
@@ -26,8 +28,6 @@ in
 
     monitoring.enable = true;
     monitoring.alertAddress = "darthalex1999@gmail.com";
-
-    backup.enable = true;
 
     fullTextSearch = {
       enable = true;
