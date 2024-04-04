@@ -93,7 +93,7 @@ in {
       mail_smtpsecure = "tls";
       mail_sendmailmode = "smtp";
       mail_from_address = "no-reply";
-      mail_domain = domain;
+      mail_domain = mailDomain;
       mail_smtpauthtype = "PLAIN";
       mail_smtpauth = 1;
       mail_smtphost = "mail.${mailDomain}";
