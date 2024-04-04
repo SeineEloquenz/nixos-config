@@ -113,9 +113,10 @@ in {
       ];
       preview_ffmpeg_path = "${pkgs.ffmpeg-headless}/bin/ffmpeg";
 
-      memories.exiftool = lib.getExe pkgs.exiftool;
-      memories.vod.ffmpeg = "${pkgs.ffmpeg-headless}/bin/ffmpeg";
-      memories.vod.ffprobe = "${pkgs.ffmpeg-headless}/bin/ffprobe";
+      "memories.exiftool" = lib.getExe pkgs.exiftool;
+      "memories.vod.ffmpeg" = "${pkgs.ffmpeg-headless}/bin/ffmpeg";
+      "memories.vod.ffprobe" = "${pkgs.ffmpeg-headless}/bin/ffprobe";
+      "memories.vod.disable" = false;
 
     };
 
