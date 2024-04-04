@@ -1,4 +1,7 @@
-{ rproxy }:
+{ rproxy
+, domain
+, extraDomains ? []
+, mailDomain }:
 
 { config
 , pkgs
@@ -21,8 +24,6 @@ let
   };
 
   localhost = config.networking.hostName;
-  domain = "mondcarion.group";
-  mailDomain = "eloque.nz";
 
   host = "cloud.${domain}";
 
@@ -74,7 +75,7 @@ in {
       
       extraTrustedDomains = [
         localhost
-      ];
+      ] ++ extraDomains;
 
       trustedProxies = [
         rproxy

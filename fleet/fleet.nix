@@ -25,7 +25,12 @@ rec {
     ## Nix hosts
 
     cloud = {
-      services = [ (import ./services/nextcloud { rproxy = lib.fleet.hostIp "rproxy"; }) ];
+      services = [ (import ./services/nextcloud { 
+        rproxy = lib.fleet.hostIp "rproxy";
+        domain = "eloque.nz";
+        extraDomains = [ "cloud.mondcarion.group" ];
+        mailDomain = "eloque.nz";
+      }) ];
       targetHost = "10.0.0.253";
       tags = [ "public" "stateful" ];
       sv = "23.05";

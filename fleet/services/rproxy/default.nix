@@ -52,6 +52,14 @@
 
       # eloque.nz
 
+      "cloud.eloque.nz" = mkProxy {
+        "/".proxyPass = proxyWithReq (lib.fleet.hostIp "cloud");
+        "/.well-known/carddav".return = redirect "remote.php/dav";
+        "/.well-known/caldav".return = redirect "remote.php/dav";
+        "/.well-known/webfinger".return = redirect "index.php/.well-known/webfinger";
+        "/.well-known/nodeinfo".return = redirect "index.php/.well-known/nodeinfo";
+      };
+
       "docs.eloque.nz" = mkProxy {
         "/".proxyPass = proxy "${lib.fleet.hostIp "docs"}:8000";
       };
