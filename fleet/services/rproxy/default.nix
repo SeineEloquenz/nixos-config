@@ -79,6 +79,13 @@
         "/".proxyPass = proxy "${lib.fleet.hostIp "navidrome"}:4533";
       };
 
+      "photos.eloque.nz" = mkProxy {
+        "/" = {
+          proxyPass = proxy "${lib.fleet.hostIp "cloud"}:2283";
+          proxyWebsockets = true;
+        };
+      };
+
       "seine.eloque.nz" = mkProxy {
         "/".root = inputs.homepage.packages.x86_64-linux.default;
       };
