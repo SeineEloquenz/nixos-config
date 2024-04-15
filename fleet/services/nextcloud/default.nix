@@ -112,12 +112,6 @@ in {
         "OC\\Preview\\AVI"
       ];
       preview_ffmpeg_path = "${pkgs.ffmpeg-headless}/bin/ffmpeg";
-
-      "memories.exiftool" = lib.getExe pkgs.exiftool;
-      "memories.vod.ffmpeg" = "${pkgs.ffmpeg-headless}/bin/ffmpeg";
-      "memories.vod.ffprobe" = "${pkgs.ffmpeg-headless}/bin/ffprobe";
-      "memories.vod.disable" = false;
-
     };
 
     phpOptions = {
@@ -138,11 +132,6 @@ in {
   systemd.services."nextcloud-setup" = {
     requires = [ "mysql.service" ];
     after = [ "mysql.service" ];
-  };
-
-  # Meeded for Memories App
-  systemd.services.nextcloud-cron = {
-    path = [ pkgs.perl ];
   };
 
   systemd.services.nextcloud-preview-cron = {
