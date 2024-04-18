@@ -35,6 +35,6 @@ echo "Changing to $latitude $latitude_ref, $longitude $longitude_ref"
 
 exiftool -P -overwrite_original -GPSLatitude="$latitude" -GPSLongitude="$longitude" -GPSLatitudeRef="$latitude_ref" -GPSLongitudeRef="$longitude_ref" "$files"
 
-find "$1" -print | while read filename; do
+find "$files" -print | while read filename; do
     touch -d "$(date -R -r "$filename") + 1 seconds" "$filename"
 done
