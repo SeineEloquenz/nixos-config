@@ -60,6 +60,7 @@
 
   home.packages = with pkgs; [
     neofetch
+    photoloc
     sublime-music
     fractal
     freetube
