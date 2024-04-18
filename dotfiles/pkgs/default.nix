@@ -13,4 +13,5 @@ in
   orchis-kde = super.callPackage ./orchis-kde {};
   ubports = super.callPackage ./ubports.nix {};
   photoloc = super.callPackage ./photoloc {};
+  wa-restore-exif = super.callPackage ./wa-restore-exif {};
 }
