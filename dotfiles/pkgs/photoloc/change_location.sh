@@ -1,10 +1,11 @@
-if [ $# -ne 2 ]; then
-    echo "Usage: $(photoloc "$0") location_delimited_by_underscores filepath"
+if [ $# -lt 2 ]; then
+    echo "Usage: photoloc <location_delimited_by_underscores> <file1> [<file2> ...]"
     exit 1
 fi
 
 city=$1
-files="$2"
+shift
+files=("$@")
 coordinates=$(curl -s "https://nominatim.openstreetmap.org/search?format=json&q=${city}" | jq -r '.[0] | .lat, .lon')
 IFS=$'\n' read -r -d '' latitude longitude <<< "$coordinates"
 
@@ -33,8 +34,9 @@ longitude=$(echo "$longitude" | awk '{print ($1 < 0) ? -$1 : $1}')
 
 echo "Changing to $latitude $latitude_ref, $longitude $longitude_ref"
 
-exiftool -P -overwrite_original -GPSLatitude="$latitude" -GPSLongitude="$longitude" -GPSLatitudeRef="$latitude_ref" -GPSLongitudeRef="$longitude_ref" "$files"
-
-find "$files" -print | while read filename; do
-    touch -d "$(date -R -r "$filename") + 1 seconds" "$filename"
+for file in "${filenames[@]}"; do
+    exiftool -P -overwrite_original -GPSLatitude="$latitude" -GPSLongitude="$longitude" -GPSLatitudeRef="$latitude_ref" -GPSLongitudeRef="$longitude_ref" "$file"
+    find "$file" -print | while read filename; do
+        touch -d "$(date -R -r "$filename") + 1 seconds" "$filename"
+    done
 done
