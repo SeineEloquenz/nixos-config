@@ -4,6 +4,8 @@
 , pkgs
 , ... }:
 let
+  version = "v1.101.0";
+
   dockerPkg = pkgs.docker;
   docker = "${dockerPkg}/bin/docker";
 in
@@ -21,8 +23,27 @@ in
   };
 
   environment.etc."immich/compose.yml".source = ./docker-compose.yml;
+
+  environment.etc."immich/public.env".text = ''
+    # You can find documentation for all the supported env variables at https://immich.app/docs/install/environment-variables
+
+    # The location where your uploaded files are stored
+    UPLOAD_LOCATION=/var/lib/immich
+
+    # The Immich version to use. You can pin this to a specific version like "v1.71.0"
+    IMMICH_VERSION=${version}
+
+    # The values below this line do not need to be changed
+    ###################################################################################
+    DB_HOSTNAME=immich_postgres
+    DB_USERNAME=postgres
+    DB_DATABASE_NAME=immich
+
+    REDIS_HOSTNAME=immich_redis
+  '';
+
   deployment.keys.immich-env = {
-    name = ".env";
+    name = "secrets.env";
     destDir = "/etc/immich";
     keyFile = lib.fleet.mkKeyFile "immich/env";
   };
