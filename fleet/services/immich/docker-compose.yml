@@ -71,9 +71,8 @@ services:
       POSTGRES_USER: ${DB_USERNAME}
       POSTGRES_DB: ${DB_DATABASE_NAME}
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      - /var/lib/immich_pgdata/_data:/var/lib/postgresql/data
     restart: always
 
 volumes:
-  pgdata:
   model-cache:
