@@ -38,6 +38,13 @@ in
     format = "yaml";
   };  
 
+  # Workaround https://github.com/NixOS/nixpkgs/issues/180175
+  systemd.services.NetworkManager-wait-online = {
+    serviceConfig = {
+      ExecStart = [ "" "${pkgs.networkmanager}/bin/nm-online -q" ];
+    };
+  };
+
   networking.wireguard.interfaces."mcg" = {
     inherit ips;
     privateKeyFile = "/run/secrets/mcg-vpn/${config.networking.hostName}";
