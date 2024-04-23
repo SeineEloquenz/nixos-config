@@ -60,6 +60,11 @@ in {
         identityFile = "~/.ssh/guests";
       };
 
+      "pbs.${internalDomain}" = beforeInternalWildcard {
+        user = "root";
+        identityFile = "~/.ssh/id_ed25519";
+      };
+
       "10.0.0.*" = guest;
 
       "*.${internalDomain}" = guest;
