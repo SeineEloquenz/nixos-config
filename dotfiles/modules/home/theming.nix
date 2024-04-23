@@ -65,7 +65,7 @@ in {
     qt = {
       enable = true;
       style.name = "kvantum";
-      platformTheme = "qtct";
+      platformTheme.name = "qtct";
     };
 
     home.file.".face".source = osConfig.users.users.${config.home.username}.icon;
