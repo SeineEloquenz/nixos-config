@@ -67,6 +67,7 @@ rec {
     };
 
     freeepic = {
+      additionalSpace = "6144M";
       services = [ ./services/freeepic ];
       targetHost = "10.0.0.251";
       sv = "23.05";
