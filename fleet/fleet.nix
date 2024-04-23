@@ -21,6 +21,7 @@ rec {
     hass = mkForeign "192.168.178.31";
     idrac-0 = mkForeign "192.168.178.61";
     "rack-0.pve" = mkForeign "192.168.178.62";
+    pbs = mkForeign "10.100.0.8";
 
     ## Nix hosts
 
