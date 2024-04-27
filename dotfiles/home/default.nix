@@ -37,13 +37,6 @@
     defaultSopsFile = ./../secrets/secrets.yaml;
   };
 
-  programs.configHelper = {
-    enable = true;
-    dotfilesDir = config.home.homeDirectory + "/.dotfiles";
-    cacheHost = "nix-cache.i.eloque.nz";
-    cacheUrl = "http://nix-cache.i.eloque.nz";
-  };
-
   services.nextcloud-client = {
     enable = true;
     startInBackground = true;

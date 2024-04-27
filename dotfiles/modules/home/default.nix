@@ -2,7 +2,6 @@
 {
 
   imports = [
-    ./config
     ./classes
     ./geary.nix
     ./gnome
