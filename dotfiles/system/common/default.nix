@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, pkgs, inputs, ... }:
 
 {
   imports = [
@@ -8,6 +8,12 @@
     ./sops.nix
     ./systemd.nix
   ];
+
+  # Don't garbage collect flakes sources
+  system.extraDependencies = let
+    collectFlakeInputs = input: [ input ] ++ builtins.concatMap collectFlakeInputs (builtins.attrValues (input.inputs or {}));
+  in
+    builtins.concatMap collectFlakeInputs (builtins.attrValues inputs);
 
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
