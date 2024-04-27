@@ -13,5 +13,6 @@ in
   orchis-kde = super.callPackage ./orchis-kde {};
   ubports = super.callPackage ./ubports.nix {};
   photoloc = super.callPackage ./photoloc {};
+  vscode-update-helper = super.callPackage ./vscode-update-helper {};
   wa-restore-exif = super.callPackage ./wa-restore-exif {};
 }

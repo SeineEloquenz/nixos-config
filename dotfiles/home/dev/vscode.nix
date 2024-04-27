@@ -18,6 +18,8 @@ let
 in
 
 {
+  home.packages = with pkgs; [ vscode-update-helper ];
+
   programs.vscode = {
     enable = true;
     package = pkgs.vscodium;
