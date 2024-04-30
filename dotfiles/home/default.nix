@@ -52,7 +52,6 @@
   };
 
   home.packages = with pkgs; [
-    neofetch
     nh
     photoloc
     wa-restore-exif
