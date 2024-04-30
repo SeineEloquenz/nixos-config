@@ -58,7 +58,6 @@
     wa-restore-exif
     sublime-music
     fractal
-    freetube
     webcord
     AusweisApp2
     tor-browser-bundle-bin
