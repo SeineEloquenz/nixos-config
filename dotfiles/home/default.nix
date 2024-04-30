@@ -59,7 +59,7 @@
     fractal
     webcord
     AusweisApp2
-    tor-browser-bundle-bin
+    tor-browser
   ];
 
   programs.nix-index.enable = true;
