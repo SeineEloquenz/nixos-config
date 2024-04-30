@@ -24,7 +24,6 @@
     gnome-firmware
     # Third Party software
     baobab
-    gparted
   ];
 
   services.udev.packages = with pkgs; [
