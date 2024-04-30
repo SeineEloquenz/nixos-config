@@ -23,6 +23,7 @@
   fileSystems."/boot/efi" =
     { device = "/dev/disk/by-uuid/CF53-F3FF";
       fsType = "vfat";
+      options = [ "fmask=0022" "dmask=0022" ];
     };
 
   swapDevices =
