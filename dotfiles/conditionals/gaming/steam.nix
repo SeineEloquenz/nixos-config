@@ -12,6 +12,5 @@
 
   environment.systemPackages = with pkgs; [
     steam-run-native
-    protontricks
   ];
 }
