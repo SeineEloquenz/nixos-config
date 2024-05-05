@@ -55,7 +55,6 @@
     nh
     photoloc
     wa-restore-exif
-    sublime-music
     fractal
     webcord
     AusweisApp2
