@@ -1,9 +1,5 @@
+{ lib, ... }:
+
 {
-  imports = [
-    ./common
-    ./containers
-    ./cross-compile.nix
-    ./desktop-base
-    ./gnome
-  ];
+  imports = lib.mine.importAll ./.;
 }

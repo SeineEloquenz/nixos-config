@@ -1,14 +1,6 @@
 { config, pkgs, ... }:
 
 {
-  imports = [
-    ./android.nix
-    ./appimage.nix
-    ./printing.nix
-    ./networking.nix
-    ./sound.nix
-  ];
-
   services.earlyoom = {
     enable = true;
     enableNotifications = true;

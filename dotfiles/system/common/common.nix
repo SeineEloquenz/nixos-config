@@ -1,14 +1,6 @@
 { config, pkgs, inputs, ... }:
 
 {
-  imports = [
-    ./fonts.nix
-    ./nix.nix
-    ./shell.nix
-    ./sops.nix
-    ./systemd.nix
-  ];
-
   # Don't garbage collect flakes sources
   system.extraDependencies = let
     collectFlakeInputs = input: [ input ] ++ builtins.concatMap collectFlakeInputs (builtins.attrValues (input.inputs or {}));
