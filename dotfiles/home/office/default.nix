@@ -6,7 +6,8 @@
     gimp
     inkscape
     imagemagick
-    libreoffice-fresh
+    abiword
+    gnumeric
     pdfarranger
     rnote
   ];
