@@ -1,5 +1,5 @@
 {
-  settings.dconf."org/gnome/desktop/wm/keybindings" = {
+  dconf.settings."org/gnome/desktop/wm/keybindings" = {
     close = [ "<Super>q" ];
     mic-mute = [ "<Super>" ];
     panel-run-dialog = [ "<Super>dead_acute" ];
