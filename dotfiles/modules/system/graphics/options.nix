@@ -1,6 +1,5 @@
 { config, lib, ... }:
 {
-
   options.system.graphics = with lib; {
     vendor = mkOption {
       type = with lib.types; nullOr (enum [ "amd" "nvidia" ]);
@@ -18,11 +17,6 @@
       '';
     };
   };
-
-  imports = [
-    ./amd.nix
-    ./nvidia.nix
-  ];
 
   config = {
     hardware.opengl.enable = true;
