@@ -34,10 +34,6 @@
 
   console.keyMap = "de";
 
-  programs.fish.enable = true;
-  users.defaultUserShell = pkgs.fish;
-  environment.shells = [ pkgs.fish ];
-
   programs.htop.enable = true;
   programs.htop.settings = {
     show_program_path = false;
