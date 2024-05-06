@@ -1,23 +1,8 @@
 { stateVersion, ... }:
 
-{ config, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 {
-
-  imports = [
-    ./bitwarden.nix
-    ./dev
-    ./gaming
-    ./office
-    ./texlive
-    ./firefox.nix
-    ./shell
-    ./fleet.nix
-    ./geary.nix
-    ./git.nix
-    ./idrac.nix
-    ./gnome
-    ./ssh.nix
-  ];
+  imports = lib.mine.importAll ./.;
 
   home.stateVersion = stateVersion;
 

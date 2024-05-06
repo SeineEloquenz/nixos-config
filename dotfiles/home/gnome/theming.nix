@@ -1,15 +1,6 @@
 { config, pkgs, ... }:
 
 {
-
-  imports = [
-    ./dconf/shell.nix
-    ./dconf/apps.nix
-    ./extensions.nix
-    ./terminal.nix
-    ./scaling.nix
-  ];
-
   theming = {
     enable = true;
 
