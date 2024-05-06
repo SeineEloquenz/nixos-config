@@ -7,12 +7,6 @@
   in
     builtins.concatMap collectFlakeInputs (builtins.attrValues inputs);
 
-  environment.sessionVariables = {
-    EDITOR = "nano";
-  };
-  programs.nano.enable = true;
-  programs.nano.syntaxHighlight = true;
-
   services.openssh.enable = true;
 
   networking.firewall.enable = false;
