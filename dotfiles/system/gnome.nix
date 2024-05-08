@@ -26,6 +26,8 @@
     baobab
   ];
 
+  xdg.portal.config.common.default = [ "gnome" ];
+
   services.udev.packages = with pkgs; [
     gnome.gnome-settings-daemon
   ];
