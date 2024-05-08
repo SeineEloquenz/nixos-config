@@ -164,6 +164,26 @@
         "url": "ssh://git@github.com/SeineEloquenz/homepage.git"
       }
     },
+    "justshop": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgsUnstable"
+        ]
+      },
+      "locked": {
+        "lastModified": 1715176912,
+        "narHash": "sha256-uHJXEKtiWIAGs0HIVsJS+m0EytaOL2xpWMrABROmNr8=",
+        "owner": "SeineEloquenz",
+        "repo": "justshop",
+        "rev": "7c5a55ad1ae091934a22534f570d1b7f56886c84",
+        "type": "github"
+      },
+      "original": {
+        "owner": "SeineEloquenz",
+        "repo": "justshop",
+        "type": "github"
+      }
+    },
     "matrix-spotdl": {
       "inputs": {
         "nixpkgs": [
@@ -315,6 +335,7 @@
         "dell-fan-control": "dell-fan-control",
         "dyndns-nc": "dyndns-nc",
         "homepage": "homepage",
+        "justshop": "justshop",
         "matrix-spotdl": "matrix-spotdl",
         "nixos-generators": "nixos-generators",
         "nixos-mail": "nixos-mail",

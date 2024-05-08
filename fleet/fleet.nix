@@ -87,6 +87,12 @@ rec {
       sv = "23.05";
     };
 
+    justshop = {
+      services = [ ./services/justshop ];
+      targetHost = "10.0.0.246";
+      sv = "23.11";
+    };
+
     mail = {
       services = [
         ./services/aimless-onions

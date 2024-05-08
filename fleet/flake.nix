@@ -25,11 +25,14 @@
 
     homepage.url = "git+ssh://git@github.com/SeineEloquenz/homepage.git?submodules=1";
     homepage.inputs.nixpkgs.follows = "nixpkgs";
+
+    justshop.url = "github:SeineEloquenz/justshop";
+    justshop.inputs.nixpkgs.follows = "nixpkgsUnstable";
   };
 
   description = "Fleet Configuration";
 
-  outputs = inputs@{ self, nixpkgs, nixpkgsUnstable, colmena, nixos-generators, dell-fan-control, adLists, dyndns-nc, matrix-spotdl, nixos-mail, homepage }:
+  outputs = inputs@{ self, nixpkgs, nixpkgsUnstable, colmena, nixos-generators, dell-fan-control, adLists, dyndns-nc, matrix-spotdl, nixos-mail, homepage, justshop }:
   let
 
     mkPkgs = system: import nixpkgs {
@@ -55,6 +58,7 @@
     foreignModules = [
       dell-fan-control.nixosModules.default
       dyndns-nc.nixosModules.default
+      justshop.nixosModules.default
       matrix-spotdl.nixosModules.default
       nixos-mail.nixosModules.default
     ];
