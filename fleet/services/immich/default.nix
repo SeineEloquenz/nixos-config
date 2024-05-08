@@ -49,7 +49,7 @@ in
   };
 
   systemd.services.immich-compose = {
-    description = "Immich docker compose service";
+    description = "Immich ${version} docker compose service";
     after = [ "network.target" ];
  
     serviceConfig = {
