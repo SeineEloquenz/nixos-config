@@ -90,6 +90,7 @@ rec {
     justshop = {
       services = [ ./services/justshop ];
       targetHost = "10.0.0.246";
+      tags = [ "public" "stateful" ];
       sv = "23.11";
     };
 
