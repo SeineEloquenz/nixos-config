@@ -13,4 +13,6 @@
       "\$XDG_BIN_HOME"
     ];
   };
+
+  xdg.mime.removedAssociations."inode/directory" = "codium.desktop";
 }

@@ -27,6 +27,14 @@
   ];
 
   xdg.portal.config.common.default = [ "gnome" ];
+  xdg.mime.defaultApplications = {
+    "application/pdf" = "org.gnome.Evince.desktop";
+    "application/x-wine-extension-ini" = "org.gnome.TextEditor.desktop";
+    "application/zip" = "org.gnome.FileRoller.desktop";
+    "image/jpeg" = "org.gnome.Loupe.desktop";
+    "image/svg+xml" = "org.gnome.Loupe.desktop";
+    "image/png" = "org.gnome.Loupe.desktop";
+  };
 
   services.udev.packages = with pkgs; [
     gnome.gnome-settings-daemon
