@@ -171,11 +171,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1715267564,
-        "narHash": "sha256-dTi4AjN1Iql/rza9h1szr7rkwcK2rwRMfRpvo6B95aY=",
+        "lastModified": 1715614531,
+        "narHash": "sha256-O2efPP1phee0JfQWLZi25KHc8Y+nvf+OMNZO1tEweRQ=",
         "owner": "SeineEloquenz",
         "repo": "justshop",
-        "rev": "332d884fce2824f568500eb0aaee8af6e9e26d19",
+        "rev": "f55d6ebcf66248d25ce92b566b65f1a8b78958a9",
         "type": "github"
       },
       "original": {
