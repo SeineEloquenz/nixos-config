@@ -38,6 +38,11 @@
     mkPkgs = system: import nixpkgs {
       inherit system;
       config = { allowUnfree = true; };  
+      overlays = [
+        (self: super:  {
+          mautrix-signal = nixpkgsUnstable.legacyPackages.${system}.mautrix-signal; #TODO: remove once 24.05 goes live
+        })        
+      ];
     };
 
     mkUnstable = system: import nixpkgsUnstable {
@@ -61,6 +66,7 @@
       justshop.nixosModules.default
       matrix-spotdl.nixosModules.default
       nixos-mail.nixosModules.default
+      "${nixpkgsUnstable}/nixos/modules/services/matrix/mautrix-signal.nix" #TODO: remove once 24.05 goes live
     ];
 
     mkHost =
