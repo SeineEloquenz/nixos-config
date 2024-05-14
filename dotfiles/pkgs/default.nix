@@ -9,6 +9,7 @@ let
   };
 in
 {
+  abaddon-wrapped = super.callPackage ./abaddon-wrapped.nix {};
   orchis-gtk = lib.listToAttrs (map (variant: { name = variant; value = mkOrchis variant; }) [ "default" "purple" "pink" "red" "orange" "yellow" "green" "teal" "grey" ]); 
   orchis-kde = super.callPackage ./orchis-kde {};
   ubports = super.callPackage ./ubports.nix {};
