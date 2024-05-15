@@ -41,7 +41,7 @@
     photoloc
     wa-restore-exif
     fractal
-    webcord
+    abaddon-wrapped
     AusweisApp2
     tor-browser
   ];
