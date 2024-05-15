@@ -7,7 +7,7 @@ let
   createKey = name: {
     name = "ssh-" + name;
     value = {
-      path = "/home/${config.home.username}/.ssh/${name}";
+      path = "${config.home.homeDirectory}/.ssh/${name}";
       sopsFile = ./../../secrets/ssh/${name};
       format = "binary";
     };

@@ -37,7 +37,7 @@ in
 
     userSettings = {
       "redhat.telemetry.enabled" = false;
-      "cwtools.cache.stellaris" = "/home/alexa/.steam/steam/steamapps/common/Stellaris";
+      "cwtools.cache.stellaris" = "${config.home.homeDirectory}/.steam/steam/steamapps/common/Stellaris";
       "git.autofetch" = true;
       "editor.renderWhitespace" = "all";
       "nix.enableLanguageServer" = true;

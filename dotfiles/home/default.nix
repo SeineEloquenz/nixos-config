@@ -18,7 +18,7 @@
   programs.home-manager.enable = true;
 
   sops = {
-    age.keyFile = "/home/${config.home.username}/.config/sops/age/keys.txt";
+    age.keyFile = "${config.home.homeDirectory}/.config/sops/age/keys.txt";
     defaultSopsFile = ./../secrets/secrets.yaml;
   };
 

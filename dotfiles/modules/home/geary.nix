@@ -7,7 +7,7 @@ let
   mkGearyConf = name: {
     name = "geary-" + name;
     value = {
-      path = "/home/${config.home.username}/.config/geary/${name}/geary.ini";
+      path = "${config.home.homeDirectory}/.config/geary/${name}/geary.ini";
       sopsFile = ./../../secrets/geary/${name}.ini;
       format = "ini";
     };

@@ -2,7 +2,7 @@
 
 let cfg = config.programs.kubernetes;
 
-  path = configName: "/home/${config.home.username}/.kube/configs/${configName}.yaml";
+  path = configName: "${config.home.homeDirectory}/.kube/configs/${configName}.yaml";
 
   createKubeconfig = configName: {
     name = "kubeconfig";
