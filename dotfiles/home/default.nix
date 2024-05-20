@@ -44,6 +44,7 @@
     fractal
     abaddon-wrapped
     AusweisApp2
+    televido
     tor-browser
   ];
 
