@@ -3,6 +3,7 @@
 {
   home.packages = with pkgs.gnomeExtensions; [
     appindicator
+    blur-my-shell
     espresso
     gsconnect
     grand-theft-focus
@@ -12,6 +13,7 @@
   dconf.settings = {
     "org/gnome/shell" = {
       enabled-extensions = [
+        "blur-my-shell@aunetx"
         "user-theme@gnome-shell-extensions.gcampax.github.com"
         "Vitals@CoreCoding.com"
         "gsconnect@andyholmes.github.io"
