@@ -26,5 +26,9 @@
     "org/gnome/shell/extensions/espresso" = {
       show-notifications = false;
     };
+
+    "org/gnome/shell/extensions/blur-my-shell/panel" = {
+      override-background = false;
+    };
   };
 }
