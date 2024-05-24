@@ -2,8 +2,8 @@
 let
   id = if config.networking.hostName == "mcgpres" then 2 else 7;
   ips = [ "10.100.0.${toString id}/24" ];
-  vpnDns = "192.168.178.24";
-  vpnSubnet = "192.168.178.0/24";
+  vpnDns = "192.168.100.132";
+  vpnSubnet = "192.168.100.0/24";
 in
 {
 
