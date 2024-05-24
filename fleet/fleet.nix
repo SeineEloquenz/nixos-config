@@ -15,13 +15,11 @@ rec {
   hosts = lib.mapAttrs (name: value: (value // { inherit name; })) {
 
     ## Foreign hosts
-    bridge = mkForeign "192.168.178.60";
-    core = mkForeign "192.168.178.1";
+    core-0 = mkForeign "192.168.100.1";
     fancontrol-0 = mkForeign "10.0.0.103";
-    hass = mkForeign "192.168.178.31";
-    idrac-0 = mkForeign "192.168.178.61";
-    "rack-0.pve" = mkForeign "192.168.178.62";
     pbs = mkForeign "10.100.0.8";
+    idrac-0 = mkForeign "192.168.100.130";
+    "rack-0.pve" = mkForeign "192.168.100.131";
 
     ## Nix hosts
 
@@ -40,14 +38,14 @@ rec {
       sv = "23.05";
     };
 
-    dns = let ip = "192.168.178.24"; in {
+    dns = let ip = "192.168.100.132"; in {
       services = [
         (import ./services/dns {
           inherit ip;
           domain = internalDomain;
           adBlock = true;
           routing = lib.mapAttrs (name: value: value.targetHost) hosts;
-          allowedSubnets = [ "192.168.178" "10.100.0" ];
+          allowedSubnets = [ "192.168.100" "10.100.0" ];
         })
         ./services/dyndns
         (import ./services/wireguard { interface = "enu1u1u1"; port = 51820; subnet = "10.100.0"; })
