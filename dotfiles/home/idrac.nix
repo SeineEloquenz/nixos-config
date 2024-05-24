@@ -3,7 +3,7 @@
     enable = true;
     hosts = [
       {
-        host = "192.168.178.61";
+        host = "192.168.100.130";
         port = "5900";
         user = "root";
         secret = "rack-0";
