@@ -86,6 +86,7 @@ in
       bridge = bridgeSettings // {
         displayname_template = "{{if .FullName}}{{.FullName}}{{else if .PushName}}{{.PushName}}{{else if .BusinessName}}{{.BusinessName}}{{else}}{{.JID}}{{end}} (WA)";
         enable_status_broadcast = false;
+        extev_polls = true;
       };
       homeserver = homeserverSettings;
     };
