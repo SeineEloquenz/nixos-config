@@ -14,11 +14,11 @@ in
   };
 
   deployment.keys.matrix-spotdl-secrets = {
-    name = "secrets.yaml";
+    name = "secrets.json";
     user = "navidrome";
     group = "navidrome";
     destDir = spotdlDataFolder;
-    keyFile = lib.fleet.mkKeyFile "navidrome/matrix-spotdl-secrets.yaml";
+    keyFile = lib.fleet.mkKeyFile "navidrome/matrix-spotdl-secrets.json";
   };
 
   networking.firewall.allowedTCPPorts = [ 4533 ];
@@ -58,7 +58,7 @@ in
       num_threads = 12;
       subscription_update_timer = 15;
     };
-    secretsFile = "${spotdlDataFolder}/secrets.yaml";
+    secretsFile = "${spotdlDataFolder}/secrets.json";
     stateDir = spotdlDataFolder;
   };
 }
