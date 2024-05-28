@@ -46,6 +46,7 @@
     AusweisApp2
     televido
     tor-browser
+    tuba
   ];
 
   programs.nix-index.enable = true;
