@@ -47,6 +47,7 @@
     televido
     tor-browser
     tuba
+    warp
   ];
 
   programs.nix-index.enable = true;
