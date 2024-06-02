@@ -9,7 +9,7 @@
     address = "0.0.0.0";
     port = 8000;
 
-    extraConfig = {
+    settings = {
       # Run sudo -u paperless /var/lib/paperless-manage createsuperuser to initially create the account
       PAPERLESS_URL = "https://docs.${domain}";
       PAPERLESS_ADMIN_USER = "SeineEloquenz";

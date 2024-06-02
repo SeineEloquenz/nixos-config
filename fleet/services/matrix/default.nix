@@ -85,14 +85,14 @@ in
         "${secretDir}/doublepuppet.conf"
       ];
     };
+  };
 
-    sliding-sync = {
-      enable = true;
-      environmentFile = "${secretDir}/sliding-sync";
-      settings = {
-        SYNCV3_SERVER = baseUrl;
-        SYNCV3_BINDADDR = "${lib.fleet.hostIp config.networking.hostName}:${toString slidingSyncPort}";
-      };
+  services.matrix-sliding-sync = {
+    enable = true;
+    environmentFile = "${secretDir}/sliding-sync";
+    settings = {
+      SYNCV3_SERVER = baseUrl;
+      SYNCV3_BINDADDR = "${lib.fleet.hostIp config.networking.hostName}:${toString slidingSyncPort}";
     };
   };
 

@@ -86,7 +86,7 @@ in {
 
     autoUpdateApps.enable = true;
 
-    extraOptions = {
+    settings = {
       maintenance_window_start = 3;
       
       mail_smtpmode = "smtp";
