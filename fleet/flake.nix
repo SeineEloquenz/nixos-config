@@ -1,6 +1,6 @@
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-23.11";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-24.05";
     nixpkgsUnstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     colmena.url = "github:zhaofengli/colmena";
     colmena.inputs.nixpkgs.follows = "nixpkgs";
@@ -20,7 +20,7 @@
     matrix-spotdl.url = "gitlab:a-0/matrix-spotdl";
     matrix-spotdl.inputs.nixpkgs.follows = "nixpkgs";
 
-    nixos-mail.url = "gitlab:simple-nixos-mailserver/nixos-mailserver/nixos-23.11";
+    nixos-mail.url = "gitlab:simple-nixos-mailserver/nixos-mailserver/master";
     nixos-mail.inputs.nixpkgs.follows = "nixpkgs";
 
     homepage.url = "git+ssh://git@github.com/SeineEloquenz/homepage.git?submodules=1";
@@ -40,7 +40,6 @@
       config = { allowUnfree = true; };  
       overlays = [
         (self: super:  {
-          mautrix-signal = nixpkgsUnstable.legacyPackages.${system}.mautrix-signal; #TODO: remove once 24.05 goes live
         })        
       ];
     };
@@ -66,7 +65,6 @@
       justshop.nixosModules.default
       matrix-spotdl.nixosModules.default
       nixos-mail.nixosModules.default
-      "${nixpkgsUnstable}/nixos/modules/services/matrix/mautrix-signal.nix" #TODO: remove once 24.05 goes live
     ];
 
     mkHost =
