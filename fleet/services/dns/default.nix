@@ -47,6 +47,12 @@ in {
           "127.0.0.0/24 allow"
         ];
         include = hosts; 
+
+        prefetch = "yes";
+        prefetch-key = "yes";
+
+        msg-cache-size = "128m";
+        rrset-cache-size = "256m";
       };
 
       forward-zone = [
