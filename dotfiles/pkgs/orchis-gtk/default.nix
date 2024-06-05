@@ -8,24 +8,27 @@
 , sassc
 , variant ? "all"
 , border-radius ? null # Suggested: 2 < value < 16
-, tweaks ? [ ] # can be "solid" "compact" "black" "primary" "macos" "submenu"
+, tweaks ? [ ] # can be "solid" "compact" "black" "primary" "macos" "submenu" "nord|dracula"
 , withWallpapers ? false
 }:
 
 let
-  validTweaks = [ "solid" "compact" "black" "primary" "macos" "submenu" ];
-  unknownTweaks = lib.subtractLists validTweaks tweaks;
-in
-assert lib.assertMsg (unknownTweaks == [ ]) ''
-  You entered wrong tweaks: ${toString unknownTweaks}
-  Valid tweaks are: ${toString validTweaks}
-'';
-
-stdenvNoCC.mkDerivation rec {
   pname = "orchis-theme";
-  version = "git";
 
-  inherit src;
+  validTweaks = [ "solid" "compact" "black" "primary" "macos" "submenu" "nord" "dracula" ];
+
+  nordXorDracula = with builtins; lib.assertMsg (!(elem "nord" tweaks) || !(elem "dracula" tweaks)) ''
+    ${pname}: dracula and nord cannot be mixed. Tweaks ${toString tweaks}
+  '';
+in
+
+assert nordXorDracula;
+lib.checkListOfEnum "${pname}: theme tweaks" validTweaks tweaks
+
+stdenvNoCC.mkDerivation
+rec {
+  inherit pname src;
+  version = "git";
 
   nativeBuildInputs = [ gtk3 sassc ];
 
@@ -41,7 +44,7 @@ stdenvNoCC.mkDerivation rec {
     runHook preInstall
     bash install.sh -d $out/share/themes -t ${variant} \
       ${lib.optionalString (tweaks != []) "--tweaks " + builtins.toString tweaks} \
-      ${lib.optionalString (!isNull border-radius) ("--round " + builtins.toString border-radius + "px")}
+      ${lib.optionalString (border-radius != null) ("--round " + builtins.toString border-radius + "px")}
     ${lib.optionalString withWallpapers ''
       mkdir -p $out/share/backgrounds
       cp src/wallpaper/{1080p,2k,4k}.jpg $out/share/backgrounds
