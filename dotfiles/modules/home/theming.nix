@@ -30,6 +30,8 @@ let
     };
   };
 
+  fontSetting = "${theming.font.name} ${toString theming.font.size}";
+
 in {
 
   options.theming = with types; {
@@ -57,7 +59,21 @@ in {
         };
       };
     };
-    font = themeOption;
+    font = mkOption {
+      type = types.submodule {
+        options = {
+          name = mkOption {
+            type = types.str;
+          };
+          package = mkOption {
+            type = types.package;
+          };
+          size = mkOption {
+            type = types.int;
+          };
+        };
+      };
+    };
   };
 
   config = mkIf config.theming.enable {
@@ -103,9 +119,13 @@ in {
         picture-uri-dark = "file://${theming.wallpaper}";
       };
 
+      "org/gnome/desktop/interface" = {
+        document-font-name = "${fontSetting}";
+      };
+
       "org/gnome/desktop/wm/preferences" = {
         button-layout = "appmenu:minimize,maximize,close";
-        titlebar-font = "MontSerrat Semi-Bold 11";
+        titlebar-font = "${fontSetting}";
       };
     };
   };

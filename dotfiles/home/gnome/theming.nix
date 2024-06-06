@@ -28,8 +28,9 @@
     };
 
     font = {
-      name = "Montserrat SemiBold";
+      name = "Montserrat Semi-Bold";
       package = pkgs.montserrat;
+      size = 10;
     };
   };
 }
