@@ -65,7 +65,10 @@
       };
 
       "justshop.eloque.nz" = mkProxy {
-        "/".proxyPass = proxy "${lib.fleet.hostIp "justshop"}:80";
+        "/" = {
+          proxyPass = proxy "${lib.fleet.hostIp "justshop"}:80";
+          proxyWebsockets = true;
+        };
       };
 
       "matrix.eloque.nz" = mkProxy {
