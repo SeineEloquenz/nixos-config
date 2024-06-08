@@ -6,6 +6,8 @@
     ./steam.nix
   ];
 
+  services.ratbagd.enable = true;
+
   environment.sessionVariables = {
     SDL_VIDEO_MINIMIZE_ON_FOCUS_LOSS = "0";
   };
@@ -19,6 +21,7 @@
     scanmem
     gamescope
     lutris
+    piper
   ];
 
   # CK3 fix
