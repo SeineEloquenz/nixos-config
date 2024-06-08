@@ -81,7 +81,7 @@ in {
     qt = {
       enable = true;
       style.name = "kvantum";
-      platformTheme.name = "qtct";
+      platformTheme.name = "qt5ct";
     };
 
     home.file.".face".source = osConfig.users.users.${config.home.username}.icon;
@@ -105,8 +105,10 @@ in {
 
     home.packages = with pkgs; [
       libsForQt5.qtstyleplugin-kvantum
+      qt6Packages.qtstyleplugin-kvantum
       theming.qtTheme.package
       libsForQt5.qt5ct
+      qt6ct
     ];
 
     dconf.settings = {
