@@ -17,9 +17,10 @@
     "net.ipv4.tcp_mtu_probing" = 1;
   };
 
+  programs.gamescope.enable = true;
+
   environment.systemPackages = with pkgs; [
     scanmem
-    gamescope
     lutris
     piper
   ];
