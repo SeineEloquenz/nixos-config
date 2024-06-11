@@ -4,11 +4,6 @@ let
 
   cfg = config.programs.nix-index;
 
-  nix-index-database = pkgs.runCommandLocal "nix-index-database" {} ''
-    mkdir -p $out
-    ln -s ${inputs.nix-index-db.legacyPackages.${pkgs.system}.database} $out/files
-  '';
-
   nix-locate = pkgs.writeShellScriptBin "nix-locate" ''
     exec ${pkgs.nix-index}/bin/nix-locate "$@"
   '';
@@ -40,7 +35,5 @@ in
     programs.nix-index = {
       package = nix-index;
     };
-
-    home.file.".cache/nix-index".source = nix-index-database;
   };
 }
