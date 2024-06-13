@@ -54,5 +54,8 @@
     plugins = [ pkgs.tmuxPlugins.resurrect ];
   };
 
-  home.packages = [ pkgs.grc ];
+  home.packages = [
+    pkgs.fishPlugins.tide
+    pkgs.grc
+  ];
 }

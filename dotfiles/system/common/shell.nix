@@ -12,7 +12,6 @@
   '';
 
   environment.systemPackages = with pkgs; [
-    fishPlugins.tide
     fishPlugins.sponge
     fishPlugins.done
     fishPlugins.grc
