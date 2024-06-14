@@ -1,6 +1,8 @@
 { config, pkgs, ... }:
 
 {
+  xdg.hideDesktop = [ "kvantummanager" "qt5ct" "qt6ct" ];
+
   theming = {
     enable = true;
 
