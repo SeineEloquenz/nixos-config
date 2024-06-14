@@ -1,3 +1,5 @@
+{ pkgs, ... }:
+
 {
   programs.htop.enable = true;
   programs.htop.settings = {
