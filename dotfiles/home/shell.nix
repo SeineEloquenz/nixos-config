@@ -2,6 +2,7 @@
 
 {
   programs.fish.enable = true;
+  xdg.hideDesktop = [ "fish" ];
 
   # Crude fix until tide supports declarative configuration
   programs.fish.interactiveShellInit = ''
