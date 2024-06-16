@@ -20,7 +20,7 @@
 
   boot.initrd.luks.devices."luks-34b0b579-752b-42b4-80f6-785b31e71e62".device = "/dev/disk/by-uuid/34b0b579-752b-42b4-80f6-785b31e71e62";
 
-  fileSystems."/boot/efi" =
+  fileSystems."/boot" =
     { device = "/dev/disk/by-uuid/CF53-F3FF";
       fsType = "vfat";
       options = [ "fmask=0022" "dmask=0022" ];
