@@ -38,6 +38,7 @@
   };
 
   home.packages = with pkgs; [
+    comma
     nh
     photoloc
     wa-restore-exif
