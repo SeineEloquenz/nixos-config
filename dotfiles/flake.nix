@@ -12,6 +12,10 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    lanzaboote = {
+      url = "github:nix-community/lanzaboote/v0.4.1";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     nix-index-db = {
       url = "github:Mic92/nix-index-database";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -35,7 +39,7 @@
     };
   };
 
-  outputs = inputs@{ self, nixpkgs, sops-nix, home-manager, nix-index-db, juso-motion-template, idrac-6, java-mission-control, orchis-gtk }:
+  outputs = inputs@{ self, nixpkgs, sops-nix, home-manager, lanzaboote, nix-index-db, juso-motion-template, idrac-6, java-mission-control, orchis-gtk }:
   let
 
   forAllSystems = lib.genAttrs lib.systems.flakeExposed;
@@ -60,6 +64,7 @@
 
     defaultModules = [
       sops-nix.nixosModules.sops
+      lanzaboote.nixosModules.lanzaboote
       {
         home-manager.sharedModules = [
           sops-nix.homeManagerModules.sops
