@@ -7,6 +7,7 @@
     espresso
     gsconnect
     grand-theft-focus
+    notification-timeout
     vitals
   ];
 
@@ -20,6 +21,7 @@
         "grand-theft-focus@zalckos.github.com"
         "espresso@coadmunkee.github.com"
         "appindicatorsupport@rgcjonas.gmail.com"
+        "notification-timeout@chlumskyvaclav.gmail.com"
       ];
     };
 
