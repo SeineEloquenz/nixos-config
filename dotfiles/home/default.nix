@@ -43,7 +43,7 @@
     photoloc
     wa-restore-exif
     fractal
-    abaddon-wrapped
+    abaddon
     AusweisApp2
     televido
     tor-browser
