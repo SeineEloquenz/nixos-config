@@ -157,14 +157,6 @@ rec {
       sv = "23.05";
     };
 
-    thesis-runner = {
-      additionalSpace = "50G";
-      services = [{ programs.tmux.enable = true; }];
-      targetHost = "10.0.0.245";
-      tags = [ "stateful" ];
-      sv = "24.05";
-    };
-
     vault = {
       services = [ (import ./services/vaultwarden { domain = "eloque.nz"; mailHost = "eloque.nz"; }) ];
       targetHost = "10.0.0.252";
