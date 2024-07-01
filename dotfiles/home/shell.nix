@@ -47,14 +47,6 @@
     '';
   };
 
-  programs.tmux = {
-    enable = true;
-    historyLimit = 10000;
-    clock24 = true;
-    terminal = "tmux-256color";
-    plugins = [ pkgs.tmuxPlugins.resurrect ];
-  };
-
   home.packages = [
     pkgs.fishPlugins.tide
     pkgs.grc
