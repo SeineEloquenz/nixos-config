@@ -88,7 +88,6 @@ rec {
 
     mail = {
       services = [
-        ./services/aimless-onions
         (import ./services/turn { realm = "turn.eloque.nz"; })
         (import ./services/mail {
           serverDomain = "eloque.nz";
