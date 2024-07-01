@@ -49,6 +49,5 @@
 
   home.packages = [
     pkgs.fishPlugins.tide
-    pkgs.grc
   ];
 }
