@@ -1,7 +1,9 @@
-{ config, pkgs, inputs, ... }:
+{ osConfig, config, pkgs, inputs, ... }:
 
 let
   hm = inputs.home-manager.lib.hm;
+
+  touchpadState = if osConfig.deviceClass == "desktop" then "disabled" else "enabled";
 in
 {
   dconf.settings = {
@@ -31,6 +33,7 @@ in
       natural-scroll = false;
       tap-to-click = true;
       two-finger-scrolling-enabled = true;
+      send-events = touchpadState;
     };
 
     "org/gtk/settings/file-chooser" = {
