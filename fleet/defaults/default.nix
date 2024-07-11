@@ -29,9 +29,6 @@
   services.openssh.enable = true;
   services.openssh.startWhenNeeded = true;
 
-  # Workaround for CVE-2024-6387
-  services.openssh.settings.LoginGraceTime = 0;
-
   networking.firewall.allowedTCPPorts = [ 22 ];
   services.fail2ban.enable = true;
 
