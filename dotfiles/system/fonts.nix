@@ -4,7 +4,6 @@
     noto-fonts
     roboto
     roboto-mono
-    emojione
     montserrat
     (nerdfonts.override { fonts = ["RobotoMono"]; })
   ];
