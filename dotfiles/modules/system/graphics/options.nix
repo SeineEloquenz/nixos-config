@@ -19,8 +19,8 @@
   };
 
   config = {
-    hardware.opengl.enable = true;
-    hardware.opengl.driSupport32Bit = config.system.graphics.multilib;
+    hardware.graphics.enable = true;
+    hardware.graphics.enable32Bit = config.system.graphics.multilib;
   };
 
 }
