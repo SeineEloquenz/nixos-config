@@ -17,8 +17,8 @@
 
   environment.systemPackages = with pkgs; [
     # Gnome Software
-    gnome.gnome-terminal
-    gnome.gnome-tweaks
+    gnome-terminal
+    gnome-tweaks
     gnome.gnome-sound-recorder
     gnome.gnome-music
     gnome-firmware
@@ -41,15 +41,15 @@
   ];
 
   environment.gnome.excludePackages = (with pkgs; [
+    epiphany
     gnome-tour
     gnome-console
     orca
+    yelp
   ]) ++ (with pkgs.gnome; [
-    epiphany # web browser
     tali # poker game
     iagno # go game
     hitori # sudoku game
     atomix # puzzle game
-    yelp # gnome help
   ]);
 }
