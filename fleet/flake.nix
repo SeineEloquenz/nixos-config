@@ -8,6 +8,9 @@
     nixos-generators.url = "github:nix-community/nixos-generators";
     nixos-generators.inputs.nixpkgs.follows = "nixpkgs";
 
+    emberkeyd.url = "git+ssh://git@github.com/SeineEloquenz/emberkeyd?submodules=1";
+    emberkeyd.inputs.nixpkgs.follows = "nixpkgs";
+
     dell-fan-control.url = "github:SeineEloquenz/dell-r710-fan-control-nix";
     dell-fan-control.inputs.nixpkgs.follows = "nixpkgs";
 
@@ -32,7 +35,7 @@
 
   description = "Fleet Configuration";
 
-  outputs = inputs@{ self, nixpkgs, nixpkgsUnstable, colmena, nixos-generators, dell-fan-control, adLists, dyndns-nc, matrix-spotdl, nixos-mail, homepage, justshop }:
+  outputs = inputs@{ self, nixpkgs, nixpkgsUnstable, colmena, nixos-generators, emberkeyd, dell-fan-control, adLists, dyndns-nc, matrix-spotdl, nixos-mail, homepage, justshop }:
   let
 
     mkPkgs = system: import nixpkgs {
@@ -62,6 +65,7 @@
     foreignModules = [
       dell-fan-control.nixosModules.default
       dyndns-nc.nixosModules.default
+      emberkeyd.nixosModules.default
       justshop.nixosModules.default
       matrix-spotdl.nixosModules.default
       nixos-mail.nixosModules.default

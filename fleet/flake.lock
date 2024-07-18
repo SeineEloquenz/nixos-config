@@ -95,6 +95,28 @@
         "type": "github"
       }
     },
+    "emberkeyd": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1721346059,
+        "narHash": "sha256-IhEqWujRVtLy7w/DWVru9K7fi+gluhsYYjFxx1x9OY8=",
+        "ref": "refs/heads/main",
+        "rev": "3b35cb6ebab08cfda34855baa42430c4d88c3f26",
+        "revCount": 14,
+        "submodules": true,
+        "type": "git",
+        "url": "ssh://git@github.com/SeineEloquenz/emberkeyd"
+      },
+      "original": {
+        "submodules": true,
+        "type": "git",
+        "url": "ssh://git@github.com/SeineEloquenz/emberkeyd"
+      }
+    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -318,6 +340,7 @@
         "colmena": "colmena",
         "dell-fan-control": "dell-fan-control",
         "dyndns-nc": "dyndns-nc",
+        "emberkeyd": "emberkeyd",
         "homepage": "homepage",
         "justshop": "justshop",
         "matrix-spotdl": "matrix-spotdl",

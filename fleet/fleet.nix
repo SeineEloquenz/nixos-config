@@ -65,6 +65,12 @@ rec {
       sv = "23.11";
     };
 
+    emberkeyd = {
+      services = [ ./services/emberkeyd ];
+      targetHost = "10.0.0.245";
+      sv = "24.05";
+    };
+
     freeepic = {
       additionalSpace = "6144M";
       services = [ ./services/freeepic ];

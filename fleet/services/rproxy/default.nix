@@ -64,6 +64,10 @@
         "/".proxyPass = proxy "${lib.fleet.hostIp "docs"}:8000";
       };
 
+      "emberkeyd.eloque.nz" = mkProxy {
+        "/".proxyPass = proxy "${lib.fleet.hostIp "emberkeyd"}:3030";
+      };
+
       "justshop.eloque.nz" = mkProxy {
         "/" = {
           proxyPass = proxy "${lib.fleet.hostIp "justshop"}:80";
