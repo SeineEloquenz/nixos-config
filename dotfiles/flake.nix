@@ -98,5 +98,7 @@
         stateVersion = "23.05";
       };
     };
+
+    devShells = forAllSystems (system: (mkPkgs system).callPackage ./shells.nix {});
   };
 }
