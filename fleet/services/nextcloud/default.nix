@@ -64,22 +64,24 @@ in {
 
     maxUploadSize = "25G";
 
+    settings = {
+      overwrite_protocol = "https";
+
+      trusted_domains = [
+        localhost
+      ] ++ extraDomains;
+
+      trusted_proxies = [
+        rproxy
+      ];
+    };
+
     config = {
       adminpassFile = "${secretDir}/nextcloud-admin-pass";
       dbtype = "mysql";
       dbuser = "nextcloud";
       dbname = "nextcloud";
       dbtableprefix = "oc_";
-
-      overwriteProtocol = "https";
-      
-      extraTrustedDomains = [
-        localhost
-      ] ++ extraDomains;
-
-      trustedProxies = [
-        rproxy
-      ];
     };
 
     database.createLocally = true;
