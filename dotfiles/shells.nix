@@ -6,7 +6,7 @@
     buildInputs = with pkgs; [ android-studio ];
   };
 
-  idea = pkgs.mkShell {
+  java = pkgs.mkShell {
     buildInputs = with pkgs; [ maven jetbrains.idea-ultimate ];
   };
 }
