@@ -9,4 +9,8 @@
   java = pkgs.mkShell {
     buildInputs = with pkgs; [ maven jetbrains.idea-ultimate ];
   };
+
+  rust = pkgs.mkShell {
+    buildInputs = with pkgs; [ cargo rustc ];
+  };
 }
