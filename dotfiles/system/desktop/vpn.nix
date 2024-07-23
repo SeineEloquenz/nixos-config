@@ -8,7 +8,6 @@ in
 {
   environment.etc."ssl/certs/kit-v4-ca.pem".source = ./kit-v4-ca.pem;
 
-  networking.networkmanager.insertNameservers = [ vpnDns ];
   networking.networkmanager.unmanaged = [ "mcg" ];
 
   sops.secrets."mcg-vpn/${config.networking.hostName}" = {
@@ -31,4 +30,7 @@ in
       }
     ];
   };
+  networking.resolvconf.extraConfig = ''
+    name_servers='${vpnDns}'
+  '';
 }
