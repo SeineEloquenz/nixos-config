@@ -99,6 +99,6 @@
       };
     };
 
-    devShells = forAllSystems (system: (mkPkgs system).callPackage ./shells.nix {});
+    devShells = forAllSystems (system: (mkPkgs system).callPackage ./shells.nix { inherit inputs system; });
   };
 }
