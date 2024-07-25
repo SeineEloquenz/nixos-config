@@ -1,6 +1,4 @@
 { pkgs
-, system
-, inputs
 , ... }:
 
 {
@@ -14,15 +12,5 @@
 
   rust = pkgs.mkShell {
     buildInputs = with pkgs; [ cargo rustc ];
-  };
-
-  texlive = pkgs.mkShell {
-    buildInputs = with pkgs; [
-      hieroglyphic
-      (texlive.combine {
-        inherit (texlive) scheme-full;
-        customPackages.pkgs = [ inputs.juso-motion-template.packages.${system}.default ];
-      })
-    ];
   };
 }
