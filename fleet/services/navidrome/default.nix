@@ -4,15 +4,9 @@
 let
 
   spotdlDataFolder = "/var/lib/matrix-spotdl";
-  musicFolder = "${datamnt}/music";
-  datamnt = "/mnt/data";
+  musicFolder = "/var/lib/navidrome/music";
 in
 {
-  fileSystems."${datamnt}" = {
-    device = "/dev/sdb";
-    fsType = "ext4";
-  };
-
   deployment.keys.matrix-spotdl-secrets = {
     name = "secrets.json";
     user = "navidrome";
