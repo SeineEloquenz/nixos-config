@@ -45,11 +45,6 @@ in {
 
       "mail.eloque.nz" = guest;
 
-      "i63linder.ps.kastel.kit.edu" = {
-        user = "linder";
-        identityFile = "~/.ssh/id_ed25519";
-      };
-
       "rack-0.pve.${internalDomain}" = beforeInternalWildcard {
         user = "root";
         identityFile = "~/.ssh/rack-0";
