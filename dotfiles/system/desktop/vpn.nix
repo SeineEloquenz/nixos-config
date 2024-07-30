@@ -6,8 +6,6 @@ let
   vpnSubnet = "192.168.100.0/24";
 in
 {
-  environment.etc."ssl/certs/kit-v4-ca.pem".source = ./kit-v4-ca.pem;
-
   networking.networkmanager.unmanaged = [ "mcg" ];
 
   sops.secrets."mcg-vpn/${config.networking.hostName}" = {
