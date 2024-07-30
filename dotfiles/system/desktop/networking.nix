@@ -12,8 +12,6 @@
     "Schwarzwaldklick"
     "Karl7"
     "KA-sWLAN"
-    "KIT"
-    "eduroam"
     "Vodafone-4424"
     "Girls Gone Wireless"
   ];
