@@ -6,6 +6,7 @@ let
     inherit variant;
     src = inputs.orchis-gtk;
     tweaks = [ "solid" "compact" "primary" "macos" "submenu" ];
+    icon = "nixos";
   };
 in
 {

@@ -9,6 +9,7 @@
 , variant ? "all"
 , border-radius ? null # Suggested: 2 < value < 16
 , tweaks ? [ ] # can be "solid" "compact" "black" "primary" "macos" "submenu" "nord|dracula"
+, icon ? "default" #[default|apple|simple|gnome|ubuntu|arch|manjaro|fedora|debian|void|opensuse|popos|mxlinux|zorin|endeavouros|tux|nixos|gentoo|budgie]
 , withWallpapers ? false
 }:
 
@@ -42,7 +43,10 @@ rec {
 
   installPhase = ''
     runHook preInstall
-    bash install.sh -d $out/share/themes -t ${variant} \
+    bash install.sh \
+      -d $out/share/themes \
+      -t ${variant} \
+      -i ${icon} \
       ${lib.optionalString (tweaks != []) "--tweaks " + builtins.toString tweaks} \
       ${lib.optionalString (border-radius != null) ("--round " + builtins.toString border-radius + "px")}
     ${lib.optionalString withWallpapers ''
