@@ -99,13 +99,9 @@ rec {
           mailDomains = [ "mondcarion.group" "eloque.nz" "a-linder.de" ];
           acmeEmail = "seine@eloque.nz";
           accounts = {
-            "alexander.linder@mondcarion.group" = {
-              hashedPasswordFile = "/etc/mailserver/alexander.linder@mondcarion.group";
-              aliases = [ "@mondcarion.group" ];
-            };
             "me@a-linder.de" = {
               hashedPasswordFile = "/etc/mailserver/me@a-linder.de";
-              aliases = [ "@a-linder.de" ];
+              aliases = [ "@a-linder.de" "@mondcarion.group" ];
             };
             "seine@eloque.nz" = {
               hashedPasswordFile = "/etc/mailserver/seine@eloque.nz";
@@ -122,7 +118,7 @@ rec {
           };
           forwards = {
             "kaffee@eloque.nz" = [ "seine@eloque.nz" "yasmin.l.schweiger@gmail.com" ];
-            "ops@mondcarion.group" = [ "alexander.linder@mondcarion.group" "me@cojo.sh" ];          
+            "ops@mondcarion.group" = [ "me@a-linder.de" "me@cojo.sh" ];          
           };
         })
       ];
