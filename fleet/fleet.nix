@@ -30,7 +30,6 @@ rec {
         (import ./services/nextcloud { 
           rproxy = lib.fleet.hostIp "rproxy";
           domain = "eloque.nz";
-          extraDomains = [ "cloud.mondcarion.group" ];
           mailDomain = "eloque.nz";
         })
       ];

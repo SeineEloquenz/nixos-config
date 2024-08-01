@@ -41,15 +41,6 @@
       proxyWithReq = target: "http://${target}\$request_uri";
       redirect = target: "301 \$scheme://\$host/${target}";
     in {
-      # mondcarion.group
-      "cloud.mondcarion.group" = mkProxy {
-        "/".proxyPass = proxyWithReq (lib.fleet.hostIp "cloud");
-        "/.well-known/carddav".return = redirect "remote.php/dav";
-        "/.well-known/caldav".return = redirect "remote.php/dav";
-        "/.well-known/webfinger".return = redirect "index.php/.well-known/webfinger";
-        "/.well-known/nodeinfo".return = redirect "index.php/.well-known/nodeinfo";
-      };
-
       # eloque.nz
 
       "cloud.eloque.nz" = mkProxy {
