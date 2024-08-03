@@ -15,7 +15,7 @@
     dell-fan-control.inputs.nixpkgs.follows = "nixpkgs";
 
     adLists.url = "github:StevenBlack/hosts";
-      adLists.flake = false;
+    adLists.flake = false;
 
     dyndns-nc.url = "github:SeineEloquenz/dyndns-nc-nix";
     dyndns-nc.inputs.nixpkgs.follows = "nixpkgs";
