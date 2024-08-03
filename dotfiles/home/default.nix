@@ -30,6 +30,7 @@
     fractal
     abaddon
     AusweisApp2
+    sublime-music
     televido
     tor-browser
     tuba
