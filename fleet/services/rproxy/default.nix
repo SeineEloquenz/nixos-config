@@ -2,6 +2,13 @@
 , inputs
 , ... }:
 {
+  deployment.keys.spotdl = {
+    name = "spotdl-auth";
+    destDir = "/etc";
+    user = "nginx";
+    keyFile = lib.fleet.mkKeyFile "spotdl";
+  };
+
   deployment.keys."claim-auth" = {
     name = "claim-auth";
     destDir = "/etc";
@@ -93,6 +100,13 @@
 
       "music.eloque.nz" = mkProxy {
         "/".proxyPass = proxy "${lib.fleet.hostIp "navidrome"}:4533";
+      };
+      "dl.music.eloque.nz" = mkProxy {
+        "/" = {
+          proxyPass = proxy "${lib.fleet.hostIp "navidrome"}:8800";
+          proxyWebsockets = true;
+          basicAuthFile = "/etc/spotdl-auth";
+        };
       };
 
       "photos.eloque.nz" = mkProxy {

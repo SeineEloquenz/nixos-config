@@ -15,7 +15,7 @@ in
     keyFile = lib.fleet.mkKeyFile "navidrome/matrix-spotdl-secrets.json";
   };
 
-  networking.firewall.allowedTCPPorts = [ 4533 ];
+  networking.firewall.allowedTCPPorts = [ 4533 8800 ];
 
   services.navidrome = {
     enable = true;
@@ -38,6 +38,23 @@ in
   systemd.services.navidrome = {
     serviceConfig = {
       User = "navidrome";
+    };
+  };
+
+  systemd.services.spotdl-web = {
+    description = "matrix-spotdl | A minimalistic Spotify-downloading bot controlled via [matrix]";
+    after = [ "network.target" ];
+    wantedBy = [ "multi-user.target" ];
+
+    serviceConfig = {
+      ExecStart = "${pkgs.spotdl}/bin/spotdl web --host \"0.0.0.0\" --keep-alive --web-use-output-dir --output \"${musicFolder}/{artist}/{album}/{title} - {artist}.{output-ext}\"";
+      User = "navidrome";
+      Type = "simple";
+      KillMode = "process";
+      Restart = "on-failure";
+
+      StateDirectory = "spotdl-web";
+      WorkingDirectory = "/var/lib/spotdl-web";
     };
   };
 
