@@ -135,6 +135,8 @@
       };
     } // builtins.mapAttrs (name: value: { imports = value._module.args.modules; }) conf;
 
+    fleet = fleetInfo;
+
     packages."x86_64-linux" = let pkgs = mkPkgs "x86_64-linux"; in {
       colmena = pkgs.colmena;
       deploy-proxmox = pkgs.callPackage ./tools/deploy-proxmox.nix { inherit fleetInfo; };
