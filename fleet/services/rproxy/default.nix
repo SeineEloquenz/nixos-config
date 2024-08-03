@@ -66,6 +66,13 @@
         "/".proxyPass = proxy "${lib.fleet.hostIp "emberkeyd"}:3030";
       };
 
+      "claim.eloque.nz" = mkProxy {
+        "/" = {
+          proxyPass = proxy "${lib.fleet.hostIp "freeepic"}:80";
+          basicAuthFile = "/etc/claim-auth";
+        };
+      };
+
       "justshop.eloque.nz" = mkProxy {
         "/" = {
           proxyPass = proxy "${lib.fleet.hostIp "justshop"}:80";
