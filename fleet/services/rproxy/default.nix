@@ -2,6 +2,13 @@
 , inputs
 , ... }:
 {
+  deployment.keys."claim-auth" = {
+    name = "claim-auth";
+    destDir = "/etc";
+    user = "nginx";
+    keyFile = lib.fleet.mkKeyFile "claim-auth";
+  };
+
   security.acme = {
     acceptTerms = true;
     defaults.email = "seine@eloque.nz";
