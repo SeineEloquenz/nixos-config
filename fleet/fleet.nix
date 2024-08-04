@@ -146,6 +146,13 @@ rec {
       sv = "23.05";
     };
 
+    recipes = {
+      services = [ ./services/tandoor ];
+      targetHost = "10.0.0.244";
+      tags = [ "infra" "public" ];
+      sv = "24.05";
+    };
+
     rproxy = {
       services = [ ./services/rproxy ];
       targetHost = "10.0.0.128";
