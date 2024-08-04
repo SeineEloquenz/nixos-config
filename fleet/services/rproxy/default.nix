@@ -116,6 +116,13 @@
         };
       };
 
+      "recipes.eloque.nz" = mkProxy {
+        "/" = {
+          proxyPass = proxy "${lib.fleet.hostIp "recipes"}:8080";
+          proxyWebsockets = true;
+        };
+      };
+
       "seine.eloque.nz" = mkProxy {
         "/".root = inputs.homepage.packages.x86_64-linux.default;
       };
