@@ -8,7 +8,7 @@
     nixos-generators.url = "github:nix-community/nixos-generators";
     nixos-generators.inputs.nixpkgs.follows = "nixpkgs";
 
-    emberkeyd.url = "github:embertalk-org/emberkeyd?submodules=1";
+    emberkeyd.url = "git+ssh://git@github.com/embertalk-org/emberkeyd?submodules=1";
     emberkeyd.inputs.nixpkgs.follows = "nixpkgs";
 
     dell-fan-control.url = "github:SeineEloquenz/dell-r710-fan-control-nix";

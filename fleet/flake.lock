@@ -102,17 +102,19 @@
         ]
       },
       "locked": {
-        "lastModified": 1721346059,
-        "narHash": "sha256-vClmYHw6dCsselfqywydllJ9RAee11RUixZ4ct5subg=",
-        "owner": "embertalk-org",
-        "repo": "emberkeyd",
-        "rev": "3b35cb6ebab08cfda34855baa42430c4d88c3f26",
-        "type": "github"
+        "lastModified": 1722769461,
+        "narHash": "sha256-/TsGYIIQ5t17LlKXPojGtUs2dwxJQKfXvKzmqF21JSI=",
+        "ref": "refs/heads/main",
+        "rev": "be02152fc84a7211f89780a514a9d0e98e6f1396",
+        "revCount": 15,
+        "submodules": true,
+        "type": "git",
+        "url": "ssh://git@github.com/embertalk-org/emberkeyd"
       },
       "original": {
-        "owner": "embertalk-org",
-        "repo": "emberkeyd",
-        "type": "github"
+        "submodules": true,
+        "type": "git",
+        "url": "ssh://git@github.com/embertalk-org/emberkeyd"
       }
     },
     "flake-compat": {
