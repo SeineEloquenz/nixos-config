@@ -1,3 +1,6 @@
+{ lib
+, ... }:
+
 let
   port = 8080;
 in
@@ -17,4 +20,16 @@ in
       GUNICORN_MEDIA = 1;
     };
   };
+
+  deployment.keys.tandoor-secrets = {
+    name = "tandoor-secrets.env";
+    destDir = "/etc";
+    user = "nginx";
+    keyFile = lib.fleet.mkKeyFile "tandoor-secrets.env";
+  };
+
+  systemd.services.tandoor-recipes.serviceConfig = {
+    EnvironmentFile = "/etc/tandoor-secrets.env";
+  };
+
 }
