@@ -2,6 +2,7 @@
 , ... }:
 
 let
+  domain = "eloque.nz";
   port = 8080;
 in
 {
@@ -18,6 +19,12 @@ in
       SORT_TREE_BY_NAME = 1;
       DISABLE_EXTERNAL_CONNTECTORS = 1;
       GUNICORN_MEDIA = 1;
+
+      EMAIL_HOST = "mail.${domain}";
+      EMAIL_PORT = 587;
+      EMAIL_HOST_USER = "no-reply@${domain}";
+      EMAIL_USE_TLS = 1;
+      DEFAULT_FROM_EMAIL = "no-reply@${domain}";     
     };
   };
 
