@@ -48,6 +48,7 @@
       inherit system;
       config = {
         allowUnfree = true;
+        android_sdk.accept_license = true;
       };  
       overlays = lib.mapAttrsToList (n: v: v) (import ./overlays) ++ [
         (import ./pkgs { inherit lib; inputs = inputs; })
