@@ -79,8 +79,10 @@ in
           };
           final_sleep = "0s";
         };
-        chunk_idle_period = "5m";
-        chunk_retain_period = "30s";
+        chunk_idle_period = "30m";
+        chunk_retain_period = "15m";
+        chunk_block_size = 262144;
+        chunk_target_size = 1572864;
       };
 
       schema_config = {
@@ -101,7 +103,7 @@ in
       storage_config = {
         tsdb_shipper = {
           active_index_directory = "/var/lib/loki/tsdb-shipper-index";
-          cache_location = "/var/lib/loki/boltdb-shipper-cache";
+          cache_location = "/var/lib/loki/tsdb-shipper-cache";
           cache_ttl = "24h";
         };
 
