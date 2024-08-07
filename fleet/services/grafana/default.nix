@@ -123,12 +123,17 @@ in
       };
 
       compactor = {
-        working_directory = "/var/lib/loki";
+        working_directory = "/var/lib/loki/retention";
         compactor_ring = {
           kvstore = {
             store = "inmemory";
           };
         };
+        compaction_interval = "10m";
+        retention_enabled = true;
+        retention_delete_delay = "1h";
+        retention_delete_worker_count = 32;
+        delete_request_store = "filesystem";
       };
     };
   };
