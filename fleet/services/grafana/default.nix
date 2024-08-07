@@ -117,11 +117,6 @@ in
         reject_old_samples_max_age = "168h";
       };
 
-      table_manager = {
-        retention_deletes_enabled = false;
-        retention_period = "0s";
-      };
-
       compactor = {
         working_directory = "/var/lib/loki/retention";
         compactor_ring = {
