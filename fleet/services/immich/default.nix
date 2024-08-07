@@ -19,6 +19,7 @@ in
     autoPrune = {
       enable = true;
       dates = "daily";
+      flags = [ "--all" ];
     };
   };
 
