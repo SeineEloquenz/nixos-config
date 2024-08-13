@@ -34,7 +34,12 @@ in
       jnoortheen.nix-ide
       serayuzgur.crates
       rust-lang.rust-analyzer
-      vscjava.vscode-java-pack
+      redhat.java
+      vscjava.vscode-gradle
+      vscjava.vscode-maven
+      vscjava.vscode-java-test
+      vscjava.vscode-java-debug
+      vscjava.vscode-java-dependency
     ] ++ extraExtensions;
 
     userSettings = {
