@@ -65,6 +65,8 @@ in {
     maxUploadSize = "25G";
 
     settings = {
+      default_phone_region = "DE";
+
       overwrite_protocol = "https";
 
       trusted_domains = [
