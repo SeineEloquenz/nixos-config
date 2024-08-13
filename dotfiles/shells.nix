@@ -7,7 +7,11 @@
   };
 
   java = pkgs.mkShell {
-    buildInputs = with pkgs; [ maven jetbrains.idea-ultimate ];
+    buildInputs = with pkgs; [ jdk maven gradle ];
+  };
+
+  idea = pkgs.mkShell {
+    buildInputs = with pkgs; [ jetbrains.idea-ultimate ];
   };
 
   rust = pkgs.mkShell {
