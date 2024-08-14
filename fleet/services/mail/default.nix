@@ -16,7 +16,7 @@ in
   deployment.keys = lib.mapAttrs (name: value: {
     name = name;
     destDir = "/etc/mailserver";
-    keyFile = lib.fleet.mkKeyFile "mail/${name}";
+    keyCommand = lib.fleet.mkKey "mail/${name}";
   }) accounts;
 
   mailserver = {

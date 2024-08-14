@@ -1,4 +1,5 @@
-{ lib, fleetInfo }:
+{ lib
+, fleetInfo }:
 let
   firstIpOctets = host: lib.take 3 (lib.splitString "."  host);
   isInt = string: lib.all (c: lib.hasInfix c "0123456789") (lib.stringToCharacters string);
@@ -19,9 +20,9 @@ let
       default
     else
       resultIndex;
-in
-rec {
-  mkKeyFile = secret: "${fleetInfo.fleetDir}/../.fleet-secrets/secrets/${secret}";
+
+in rec {
+  mkKey = secret: [ "keepassxc-cli" "show" "--key-file" "${fleetInfo.keyPath}" "--no-password" "--attributes" "notes" "${fleetInfo.secretDb}" "${secret}" ];
 
   isIp = host: 4 == lib.length (lib.filter isInt (lib.splitString "." host));
   updateIp = newHost: host: lib.concatStringsSep "." (firstIpOctets host ++ [ (toString newHost) ]);

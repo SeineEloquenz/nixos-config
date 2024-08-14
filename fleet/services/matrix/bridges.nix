@@ -54,7 +54,7 @@ in
     user = "mautrix-signal";
     group = "mautrix-signal";
     destDir = "/etc";
-    keyFile = lib.fleet.mkKeyFile "matrix/mautrix-signal.env";
+    keyCommand = lib.fleet.mkKey "matrix/mautrix-signal.env";
   };
 
   services.mautrix-signal = {
@@ -75,7 +75,7 @@ in
     user = "mautrix-whatsapp";
     group = "mautrix-whatsapp";
     destDir = "/etc";
-    keyFile = lib.fleet.mkKeyFile "matrix/mautrix-whatsapp.env";
+    keyCommand = lib.fleet.mkKey "matrix/mautrix-whatsapp.env";
   };
 
   services.mautrix-whatsapp = {

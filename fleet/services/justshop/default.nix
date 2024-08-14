@@ -8,7 +8,7 @@
     name = "justshop";
     destDir = "/etc";
     user = "nginx";
-    keyFile = lib.fleet.mkKeyFile "justshop";
+    keyCommand = lib.fleet.mkKey "justshop";
   };
 
   services.justshop.enable = true;

@@ -16,7 +16,7 @@ in
   deployment.keys.wg-private = {
     name = "private";
     destDir = "/etc/wireguard";
-    keyFile = lib.fleet.mkKeyFile "wireguard/private";
+    keyCommand = lib.fleet.mkKey "wireguard/private";
   };
 
   networking.nat.enable = true;

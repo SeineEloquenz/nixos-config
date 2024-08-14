@@ -9,7 +9,7 @@
     destDir = "/etc";
     user = "vaultwarden";
     group = "vaultwarden";
-    keyFile = lib.fleet.mkKeyFile "vaultwarden.env";
+    keyCommand = lib.fleet.mkKey "vaultwarden.env";
   };
 
   networking.firewall.allowedTCPPorts = [ 8000 3012 ];

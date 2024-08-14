@@ -15,12 +15,12 @@ let
 
   secretDir = "/etc";
 
-  mkCloudSecret = { name, keyFile }: {
+  mkCloudSecret = { name, keyPath }: {
     name = name;
     destDir = secretDir;
     user = "nextcloud";
     group = "nextcloud";
-    keyFile = lib.fleet.mkKeyFile "${keyFile}";
+    keyCommand = lib.fleet.mkKey "${keyPath}";
   };
 
   localhost = config.networking.hostName;
@@ -37,11 +37,11 @@ in {
   deployment.keys = {
     admin-pass = mkCloudSecret {
       name = "nextcloud-admin-pass";
-      keyFile = "nextcloud/admin-pass";
+      keyPath = "nextcloud/admin-pass";
     };
     secrets-json = mkCloudSecret {
       name = "nextcloud-secrets.json";
-      keyFile = "nextcloud/secrets.json";
+      keyPath = "nextcloud/secrets.json";
     };
   };
 

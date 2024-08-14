@@ -46,7 +46,7 @@ in
   deployment.keys.immich-env = {
     name = "secrets.env";
     destDir = "/etc/immich";
-    keyFile = lib.fleet.mkKeyFile "immich/env";
+    keyCommand = lib.fleet.mkKey "immich/env";
   };
 
   systemd.services.immich-compose = {

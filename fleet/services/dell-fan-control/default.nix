@@ -11,6 +11,6 @@ in
     name = "fan_control.yaml";
     destDir = "/etc";
     user = user;
-    keyFile = lib.fleet.mkKeyFile "fan-control/${server}";
+    keyCommand = lib.fleet.mkKey "fan-control/${server}";
   };
 }

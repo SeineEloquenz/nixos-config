@@ -8,6 +8,9 @@ in
 rec {
   deployingUser = "alexa";
   fleetDir = "/home/${deployingUser}/.fleet";
+  secretDb = "${fleetDir}/secrets.kdbx";
+  keyPath = "/home/${deployingUser}/.config/fleet";
+
   internalDomain = "i.eloque.nz";
 
   privSubnet = "10.1.0";

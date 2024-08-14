@@ -6,14 +6,14 @@
     name = "spotdl-auth";
     destDir = "/etc";
     user = "nginx";
-    keyFile = lib.fleet.mkKeyFile "spotdl";
+    keyCommand = lib.fleet.mkKey "spotdl";
   };
 
   deployment.keys."claim-auth" = {
     name = "claim-auth";
     destDir = "/etc";
     user = "nginx";
-    keyFile = lib.fleet.mkKeyFile "claim-auth";
+    keyCommand = lib.fleet.mkKey "claim-auth";
   };
 
   security.acme = {

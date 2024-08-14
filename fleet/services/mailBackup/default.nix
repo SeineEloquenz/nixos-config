@@ -11,7 +11,7 @@ in
   deployment.keys.mailbackup-client = {
     name = secretName;
     destDir = "/etc";
-    keyFile = lib.fleet.mkKeyFile secretName;
+    keyCommand = lib.fleet.mkKey secretName;
   };
 
   systemd.services.mailbackup = {

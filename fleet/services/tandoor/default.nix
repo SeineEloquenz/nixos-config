@@ -32,7 +32,7 @@ in
     name = "tandoor-secrets.env";
     destDir = "/etc";
     user = "nginx";
-    keyFile = lib.fleet.mkKeyFile "tandoor-secrets.env";
+    keyCommand = lib.fleet.mkKey "tandoor-secrets.env";
   };
 
   systemd.services.tandoor-recipes.serviceConfig = {

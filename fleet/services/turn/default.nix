@@ -7,7 +7,7 @@
     destDir = "/etc";
     user = "turnserver";
     group = "turnserver";
-    keyFile = lib.fleet.mkKeyFile "coturn-static-secret";
+    keyCommand = lib.fleet.mkKey "coturn-static-secret";
   };
 
   services.coturn = {

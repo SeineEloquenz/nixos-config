@@ -3,7 +3,7 @@
   deployment.keys.gitlab-runner = {
     name = "gitlab-runner.toml";
     destDir = "/etc";
-    keyFile = lib.fleet.mkKeyFile "gitlab-runner.toml";
+    keyCommand = lib.fleet.mkKey "gitlab-runner.toml";
   };
 
   services.gitlab-runner = {

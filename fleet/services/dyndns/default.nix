@@ -7,7 +7,7 @@ in
   deployment.keys.dyndns-nc = {
     name = configName;
     destDir = configDir;
-    keyFile = lib.fleet.mkKeyFile "dyndns.php";
+    keyCommand = lib.fleet.mkKey "dyndns.php";
   };
 
   services.dyndns-nc = {

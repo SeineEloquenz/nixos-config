@@ -12,7 +12,7 @@ in
     user = "navidrome";
     group = "navidrome";
     destDir = spotdlDataFolder;
-    keyFile = lib.fleet.mkKeyFile "navidrome/matrix-spotdl-secrets.json";
+    keyCommand = lib.fleet.mkKey "navidrome/matrix-spotdl-secrets.json";
   };
 
   networking.firewall.allowedTCPPorts = [ 4533 8800 ];

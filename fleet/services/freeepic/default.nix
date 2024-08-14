@@ -22,7 +22,7 @@ in
   deployment.keys.freeepic = {
     name = "config.json";
     destDir = "/var/lib/freeepic";
-    keyFile = lib.fleet.mkKeyFile "epic.json";
+    keyCommand = lib.fleet.mkKey "epic.json";
   };
 
   networking.firewall.allowedTCPPorts = [ port ];

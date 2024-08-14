@@ -2,12 +2,12 @@
 
 { options, config, pkgs, lib, ... }:
 let
-  mkMatrixSecret = { name, keyFile }: {
+  mkMatrixSecret = { name, keyPath }: {
     inherit name;
     user = user;
     group = user;
     destDir = secretDir;
-    keyFile = lib.fleet.mkKeyFile keyFile;
+    keyCommand = lib.fleet.mkKey keyPath;
   };
 
   listenPort = 8008;
@@ -23,23 +23,23 @@ in
   deployment.keys = {
     matrix-mail = mkMatrixSecret {
       name = "mail.conf";
-      keyFile = "matrix/mail.conf";
+      keyPath = "matrix/mail.conf";
     };
     matrix-turn = mkMatrixSecret {
       name = "turn.conf";
-      keyFile = "matrix/turn.conf";
+      keyPath = "matrix/turn.conf";
     };
     matrix-registration-shared-secret = mkMatrixSecret {
       name = "registration-shared-secret";
-      keyFile = "matrix/registration-shared-secret";
+      keyPath = "matrix/registration-shared-secret";
     };
     matrix-doublepuppet-config = mkMatrixSecret {
       name = "doublepuppet.conf";
-      keyFile = "matrix/doublepuppet.conf";
+      keyPath = "matrix/doublepuppet.conf";
     };
     matrix-sliding-sync-env = mkMatrixSecret {
       name = "sliding-sync";
-      keyFile = "matrix/sliding-sync";
+      keyPath = "matrix/sliding-sync";
     };
   };
 
