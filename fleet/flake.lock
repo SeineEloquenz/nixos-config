@@ -102,19 +102,19 @@
         ]
       },
       "locked": {
-        "lastModified": 1722769461,
-        "narHash": "sha256-/TsGYIIQ5t17LlKXPojGtUs2dwxJQKfXvKzmqF21JSI=",
+        "lastModified": 1723651924,
+        "narHash": "sha256-RxT8PMwYLkUZQTe6TVLKI+zpGyApidwDk6GOXGIQYQ4=",
         "ref": "refs/heads/main",
-        "rev": "be02152fc84a7211f89780a514a9d0e98e6f1396",
-        "revCount": 15,
+        "rev": "dcd62051a3f0460c1471bcc7df5cc90d5ced9c6a",
+        "revCount": 16,
         "submodules": true,
         "type": "git",
-        "url": "ssh://git@github.com/embertalk-org/emberkeyd"
+        "url": "https://github.com/embertalk-org/emberkeyd"
       },
       "original": {
         "submodules": true,
         "type": "git",
-        "url": "ssh://git@github.com/embertalk-org/emberkeyd"
+        "url": "https://github.com/embertalk-org/emberkeyd"
       }
     },
     "flake-compat": {
@@ -172,18 +172,16 @@
       },
       "locked": {
         "lastModified": 1710082041,
-        "narHash": "sha256-Zd8AzBT26LOatsTsNXpHzkkFvkb2Dgd2kKQU0RESuRo=",
-        "ref": "refs/heads/main",
+        "narHash": "sha256-vlLGkg8uGR1kfEf5YnweObL1XEOTc+meX6ejLzgQdYM=",
+        "owner": "SeineEloquenz",
+        "repo": "homepage",
         "rev": "00fe8fcc5689af2105cc3005845ac3490afc0fdb",
-        "revCount": 15,
-        "submodules": true,
-        "type": "git",
-        "url": "ssh://git@github.com/SeineEloquenz/homepage.git"
+        "type": "github"
       },
       "original": {
-        "submodules": true,
-        "type": "git",
-        "url": "ssh://git@github.com/SeineEloquenz/homepage.git"
+        "owner": "SeineEloquenz",
+        "repo": "homepage",
+        "type": "github"
       }
     },
     "justshop": {

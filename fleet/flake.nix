@@ -8,7 +8,7 @@
     nixos-generators.url = "github:nix-community/nixos-generators";
     nixos-generators.inputs.nixpkgs.follows = "nixpkgs";
 
-    emberkeyd.url = "git+ssh://git@github.com/embertalk-org/emberkeyd?submodules=1";
+    emberkeyd.url = "git+https://github.com/embertalk-org/emberkeyd?submodules=1";
     emberkeyd.inputs.nixpkgs.follows = "nixpkgs";
 
     dell-fan-control.url = "github:SeineEloquenz/dell-r710-fan-control-nix";
@@ -26,7 +26,7 @@
     nixos-mail.url = "gitlab:simple-nixos-mailserver/nixos-mailserver/nixos-24.05";
     nixos-mail.inputs.nixpkgs.follows = "nixpkgs";
 
-    homepage.url = "git+ssh://git@github.com/SeineEloquenz/homepage.git?submodules=1";
+    homepage.url = "github:SeineEloquenz/homepage?submodules=1";
     homepage.inputs.nixpkgs.follows = "nixpkgs";
 
     justshop.url = "github:SeineEloquenz/justshop";
