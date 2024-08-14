@@ -3,40 +3,32 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    sops-nix = {
-      url = "github:Mic92/sops-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.nixpkgs-stable.follows = "nixpkgs";
-    };
-    home-manager = {
-      url = "github:nix-community/home-manager";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    lanzaboote = {
-      url = "github:nix-community/lanzaboote/v0.4.1";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    nix-index-db = {
-      url = "github:Mic92/nix-index-database";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    juso-motion-template = {
-      url = "github:SeineEloquenz/juso-motion-template";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    idrac-6 = {
-      url = "github:SeineEloquenz/idrac-6-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.sops-nix.follows = "sops-nix";
-    };
-    java-mission-control = {
-      url = "github:SeineEloquenz/java-mission-control-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    orchis-gtk = {
-      url = "github:vinceliuice/Orchis-theme";
-      flake = false;
-    };
+
+    sops-nix.url = "github:Mic92/sops-nix";
+    sops-nix.inputs.nixpkgs.follows = "nixpkgs";
+    sops-nix.inputs.nixpkgs-stable.follows = "nixpkgs";
+
+    home-manager.url = "github:nix-community/home-manager";
+    home-manager.inputs.nixpkgs.follows = "nixpkgs";
+
+    lanzaboote.url = "github:nix-community/lanzaboote/v0.4.1";
+    lanzaboote.inputs.nixpkgs.follows = "nixpkgs";
+
+    nix-index-db.url = "github:Mic92/nix-index-database";
+    nix-index-db.inputs.nixpkgs.follows = "nixpkgs";
+
+    juso-motion-template.url = "github:SeineEloquenz/juso-motion-template";
+    juso-motion-template.inputs.nixpkgs.follows = "nixpkgs";
+
+    idrac-6.url = "github:SeineEloquenz/idrac-6-nix";
+    idrac-6.inputs.nixpkgs.follows = "nixpkgs";
+    idrac-6.inputs.sops-nix.follows = "sops-nix";
+
+    java-mission-control.url = "github:SeineEloquenz/java-mission-control-nix";
+    java-mission-control.inputs.nixpkgs.follows = "nixpkgs";
+
+    orchis-gtk.url = "github:vinceliuice/Orchis-theme";
+    orchis-gtk.flake = false;
   };
 
   outputs = inputs@{ self, nixpkgs, sops-nix, home-manager, lanzaboote, nix-index-db, juso-motion-template, idrac-6, java-mission-control, orchis-gtk }:
