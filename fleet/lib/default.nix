@@ -1,4 +1,8 @@
 { lib
+, inputs
+, foreignModules
+, mkStable
+, mkUnstable
 , fleetInfo }:
 let
   firstIpOctets = host: lib.take 3 (lib.splitString "."  host);
@@ -36,4 +40,50 @@ in rec {
   hostIp = host: fleetInfo.hosts.${host}.targetHost;
   hostSubnet = host: updateIp 0 fleetInfo.hosts.${host}.targetHost;
   hostGateway = host: updateIp 1 fleetInfo.hosts.${host}.targetHost;
+
+  mkHost =
+  { name
+  , additionalSpace ? "2048M"
+  , services ? []
+  , targetUser ? "alexa"
+  , targetHost
+  , tags ? []
+  , tz ? "Europe/Berlin"
+  , system ? "x86_64-linux"
+  , hwProfile ? ../profiles/vm
+  , sv
+  }: lib.nixosSystem {
+    inherit system lib;
+    pkgs = mkStable system;
+    modules = foreignModules ++ services ++ [
+      ../modules
+      ../defaults
+      hwProfile
+      {
+        deployment = {
+          targetUser = targetUser;
+          targetHost = targetHost;
+          tags = tags;
+        };
+      }
+      {
+        imports = [ inputs.nixos-generators.nixosModules.all-formats ];
+        formatConfigs.proxmox = { modulesPath, config, ... }: {
+          imports = [ "${toString modulesPath}/virtualisation/proxmox-image.nix" ];
+          proxmox.qemuConf = {
+            inherit name additionalSpace;
+          };
+        };
+      }
+      {
+        networking.hostName = name;
+        time.timeZone = tz;
+        system.stateVersion = sv;
+      }
+    ];
+    extraModules = [
+      inputs.colmena.nixosModules.deploymentOptions
+    ];
+    specialArgs = { inherit inputs lib fleetInfo; pkgsUnstable = mkUnstable system; };
+  };
 }

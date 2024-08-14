@@ -52,7 +52,7 @@
   }:
   let
 
-    mkPkgs = system: import nixpkgs {
+    mkPkgs = pkgs: system: import pkgs {
       inherit system;
       config = { allowUnfree = true; };  
       overlays = [
@@ -60,17 +60,14 @@
         })        
       ];
     };
-
-    mkUnstable = system: import nixpkgsUnstable {
-      inherit system;
-      config = { allowUnfree = true; };
-    };
+    mkStable = mkPkgs nixpkgs;
+    mkUnstable = mkPkgs nixpkgsUnstable;
 
     mkLib = import ./lib;
     lib = nixpkgs.lib.extend(self: super: {
       fleet = mkLib {
         lib = self;
-        inherit fleetInfo;
+        inherit fleetInfo inputs foreignModules mkStable mkUnstable;
       };
     });
 
@@ -85,64 +82,18 @@
       nixos-mail.nixosModules.default
     ];
 
-    mkHost =
-    { name
-    , additionalSpace ? "2048M"
-    , services ? []
-    , targetUser ? "alexa"
-    , targetHost
-    , tags ? []
-    , tz ? "Europe/Berlin"
-    , system ? "x86_64-linux"
-    , hwProfile ? ./profiles/vm
-    , sv
-    }: nixpkgs.lib.nixosSystem {
-      inherit system lib;
-      pkgs = mkPkgs system;
-      modules = foreignModules ++ services ++ [
-        ./modules
-        ./defaults
-        hwProfile
-        {
-          deployment = {
-            targetUser = targetUser;
-            targetHost = targetHost;
-            tags = tags;
-          };
-        }
-        {
-          imports = [ nixos-generators.nixosModules.all-formats ];
-          formatConfigs.proxmox = { modulesPath, config, ... }: {
-            imports = [ "${toString modulesPath}/virtualisation/proxmox-image.nix" ];
-            proxmox.qemuConf = {
-              inherit name additionalSpace;
-            };
-          };
-        }
-        {
-          networking.hostName = name;
-          time.timeZone = tz;
-          system.stateVersion = sv;
-        }
-      ];
-      extraModules = [
-        colmena.nixosModules.deploymentOptions
-      ];
-      specialArgs = { inherit inputs lib fleetInfo; pkgsUnstable = mkUnstable system; };
-    };
-
     conf = self.nixosConfigurations;
 
   in
   {
 
     nixosConfigurations = with lib; let targetHosts = (lib.mapAttrsToList (name: value: value.targetHost) fleetInfo.hosts);
-    in assert length targetHosts == length (unique targetHosts); lib.mapAttrs (name: value: mkHost value) (lib.filterAttrs (name: value: value.sv != "foreign") fleetInfo.hosts);
+    in assert length targetHosts == length (unique targetHosts); lib.mapAttrs (name: value: lib.fleet.mkHost value) (lib.filterAttrs (name: value: value.sv != "foreign") fleetInfo.hosts);
 
     colmena = {
       meta = {
         description = "Fleet Configuration";
-        nixpkgs = mkPkgs "x86_64-linux";
+        nixpkgs = mkStable "x86_64-linux";
         nodeNixpkgs = builtins.mapAttrs (name: value: value.pkgs) conf;
         nodeSpecialArgs = builtins.mapAttrs (name: value: value._module.specialArgs) conf;
       };
@@ -150,7 +101,7 @@
 
     fleet = fleetInfo;
 
-    packages."x86_64-linux" = let pkgs = mkPkgs "x86_64-linux"; in {
+    packages."x86_64-linux" = let pkgs = mkStable "x86_64-linux"; in {
       colmena = pkgs.colmena;
       deploy-proxmox = pkgs.callPackage ./tools/deploy-proxmox.nix { inherit fleetInfo; };
     };
