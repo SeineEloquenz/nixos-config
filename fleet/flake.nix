@@ -35,7 +35,21 @@
 
   description = "Fleet Configuration";
 
-  outputs = inputs@{ self, nixpkgs, nixpkgsUnstable, colmena, nixos-generators, emberkeyd, dell-fan-control, adLists, dyndns-nc, matrix-spotdl, nixos-mail, homepage, justshop }:
+  outputs = inputs@{
+    self,
+    nixpkgs,
+    nixpkgsUnstable,
+    colmena,
+    nixos-generators,
+    emberkeyd,
+    dell-fan-control,
+    adLists,
+    dyndns-nc,
+    matrix-spotdl,
+    nixos-mail,
+    homepage,
+    justshop,
+  }:
   let
 
     mkPkgs = system: import nixpkgs {
