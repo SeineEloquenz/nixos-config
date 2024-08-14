@@ -1,6 +1,6 @@
 { config, pkgs, ... }:
 let
-  id = if config.networking.hostName == "mcgpres" then 2 else 7;
+  id = if config.networking.hostName == "glados" then 2 else 7;
   ips = [ "10.100.0.${toString id}/24" ];
   vpnDns = "192.168.100.132";
   vpnSubnet = "192.168.100.0/24";

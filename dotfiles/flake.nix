@@ -90,8 +90,8 @@
     legacyPackages = forAllSystems (system: mkUnstable system);
 
     nixosConfigurations = {
-      mcgpres = lib.mine.mkSystem {
-        hostname = "mcgpres";
+      glados = lib.mine.mkSystem {
+        hostname = "glados";
         users = [ "alexa" ];
         stateVersion = "22.11";
       };
