@@ -31,7 +31,18 @@
     orchis-gtk.flake = false;
   };
 
-  outputs = inputs@{ self, nixpkgs, sops-nix, home-manager, lanzaboote, nix-index-db, juso-motion-template, idrac-6, java-mission-control, orchis-gtk }:
+  outputs = inputs@{
+    self,
+    nixpkgs,
+    sops-nix,
+    home-manager,
+    lanzaboote,
+    nix-index-db,
+    juso-motion-template,
+    idrac-6,
+    java-mission-control,
+    orchis-gtk,
+  }:
   let
 
   forAllSystems = lib.genAttrs lib.systems.flakeExposed;
