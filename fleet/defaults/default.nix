@@ -2,7 +2,6 @@
 
 {
   imports = [
-    ./logging.nix
     ./nix.nix
   ];
 

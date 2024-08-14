@@ -89,7 +89,6 @@
         ./modules
         ./defaults
         hwProfile
-        (import services/overlay { server = { name = "wg"; fqdn = "eloque.nz"; }; subnet = fleetInfo.privSubnet; port = 51821; })
         {
           deployment = {
             targetUser = targetUser;
@@ -140,8 +139,6 @@
     packages."x86_64-linux" = let pkgs = mkPkgs "x86_64-linux"; in {
       colmena = pkgs.colmena;
       deploy-proxmox = pkgs.callPackage ./tools/deploy-proxmox.nix { inherit fleetInfo; };
-      gen-overlay-keys = pkgs.callPackage ./tools/gen-overlay-keys { inherit lib; };
-      clean-overlay-keys = pkgs.callPackage ./tools/clean-overlay-keys { inherit lib; };
     };
   };
 }

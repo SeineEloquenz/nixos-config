@@ -77,13 +77,6 @@ rec {
       sv = "23.05";
     };
 
-    grafana = {
-      services = [ (import ./services/grafana { domain = internalDomain; }) ];
-      targetHost = "10.0.0.129";
-      tags = [ "infra" ];
-      sv = "23.05";
-    };
-
     justshop = {
       services = [ ./services/justshop ];
       targetHost = "10.0.0.246";
