@@ -28,7 +28,6 @@
     photoloc
     wa-restore-exif
     fractal
-    abaddon
     AusweisApp2
     sublime-music
     televido
