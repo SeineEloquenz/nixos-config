@@ -47,7 +47,7 @@
 
   forAllSystems = lib.genAttrs lib.systems.flakeExposed;
 
-    mkPkgs = system: import nixpkgs {
+    mkUnstable = system: import nixpkgs {
       inherit system;
       config = {
         allowUnfree = true;
@@ -63,7 +63,7 @@
     };
 
     lib = nixpkgs.lib.extend(self: super: {
-      mine = import ./lib { inherit inputs mkPkgs defaultModules; lib = self; };
+      mine = import ./lib { inherit inputs mkUnstable defaultModules; lib = self; };
     } // home-manager.lib);
 
     defaultModules = [
@@ -87,7 +87,7 @@
       ./system
     ];
   in {
-    legacyPackages = forAllSystems (system: mkPkgs system);
+    legacyPackages = forAllSystems (system: mkUnstable system);
 
     nixosConfigurations = {
       mcgpres = lib.mine.mkSystem {
@@ -103,6 +103,6 @@
       };
     };
 
-    devShells = forAllSystems (system: (mkPkgs system).callPackage ./shells.nix {});
+    devShells = forAllSystems (system: (mkUnstable system).callPackage ./shells.nix {});
   };
 }

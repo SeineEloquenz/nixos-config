@@ -1,6 +1,6 @@
 { lib
 , inputs
-, mkPkgs
+, mkUnstable
 , defaultModules }:
 rec {
   mkSetting = default: lib.mkOption {
@@ -21,7 +21,7 @@ rec {
     hmConfigs   = lib.listToAttrs (map (username: { name = username; value = mkHome { inherit username hostname stateVersion; }; }) users);
   in lib.nixosSystem {
     inherit system lib;
-    pkgs = mkPkgs system;
+    pkgs = mkUnstable system;
     modules = defaultModules ++ [
       ../hosts/${hostname}/configuration.nix
       ../hosts/${hostname}/hardware-configuration.nix
