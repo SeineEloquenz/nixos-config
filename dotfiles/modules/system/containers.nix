@@ -14,6 +14,5 @@
       pkgs.docker-compose
     ];
 
-    users.users.alexa.extraGroups = [ "docker" ];
   };
 }

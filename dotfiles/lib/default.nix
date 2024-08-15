@@ -10,14 +10,14 @@ rec {
 
   mkHome = { username, hostname, stateVersion, ... }: {
     imports = [
-      (import ../home/default.nix { inherit stateVersion; })
+      (import ../home/default.nix { inherit username stateVersion; })
       ../hosts/${hostname}/users/${username}.nix
     ];
   };
 
   mkSystem = { hostname, system ? "x86_64-linux", users, deviceClass ? "desktop", stateVersion }:
   let
-    mkUserConfigs = config: lib.listToAttrs (map (username: { name = username; value = (import ../users/${username}.nix { inherit config; }); }) users);
+    mkUserConfigs = config: lib.listToAttrs (map (username: { name = username; value = (import ../users/${username}.nix { inherit config lib; }); }) users);
     hmConfigs   = lib.listToAttrs (map (username: { name = username; value = mkHome { inherit username hostname stateVersion; }; }) users);
   in lib.nixosSystem {
     inherit system lib;

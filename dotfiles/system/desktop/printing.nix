@@ -8,7 +8,6 @@
     brgenml1cupswrapper
   ];
   hardware.sane.enable = true;
-  users.users.alexa.extraGroups = [ "scanner" "lp" ];
   hardware.sane.extraBackends = with pkgs; [
     sane-airscan
   ];

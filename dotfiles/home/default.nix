@@ -1,4 +1,4 @@
-{ stateVersion, ... }:
+{ username, stateVersion, ... }:
 
 { config, lib, pkgs, ... }:
 {
@@ -6,8 +6,8 @@
 
   home.stateVersion = stateVersion;
 
-  home.username = "alexa";
-  home.homeDirectory = "/home/alexa";
+  home.username = username;
+  home.homeDirectory = "/home/${username}";
 
   nixpkgs.config.allowUnfree = true;
   xdg.configFile."nixpkgs/config.nix".text = ''
