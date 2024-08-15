@@ -46,7 +46,7 @@
   in with pkgs; mkShell rec {
     ANDROID_HOME = "${androidSdk}/libexec/android-sdk";
     ANDROID_SDK_ROOT = "${androidSdk}/libexec/android-sdk";
-    JAVA_HOME = jdk11.home;
+    JAVA_HOME = jdk17.home;
     FLUTTER_ROOT = flutter;
     DART_ROOT = "${flutter}/bin/cache/dart-sdk";
     GRADLE_OPTS = "-Dorg.gradle.project.android.aapt2FromMavenOverride=${androidSdk}/libexec/android-sdk/build-tools/34.0.0/aapt2";
@@ -58,7 +58,7 @@
       flutter
       qemu_kvm
       gradle
-      jdk11
+      jdk17
     ];
     # emulator related: vulkan-loader and libGL shared libs are necessary for hardware decoding
     LD_LIBRARY_PATH = "${pkgs.lib.makeLibraryPath [vulkan-loader libGL]}";
