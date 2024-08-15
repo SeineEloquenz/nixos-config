@@ -26,6 +26,8 @@ let
       resultIndex;
 
 in rec {
+  proxy = import ./proxy.nix {};
+
   mkKey = secret: [ "keepassxc-cli" "show" "--key-file" "${fleetInfo.keyPath}" "--no-password" "--attributes" "notes" "${fleetInfo.secretDb}" "${secret}" ];
 
   isIp = host: 4 == lib.length (lib.filter isInt (lib.splitString "." host));
