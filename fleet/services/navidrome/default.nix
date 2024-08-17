@@ -5,6 +5,8 @@ let
 
   spotdlDataFolder = "/var/lib/matrix-spotdl";
   musicFolder = "/var/lib/navidrome/music";
+
+  spotdlDir = "/var/lib/spotdl-web";
 in
 {
   deployment.keys.matrix-spotdl-secrets = {
@@ -55,15 +57,15 @@ in
     wantedBy = [ "multi-user.target" ];
 
     serviceConfig = {
-      ExecStart = "${pkgs.spotdl}/bin/spotdl web --client-id $CLIENT_ID --client-secret $CLIENT_SECRET --host \"0.0.0.0\" --keep-alive --web-use-output-dir --output \"${musicFolder}/{artist}/{album}/{title} - {artist}.{output-ext}\"";
-      EnvironmentFile = "/var/lib/spotdl-web/.env";
+      ExecStart = "${pkgs.spotdl}/bin/spotdl web --cache-path ${spotdlDir}/.cache --client-id $CLIENT_ID --client-secret $CLIENT_SECRET --host \"0.0.0.0\" --keep-alive --web-use-output-dir --output \"${musicFolder}/{artist}/{album}/{title} - {artist}.{output-ext}\"";
+      EnvironmentFile = "${spotdlDir}/.env";
       User = "navidrome";
       Type = "simple";
       KillMode = "process";
       Restart = "on-failure";
 
       StateDirectory = "spotdl-web";
-      WorkingDirectory = "/var/lib/spotdl-web";
+      WorkingDirectory = "${spotdlDir}";
     };
   };
 
