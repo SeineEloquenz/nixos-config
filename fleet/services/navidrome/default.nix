@@ -51,6 +51,7 @@ in
       ScanSchedule = "@every 5m";
       Address = "0.0.0.0";
       Port = 4533;
+      TranscodingCacheSize = "2GB";
     };
 
     navidromeConfig = builtins.toFile "navidrome.json" (builtins.toJSON (settings // {
