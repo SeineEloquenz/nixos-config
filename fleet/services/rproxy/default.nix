@@ -47,7 +47,10 @@
       };
 
       "docs.eloque.nz" = mkProxy {
-        "/".proxyPass = http "${lib.fleet.hostIp "docs"}:8000";
+        "/" = {
+          proxyPass = http "${lib.fleet.hostIp "docs"}:8000";
+          proxyWebsockets = true;
+        };
       };
 
       "emberkeyd.eloque.nz" = mkProxy {
