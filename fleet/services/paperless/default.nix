@@ -14,6 +14,8 @@
       PAPERLESS_URL = "https://docs.${domain}";
       PAPERLESS_ADMIN_USER = "SeineEloquenz";
       PAPERLESS_OCR_LANGUAGE = "deu+eng";
+
+      PAPERLESS_ENABLE_COMPRESSION = false; #nginx does compression which is more efficient
     };
   };
 }
