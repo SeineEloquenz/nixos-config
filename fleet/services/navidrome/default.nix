@@ -15,6 +15,14 @@ in
     keyCommand = lib.fleet.mkKey "navidrome/matrix-spotdl-secrets.json";
   };
 
+  deployment.keys.spotdl-env = {
+    name = ".env";
+    user = "navidrome";
+    group = "navidrome";
+    destDir = "/var/lib/spotdl-web";
+    keyCommand = lib.fleet.mkKey "navidrome/spotdl-env";
+  };
+
   networking.firewall.allowedTCPPorts = [ 4533 8800 ];
 
   services.navidrome = {
@@ -47,7 +55,8 @@ in
     wantedBy = [ "multi-user.target" ];
 
     serviceConfig = {
-      ExecStart = "${pkgs.spotdl}/bin/spotdl web --host \"0.0.0.0\" --keep-alive --web-use-output-dir --output \"${musicFolder}/{artist}/{album}/{title} - {artist}.{output-ext}\"";
+      ExecStart = "${pkgs.spotdl}/bin/spotdl web --client-id $CLIENT_ID --client-secret $CLIENT_SECRET --host \"0.0.0.0\" --keep-alive --web-use-output-dir --output \"${musicFolder}/{artist}/{album}/{title} - {artist}.{output-ext}\"";
+      EnvironmentFile = "/var/lib/spotdl-web/.env";
       User = "navidrome";
       Type = "simple";
       KillMode = "process";
