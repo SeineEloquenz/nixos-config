@@ -3,6 +3,14 @@
 # Function to display usage information
 usage() {
   case "$1" in
+    gui)
+      echo "Usage $0 gui"
+      echo "  Opens the database in the keepassxc gui"
+      ;;
+    ls)
+      echo "Usage: $0 ls"
+      echo "  Lists all entries in the database."
+      ;;
     mkdir)
       echo "Usage: $0 mkdir <directory>"
       echo "  Creates a new directory in the database."
@@ -55,11 +63,17 @@ entry="$2"
 value="$3"
 
 # Define the key file and database path
-key_file="/home/alexa/fleet-key"
+key_file="/home/alexa/.config/fleet"
 database="secrets.kdbx"
 
 # Switch based on the command passed as the first argument
 case "$command" in
+  gui)
+    keepassxc --keyfile "$key_file" "$database"
+    ;;
+  ls)
+    keepassxc-cli ls --key-file "$key_file" --no-password "$database"
+    ;;
   mkdir)
     if [ -z "$entry" ]; then
       usage mkdir
@@ -86,7 +100,7 @@ case "$command" in
       usage add
       exit 1
     fi
-    keepassxc-cli add --key-file "$key_file" --no-password --attributes notes "$entry" "$value"
+    keepassxc-cli add --key-file "$key_file" --no-password --notes "$value" "$database" "$entry"
     ;;
   edit)
     if [ -z "$entry" ] || [ -z "$value" ]; then
