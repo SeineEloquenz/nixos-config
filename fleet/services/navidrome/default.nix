@@ -42,7 +42,7 @@ in
   };
 
   systemd.services.spotdl-web = {
-    description = "matrix-spotdl | A minimalistic Spotify-downloading bot controlled via [matrix]";
+    description = "spotdl-web | Download spotify songs from the web";
     after = [ "network.target" ];
     wantedBy = [ "multi-user.target" ];
 
