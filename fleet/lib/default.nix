@@ -26,7 +26,7 @@ let
       resultIndex;
 
 in rec {
-  proxy = import ./proxy.nix {};
+  proxy = import ./proxy.nix;
 
   mkKey = secret: [ "keepassxc-cli" "show" "--key-file" "${fleetInfo.keyPath}" "--no-password" "--attributes" "notes" "${fleetInfo.secretDb}" "${secret}" ];
 
