@@ -17,25 +17,25 @@ in
     keyCommand = lib.fleet.mkKey "navidrome/matrix-spotdl-secrets.json";
   };
 
+  deployment.keys.navidrome-env = {
+    name = "navidrome.env";
+    user = "navidrome";
+    group = "navidrome";
+    destDir = "/etc";
+    keyCommand = lib.fleet.mkKey "navidrome/env";
+  };
+
   deployment.keys.spotdl-env = {
     name = ".env";
     user = "navidrome";
     group = "navidrome";
     destDir = "/var/lib/spotdl-web";
-    keyCommand = lib.fleet.mkKey "navidrome/spotdl-env";
+    keyCommand = lib.fleet.mkKey "navidrome/env";
   };
 
   networking.firewall.allowedTCPPorts = [ 4533 8800 ];
 
-  services.navidrome = {
-    enable = true;
-    settings = {
-      MusicFolder = "${musicFolder}";
-      ScanSchedule = "@every 5m";
-      Address = "0.0.0.0";
-      Port = 4533;
-    };
-  };
+  services.navidrome.enable = true;
 
   users.users.navidrome = {
     home = "/home/navidrome";
@@ -45,8 +45,30 @@ in
   }; 
   users.groups.navidrome = {};
 
-  systemd.services.navidrome = {
+  systemd.services.navidrome = let
+    settings = {
+      MusicFolder = "${musicFolder}";
+      ScanSchedule = "@every 5m";
+      Address = "0.0.0.0";
+      Port = 4533;
+    };
+
+    navidromeConfig = builtins.toFile "navidrome.json" (builtins.toJSON (settings // {
+      Spotify.ID = "@spotifyId@";
+      Spotify.Secret = "@spotifySecret@";
+    }));
+
+    navidrome-secrets = pkgs.writeShellScript "navidrome-secrets" ''
+      ${pkgs.gnused}/bin/sed -e "s/@spotifyId@/$CLIENT_ID/" -e "s/@spotifySecret@/$CLIENT_SECRET/" \
+        ${navidromeConfig} > /var/lib/navidrome/navidrome.json
+    '';
+  in {
     serviceConfig = {
+      EnvironmentFile = "/etc/navidrome.env";
+      ExecStartPre = navidrome-secrets;
+      ExecStart = lib.mkForce ''
+        ${lib.getExe pkgs.navidrome} --configfile navidrome.json
+      '';
       User = "navidrome";
     };
   };
