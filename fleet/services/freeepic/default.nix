@@ -33,7 +33,7 @@ in
       autoStart = true;
       environment = {
         RUN_ON_STARTUP = "true";
-        CRON_SCHEDULE = "0 0/6 * * *";
+        CRON_SCHEDULE = "0 */6 * * *";
         LOG_LEVEL = "info";
       };
       ports = [
