@@ -6,11 +6,10 @@
 let
 
   vzdump = "/var/lib/vz/dump";
-  storage = "local-zfs";
 
 in pkgs.writeShellScriptBin "deploy-promox" ''
-  if [ "$#" -ne 3 ]; then
-    echo You need to pass the configuration name, the resulting vm id and target rack to deploy on
+  if [ "$#" -ne 4 ]; then
+    echo Usage: $0 <node-name> <vm-id> <rack-id> <storage>
     exit -1
   fi
 
@@ -24,8 +23,8 @@ in pkgs.writeShellScriptBin "deploy-promox" ''
   echo Transferring image for vm $1 to $3...
   scp $result $target:${vzdump}
 
-  echo Restoring vm from backup
-  ssh $target qmrestore ${vzdump}/$vma $2 --unique true --storage ${storage}
+  echo Restoring vm from backup to storage $4
+  ssh $target qmrestore ${vzdump}/$vma $2 --unique true --storage $4}
 
   echo Starting vm
   ssh $target qm start $2
