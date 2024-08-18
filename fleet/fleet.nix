@@ -162,12 +162,5 @@ rec {
       tags = [ "public" "stateful" ];
       sv = "23.05";
     };
-
-    wg = {
-      services = [ ];
-      targetHost = "10.0.0.130";
-      tags = [ "public" "infra" ];
-      sv = "23.05";
-    };
   };
 }
