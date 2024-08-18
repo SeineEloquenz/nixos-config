@@ -9,7 +9,7 @@ let
 
 in pkgs.writeShellScriptBin "deploy-promox" ''
   if [ "$#" -ne 4 ]; then
-    echo Usage: $0 <node-name> <vm-id> <rack-id> <storage>
+    echo "Usage: $0 <node-name> <vm-id> <rack-id> <storage>"
     exit -1
   fi
 
@@ -24,7 +24,7 @@ in pkgs.writeShellScriptBin "deploy-promox" ''
   scp $result $target:${vzdump}
 
   echo Restoring vm from backup to storage $4
-  ssh $target qmrestore ${vzdump}/$vma $2 --unique true --storage $4}
+  ssh $target qmrestore ${vzdump}/$vma $2 --unique true --storage $4
 
   echo Starting vm
   ssh $target qm start $2
