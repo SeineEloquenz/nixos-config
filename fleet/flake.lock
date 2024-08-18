@@ -172,16 +172,18 @@
       },
       "locked": {
         "lastModified": 1710082041,
-        "narHash": "sha256-vlLGkg8uGR1kfEf5YnweObL1XEOTc+meX6ejLzgQdYM=",
-        "owner": "SeineEloquenz",
-        "repo": "homepage",
+        "narHash": "sha256-Zd8AzBT26LOatsTsNXpHzkkFvkb2Dgd2kKQU0RESuRo=",
+        "ref": "refs/heads/main",
         "rev": "00fe8fcc5689af2105cc3005845ac3490afc0fdb",
-        "type": "github"
+        "revCount": 15,
+        "submodules": true,
+        "type": "git",
+        "url": "https://github.com/SeineEloquenz/homepage"
       },
       "original": {
-        "owner": "SeineEloquenz",
-        "repo": "homepage",
-        "type": "github"
+        "submodules": true,
+        "type": "git",
+        "url": "https://github.com/SeineEloquenz/homepage"
       }
     },
     "justshop": {
