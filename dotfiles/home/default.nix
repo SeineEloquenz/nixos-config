@@ -29,7 +29,7 @@
     wa-restore-exif
     fractal
     AusweisApp2
-    spot
+    sublime-music
     televido
     tor-browser
     tuba
