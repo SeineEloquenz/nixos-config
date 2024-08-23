@@ -27,7 +27,7 @@ in
     enableManageSieve = true;
 
     monitoring.enable = true;
-    monitoring.alertAddress = "darthalex1999@gmail.com";
+    monitoring.alertAddress = "seine.eloquenz@gmail.com";
 
     fullTextSearch = {
       enable = true;
