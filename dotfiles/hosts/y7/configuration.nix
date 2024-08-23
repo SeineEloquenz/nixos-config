@@ -7,11 +7,28 @@
 {
   system.graphics.vendor = "amd";
 
-  boot.resumeDevice = "/dev/disk/by-partlabel/Swap";
+  boot.resumeDevice = "/dev/disk/by-partlabel/luks-swap";
 
-  boot.initrd.luks.devices."luks-7f9ffdbc-214f-4120-9cfa-50188ec486de".bypassWorkqueues = true;
+  fileSystems."/" = {
+    device = "/dev/disk/by-label/root";
+    fsType = "ext4";
+  };
 
-  # Enable swap on luks
-  boot.initrd.luks.devices."luks-9bcd72a0-0d4e-428a-9af7-bccce0738b7f".device = "/dev/disk/by-uuid/9bcd72a0-0d4e-428a-9af7-bccce0738b7f";
-  boot.initrd.luks.devices."luks-9bcd72a0-0d4e-428a-9af7-bccce0738b7f".keyFile = "/crypto_keyfile.bin";
+  boot.initrd.luks.devices."luks-root" = {
+    device = "/dev/disk/by-partlabel/luks-root";
+    bypassWorkqueues = true;
+  };
+
+  fileSystems."/boot" = {
+    device = "/dev/disk/by-label/EFI";
+    fsType = "vfat";
+    options = [ "fmask=0022" "dmask=0022" ];
+  };
+
+  boot.initrd.luks.devices."luks-swap" = {
+    device = "/dev/disk/by-partlabel/luks-swap";
+    keyFile = "/crypto_keyfile.bin";
+  };
+
+  swapDevices = [ { device = "/dev/disk/by-label/swap"; } ];
 }
