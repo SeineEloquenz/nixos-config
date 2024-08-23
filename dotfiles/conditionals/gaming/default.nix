@@ -18,7 +18,6 @@
 
   environment.systemPackages = with pkgs; [
     scanmem
-    lutris
     piper
   ];
 
