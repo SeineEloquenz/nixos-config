@@ -25,11 +25,6 @@ in
 
   boot.kernelPackages = pkgs.linuxPackages_xanmod_latest;
 
-  # Setup keyfile
-  boot.initrd.secrets = {
-    "/crypto_keyfile.bin" = null;
-  };
-
   #Lanzaboote
   sops.secrets = {
     sb-guid = guid;
