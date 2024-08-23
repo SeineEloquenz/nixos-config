@@ -37,7 +37,7 @@
   }:
   let
 
-  forAllSystems = lib.genAttrs lib.systems.flakeExposed;
+    forAllSystems = lib.genAttrs lib.systems.flakeExposed;
 
     mkUnstable = system: import nixpkgs {
       inherit system;
