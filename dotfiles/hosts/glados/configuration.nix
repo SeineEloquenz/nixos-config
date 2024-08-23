@@ -13,9 +13,26 @@
     options uvcvideo quirks=1
   '';
 
-  boot.initrd.luks.devices."luks-34b0b579-752b-42b4-80f6-785b31e71e62".bypassWorkqueues = true;
+  fileSystems."/" = {
+    device = "/dev/disk/by-label/root";
+    fsType = "ext4";
+  };
 
-  # Enable swap on luks
-  boot.initrd.luks.devices."luks-4e29a1ac-b2fe-44fd-956d-183e308be97e".device = "/dev/disk/by-uuid/4e29a1ac-b2fe-44fd-956d-183e308be97e";
-  boot.initrd.luks.devices."luks-4e29a1ac-b2fe-44fd-956d-183e308be97e".keyFile = "/crypto_keyfile.bin";
+  boot.initrd.luks.devices."luks-root" = {
+    device = "/dev/disk/by-partlabel/luks-root";
+    bypassWorkqueues = true;
+  };
+
+  fileSystems."/boot" = {
+    device = "/dev/disk/by-label/EFI";
+    fsType = "vfat";
+    options = [ "fmask=0022" "dmask=0022" ];
+  };
+
+  boot.initrd.luks.devices."luks-swap" = {
+    device = "/dev/disk/by-partlabel/luks-swap";
+    keyFile = "/crypto_keyfile.bin";
+  };
+
+  swapDevices = [ { device = "/dev/disk/by-label/swap"; } ];
 }
