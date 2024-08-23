@@ -141,26 +141,6 @@
         "type": "github"
       }
     },
-    "java-mission-control": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1723377893,
-        "narHash": "sha256-hV6PLN6Irc3+/oJoVwc53xs74dENtjVQAdfX5sfH64s=",
-        "owner": "SeineEloquenz",
-        "repo": "java-mission-control-nix",
-        "rev": "c8875de69239e2b533ca13ae63b60035eae34cd2",
-        "type": "github"
-      },
-      "original": {
-        "owner": "SeineEloquenz",
-        "repo": "java-mission-control-nix",
-        "type": "github"
-      }
-    },
     "lanzaboote": {
       "inputs": {
         "crane": "crane",
@@ -287,7 +267,6 @@
       "inputs": {
         "home-manager": "home-manager",
         "idrac-6": "idrac-6",
-        "java-mission-control": "java-mission-control",
         "lanzaboote": "lanzaboote",
         "nix-index-db": "nix-index-db",
         "nixpkgs": "nixpkgs",

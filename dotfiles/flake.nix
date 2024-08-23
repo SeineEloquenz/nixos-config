@@ -21,9 +21,6 @@
     idrac-6.inputs.nixpkgs.follows = "nixpkgs";
     idrac-6.inputs.sops-nix.follows = "sops-nix";
 
-    java-mission-control.url = "github:SeineEloquenz/java-mission-control-nix";
-    java-mission-control.inputs.nixpkgs.follows = "nixpkgs";
-
     orchis-gtk.url = "github:vinceliuice/Orchis-theme";
     orchis-gtk.flake = false;
   };
@@ -36,7 +33,6 @@
     lanzaboote,
     nix-index-db,
     idrac-6,
-    java-mission-control,
     orchis-gtk,
   }:
   let
@@ -52,7 +48,6 @@
       overlays = lib.mapAttrsToList (n: v: v) (import ./overlays) ++ [
         (import ./pkgs { inherit lib; inputs = inputs; })
         (self: super:  {
-          java-mission-control = java-mission-control.packages.${system}.default;
         })
       ];
     };
