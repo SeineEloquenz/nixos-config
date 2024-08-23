@@ -1,10 +1,7 @@
 { config, pkgs, lib, ...}:
 
 {
-  imports = [
-    ./wine.nix
-    ./steam.nix
-  ];
+  imports = lib.mine.importAll ./.;
 
   services.ratbagd.enable = true;
 
