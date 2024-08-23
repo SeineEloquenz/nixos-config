@@ -17,9 +17,6 @@
     nix-index-db.url = "github:Mic92/nix-index-database";
     nix-index-db.inputs.nixpkgs.follows = "nixpkgs";
 
-    juso-motion-template.url = "github:SeineEloquenz/juso-motion-template";
-    juso-motion-template.inputs.nixpkgs.follows = "nixpkgs";
-
     idrac-6.url = "github:SeineEloquenz/idrac-6-nix";
     idrac-6.inputs.nixpkgs.follows = "nixpkgs";
     idrac-6.inputs.sops-nix.follows = "sops-nix";
@@ -38,7 +35,6 @@
     home-manager,
     lanzaboote,
     nix-index-db,
-    juso-motion-template,
     idrac-6,
     java-mission-control,
     orchis-gtk,
@@ -56,7 +52,6 @@
       overlays = lib.mapAttrsToList (n: v: v) (import ./overlays) ++ [
         (import ./pkgs { inherit lib; inputs = inputs; })
         (self: super:  {
-          juso-motion-template = juso-motion-template.packages.${system}.default;
           java-mission-control = java-mission-control.packages.${system}.default;
         })
       ];

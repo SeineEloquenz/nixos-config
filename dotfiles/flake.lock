@@ -161,26 +161,6 @@
         "type": "github"
       }
     },
-    "juso-motion-template": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1668710571,
-        "narHash": "sha256-PeSrGKTEEcKPjMNs++XSRbmTEWgO0PwyRlo+RdB9HDI=",
-        "owner": "SeineEloquenz",
-        "repo": "juso-motion-template",
-        "rev": "3ef327b950e290a00f69c9a533353130de36b8cd",
-        "type": "github"
-      },
-      "original": {
-        "owner": "SeineEloquenz",
-        "repo": "juso-motion-template",
-        "type": "github"
-      }
-    },
     "lanzaboote": {
       "inputs": {
         "crane": "crane",
@@ -308,7 +288,6 @@
         "home-manager": "home-manager",
         "idrac-6": "idrac-6",
         "java-mission-control": "java-mission-control",
-        "juso-motion-template": "juso-motion-template",
         "lanzaboote": "lanzaboote",
         "nix-index-db": "nix-index-db",
         "nixpkgs": "nixpkgs",
