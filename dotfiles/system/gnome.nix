@@ -24,6 +24,7 @@
     gnome-firmware
     # Third Party software
     baobab
+    resources
   ];
 
   xdg.portal.config.common.default = [ "gnome" ];
@@ -46,6 +47,7 @@
     gnome-console
     orca
     yelp
+    gnome-system-monitor
   ]) ++ (with pkgs.gnome; [
     tali # poker game
     iagno # go game
