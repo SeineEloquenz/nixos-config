@@ -49,7 +49,7 @@ in
     update-containers = {
       timerConfig = {
         Unit = "update-containers.service";
-        OnCalendar = "02:00";
+        OnCalendar = "monthly";
       };
       wantedBy = [ "timers.target" ];
     };
