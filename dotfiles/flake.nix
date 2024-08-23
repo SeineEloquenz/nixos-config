@@ -47,8 +47,6 @@
       };  
       overlays = lib.mapAttrsToList (n: v: v) (import ./overlays) ++ [
         (import ./pkgs { inherit lib; inputs = inputs; })
-        (self: super:  {
-        })
       ];
     };
 
