@@ -89,7 +89,6 @@ rec {
 
     mail = {
       services = [
-        (import ./services/turn { realm = "turn.eloque.nz"; })
         (import ./services/mail {
           serverDomain = "eloque.nz";
           mailDomains = [ "mondcarion.group" "eloque.nz" "a-linder.de" ];

@@ -25,10 +25,6 @@ in
       name = "mail.conf";
       keyPath = "matrix/mail.conf";
     };
-    matrix-turn = mkMatrixSecret {
-      name = "turn.conf";
-      keyPath = "matrix/turn.conf";
-    };
     matrix-registration-shared-secret = mkMatrixSecret {
       name = "registration-shared-secret";
       keyPath = "matrix/registration-shared-secret";
@@ -78,7 +74,6 @@ in
 
       extraConfigFiles = [
         "${secretDir}/mail.conf"
-        "${secretDir}/turn.conf"
       ];
 
       app_service_config_files = [
