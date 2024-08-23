@@ -7,8 +7,6 @@
 {
   system.graphics.vendor = "amd";
 
-  boot.resumeDevice = "/dev/disk/by-partlabel/luks-swap";
-
   fileSystems."/" = {
     device = "/dev/disk/by-label/root";
     fsType = "ext4";
