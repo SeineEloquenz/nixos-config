@@ -6,5 +6,5 @@
     format = "binary";
   };
 
-  home.packages = with pkgs; [ colmena ];
+  home.packages = with pkgs; [ colmena keepassxc ];
 }
