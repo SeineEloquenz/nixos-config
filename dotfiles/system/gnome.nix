@@ -48,7 +48,6 @@
     orca
     yelp
     gnome-system-monitor
-  ]) ++ (with pkgs.gnome; [
     tali # poker game
     iagno # go game
     hitori # sudoku game
