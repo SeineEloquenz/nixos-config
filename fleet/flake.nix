@@ -107,5 +107,9 @@
       colmena = pkgs.colmena;
       deploy-proxmox = pkgs.callPackage ./tools/deploy-proxmox.nix { inherit fleetInfo; };
     };
+
+    devShells."x86_64-linux".default = let pkgs = mkStable "x86_64-linux"; in pkgs.mkShell {
+      buildInputs = with pkgs; [ keepassxc ];
+    };
   };
 }
