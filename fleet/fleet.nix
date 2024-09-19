@@ -96,11 +96,7 @@ rec {
           accounts = {
             "me@a-linder.de" = {
               hashedPasswordFile = "/etc/mailserver/me@a-linder.de";
-              aliases = [ "@a-linder.de" "@mondcarion.group" ];
-            };
-            "seine@eloque.nz" = {
-              hashedPasswordFile = "/etc/mailserver/seine@eloque.nz";
-              aliases = [ "abuse@eloque.nz" "postmaster@eloque.nz" ];
+              aliases = [ "@a-linder.de" "@mondcarion.group" "@eloque.nz" ];
             };
             "no-reply@eloque.nz" = {
               hashedPasswordFile = "/etc/mailserver/no-reply@eloque.nz";
@@ -108,7 +104,7 @@ rec {
             };
           };
           forwards = {
-            "kaffee@eloque.nz" = [ "seine@eloque.nz" "yasmin.l.schweiger@gmail.com" ];
+            "kaffee@eloque.nz" = [ "me@a-linder.de" "yasmin.l.schweiger@gmail.com" ];
             "ops@mondcarion.group" = [ "me@a-linder.de" "me@cojo.sh" ];          
           };
         })
