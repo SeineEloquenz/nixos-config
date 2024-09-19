@@ -19,8 +19,8 @@
     # Gnome Software
     gnome-terminal
     gnome-tweaks
-    gnome.gnome-sound-recorder
-    gnome.gnome-music
+    gnome-sound-recorder
+    gnome-music
     gnome-firmware
     # Third Party software
     baobab
@@ -38,7 +38,7 @@
   };
 
   services.udev.packages = with pkgs; [
-    gnome.gnome-settings-daemon
+    gnome-settings-daemon
   ];
 
   environment.gnome.excludePackages = (with pkgs; [
