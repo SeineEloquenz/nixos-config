@@ -18,8 +18,6 @@ let
 in
 
 {
-  imports = [ ./bridges.nix ];
-
   deployment.keys = {
     matrix-mail = mkMatrixSecret {
       name = "mail.conf";
@@ -28,10 +26,6 @@ in
     matrix-registration-shared-secret = mkMatrixSecret {
       name = "registration-shared-secret";
       keyPath = "matrix/registration-shared-secret";
-    };
-    matrix-doublepuppet-config = mkMatrixSecret {
-      name = "doublepuppet.conf";
-      keyPath = "matrix/doublepuppet.conf";
     };
     matrix-sliding-sync-env = mkMatrixSecret {
       name = "sliding-sync";
@@ -74,10 +68,6 @@ in
 
       extraConfigFiles = [
         "${secretDir}/mail.conf"
-      ];
-
-      app_service_config_files = [
-        "${secretDir}/doublepuppet.conf"
       ];
     };
   };

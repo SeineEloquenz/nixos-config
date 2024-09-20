@@ -57,8 +57,6 @@
       config = { allowUnfree = true; };  
       overlays = [
         (self: super:  {
-          mautrix-signal = super.mautrix-signal.override { withGoolm = true; };
-          mautrix-whatsapp = super.mautrix-whatsapp.override { withGoolm = true; };
         })        
       ];
     };
