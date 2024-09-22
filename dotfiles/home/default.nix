@@ -27,6 +27,8 @@
     nh
     photoloc
     wa-restore-exif
+
+    eyedropper
     fractal
     AusweisApp2
     sublime-music
