@@ -16,6 +16,8 @@ in
 
     # https://docs.tandoor.dev/system/configuration/
     extraConfig = {
+      MEDIA_ROOT = "/var/lib/tandoor-recipes/media";
+
       SORT_TREE_BY_NAME = 1;
       DISABLE_EXTERNAL_CONNTECTORS = 1;
       GUNICORN_MEDIA = 1;
