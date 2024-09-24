@@ -21,7 +21,7 @@ in
       MEDIA_ROOT = "/var/lib/tandoor-recipes/media";
 
       SORT_TREE_BY_NAME = 1;
-      DISABLE_EXTERNAL_CONNTECTORS = 1;
+      DISABLE_EXTERNAL_CONNECTORS = 1;
       GUNICORN_MEDIA = 1;
 
       EMAIL_HOST = "mail.${domain}";
