@@ -1,4 +1,5 @@
 { lib
+, pkgsUnstable
 , ... }:
 
 let
@@ -11,6 +12,7 @@ in
   services.tandoor-recipes = {
     inherit port;
     enable = true;
+    package = pkgsUnstable.tandoor-recipes;
 
     address = "0.0.0.0";
 
