@@ -7,7 +7,7 @@ let
   port = 8080;
 in
 {
-  networking.firewall.allowedTCPPorts = [ port ];
+  networking.firewall.allowedTCPPorts = [ port 80 ];
 
   services.tandoor-recipes = {
     inherit port;
@@ -22,7 +22,7 @@ in
 
       SORT_TREE_BY_NAME = 1;
       DISABLE_EXTERNAL_CONNECTORS = 1;
-      GUNICORN_MEDIA = 1;
+      GUNICORN_MEDIA = 0;
 
       EMAIL_HOST = "mail.${domain}";
       EMAIL_PORT = 587;
@@ -43,4 +43,17 @@ in
     EnvironmentFile = "/etc/tandoor-secrets.env";
   };
 
+  users.groups.tandoor-recipes.members = [ "nginx" ];
+
+  services.nginx = {
+    enable = true;
+
+    recommendedGzipSettings = true;
+    recommendedOptimisation = true;
+
+    virtualHosts.tandoor-media = {
+      default = true;
+      locations."/".alias = "/var/lib/tandoor-recipes/";
+    };
+  };
 }

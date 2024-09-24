@@ -105,6 +105,7 @@
           proxyPass = http "${lib.fleet.hostIp "recipes"}:8080";
           proxyWebsockets = true;
         };
+        "/media/".proxyPass = http "${lib.fleet.hostIp "recipes"}";
       };
 
       "seine.eloque.nz" = mkProxy {
