@@ -39,14 +39,20 @@ in
     keyCommand = lib.fleet.mkKey "tandoor-secrets.env";
   };
 
-  systemd.services.tandoor-recipes.serviceConfig = {
-    EnvironmentFile = "/etc/tandoor-secrets.env";
+  users.groups.tandoor_recipes = {};
+  users.users.tandoor_recipes = {
+    group = "tandoor_recipes";
+    isSystemUser = true;
   };
 
-  users.groups.tandoor-recipes.members = [ "nginx" ];
+  systemd.services.tandoor-recipes.serviceConfig = {
+    EnvironmentFile = "/etc/tandoor-secrets.env";
+    DynamicUser = lib.mkForce false;
+  };
 
   services.nginx = {
     enable = true;
+    user = "tandoor_recipes";
 
     recommendedGzipSettings = true;
     recommendedOptimisation = true;
