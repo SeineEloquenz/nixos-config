@@ -17,11 +17,11 @@ in pkgs.writeShellScriptBin "deploy-promox" ''
   nix build .#nixosConfigurations.$1.config.formats.proxmox
 
   result=$(readlink -f ./result)
-  vma=$(basename $result)
+  vma=vzdump-qemu-$1.vma.zst
   target=root@$3.pve.${fleetInfo.internalDomain}
 
   echo Transferring image for vm $1 to $3...
-  scp $result $target:${vzdump}
+  scp $result/$vma $target:${vzdump}
 
   echo Restoring vm from backup to storage $4
   ssh $target qmrestore ${vzdump}/$vma $2 --unique true --storage $4
