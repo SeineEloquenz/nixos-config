@@ -48,7 +48,7 @@ rec {
           domain = internalDomain;
           adBlock = true;
           routing = lib.mapAttrs (name: value: value.targetHost) hosts;
-          allowedSubnets = [ "192.168.100" "10.100.0" ];
+          allowedSubnets = [ "192.168.100" "10.0.0" "10.100.0" ];
         })
         ./services/dyndns
         (import ./services/wireguard { interface = "enu1u1u1"; port = 51820; subnet = "10.100.0"; })
