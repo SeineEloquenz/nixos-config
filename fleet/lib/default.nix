@@ -46,6 +46,7 @@ in rec {
   mkHost =
   { name
   , additionalSpace ? "2048M"
+  , cache ? true
   , services ? []
   , targetUser ? "alexa"
   , targetHost
@@ -78,6 +79,7 @@ in rec {
         };
       }
       {
+        nix.settings.substituters = (if cache then [ fleetInfo.subnetCaches."${hostSubnet name}" ] else []);
         networking.hostName = name;
         time.timeZone = tz;
         system.stateVersion = sv;

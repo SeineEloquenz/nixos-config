@@ -15,6 +15,11 @@ rec {
 
   privSubnet = "10.1.0";
 
+  subnetCaches = {
+    "10.0.0.0" = "http://10.0.0.129/";
+    "192.168.100.0" = "http://10.0.0.129/";
+  };
+
   hosts = lib.mapAttrs (name: value: (value // { inherit name; })) {
 
     ## Foreign hosts
@@ -26,6 +31,13 @@ rec {
     "rack-0.pve" = mkForeign "192.168.100.131";
 
     ## Nix hosts
+    cache = {
+      additionalSpace = "64G";
+      services = [ (import ./services/cache { dns = lib.fleet.hostIp "dns"; }) ];
+      targetHost = "10.0.0.129";
+      tags = [ "infra" ];
+      sv = "24.05";
+    };
 
     cloud = {
       services = [
@@ -110,6 +122,7 @@ rec {
         })
       ];
       targetHost = "89.58.52.13";
+      cache = false;
       tags = [ "public" "netcup" "stateful" ];
       hwProfile = ./profiles/netcupvm;
       sv = "23.05";
