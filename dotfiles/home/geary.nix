@@ -1,4 +1,4 @@
 { ... }:
 {
-  programs.geary.keys = [ "account_01" "account_08" ];
+  programs.geary.keys = [ "account_08" ];
 }
