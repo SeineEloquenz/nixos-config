@@ -78,12 +78,15 @@ in rec {
           };
         };
       }
-      {
-        nix.settings.substituters = (if cache then [ fleetInfo.subnetCaches."${hostSubnet name}" ] else []);
+      (let
+        subnetCache = fleetInfo.subnetCaches."${hostSubnet name}";
+        subnetCachePriority = 30;
+      in {
+        nix.settings.substituters = (if cache then [ "${subnetCache}?priority=${toString subnetCachePriority}" ] else []);
         networking.hostName = name;
         time.timeZone = tz;
         system.stateVersion = sv;
-      }
+      })
     ];
     extraModules = [
       inputs.colmena.nixosModules.deploymentOptions

@@ -16,8 +16,8 @@ rec {
   privSubnet = "10.1.0";
 
   subnetCaches = {
-    "10.0.0.0" = "http://10.0.0.129/";
-    "192.168.100.0" = "http://10.0.0.129/";
+    "10.0.0.0" = "http://10.0.0.129";
+    "192.168.100.0" = "http://10.0.0.129";
   };
 
   hosts = lib.mapAttrs (name: value: (value // { inherit name; })) {
