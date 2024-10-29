@@ -53,6 +53,8 @@ in {
     enable = true;
     inherit package;
 
+    appstoreEnable = true;
+
     caching.redis = true;
     configureRedis = true;
 
