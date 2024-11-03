@@ -67,17 +67,15 @@ in
   services.nginx.enable = true;
   networking.firewall.allowedTCPPorts = [ 80 443 ];
 
-  services.rspamd.overrides."whitelist.conf".text = ''
-    whitelist {
-        rules {
-            WHITELIST_OWN = {
-                domains = [
-                    "mondcarion.group",
-                    "eloque.nz",
-                    "a-linder.de"
-                ];
-                score = -3.0;
-            }
+  services.rspamd.locals."whitelist.conf".text = ''
+    rules {
+        WHITELIST_OWN = {
+            domains = [
+                "mondcarion.group",
+                "eloque.nz",
+                "a-linder.de",
+            ];
+            score = -25.0;
         }
     }
   '';
