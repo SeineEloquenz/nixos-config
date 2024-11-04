@@ -31,6 +31,14 @@ rec {
     "rack-0.pve" = mkForeign "192.168.100.131";
 
     ## Nix hosts
+    audio = {
+      additionalSpace = "32G";
+      services = [ ./services/audiobookshelf ];
+      targetHost = "10.0.0.243";
+      tags = [ "public" "stateful"];
+      sv = "24.05";
+    };
+
     cache = {
       additionalSpace = "64G";
       services = [ (import ./services/cache { dns = lib.fleet.hostIp "dns"; }) ];
