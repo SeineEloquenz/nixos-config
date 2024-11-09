@@ -178,5 +178,12 @@ rec {
       tags = [ "public" "stateful" ];
       sv = "23.05";
     };
+
+    videos = {
+      services = [ ./services/jellyfin ];
+      targetHost = "10.0.0.242";
+      tags = [ "public" "stateful" ];
+      sv = "24.05";
+    };
   };
 }
