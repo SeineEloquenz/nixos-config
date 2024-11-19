@@ -80,6 +80,13 @@ rec {
       sv = "23.05";
     };
 
+    dyndns-0 = {
+      services = [ ./services/dyndns ];
+      targetHost = "10.0.0.130";
+      tags = [ "infra" ];
+      sv = "24.05";
+    };
+
     docs = {
       additionalSpace = "8192M";
       services = [ (import ./services/paperless { domain = "eloque.nz"; }) ];
