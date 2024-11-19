@@ -111,12 +111,12 @@ rec {
       services = [
         (import ./services/mail {
           serverDomain = "eloque.nz";
-          mailDomains = [ "mondcarion.group" "eloque.nz" "a-linder.de" ];
+          mailDomains = [ "eloque.nz" "a-linder.de" ];
           acmeEmail = "seine@eloque.nz";
           accounts = {
             "me@a-linder.de" = {
               hashedPasswordFile = "/etc/mailserver/me@a-linder.de";
-              aliases = [ "@a-linder.de" "@mondcarion.group" "@eloque.nz" ];
+              aliases = [ "@a-linder.de" "@eloque.nz" ];
             };
             "no-reply@eloque.nz" = {
               hashedPasswordFile = "/etc/mailserver/no-reply@eloque.nz";
@@ -125,7 +125,6 @@ rec {
           };
           forwards = {
             "kaffee@eloque.nz" = [ "me@a-linder.de" "yasmin.l.schweiger@gmail.com" ];
-            "ops@mondcarion.group" = [ "me@a-linder.de" "me@cojo.sh" ];          
           };
         })
       ];

@@ -71,7 +71,6 @@ in
     rules {
         WHITELIST_OWN = {
             domains = [
-                "mondcarion.group",
                 "eloque.nz",
                 "a-linder.de",
             ];
