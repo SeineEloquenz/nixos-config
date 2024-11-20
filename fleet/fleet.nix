@@ -132,6 +132,7 @@ rec {
           };
           forwards = {
             "kaffee@eloque.nz" = [ "me@a-linder.de" "yasmin.l.schweiger@gmail.com" ];
+            "netflix@eloque.nz" = [ "me@a-linder.de" "marion.linder@gmx.de" ];
           };
         })
       ];
