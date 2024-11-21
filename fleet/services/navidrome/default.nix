@@ -43,7 +43,9 @@ in
     group = "navidrome";
     isSystemUser = true;
   }; 
-  users.groups.navidrome = {};
+  users.groups.navidrome = {
+    members = [ "alexa" ];
+  };
 
   systemd.services.navidrome = let
     settings = {
