@@ -1,6 +1,6 @@
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-24.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-24.11";
     nixpkgsUnstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     colmena.url = "github:zhaofengli/colmena";
     colmena.inputs.nixpkgs.follows = "nixpkgs";
@@ -23,7 +23,7 @@
     matrix-spotdl.url = "gitlab:a-0/matrix-spotdl";
     matrix-spotdl.inputs.nixpkgs.follows = "nixpkgs";
 
-    nixos-mail.url = "gitlab:simple-nixos-mailserver/nixos-mailserver/nixos-24.05";
+    nixos-mail.url = "gitlab:simple-nixos-mailserver/nixos-mailserver";
     nixos-mail.inputs.nixpkgs.follows = "nixpkgs";
 
     homepage.url = "git+https://github.com/SeineEloquenz/homepage?submodules=1";
