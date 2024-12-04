@@ -5,7 +5,7 @@
     roboto
     roboto-mono
     montserrat
-    (nerdfonts.override { fonts = ["RobotoMono"]; })
+    nerd-fonts.roboto-mono
   ];
 
   fonts.enableDefaultPackages = true;
