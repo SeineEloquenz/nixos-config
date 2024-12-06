@@ -85,7 +85,6 @@ in {
       dbtype = "mysql";
       dbuser = "nextcloud";
       dbname = "nextcloud";
-      dbtableprefix = "oc_";
     };
 
     database.createLocally = true;
