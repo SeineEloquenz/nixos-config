@@ -43,6 +43,7 @@ in
   };
 
   systemd.services.tandoor-recipes.serviceConfig = {
+    WorkingDirectory = lib.mkForce "/var/lib/tandoor-recipes";
     EnvironmentFile = "/etc/tandoor-secrets.env";
     DynamicUser = lib.mkForce false;
   };
