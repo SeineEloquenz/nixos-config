@@ -23,8 +23,9 @@
     matrix-spotdl.url = "gitlab:a-0/matrix-spotdl";
     matrix-spotdl.inputs.nixpkgs.follows = "nixpkgs";
 
-    nixos-mail.url = "gitlab:simple-nixos-mailserver/nixos-mailserver";
+    nixos-mail.url = "gitlab:simple-nixos-mailserver/nixos-mailserver/nixos-24.11";
     nixos-mail.inputs.nixpkgs.follows = "nixpkgs";
+    nixos-mail.inputs.nixpkgs-24_11.follows = "nixpkgs";
 
     homepage.url = "git+https://github.com/SeineEloquenz/homepage?submodules=1";
     homepage.inputs.nixpkgs.follows = "nixpkgs";
