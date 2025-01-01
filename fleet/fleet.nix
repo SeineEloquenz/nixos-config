@@ -94,6 +94,13 @@ rec {
       sv = "23.11";
     };
 
+    docker = {
+      services = [ ./services/docker ];
+      targetHost = "10.0.0.241";
+      tags = [ "stateful" ];
+      sv = "24.11";
+    };
+
     emberkeyd = {
       services = [ ./services/emberkeyd ];
       targetHost = "10.0.0.245";
