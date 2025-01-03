@@ -1,0 +1,3 @@
+{
+  networking.stevenblack.enable = true;
+}
