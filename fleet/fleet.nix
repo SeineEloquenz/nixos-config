@@ -20,7 +20,7 @@ rec {
     "192.168.100.0" = "http://10.0.0.129";
   };
 
-  routing = lib.mapAttrs' (name: value: { name = value.targetHost; value = "${name}.${internalDomain}"; }) hosts;
+  routing = lib.mapAttrs' (name: value: { name = value.targetHost; value = [ "${name}.${internalDomain}" ]; }) hosts;
 
   hosts = lib.mapAttrs (name: value: (value // { inherit name; })) {
 
