@@ -13,6 +13,8 @@
     lanzaboote.url = "github:nix-community/lanzaboote/v0.4.1";
     lanzaboote.inputs.nixpkgs.follows = "nixpkgs";
 
+    fleet.url = "git+ssh://git@github.com/SeineEloquenz/fleet";
+
     nix-index-db.url = "github:Mic92/nix-index-database";
     nix-index-db.inputs.nixpkgs.follows = "nixpkgs";
 
@@ -33,6 +35,7 @@
     nix-index-db,
     idrac-6,
     orchis-gtk,
+    fleet
   }:
   let
 
