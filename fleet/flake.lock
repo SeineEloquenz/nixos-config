@@ -1,21 +1,5 @@
 {
   "nodes": {
-    "adLists": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1734719418,
-        "narHash": "sha256-POs74yWI2f7F5XQmqM8FSbR20f+Nr6pJDLhSAIzYUAE=",
-        "owner": "StevenBlack",
-        "repo": "hosts",
-        "rev": "aec12830201056810883861de874e66060a911b1",
-        "type": "github"
-      },
-      "original": {
-        "owner": "StevenBlack",
-        "repo": "hosts",
-        "type": "github"
-      }
-    },
     "blobs": {
       "flake": false,
       "locked": {
@@ -360,7 +344,6 @@
     },
     "root": {
       "inputs": {
-        "adLists": "adLists",
         "colmena": "colmena",
         "dell-fan-control": "dell-fan-control",
         "dyndns-nc": "dyndns-nc",

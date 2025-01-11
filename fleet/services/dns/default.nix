@@ -4,7 +4,7 @@
 , adBlock ? false
 , allowedSubnets ? [] }:
 
-{ pkgs, lib, inputs, ... }:
+{ pkgs, lib, ... }:
 
 let
 
@@ -13,7 +13,7 @@ let
   adblockLocalZones = pkgs.stdenv.mkDerivation {
     name = "unbound-zones-adblock";
 
-    src = inputs.adLists + "/hosts";
+    src = pkgs.stevenblack-blocklist + "/hosts";
 
     phases = [ "installPhase" ];
 

@@ -14,9 +14,6 @@
     dell-fan-control.url = "github:SeineEloquenz/dell-r710-fan-control-nix";
     dell-fan-control.inputs.nixpkgs.follows = "nixpkgs";
 
-    adLists.url = "github:StevenBlack/hosts";
-    adLists.flake = false;
-
     dyndns-nc.url = "github:SeineEloquenz/dyndns-nc-nix";
     dyndns-nc.inputs.nixpkgs.follows = "nixpkgs";
 
@@ -47,7 +44,6 @@
     nixos-generators,
     emberkeyd,
     dell-fan-control,
-    adLists,
     dyndns-nc,
     matrix-spotdl,
     nixos-mail,
