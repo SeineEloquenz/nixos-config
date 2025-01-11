@@ -71,10 +71,14 @@ in rec {
       }
       {
         imports = [ inputs.nixos-generators.nixosModules.all-formats ];
+
         formatConfigs.proxmox = { modulesPath, config, ... }: {
           imports = [ "${toString modulesPath}/virtualisation/proxmox-image.nix" ];
-          proxmox.qemuConf = {
-            inherit name additionalSpace;
+          proxmox = {
+            cloudInit.enable = false;
+            qemuConf = {
+              inherit name additionalSpace;
+            };
           };
         };
       }
