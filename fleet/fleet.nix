@@ -27,6 +27,7 @@ rec {
     ## Foreign hosts
     core-0 = mkForeign "192.168.100.1";
     core-1 = mkForeign "192.168.101.1";
+    ha = mkForeign "192.168.101.129";
     fancontrol-0 = mkForeign "10.0.0.103";
     pbs = mkForeign "10.100.0.8";
     idrac-0 = mkForeign "192.168.100.130";
