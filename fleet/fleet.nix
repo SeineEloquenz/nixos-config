@@ -64,6 +64,13 @@ rec {
       sv = "23.05";
     };
 
+    depot = {
+      services = [ ./services/ghostfolio ];
+      targetHost = "10.0.0.240";
+      tags = [ "public" "stateful" ];
+      sv = "24.11";
+    };
+
     dns = let ip = "192.168.100.132"; in {
       services = [
         (import ./services/dns {
