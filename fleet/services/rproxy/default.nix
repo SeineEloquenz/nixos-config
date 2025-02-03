@@ -52,6 +52,13 @@
         "/.well-known/nodeinfo".return = redirect "index.php/.well-known/nodeinfo";
       };
 
+      "depot.eloque.nz" = mkProxy {
+        "/" = {
+          proxyPass = http "${lib.fleet.hostIp "depot"}:3333";
+          proxyWebsockets = true;
+        };
+      };
+
       "docs.eloque.nz" = mkProxy {
         "/" = {
           proxyPass = http "${lib.fleet.hostIp "docs"}:8000";
