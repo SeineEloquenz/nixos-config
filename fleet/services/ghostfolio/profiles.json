@@ -1,32 +1,12 @@
 [
     {
-        "symbol": "CA9858441095",
-        "profile_data": {
-            "assetClass": "EQUITY",
-            "assetSubClass": "STOCK",
-            "comment": "",
-            "currency": "EUR",
-            "name": "Ynvisible Interactive",
-            "scraperConfiguration": {
-                "url": "https://api.boerse-frankfurt.de/v1/data/quote_box/single?isin=CA9858441095&mic=XETR",
-                "selector": "$.lastPrice"
-            },
-            "symbolMapping": {}
-        },
-        "data_source": {
-            "name": "boerse_frankfurt",
-            "ticker": "XETR:CA9858441095",
-            "start_date": "2021-01-01"
-        }
-    },
-    {
         "symbol": "IE00BYZK4552",
         "profile_data": {
             "assetClass": "EQUITY",
-            "assetSubClass": "STOCK",
+            "assetSubClass": "ETF",
             "comment": "",
             "currency": "EUR",
-            "name": "Ynvisible Interactive",
+            "name": "iShares Automation & Robotics UCITS ETF",
             "scraperConfiguration": {
                 "url": "https://api.boerse-frankfurt.de/v1/data/quote_box/single?isin=IE00BYZK4552&mic=XETR",
                 "selector": "$.lastPrice"
@@ -40,190 +20,10 @@
         }
     },
     {
-        "symbol": "CA42981E1043",
-        "profile_data": {
-            "assetClass": "EQUITY",
-            "assetSubClass": "STOCK",
-            "comment": "",
-            "currency": "EUR",
-            "name": "High Tide",
-            "scraperConfiguration": {
-                "url": "https://api.boerse-frankfurt.de/v1/data/quote_box/single?isin=CA42981E1043&mic=XETR",
-                "selector": "$.lastPrice"
-            },
-            "symbolMapping": {}
-        },
-        "data_source": {
-            "name": "boerse_frankfurt",
-            "ticker": "XETR:CA42981E1043",
-            "start_date": "2021-01-01"
-        }
-    },
-    {
-        "symbol": "US36467W1099",
-        "profile_data": {
-            "assetClass": "EQUITY",
-            "assetSubClass": "STOCK",
-            "comment": "",
-            "currency": "EUR",
-            "name": "GameStop",
-            "scraperConfiguration": {
-                "url": "https://api.boerse-frankfurt.de/v1/data/quote_box/single?isin=US36467W1099&mic=XETR",
-                "selector": "$.lastPrice"
-            },
-            "symbolMapping": {}
-        },
-        "data_source": {
-            "name": "boerse_frankfurt",
-            "ticker": "XETR:US36467W1099",
-            "start_date": "2021-01-01"
-        }
-    },
-    {
-        "symbol": "CA09228F1036",
-        "profile_data": {
-            "assetClass": "EQUITY",
-            "assetSubClass": "STOCK",
-            "comment": "",
-            "currency": "EUR",
-            "name": "BlackBerry",
-            "scraperConfiguration": {
-                "url": "https://api.boerse-frankfurt.de/v1/data/quote_box/single?isin=CA09228F1036&mic=XETR",
-                "selector": "$.lastPrice"
-            },
-            "symbolMapping": {}
-        },
-        "data_source": {
-            "name": "boerse_frankfurt",
-            "ticker": "XETR:CA09228F1036",
-            "start_date": "2021-01-01"
-        }
-    },
-    {
-        "symbol": "US00165C1045",
-        "profile_data": {
-            "assetClass": "EQUITY",
-            "assetSubClass": "STOCK",
-            "comment": "",
-            "currency": "EUR",
-            "name": "AMC Entertainment",
-            "scraperConfiguration": {
-                "url": "https://api.boerse-frankfurt.de/v1/data/quote_box/single?isin=US00165C1045&mic=XETR",
-                "selector": "$.lastPrice"
-            },
-            "symbolMapping": {}
-        },
-        "data_source": {
-            "name": "boerse_frankfurt",
-            "ticker": "XETR:US00165C1045",
-            "start_date": "2021-01-01"
-        }
-    },
-    {
-        "symbol": "CA40638K1012",
-        "profile_data": {
-            "assetClass": "EQUITY",
-            "assetSubClass": "STOCK",
-            "comment": "",
-            "currency": "EUR",
-            "name": "Halo Collective",
-            "scraperConfiguration": {
-                "url": "https://api.boerse-frankfurt.de/v1/data/quote_box/single?isin=CA40638K1012&mic=XETR",
-                "selector": "$.lastPrice"
-            },
-            "symbolMapping": {}
-        },
-        "data_source": {
-            "name": "boerse_frankfurt",
-            "ticker": "XETR:CA40638K1012",
-            "start_date": "2021-01-01"
-        }
-    },
-    {
-        "symbol": "FR0011398874",
-        "profile_data": {
-            "assetClass": "EQUITY",
-            "assetSubClass": "STOCK",
-            "comment": "",
-            "currency": "EUR",
-            "name": "Spineway",
-            "scraperConfiguration": {
-                "url": "https://api.boerse-frankfurt.de/v1/data/quote_box/single?isin=FR0011398874&mic=XETR",
-                "selector": "$.lastPrice"
-            },
-            "symbolMapping": {}
-        },
-        "data_source": {
-            "name": "boerse_frankfurt",
-            "ticker": "XETR:FR0011398874",
-            "start_date": "2021-01-01"
-        }
-    },
-    {
-        "symbol": "DE000TT5MLT6",
-        "profile_data": {
-            "assetClass": "EQUITY",
-            "assetSubClass": "STOCK",
-            "comment": "",
-            "currency": "EUR",
-            "name": "SAP",
-            "scraperConfiguration": {
-                "url": "https://api.boerse-frankfurt.de/v1/data/quote_box/single?isin=DE000TT5MLT6&mic=XETR",
-                "selector": "$.lastPrice"
-            },
-            "symbolMapping": {}
-        },
-        "data_source": {
-            "name": "boerse_frankfurt",
-            "ticker": "XETR:DE000TT5MLT6",
-            "start_date": "2021-01-01"
-        }
-    },
-    {
-        "symbol": "DE000TT6X7W0",
-        "profile_data": {
-            "assetClass": "EQUITY",
-            "assetSubClass": "STOCK",
-            "comment": "",
-            "currency": "EUR",
-            "name": "DAX\u00ae",
-            "scraperConfiguration": {
-                "url": "https://api.boerse-frankfurt.de/v1/data/quote_box/single?isin=DE000TT6X7W0&mic=XETR",
-                "selector": "$.lastPrice"
-            },
-            "symbolMapping": {}
-        },
-        "data_source": {
-            "name": "boerse_frankfurt",
-            "ticker": "XETR:DE000TT6X7W0",
-            "start_date": "2021-01-01"
-        }
-    },
-    {
-        "symbol": "US5949603048",
-        "profile_data": {
-            "assetClass": "EQUITY",
-            "assetSubClass": "STOCK",
-            "comment": "",
-            "currency": "EUR",
-            "name": "MicroVision",
-            "scraperConfiguration": {
-                "url": "https://api.boerse-frankfurt.de/v1/data/quote_box/single?isin=US5949603048&mic=XETR",
-                "selector": "$.lastPrice"
-            },
-            "symbolMapping": {}
-        },
-        "data_source": {
-            "name": "boerse_frankfurt",
-            "ticker": "XETR:US5949603048",
-            "start_date": "2021-01-01"
-        }
-    },
-    {
         "symbol": "IE00B1XNHC34",
         "profile_data": {
             "assetClass": "EQUITY",
-            "assetSubClass": "STOCK",
+            "assetSubClass": "ETF",
             "comment": "",
             "currency": "EUR",
             "name": "Global Clean Energy USD (Dist)",
@@ -240,130 +40,10 @@
         }
     },
     {
-        "symbol": "DE000KE881X8",
-        "profile_data": {
-            "assetClass": "EQUITY",
-            "assetSubClass": "STOCK",
-            "comment": "",
-            "currency": "EUR",
-            "name": "DAX\u00ae",
-            "scraperConfiguration": {
-                "url": "https://api.boerse-frankfurt.de/v1/data/quote_box/single?isin=DE000KE881X8&mic=XETR",
-                "selector": "$.lastPrice"
-            },
-            "symbolMapping": {}
-        },
-        "data_source": {
-            "name": "boerse_frankfurt",
-            "ticker": "XETR:DE000KE881X8",
-            "start_date": "2021-01-01"
-        }
-    },
-    {
-        "symbol": "DE000KE8CFJ0",
-        "profile_data": {
-            "assetClass": "EQUITY",
-            "assetSubClass": "STOCK",
-            "comment": "",
-            "currency": "EUR",
-            "name": "DAX\u00ae",
-            "scraperConfiguration": {
-                "url": "https://api.boerse-frankfurt.de/v1/data/quote_box/single?isin=DE000KE8CFJ0&mic=XETR",
-                "selector": "$.lastPrice"
-            },
-            "symbolMapping": {}
-        },
-        "data_source": {
-            "name": "boerse_frankfurt",
-            "ticker": "XETR:DE000KE8CFJ0",
-            "start_date": "2021-01-01"
-        }
-    },
-    {
-        "symbol": "DE000TT7XXS6",
-        "profile_data": {
-            "assetClass": "EQUITY",
-            "assetSubClass": "STOCK",
-            "comment": "",
-            "currency": "EUR",
-            "name": "DAX\u00ae",
-            "scraperConfiguration": {
-                "url": "https://api.boerse-frankfurt.de/v1/data/quote_box/single?isin=DE000TT7XXS6&mic=XETR",
-                "selector": "$.lastPrice"
-            },
-            "symbolMapping": {}
-        },
-        "data_source": {
-            "name": "boerse_frankfurt",
-            "ticker": "XETR:DE000TT7XXS6",
-            "start_date": "2021-01-01"
-        }
-    },
-    {
-        "symbol": "DE000KE5N4H2",
-        "profile_data": {
-            "assetClass": "EQUITY",
-            "assetSubClass": "STOCK",
-            "comment": "",
-            "currency": "EUR",
-            "name": "DAX\u00ae",
-            "scraperConfiguration": {
-                "url": "https://api.boerse-frankfurt.de/v1/data/quote_box/single?isin=DE000KE5N4H2&mic=XETR",
-                "selector": "$.lastPrice"
-            },
-            "symbolMapping": {}
-        },
-        "data_source": {
-            "name": "boerse_frankfurt",
-            "ticker": "XETR:DE000KE5N4H2",
-            "start_date": "2021-01-01"
-        }
-    },
-    {
-        "symbol": "DE000TT75VD7",
-        "profile_data": {
-            "assetClass": "EQUITY",
-            "assetSubClass": "STOCK",
-            "comment": "",
-            "currency": "EUR",
-            "name": "Nasdaq 100 Index\u00ae",
-            "scraperConfiguration": {
-                "url": "https://api.boerse-frankfurt.de/v1/data/quote_box/single?isin=DE000TT75VD7&mic=XETR",
-                "selector": "$.lastPrice"
-            },
-            "symbolMapping": {}
-        },
-        "data_source": {
-            "name": "boerse_frankfurt",
-            "ticker": "XETR:DE000TT75VD7",
-            "start_date": "2021-01-01"
-        }
-    },
-    {
-        "symbol": "DE000TT76CD5",
-        "profile_data": {
-            "assetClass": "EQUITY",
-            "assetSubClass": "STOCK",
-            "comment": "",
-            "currency": "EUR",
-            "name": "Nasdaq 100 Index\u00ae",
-            "scraperConfiguration": {
-                "url": "https://api.boerse-frankfurt.de/v1/data/quote_box/single?isin=DE000TT76CD5&mic=XETR",
-                "selector": "$.lastPrice"
-            },
-            "symbolMapping": {}
-        },
-        "data_source": {
-            "name": "boerse_frankfurt",
-            "ticker": "XETR:DE000TT76CD5",
-            "start_date": "2021-01-01"
-        }
-    },
-    {
         "symbol": "IE00B1FZS350",
         "profile_data": {
             "assetClass": "EQUITY",
-            "assetSubClass": "STOCK",
+            "assetSubClass": "ETF",
             "comment": "",
             "currency": "EUR",
             "name": "Developed Markets Property Yield USD (Dist)",
@@ -403,7 +83,7 @@
         "symbol": "IE00BMG6Z448",
         "profile_data": {
             "assetClass": "EQUITY",
-            "assetSubClass": "STOCK",
+            "assetSubClass": "ETF",
             "comment": "",
             "currency": "EUR",
             "name": "MSCI EM ex-China USD (Acc)",
@@ -423,7 +103,7 @@
         "symbol": "IE00B5M1WJ87",
         "profile_data": {
             "assetClass": "EQUITY",
-            "assetSubClass": "STOCK",
+            "assetSubClass": "ETF",
             "comment": "",
             "currency": "EUR",
             "name": "S&P Euro Dividend Aristocrats (Dist)",
@@ -443,7 +123,7 @@
         "symbol": "IE00B3RBWM25",
         "profile_data": {
             "assetClass": "EQUITY",
-            "assetSubClass": "STOCK",
+            "assetSubClass": "ETF",
             "comment": "",
             "currency": "EUR",
             "name": "FTSE All-World USD (Dist)",
@@ -463,7 +143,7 @@
         "symbol": "IE00B4L5Y983",
         "profile_data": {
             "assetClass": "EQUITY",
-            "assetSubClass": "STOCK",
+            "assetSubClass": "ETF",
             "comment": "",
             "currency": "EUR",
             "name": "Core MSCI World USD (Acc)",
@@ -483,7 +163,7 @@
         "symbol": "IE00B4L5YC18",
         "profile_data": {
             "assetClass": "EQUITY",
-            "assetSubClass": "STOCK",
+            "assetSubClass": "ETF",
             "comment": "",
             "currency": "EUR",
             "name": "MSCI EM USD (Acc)",
@@ -503,7 +183,7 @@
         "symbol": "IE00BZCQB185",
         "profile_data": {
             "assetClass": "EQUITY",
-            "assetSubClass": "STOCK",
+            "assetSubClass": "ETF",
             "comment": "",
             "currency": "EUR",
             "name": "MSCI India USD (Acc)",
