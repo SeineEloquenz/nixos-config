@@ -11,7 +11,9 @@
                 "url": "https://api.boerse-frankfurt.de/v1/data/quote_box/single?isin=IE00BYZK4552&mic=XETR",
                 "selector": "$.lastPrice"
             },
-            "symbolMapping": {}
+            "symbolMapping": {
+                "TRACKINSIGHT": "RBOT"
+            }
         },
         "data_source": {
             "name": "boerse_frankfurt",
@@ -31,7 +33,9 @@
                 "url": "https://api.boerse-frankfurt.de/v1/data/quote_box/single?isin=IE00B1XNHC34&mic=XETR",
                 "selector": "$.lastPrice"
             },
-            "symbolMapping": {}
+            "symbolMapping": {
+                "TRACKINSIGHT": "DNRG"
+            }
         },
         "data_source": {
             "name": "boerse_frankfurt",
@@ -51,7 +55,9 @@
                 "url": "https://api.boerse-frankfurt.de/v1/data/quote_box/single?isin=IE00B1FZS350&mic=XETR",
                 "selector": "$.lastPrice"
             },
-            "symbolMapping": {}
+            "symbolMapping": {
+                "TRACKINSIGHT": "IDWP"
+            }
         },
         "data_source": {
             "name": "boerse_frankfurt",
@@ -91,7 +97,9 @@
                 "url": "https://api.boerse-frankfurt.de/v1/data/quote_box/single?isin=IE00BMG6Z448&mic=XETR",
                 "selector": "$.lastPrice"
             },
-            "symbolMapping": {}
+            "symbolMapping": {
+                "TRACKINSIGHT": "EXCH"
+            }
         },
         "data_source": {
             "name": "boerse_frankfurt",
@@ -111,7 +119,9 @@
                 "url": "https://api.boerse-frankfurt.de/v1/data/quote_box/single?isin=IE00B5M1WJ87&mic=XETR",
                 "selector": "$.lastPrice"
             },
-            "symbolMapping": {}
+            "symbolMapping": {
+                "TRACKINSIGHT": "SPYW"
+            }
         },
         "data_source": {
             "name": "boerse_frankfurt",
@@ -131,7 +141,9 @@
                 "url": "https://api.boerse-frankfurt.de/v1/data/quote_box/single?isin=IE00B3RBWM25&mic=XETR",
                 "selector": "$.lastPrice"
             },
-            "symbolMapping": {}
+            "symbolMapping": {
+                "TRACKINSIGHT": "VWRD"
+            }
         },
         "data_source": {
             "name": "boerse_frankfurt",
@@ -151,7 +163,9 @@
                 "url": "https://api.boerse-frankfurt.de/v1/data/quote_box/single?isin=IE00B4L5Y983&mic=XETR",
                 "selector": "$.lastPrice"
             },
-            "symbolMapping": {}
+            "symbolMapping": {
+                "TRACKINSIGHT": "IWDA"
+            }
         },
         "data_source": {
             "name": "boerse_frankfurt",
@@ -171,7 +185,9 @@
                 "url": "https://api.boerse-frankfurt.de/v1/data/quote_box/single?isin=IE00B4L5YC18&mic=XETR",
                 "selector": "$.lastPrice"
             },
-            "symbolMapping": {}
+            "symbolMapping": {
+                "TRACKINSIGHT": "IEMA"
+            }
         },
         "data_source": {
             "name": "boerse_frankfurt",
@@ -191,7 +207,9 @@
                 "url": "https://api.boerse-frankfurt.de/v1/data/quote_box/single?isin=IE00BZCQB185&mic=XETR",
                 "selector": "$.lastPrice"
             },
-            "symbolMapping": {}
+            "symbolMapping": {
+                "TRACKINSIGHT": "QDV5"
+            }
         },
         "data_source": {
             "name": "boerse_frankfurt",
