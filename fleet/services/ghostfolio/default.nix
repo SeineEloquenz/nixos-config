@@ -3,6 +3,7 @@
 , ... }:
 let
   version = "2.136.0";
+  dataDir = "/var/lib/ghostfolio";
 
   dockerPkg = pkgs.docker;
   docker = "${dockerPkg}/bin/docker";
@@ -24,7 +25,7 @@ in
   environment.etc."ghostfolio/compose.yml".source = ./docker-compose.yml;
 
   environment.etc."ghostfolio/public.env".text = ''
-    DATA_DIR=/var/lib/ghostfolio
+    DATA_DIR=${dataDir}
     VERSION=${version}
 
     COMPOSE_PROJECT_NAME=ghostfolio
@@ -58,5 +59,23 @@ in
     };
 
     wantedBy = [ "multi-user.target" ];
+  };
+
+  # Feeder
+  environment.etc."ghostfolio/profiles.json".source = ./profiles.json;
+
+  environment.etc."ghostfolio/feeder-public.env".text = ''
+    DATA_DIR=${dataDir}
+
+    HOST=http://ghostfolio:3333
+    CRONTAB="00 * * * *"
+    TZ="UTC"
+    PYTHONWARNINGS="ignore"
+  '';
+
+  deployment.keys.ghostfolio-feeder-env = {
+    name = "feeder-secrets.env";
+    destDir = "/etc/ghostfolio";
+    keyCommand = lib.fleet.mkKey "ghostfolio-feeder-env";
   };
 }

@@ -74,5 +74,14 @@ services:
       timeout: 5s
       retries: 5
 
-volumes:
-  postgres:
+  feeder:
+    image: ghcr.io/seineeloquenz/ghostfolio-feeder:master
+    env_file:
+      - feeder-public.env
+      - feeder-secrets.env
+    volumes:
+      - ${DATA_DIR}/feeder:/app/data:rw
+      - ./profiles.json:/app/data/profiles.json
+    depends_on:
+      ghostfolio:
+        condition: service_healthy
