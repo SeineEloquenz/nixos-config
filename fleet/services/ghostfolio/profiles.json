@@ -1,5 +1,47 @@
 [
     {
+        "symbol": "DE0007231334",
+        "profile_data": {
+            "assetClass": "EQUITY",
+            "assetSubClass": "STOCK",
+            "comment": "",
+            "currency": "EUR",
+            "name": "Sixt (Vz)",
+            "scraperConfiguration": {
+                "url": "https://api.boerse-frankfurt.de/v1/data/quote_box/single?isin=DE0007231334&mic=XETR",
+                "selector": "$.lastPrice"
+            },
+            "symbolMapping": {}
+        },
+        "data_source": {
+            "name": "boerse_frankfurt",
+            "ticker": "XETR:DE0007231334",
+            "start_date": "2021-01-01"
+        }
+    },
+    {
+        "symbol": "IE00BYMS5W68",
+        "profile_data": {
+            "assetClass": "EQUITY",
+            "assetSubClass": "ETF",
+            "comment": "",
+            "currency": "EUR",
+            "name": "Invesco KBW NASDAQ Fintech UCITS ETF",
+            "scraperConfiguration": {
+                "url": "https://api.boerse-frankfurt.de/v1/data/quote_box/single?isin=IE00BYMS5W68&mic=XETR",
+                "selector": "$.lastPrice"
+            },
+            "symbolMapping": {
+                "TRACKINSIGHT": "FTEK"
+            }
+        },
+        "data_source": {
+            "name": "boerse_frankfurt",
+            "ticker": "XETR:IE00BYMS5W68",
+            "start_date": "2021-01-01"
+        }
+    },
+    {
         "symbol": "IE00BYZK4552",
         "profile_data": {
             "assetClass": "EQUITY",
