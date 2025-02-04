@@ -28,6 +28,9 @@
     photoloc
     wa-restore-exif
 
+    traderepublic-portfolio-downloader
+    traderepublic-to-ghostfolio
+
     eyedropper
     fractal
     AusweisApp2

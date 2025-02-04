@@ -14,6 +14,7 @@ in
   orchis-kde = super.callPackage ./orchis-kde {};
   ubports = super.callPackage ./ubports.nix {};
   photoloc = super.callPackage ./photoloc {};
+  traderepublic-to-ghostfolio = super.callPackage ./traderepublic-to-ghostfolio {};
   traderepublic-portfolio-downloader = super.callPackage ./traderepublic-portfolio-downloader {};
   vscode-update-helper = super.callPackage ./vscode-update-helper {};
   wa-restore-exif = super.callPackage ./wa-restore-exif {};
