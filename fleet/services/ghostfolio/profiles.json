@@ -1,5 +1,155 @@
 [
     {
+        "symbol": "US30303M1027",
+        "profile_data": {
+            "assetClass": "EQUITY",
+            "assetSubClass": "STOCK",
+            "comment": "",
+            "currency": "EUR",
+            "name": "Meta Platforms",
+            "scraperConfiguration": {
+                "url": "https://api.boerse-frankfurt.de/v1/data/quote_box/single?isin=US30303M1027&mic=XETR",
+                "selector": "$.lastPrice"
+            },
+            "symbolMapping": {}
+        },
+        "data_source": {
+            "name": "boerse_frankfurt",
+            "ticker": "XETR:US30303M1027",
+            "start_date": "2021-01-01"
+        }
+    },
+    {
+        "symbol": "IE00BK1PV551",
+        "profile_data": {
+            "assetClass": "EQUITY",
+            "assetSubClass": "ETF",
+            "comment": "",
+            "currency": "EUR",
+            "name": "MSCI World USD (Dist)",
+            "scraperConfiguration": {
+                "url": "https://api.boerse-frankfurt.de/v1/data/quote_box/single?isin=IE00BK1PV551&mic=XETR",
+                "selector": "$.lastPrice"
+            },
+            "symbolMapping": {
+                "TRACKINSIGHT": "XDWL"
+            }
+        },
+        "data_source": {
+            "name": "boerse_frankfurt",
+            "ticker": "XETR:IE00BK1PV551",
+            "start_date": "2021-01-01"
+        }
+    },
+    {
+        "symbol": "US64110L1061",
+        "profile_data": {
+            "assetClass": "EQUITY",
+            "assetSubClass": "STOCK",
+            "comment": "",
+            "currency": "EUR",
+            "name": "Netflix",
+            "scraperConfiguration": {
+                "url": "https://api.boerse-frankfurt.de/v1/data/quote_box/single?isin=US64110L1061&mic=XETR",
+                "selector": "$.lastPrice"
+            },
+            "symbolMapping": {}
+        },
+        "data_source": {
+            "name": "boerse_frankfurt",
+            "ticker": "XETR:US64110L1061",
+            "start_date": "2021-01-01"
+        }
+    },
+    {
+        "symbol": "LU2009202107",
+        "profile_data": {
+            "assetClass": "EQUITY",
+            "assetSubClass": "ETF",
+            "comment": "",
+            "currency": "EUR",
+            "name": "MSCI Emerging Markets Ex China USD (Acc)",
+            "scraperConfiguration": {
+                "url": "https://api.boerse-frankfurt.de/v1/data/quote_box/single?isin=LU2009202107&mic=XETR",
+                "selector": "$.lastPrice"
+            },
+            "symbolMapping": {
+                "TRACKINSIGHT": "EMXC"
+            }
+        },
+        "data_source": {
+            "name": "boerse_frankfurt",
+            "ticker": "XETR:LU2009202107",
+            "start_date": "2021-01-01"
+        }
+    },
+    {
+        "symbol": "IE00BKM4GZ66",
+        "profile_data": {
+            "assetClass": "EQUITY",
+            "assetSubClass": "ETF",
+            "comment": "",
+            "currency": "EUR",
+            "name": "Core MSCI EM IMI USD (Acc)",
+            "scraperConfiguration": {
+                "url": "https://api.boerse-frankfurt.de/v1/data/quote_box/single?isin=IE00BKM4GZ66&mic=XETR",
+                "selector": "$.lastPrice"
+            },
+            "symbolMapping": {
+                "TRACKINSIGHT": "EMIM"
+            }
+        },
+        "data_source": {
+            "name": "boerse_frankfurt",
+            "ticker": "XETR:IE00BKM4GZ66",
+            "start_date": "2021-01-01"
+        }
+    },
+    {
+        "symbol": "LU1681048630",
+        "profile_data": {
+            "assetClass": "EQUITY",
+            "assetSubClass": "ETF",
+            "comment": "",
+            "currency": "EUR",
+            "name": "S&P Global Luxury EUR (Acc)",
+            "scraperConfiguration": {
+                "url": "https://api.boerse-frankfurt.de/v1/data/quote_box/single?isin=LU1681048630&mic=XETR",
+                "selector": "$.lastPrice"
+            },
+            "symbolMapping": {
+                "TRACKINSIGHT": "GLUX"
+            }
+        },
+        "data_source": {
+            "name": "boerse_frankfurt",
+            "ticker": "XETR:LU1681048630",
+            "start_date": "2021-01-01"
+        }
+    },
+    {
+        "symbol": "LU0908500753",
+        "profile_data": {
+            "assetClass": "EQUITY",
+            "assetSubClass": "ETF",
+            "comment": "",
+            "currency": "EUR",
+            "name": "Core STOXX Europe 600 EUR (Acc)",
+            "scraperConfiguration": {
+                "url": "https://api.boerse-frankfurt.de/v1/data/quote_box/single?isin=LU0908500753&mic=XETR",
+                "selector": "$.lastPrice"
+            },
+            "symbolMapping": {
+                "TRACKINSIGHT": "MEUDN"
+            }
+        },
+        "data_source": {
+            "name": "boerse_frankfurt",
+            "ticker": "XETR:LU0908500753",
+            "start_date": "2021-01-01"
+        }
+    },
+    {
         "symbol": "DE0007231334",
         "profile_data": {
             "assetClass": "EQUITY",
