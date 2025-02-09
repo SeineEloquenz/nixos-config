@@ -21,10 +21,14 @@
     piper
   ];
 
-  # CK3 fix
-  environment.etc = {
-    "ssl/certs/f387163d.0".source = "${pkgs.cacert.unbundled}/etc/ssl/certs/Starfield_Class_2_CA:0.crt";
-  };
+  environment.etc = let
+    hashed = "${pkgs.cacert.hashed}/etc/ssl/certs";
+  in lib.mapAttrs' (name: _: {
+    name = "ssl/certs/${name}";
+    value = {
+      source = "${hashed}/${name}";
+    };
+  }) (builtins.readDir hashed);
 
   # Mirrors edge fix
   networking.hosts = {
