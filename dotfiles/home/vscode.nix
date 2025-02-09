@@ -27,6 +27,7 @@ in
     enableExtensionUpdateCheck = false;
 
     extensions = with pkgs.vscode-extensions; [
+      ms-python.python
       dart-code.flutter
       redhat.vscode-yaml
       ms-azuretools.vscode-docker
