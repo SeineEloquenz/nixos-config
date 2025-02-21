@@ -55,6 +55,7 @@ in
  
     serviceConfig = {
       Type = "simple";
+      ExecStartPre = "${pkgs.bash}/bin/bash -c \"echo ${version}\"";
       ExecStart = "${docker} compose --env-file /etc/immich/public.env --env-file /etc/immich/secrets.env -f /etc/immich/compose.yml up";
       ExecStop = "${docker} compose --env-file /etc/immich/public.env --env-file /etc/immich/secrets.env -f /etc/immich/compose.yml down";
     };
