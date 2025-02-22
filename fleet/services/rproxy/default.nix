@@ -44,6 +44,12 @@
         };
       };
 
+      "books.eloque.nz" = mkProxy {
+        "/" = {
+          proxyPass = http "${lib.fleet.hostIp "books"}:8083";
+        };
+      };
+
       "cloud.eloque.nz" = mkProxy {
         "/".proxyPass = httpWithReq (lib.fleet.hostIp "cloud");
         "/.well-known/carddav".return = redirect "remote.php/dav";
