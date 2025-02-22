@@ -42,6 +42,14 @@ rec {
       sv = "24.05";
     };
 
+    books = {
+      additionalSpace = "16G";
+      services = [ ./services/calibre ];
+      targetHost = "10.0.0.239";
+      tags = [ "public" "stateful" ];
+      sv = "24.11";
+    };
+
     cache = {
       additionalSpace = "64G";
       services = [ (import ./services/cache { dns = lib.fleet.hostIp "dns"; }) ];
