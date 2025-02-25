@@ -4,16 +4,16 @@
 }:
 buildGoModule rec {
   pname = "traderepublic-portfolio-downloader";
-  version = "0.15.0";
+  version = "0.18.0";
 
   src = fetchFromGitHub {
     owner = "dhojayev";
     repo = "traderepublic-portfolio-downloader";
     rev = "v${version}";
-    sha256 = "sha256-tlrIYAJu8RXcvESKbdtJw4bkB6I+/gtvwAfjho8Fpt0=";
+    sha256 = "sha256-U3cyQ449e7whFE5DnOlYL6qdOQgkpLPnd5ZxAG+WkRc=";
   };
 
-  vendorHash = "sha256-wZbqXDh+ugCaCP7U724bP/z2Hqxp0eN03TvsAs7sMLw=";
+  vendorHash = "sha256-VzBBY1mNbT6qHnsy1GE+jWXHZcUo3TNefQixVFF+HYA=";
 
   postInstall = ''
     mv $out/bin/public $out/bin/traderepublic-portfolio-downloader
