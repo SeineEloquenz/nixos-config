@@ -4,7 +4,7 @@
   home.packages = with pkgs.gnomeExtensions; [
     appindicator
     blur-my-shell
-    espresso
+    caffeine
     gsconnect
     grand-theft-focus
     notification-timeout
@@ -15,11 +15,11 @@
     "org/gnome/shell" = {
       enabled-extensions = [
         "blur-my-shell@aunetx"
+        "caffeine@patapon.info"
         "user-theme@gnome-shell-extensions.gcampax.github.com"
         "Vitals@CoreCoding.com"
         "gsconnect@andyholmes.github.io"
         "grand-theft-focus@zalckos.github.com"
-        "espresso@coadmunkee.github.com"
         "appindicatorsupport@rgcjonas.gmail.com"
         "notification-timeout@chlumskyvaclav.gmail.com"
       ];
