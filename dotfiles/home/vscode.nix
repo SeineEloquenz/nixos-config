@@ -23,33 +23,35 @@ in
   programs.vscode = {
     enable = true;
     package = pkgs.vscodium;
-    enableUpdateCheck = false;
-    enableExtensionUpdateCheck = false;
+    profiles.default = {
+      enableUpdateCheck = false;
+      enableExtensionUpdateCheck = false;
 
-    extensions = with pkgs.vscode-extensions; [
-      ms-python.python
-      dart-code.flutter
-      redhat.vscode-yaml
-      ms-azuretools.vscode-docker
-      haskell.haskell
-      jnoortheen.nix-ide
-      serayuzgur.crates
-      rust-lang.rust-analyzer
-      redhat.java
-      vscjava.vscode-gradle
-      vscjava.vscode-maven
-      vscjava.vscode-java-test
-      vscjava.vscode-java-debug
-      vscjava.vscode-java-dependency
-    ] ++ extraExtensions;
+      extensions = with pkgs.vscode-extensions; [
+        ms-python.python
+        dart-code.flutter
+        redhat.vscode-yaml
+        ms-azuretools.vscode-docker
+        haskell.haskell
+        jnoortheen.nix-ide
+        serayuzgur.crates
+        rust-lang.rust-analyzer
+        redhat.java
+        vscjava.vscode-gradle
+        vscjava.vscode-maven
+        vscjava.vscode-java-test
+        vscjava.vscode-java-debug
+        vscjava.vscode-java-dependency
+      ] ++ extraExtensions;
 
-    userSettings = {
-      "redhat.telemetry.enabled" = false;
-      "cwtools.cache.stellaris" = "${config.home.homeDirectory}/.steam/steam/steamapps/common/Stellaris";
-      "git.autofetch" = true;
-      "editor.renderWhitespace" = "all";
-      "nix.enableLanguageServer" = true;
-      "nix.serverPath" = "${pkgs.nil}/bin/nil";
+      userSettings = {
+        "redhat.telemetry.enabled" = false;
+        "cwtools.cache.stellaris" = "${config.home.homeDirectory}/.steam/steam/steamapps/common/Stellaris";
+        "git.autofetch" = true;
+        "editor.renderWhitespace" = "all";
+        "nix.enableLanguageServer" = true;
+        "nix.serverPath" = "${pkgs.nil}/bin/nil";
+      };
     };
   };
 }
