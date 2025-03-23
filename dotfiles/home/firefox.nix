@@ -15,9 +15,9 @@
         isDefault = true;
 
         search = {
-          default = "DuckDuckGo";
+          default = "ddg";
           force = true;
-          order = [ "DuckDuckGo" "Google" ];
+          order = [ "ddg" "google" ];
         };
 
         settings = let
