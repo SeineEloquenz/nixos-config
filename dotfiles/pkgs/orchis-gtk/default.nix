@@ -4,7 +4,6 @@
 , fetchFromGitHub
 , gtk3
 , gnome-themes-extra
-, gtk-engine-murrine
 , sassc
 , variant ? "all"
 , border-radius ? null # Suggested: 2 < value < 16
@@ -33,9 +32,7 @@ rec {
 
   nativeBuildInputs = [ gtk3 sassc ];
 
-  buildInputs = [ gnome-themes-extra ];
-
-  propagatedUserEnvPkgs = [ gtk-engine-murrine ];
+#  buildInputs = [ gnome-themes-extra ];
 
   preInstall = ''
     mkdir -p $out/share/themes
@@ -53,6 +50,8 @@ rec {
       mkdir -p $out/share/backgrounds
       cp src/wallpaper/{1080p,2k,4k}.jpg $out/share/backgrounds
     ''}
+    rm -rf $out/lib
+    rm -rf $out/share/gtk-engines
     runHook postInstall
   '';
 
