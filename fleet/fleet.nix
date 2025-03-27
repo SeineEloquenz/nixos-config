@@ -16,8 +16,8 @@ rec {
   privSubnet = "10.1.0";
 
   subnetCaches = {
-    "10.0.0.0" = "http://10.0.0.129";
-    "192.168.100.0" = "http://10.0.0.129";
+    "10.0.0.0" = "http://10.0.0.129:8501";
+    "192.168.100.0" = "http://10.0.0.129:8501";
   };
 
   routing = lib.mapAttrs' (name: value: { name = value.targetHost; value = [ "${name}.${internalDomain}" ]; }) hosts;

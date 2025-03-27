@@ -82,6 +82,8 @@
       justshop.nixosModules.default
       matrix-spotdl.nixosModules.default
       nixos-mail.nixosModules.default
+      # Until 25.05 is released
+      "${nixpkgsUnstable}/nixos/modules/services/networking/ncps.nix"
     ];
 
     conf = self.nixosConfigurations;
