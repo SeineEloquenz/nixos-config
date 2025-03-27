@@ -11,7 +11,7 @@
 
 let
 
-  package = pkgs.nextcloud30;
+  package = pkgs.nextcloud31;
 
   secretDir = "/etc";
 
