@@ -5,7 +5,7 @@
 , ... }:
 
 {
-  networking.firewall.allowedTCPPorts = [ 80 ];
+  networking.firewall.allowedTCPPorts = [ 8501 ];
 
   services.ncps = {
     enable = true;
