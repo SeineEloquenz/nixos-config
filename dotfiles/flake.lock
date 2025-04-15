@@ -225,11 +225,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1743181055,
-        "narHash": "sha256-az0iCg7bJYvqd0cbHCi2zSWiuNFBxtZgsN/4Q1Uj8rc=",
+        "lastModified": 1744631048,
+        "narHash": "sha256-WvDX/dmiGXiwgkhQszFrevB/cUVHe5pMakY5rPOPYwU=",
         "ref": "refs/heads/main",
-        "rev": "2986969bdf468279e236508aee59accd9144c663",
-        "revCount": 484,
+        "rev": "2783e2da8b54e5573c21bc15f3f53a35646584c9",
+        "revCount": 487,
         "type": "git",
         "url": "ssh://git@github.com/SeineEloquenz/fleet"
       },
@@ -267,11 +267,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1744618730,
-        "narHash": "sha256-n3gN7aHwVRnnBZI64EDoKyJnWidNYJ0xezhqQtdjH2Q=",
+        "lastModified": 1744735751,
+        "narHash": "sha256-OPpfgL3qUIbQdbmp1/ZwnlsuTLooHN4or0EABnZTFRY=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "85dd758c703ffbf9d97f34adcef3a898b54b4014",
+        "rev": "db7738e67a101ad945abbcb447e1310147afaf1b",
         "type": "github"
       },
       "original": {
@@ -614,11 +614,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1744518500,
-        "narHash": "sha256-lv52pnfiRGp5+xkZEgWr56DWiRgkMFXpiGba3eJ3krE=",
+        "lastModified": 1744669848,
+        "narHash": "sha256-pXyanHLUzLNd3MX9vsWG+6Z2hTU8niyphWstYEP3/GU=",
         "owner": "Mic92",
         "repo": "sops-nix",
-        "rev": "7e147a1ae90f0d4a374938cdc3df3cdaecb9d388",
+        "rev": "61154300d945f0b147b30d24ddcafa159148026a",
         "type": "github"
       },
       "original": {
