@@ -51,6 +51,7 @@ in
         "editor.renderWhitespace" = "all";
         "nix.enableLanguageServer" = true;
         "nix.serverPath" = "${pkgs.nil}/bin/nil";
+        "window.titleBarStyle" = "native";
       };
     };
   };
