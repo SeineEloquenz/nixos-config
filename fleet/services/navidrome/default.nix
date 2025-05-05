@@ -103,7 +103,7 @@ in
       account_storage_path = "${spotdlDataFolder}/account";
       output = "${musicFolder}/{artist}/{album}/{title} - {artist}.{output-ext}";
       num_threads = 12;
-      subscription_update_timer = 60;
+      subscription_update_timer = 240;
     };
     secretsFile = "${spotdlDataFolder}/secrets.json";
     stateDir = spotdlDataFolder;
