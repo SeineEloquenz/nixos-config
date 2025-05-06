@@ -8,7 +8,11 @@
     GDK_SCALE = "1";
   };
 
-  programs.steam.extraCompatPackages = with pkgs; [ proton-ge-bin ];
+  programs.steam = {
+    extest.enable = true;
+    remotePlay.openFirewall = true;
+    extraCompatPackages = with pkgs; [ proton-ge-bin ];
+  };
 
   environment.systemPackages = with pkgs; [
     steam-run-native
