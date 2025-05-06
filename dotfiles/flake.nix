@@ -20,6 +20,9 @@
     nix-index-db.url = "github:Mic92/nix-index-database";
     nix-index-db.inputs.nixpkgs.follows = "nixpkgs";
 
+    jovian.url = "github:Jovian-Experiments/Jovian-NixOS";
+    jovian.inputs.nixpkgs.follows = "nixpkgs";
+
     idrac-6.url = "github:SeineEloquenz/idrac-6-nix";
     idrac-6.inputs.nixpkgs.follows = "nixpkgs";
     idrac-6.inputs.sops-nix.follows = "sops-nix";
@@ -35,6 +38,7 @@
     home-manager,
     lanzaboote,
     nix-index-db,
+    jovian,
     idrac-6,
     orchis-gtk,
     fleet
@@ -92,6 +96,12 @@
         users = [ "alexa" ];
         deviceClass = "mobile";
         stateVersion = "23.05";
+      };
+      legion = lib.mine.mkSystem {
+        hostname = "legion";
+        users = [ "alexa" ];
+        deviceClass = "mobile";
+        stateVersion = "25.05";
       };
     };
 

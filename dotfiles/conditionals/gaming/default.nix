@@ -11,7 +11,7 @@
 
   boot.kernel.sysctl = {
     "vm.max_map_count" = 16777216;
-    "net.ipv4.tcp_mtu_probing" = 1;
+    "net.ipv4.tcp_mtu_probing" = lib.mkDefault 1;
   };
 
   programs.gamescope.enable = true;
