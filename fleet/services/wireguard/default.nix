@@ -44,7 +44,6 @@ in
       (mkPeer "op8t" 5 "qjLD3aZKtlPOIHFMIhOI2bdqqeawoFpqJHVnBvPiHjc=")
       (mkPeer "y7" 7 "j9DoTZm9VBxNtzUMhCW/h/428ADJcPa8Z+sZ7V0XeHg=")
       (mkPeer "pbs" 8 "mYFxrfw6OjL3imczKtbEAqjmZ8dqH5KT1y+45PYXdz8=")
-      (mkPeer "legion" 9 "gjMrsksOSa+dQlXEZaKCcKiO+Q9x/NeRJY//9KxSil4=")
     ];
   };
 }
