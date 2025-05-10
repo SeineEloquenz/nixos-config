@@ -14,7 +14,7 @@
     nixPath = [ "nixpkgs=/etc/nix/inputs/nixpkgs" ];
 
     gc = {
-      automatic = false;
+      automatic = true;
       persistent = true;
       dates = "daily";
       options = "--delete-older-than 3d";
