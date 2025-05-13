@@ -5,14 +5,14 @@ let
     {
       name = "sqltools";
       publisher = "mtxr";
-      version = "0.28.3";
-      hash = "sha256-bTrHAhj8uwzRIImziKsOizZf8+k3t+VrkOeZrFx7SH8=";
+      version = "0.28.4";
+      hash = "sha256-ExeerCI5yDa/DJqNOwENDjw+xhMPNil6JgCAUNdTXy8=";
     }
     {
       name = "intellij-idea-keybindings";
       publisher = "k--kato";
-      version = "1.7.2";
-      hash = "sha256-1Pi5zJrMbgxQXHQz2KiXo5aHUbRY5s2HKOBbd3Te4YQ=";
+      version = "1.7.4";
+      hash = "sha256-oyQS8c7Vzh61jtPuWBnTZ6qGUxGbz1b+z0GLvXOZtsU=";
     }
   ];
 in
@@ -28,13 +28,13 @@ in
       enableExtensionUpdateCheck = false;
 
       extensions = with pkgs.vscode-extensions; [
+        fill-labs.dependi
         ms-python.python
         dart-code.flutter
         redhat.vscode-yaml
         ms-azuretools.vscode-docker
         haskell.haskell
         jnoortheen.nix-ide
-        serayuzgur.crates
         rust-lang.rust-analyzer
         redhat.java
         vscjava.vscode-gradle
