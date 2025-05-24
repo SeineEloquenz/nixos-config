@@ -10,9 +10,6 @@
   services.ncps = {
     enable = true;
 
-    # Until 25.05 is released
-    package = pkgsUnstable.ncps;
-
     cache.hostName = config.networking.hostName;
     cache.maxSize = "50G";
 

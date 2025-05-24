@@ -19,7 +19,7 @@ in
   services.rsyncd = {
     enable = true;
     socketActivated = true;
-    settings = {
+    settings.sections = {
       mail = {
         path = "/var/rsnapshot";
         "max connections" = 1;

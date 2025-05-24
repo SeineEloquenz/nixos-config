@@ -1,6 +1,6 @@
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-24.11";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.05";
     nixpkgsUnstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     colmena.url = "github:zhaofengli/colmena";
     colmena.inputs.nixpkgs.follows = "nixpkgs";
@@ -20,9 +20,9 @@
     matrix-spotdl.url = "gitlab:a-0/matrix-spotdl";
     matrix-spotdl.inputs.nixpkgs.follows = "nixpkgs";
 
-    nixos-mail.url = "gitlab:simple-nixos-mailserver/nixos-mailserver/nixos-24.11";
+    nixos-mail.url = "gitlab:simple-nixos-mailserver/nixos-mailserver/nixos-25.05";
     nixos-mail.inputs.nixpkgs.follows = "nixpkgs";
-    nixos-mail.inputs.nixpkgs-24_11.follows = "nixpkgs";
+    nixos-mail.inputs.nixpkgs-25_05.follows = "nixpkgs";
 
     homepage.url = "git+https://github.com/SeineEloquenz/homepage?submodules=1";
     homepage.inputs.nixpkgs.follows = "nixpkgs";
@@ -82,8 +82,6 @@
       justshop.nixosModules.default
       matrix-spotdl.nixosModules.default
       nixos-mail.nixosModules.default
-      # Until 25.05 is released
-      "${nixpkgsUnstable}/nixos/modules/services/networking/ncps.nix"
     ];
 
     conf = self.nixosConfigurations;
