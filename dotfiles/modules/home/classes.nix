@@ -6,7 +6,7 @@
 {
   config = lib.mkMerge [
     (lib.mkIf (osConfig.deviceClass == "mobile") (lib.mkMerge [
-      (lib.mkIf osConfig.services.xserver.desktopManager.gnome.enable {
+      (lib.mkIf osConfig.services.desktopManager.gnome.enable {
         # Gnome Extensions
         dconf.settings = {
           "org/gnome/shell" = {
