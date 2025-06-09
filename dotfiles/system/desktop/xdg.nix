@@ -2,6 +2,7 @@
 
 {
   xdg.portal.enable = true;
+  xdg.portal.xdgOpenUsePortal = true;
   environment.sessionVariables = rec {
     # XDG variables
     XDG_CACHE_HOME  = "\$HOME/.cache";
