@@ -14,7 +14,11 @@
     "net.ipv4.tcp_mtu_probing" = 1;
   };
 
-  programs.gamescope.enable = true;
+  programs.gamescope = {
+    enable = true;
+    capSysNice = true;
+    args = [];
+  };
 
   environment.systemPackages = with pkgs; [
     scanmem
