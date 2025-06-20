@@ -17,7 +17,7 @@
   programs.gamescope = {
     enable = true;
     capSysNice = true;
-    args = [];
+    args = [ "--backend sdl" ];
   };
 
   environment.systemPackages = with pkgs; [
