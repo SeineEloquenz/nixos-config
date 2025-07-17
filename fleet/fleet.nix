@@ -160,6 +160,7 @@ rec {
             "netflix@eloque.nz" = [ "me@a-linder.de" "marion.linder@gmx.de" ];
           };
         })
+        ./services/mollysocket
       ];
       targetHost = "89.58.52.13";
       cache = false;
