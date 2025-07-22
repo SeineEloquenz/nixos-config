@@ -65,7 +65,7 @@
         home-manager.sharedModules = [
           sops-nix.homeManagerModules.sops
           idrac-6.homeManagerModules.idrac-6
-          nix-index-db.hmModules.nix-index
+          nix-index-db.homeModules.nix-index
           ./modules/home
         ];
       }
