@@ -31,6 +31,7 @@
     traderepublic-to-ghostfolio
 
     eyedropper
+    flare-signal
     fractal
     AusweisApp2
     rquickshare
