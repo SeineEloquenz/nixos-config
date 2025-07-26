@@ -59,6 +59,7 @@
       overlays = [
         (self: super:  {
           mtv-dl = mtv-dl.legacyPackages.${system}.mtv-dl;
+          mollysocket = super.mollysocket.overrideAttrs (orig: { patches = orig.patches ++ [ ./services/mollysocket/fix.patch ]; });
         })        
       ];
     };

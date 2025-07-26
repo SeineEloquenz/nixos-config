@@ -1,0 +1,124 @@
+From d198cc8ff912a8978a02f929388a5572b792dd26 Mon Sep 17 00:00:00 2001
+From: Hector Sanjuan <code@hector.link>
+Date: Thu, 27 Feb 2025 14:09:32 +0100
+Subject: [PATCH] wip fixes
+
+---
+ src/ws/signalwebsocket.rs      |  6 ++++++
+ src/ws/websocket_connection.rs | 18 +++++++++++-------
+ 2 files changed, 17 insertions(+), 7 deletions(-)
+
+diff --git a/src/ws/signalwebsocket.rs b/src/ws/signalwebsocket.rs
+index e625de1..c34817a 100644
+--- a/src/ws/signalwebsocket.rs
++++ b/src/ws/signalwebsocket.rs
+@@ -107,6 +107,7 @@ impl SignalWebSocket {
+ 
+     pub async fn connection_loop(&mut self) -> Result<()> {
+         let mut count = 0;
++        log::debug!("connection loop");
+         loop {
+             let instant = Instant::now();
+             {
+@@ -116,6 +117,7 @@ impl SignalWebSocket {
+             if let Err(e) = self.connect(tls::build_tls_connector()?).await {
+                 if let Some(tungstenite::Error::Http(resp)) = e.downcast_ref::<tungstenite::Error>()
+                 {
++		    log::debug!("resp.status {}", resp.status());
+                     if resp.status() == 403 {
+                         return Err(e);
+                     }
+@@ -127,6 +129,7 @@ impl SignalWebSocket {
+                 }
+             }
+             if let Some(tx) = &self.channels.on_reconnection_tx {
++	        log::debug!("unbounded_send(1)");
+                 let _ = tx.unbounded_send(1);
+             }
+             count += 1;
+@@ -138,6 +141,7 @@ impl SignalWebSocket {
+     fn on_response(&self, response: Option<WebSocketResponseMessage>) {
+         log::debug!("New response");
+         if response.is_some() {
++	    log::debug!("New response is some");
+             let mut keepalive = self.last_keepalive.lock().unwrap();
+             *keepalive = Instant::now();
+         }
+@@ -217,6 +221,7 @@ impl SignalWebSocket {
+         request: &WebSocketRequestMessage,
+     ) -> WebSocketResponseMessage {
+         if self.is_signal_service_envelope(request) {
++            log::debug!("create websocket response OK.");
+             return WebSocketResponseMessage {
+                 id: request.id,
+                 status: Some(200),
+@@ -225,6 +230,7 @@ impl SignalWebSocket {
+                 body: None,
+             };
+         }
++	log::debug!("create websocket response 400.");
+         WebSocketResponseMessage {
+             id: request.id,
+             status: Some(400),
+diff --git a/src/ws/websocket_connection.rs b/src/ws/websocket_connection.rs
+index 8b374cc..1c3b74f 100644
+--- a/src/ws/websocket_connection.rs
++++ b/src/ws/websocket_connection.rs
+@@ -19,8 +19,8 @@ use super::proto_websocketresources::{
+     web_socket_message::Type, WebSocketMessage, WebSocketRequestMessage, WebSocketResponseMessage,
+ };
+ 
+-const KEEPALIVE: Duration = Duration::from_secs(30);
+-const KEEPALIVE_TIMEOUT: Duration = Duration::from_secs(40);
++const KEEPALIVE: Duration = Duration::from_secs(10);
++const KEEPALIVE_TIMEOUT: Duration = Duration::from_secs(20);
+ 
+ #[async_trait(?Send)]
+ pub trait WebSocketConnection {
+@@ -89,8 +89,8 @@ pub trait WebSocketConnection {
+         select!(
+             _ = to_ws_handle => log::warn!("Messages finished"),
+             _ = from_ws_handle => log::warn!("Websocket finished"),
+-            _ = from_keepalive_handle => log::warn!("Keepalive finished"),
+-            _ = to_keepalive_handle => log::warn!("Keepalive finished"),
++            _ = from_keepalive_handle => log::warn!("Keepalive:from finished"),
++            _ = to_keepalive_handle => log::warn!("Keepalive:to finished"),
+         );
+         Ok(())
+     }
+@@ -108,6 +108,7 @@ pub trait WebSocketConnection {
+     }
+ 
+     async fn send_message(&self, message: WebSocketMessage) {
++        log::debug!("Send Message");
+         if let Some(mut tx) = self.get_websocket_tx().as_ref() {
+             let bytes = message.encode_to_vec();
+             tx.send(tungstenite::Message::binary(bytes)).await.unwrap();
+@@ -115,6 +116,7 @@ pub trait WebSocketConnection {
+     }
+ 
+     async fn send_response(&self, response: WebSocketResponseMessage) {
++        log::debug!("Send Response");
+         let message = WebSocketMessage {
+             r#type: Some(Type::Response as i32),
+             response: Some(response),
+@@ -144,14 +146,16 @@ pub trait WebSocketConnection {
+         self.send_message(message).await;
+     }
+ 
+-    async fn loop_keepalive(&self, timer_tx: mpsc::UnboundedSender<bool>) {
++async fn loop_keepalive(&self, timer_tx: mpsc::UnboundedSender<bool>) {
++        log::debug!("start loop keepalive");
+         // Get the ref of last_keepalive
++        // time::sleep(Duration::from_secs(10)).await;
+         let last_keepalive = self.get_last_keepalive();
+         loop {
+             // read last_keepalive
+             if last_keepalive.lock().unwrap().elapsed() > KEEPALIVE_TIMEOUT {
+-                log::warn!("Did not receive the last keepalive: aborting.");
+-                break;
++                log::warn!("Did not receive the last keepalive: but not aborting.");
++                // break;
+             }
+             time::sleep(KEEPALIVE).await;
+             log::debug!("Sending Keepalive");
