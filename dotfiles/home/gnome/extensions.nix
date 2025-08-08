@@ -5,7 +5,6 @@
     appindicator
     blur-my-shell
     caffeine
-    gsconnect
     grand-theft-focus
     notification-timeout
     user-themes
@@ -18,7 +17,6 @@
         "blur-my-shell@aunetx"
         "caffeine@patapon.info"
         "Vitals@CoreCoding.com"
-        "gsconnect@andyholmes.github.io"
         "grand-theft-focus@zalckos.github.com"
         "appindicatorsupport@rgcjonas.gmail.com"
         "notification-timeout@chlumskyvaclav.gmail.com"
