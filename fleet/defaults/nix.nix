@@ -17,13 +17,12 @@
       automatic = true;
       persistent = true;
       dates = "daily";
-      options = "--delete-older-than 7d";
+      options = "--delete-older-than 1d";
     };
 
     optimise = {
       automatic = true;
       dates = [ "05:30" ];
-      
     };
   };
 }
