@@ -162,10 +162,18 @@ rec {
         })
         ./services/mollysocket
       ];
+      targetHost = "93.177.65.105";
+      cache = false;
+      tags = [ "public" "netcup" "stateful" ];
+      hwProfile = ./profiles/netcup-11;
+      sv = "25.05";
+    };
+
+    mail-old = {
       targetHost = "89.58.52.13";
       cache = false;
       tags = [ "public" "netcup" "stateful" ];
-      hwProfile = ./profiles/netcupvm;
+      hwProfile = ./profiles/netcup-10;
       sv = "23.05";
     };
 
