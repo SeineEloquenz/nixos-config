@@ -25,6 +25,10 @@
     show_program_path = false;
   };
 
+  services.journald.extraConfig = ''
+    "SystemMaxUse=512M"
+  '';
+
   services.openssh.enable = true;
   services.openssh.startWhenNeeded = true;
 
