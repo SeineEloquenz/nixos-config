@@ -169,14 +169,6 @@ rec {
       sv = "25.05";
     };
 
-    mail-old = {
-      targetHost = "89.58.52.13";
-      cache = false;
-      tags = [ "public" "netcup" "stateful" ];
-      hwProfile = ./profiles/netcup-10;
-      sv = "23.05";
-    };
-
     mail-backup = {
       additionalSpace = "8192M";
       services = [ (import ./services/mailBackup { mailDomain = "mail.eloque.nz"; }) ];
