@@ -112,31 +112,15 @@ rec {
       sv = "23.11";
     };
 
-    docker = {
-      services = [ ./services/docker ];
+    heap = {
+      services = [
+        ./services/docker
+        ./services/emberkeyd
+        ./services/justshop
+      ];
       targetHost = "10.0.0.241";
       tags = [ "stateful" ];
       sv = "24.11";
-    };
-
-    emberkeyd = {
-      services = [ ./services/emberkeyd ];
-      targetHost = "10.0.0.245";
-      sv = "24.05";
-    };
-
-    freeepic = {
-      additionalSpace = "6144M";
-      services = [ ./services/freeepic ];
-      targetHost = "10.0.0.251";
-      sv = "23.05";
-    };
-
-    justshop = {
-      services = [ ./services/justshop ];
-      targetHost = "10.0.0.246";
-      tags = [ "public" "stateful" ];
-      sv = "23.11";
     };
 
     mail = {

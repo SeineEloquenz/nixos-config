@@ -73,19 +73,12 @@
       };
 
       "emberkeyd.eloque.nz" = mkProxy {
-        "/".proxyPass = http "${lib.fleet.hostIp "emberkeyd"}:3030";
-      };
-
-      "claim.eloque.nz" = mkProxy {
-        "/" = {
-          proxyPass = http "${lib.fleet.hostIp "freeepic"}:80";
-          basicAuthFile = "/etc/claim-auth";
-        };
+        "/".proxyPass = http "${lib.fleet.hostIp "heap"}:3030";
       };
 
       "justshop.eloque.nz" = mkProxy {
         "/" = {
-          proxyPass = http "${lib.fleet.hostIp "justshop"}:80";
+          proxyPass = http "${lib.fleet.hostIp "heap"}:80";
           proxyWebsockets = true;
         };
       };
