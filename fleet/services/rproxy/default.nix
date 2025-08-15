@@ -72,10 +72,6 @@
         };
       };
 
-      "emberkeyd.eloque.nz" = mkProxy {
-        "/".proxyPass = http "${lib.fleet.hostIp "heap"}:3030";
-      };
-
       "justshop.eloque.nz" = mkProxy {
         "/" = {
           proxyPass = http "${lib.fleet.hostIp "heap"}:80";

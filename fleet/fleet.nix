@@ -115,7 +115,6 @@ rec {
     heap = {
       services = [
         ./services/docker
-        ./services/emberkeyd
         ./services/justshop
       ];
       targetHost = "10.0.0.241";
