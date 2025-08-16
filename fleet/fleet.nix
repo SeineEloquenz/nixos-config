@@ -90,6 +90,7 @@ rec {
         })
         ./services/dyndns
         (import ./services/wireguard { interface = "enu1u1u1"; port = 51820; subnet = "10.100.0"; })
+        ./services/idrac
       ];
       targetHost = ip;
       tags = [ "infra" ];
