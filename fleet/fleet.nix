@@ -80,6 +80,7 @@ rec {
     };
 
     dns = let ip = "192.168.100.132"; in {
+      alias = [ "idrac" ];
       services = [
         (import ./services/dns {
           inherit ip;
