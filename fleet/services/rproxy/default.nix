@@ -47,6 +47,12 @@
       "books.eloque.nz" = mkProxy {
         "/" = {
           proxyPass = http "${lib.fleet.hostIp "books"}:8083";
+        } // {
+          extraConfig = ''
+            proxy_busy_buffers_size 1024k;
+            proxy_buffers 4 512k;
+            proxy_buffer_size 1024k;
+          '';
         };
       };
 
