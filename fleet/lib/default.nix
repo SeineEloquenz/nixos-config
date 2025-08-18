@@ -55,7 +55,7 @@ in rec {
   , system ? "x86_64-linux"
   , hwProfile ? ../profiles/vm
   , sv
-  }: lib.nixosSystem {
+  , ... }: lib.nixosSystem {
     inherit system lib;
     pkgs = mkStable system;
     modules = foreignModules ++ services ++ [
