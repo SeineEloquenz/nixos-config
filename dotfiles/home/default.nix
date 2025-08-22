@@ -32,6 +32,7 @@
 
     eyedropper
     flare-signal
+    foliate
     fractal
     AusweisApp2
     rquickshare
