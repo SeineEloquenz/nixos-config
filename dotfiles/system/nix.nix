@@ -6,6 +6,7 @@
     registry.me.flake = inputs.self;
     registry.nixpkgs.flake = inputs.nixpkgs;
     settings.auto-optimise-store = true;
+    settings.download-buffer-size = "524288000";
     # for nix-direnv, flakes
     extraOptions = ''
       experimental-features = nix-command flakes ca-derivations
