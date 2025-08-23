@@ -1,4 +1,6 @@
-{ lib, ... }:
+{ lib
+, pkgsUnstable
+, ... }:
 
 let
   domain = "eloque.nz";
@@ -10,6 +12,9 @@ in
   services.tandoor-recipes = {
     inherit port;
     enable = true;
+
+    # Until nixos 25.11
+    package = pkgsUnstable.tandoor-recipes;
 
     address = "0.0.0.0";
 
