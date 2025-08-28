@@ -38,6 +38,10 @@ jobs:
       - name: Compare versions and update if needed
         id: check-update
         run: |
+          if [ "${{ steps.get-latest.outputs.version }}" != "null" ]; then
+            echo "Null version found"
+            echo "updated=false" >> $GITHUB_OUTPUT
+          fi
           if [ "${{ steps.get-latest.outputs.version }}" != "${{ steps.get-current.outputs.current }}" ]; then
             echo "Updating ${{ matrix.servie }} from version ${{ steps.get-current.outputs.current }} to ${{ steps.get-latest.outputs.version }}"
             sed -i -E 's/version = ".*";/version = "${{ steps.get-latest.outputs.version }}";/' services/${{ matrix.service }}/default.nix
