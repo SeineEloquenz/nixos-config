@@ -25,8 +25,11 @@ in {
     capSysAdmin = true;
     openFirewall = true;
     settings = {
+      # https://docs.lizardbyte.dev/projects/sunshine/master/md_docs_2configuration.html
       sunshine_name = "glados";
       output_name = 2;
+      min_threads = 4;
+      origin_web_ui_allowed = "pc";
     };
     applications = {
       apps = [
@@ -74,6 +77,9 @@ in {
     wants = ["default.target"];
     after = ["default.target"];
     serviceConfig.Restart = "on-failure";
+    environment = {
+      DISPLAY = ":0";
+    };
     script = toString (pkgs.writers.writePython3 "steam-run-url-service" {} ''
       import os
       from pathlib import Path
