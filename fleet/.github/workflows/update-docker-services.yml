@@ -38,7 +38,7 @@ jobs:
       - name: Compare versions and update if needed
         id: check-update
         run: |
-          if [ "${{ steps.get-latest.outputs.version }}" != "null" ]; then
+          if [ "${{ steps.get-latest.outputs.version }}" == "null" ]; then
             echo "Null version found"
             echo "updated=false" >> $GITHUB_OUTPUT
           fi
