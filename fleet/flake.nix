@@ -20,6 +20,9 @@
     matrix-spotdl.url = "gitlab:a-0/matrix-spotdl";
     matrix-spotdl.inputs.nixpkgs.follows = "nixpkgs";
 
+    nixarr.url = "github:rasmus-kirk/nixarr";
+    nixarr.inputs.nixpkgs.follows = "nixpkgs";
+
     nixos-mail.url = "gitlab:simple-nixos-mailserver/nixos-mailserver/nixos-25.05";
     nixos-mail.inputs.nixpkgs.follows = "nixpkgs";
     nixos-mail.inputs.nixpkgs-25_05.follows = "nixpkgs";
@@ -46,6 +49,7 @@
     dell-fan-control,
     dyndns-nc,
     matrix-spotdl,
+    nixarr,
     nixos-mail,
     homepage,
     justshop,
@@ -82,6 +86,7 @@
       emberkeyd.nixosModules.default
       justshop.nixosModules.default
       matrix-spotdl.nixosModules.default
+      nixarr.nixosModules.default
       nixos-mail.nixosModules.default
     ];
 
