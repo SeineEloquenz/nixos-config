@@ -23,9 +23,4 @@
     prowlarr.enable = true;
     jellyseerr.enable = true;
   };
-
-  services.flaresolverr = {
-    enable = true;
-    openFirewall = true;
-  };
 }
