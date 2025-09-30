@@ -3,16 +3,14 @@
 , pkgs
 , ... }:
 
-#####
-# Uncomment commented lines for setup
-#####
-
-#let
-#  port = 8080;
-#in
 {
 
-#  networking.firewall.allowedTCPPorts = [ port ];
+  services.nginx.virtualHosts."mollysocket.eloque.nz" = lib.fleet.proxy.mkProxy {
+    "/" = {
+      proxyPass = lib.fleet.proxy.http "localhost:8080";
+      proxyWebsockets = true;
+    };
+  };
 
   deployment.keys.mollysocket-key = {
     name = "mollysocket-key";
@@ -23,9 +21,7 @@
   services.mollysocket = {
     enable = true;
 
-#    settings.port = port;
-#    settings.host = "0.0.0.0";
-    settings.webserver = false;
+    settings.port = 8080;
 
     settings.allowed_uuids = [ "11936e98-88cd-45f5-b286-c282ade6a882" ];
     settings.allowed_endpoints = [ "https://ntfy.sh" ];

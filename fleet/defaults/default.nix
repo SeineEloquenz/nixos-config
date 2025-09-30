@@ -38,4 +38,11 @@
   networking.firewall.enable = true;
 
   services.nginx.package = pkgs.nginxQuic;
+
+  services.nginx = {
+    recommendedGzipSettings = true;
+    recommendedOptimisation = true;
+    recommendedProxySettings = true;
+    recommendedTlsSettings = true;
+  };
 }
