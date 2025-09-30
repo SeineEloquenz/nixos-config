@@ -36,7 +36,6 @@
     fractal
     AusweisApp2
     rquickshare
-    sublime-music
     televido
     tor-browser
     tuba
