@@ -1,9 +1,7 @@
-{ inputs, ... }:
+{ inputs, lib, ... }:
 {
-  environment.etc."nix/inputs/nixpkgs".source = inputs.nixpkgs.outPath;
-
   nix = {
-    registry.nixpkgs.flake = inputs.nixpkgs;
+    registry = lib.mkForce {};
     settings.auto-optimise-store = true;
     settings.trusted-users = [ "alexa" ];
     settings.download-buffer-size = "1073741824";
@@ -11,8 +9,6 @@
     extraOptions = ''
       experimental-features = nix-command flakes ca-derivations
     '';
-
-    nixPath = [ "nixpkgs=/etc/nix/inputs/nixpkgs" ];
 
     gc = {
       automatic = true;
