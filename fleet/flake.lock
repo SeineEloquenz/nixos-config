@@ -204,11 +204,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1748082138,
-        "narHash": "sha256-3FPUo1/yOsDJ0hX+hnmQnCVXZSyAxxrHaBMWDBfLkLE=",
+        "lastModified": 1760373398,
+        "narHash": "sha256-HUAksa4ZvWu929Si4hbQHX4LiVOmDqcEa9NUHEabQAU=",
         "ref": "refs/heads/main",
-        "rev": "d463152b332e0467115ba9cb57b967bbb8258a76",
-        "revCount": 6,
+        "rev": "fa9c54f3996f32be1d6eb45a85f5891f8939d863",
+        "revCount": 8,
         "submodules": true,
         "type": "git",
         "url": "https://github.com/SeineEloquenz/homepage"
