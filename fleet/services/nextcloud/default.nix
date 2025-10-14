@@ -5,13 +5,14 @@
 
 { config
 , pkgs
+, pkgsUnstable
 , lib
 , options
 , ... }:
 
 let
 
-  package = pkgs.nextcloud31;
+  package = pkgsUnstable.nextcloud32;
 
   secretDir = "/etc";
 
