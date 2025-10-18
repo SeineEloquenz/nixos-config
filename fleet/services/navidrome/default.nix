@@ -1,7 +1,9 @@
 { homeserverUrl }:
 
-{ config, pkgs, lib, ... }:
+{ config, pkgs, pkgsUnstable, lib, ... }:
 let
+
+  spotdl = pkgsUnstable.spotdl;
 
   spotdlDataFolder = "/var/lib/matrix-spotdl";
   musicFolder = "/var/lib/navidrome/music";
@@ -82,7 +84,7 @@ in
     wantedBy = [ "multi-user.target" ];
 
     serviceConfig = {
-      ExecStart = "${pkgs.spotdl}/bin/spotdl web --cache-path ${spotdlDir}/.cache --client-id $CLIENT_ID --client-secret $CLIENT_SECRET --host \"0.0.0.0\" --keep-alive --web-use-output-dir --output \"${musicFolder}/{artist}/{album}/{title} - {artist}.{output-ext}\"";
+      ExecStart = "${spotdl}/bin/spotdl web --cache-path ${spotdlDir}/.cache --client-id $CLIENT_ID --client-secret $CLIENT_SECRET --host \"0.0.0.0\" --keep-alive --web-use-output-dir --output \"${musicFolder}/{artist}/{album}/{title} - {artist}.{output-ext}\"";
       EnvironmentFile = "${spotdlDir}/.env";
       User = "navidrome";
       Type = "simple";
@@ -103,6 +105,7 @@ in
       account_storage_path = "${spotdlDataFolder}/account";
       output = "${musicFolder}/{artist}/{album}/{title} - {artist}.{output-ext}";
       num_threads = 12;
+      spotdl_cmd = "${spotdl}/bin/spotdl";
       subscription_update_timer = 240;
     };
     secretsFile = "${spotdlDataFolder}/secrets.json";
