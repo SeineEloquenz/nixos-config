@@ -3,7 +3,7 @@
 { config, pkgs, pkgsUnstable, lib, ... }:
 let
 
-  spotdl = pkgsUnstable.spotdl;
+  spotdl = pkgsUnstable.spotdl.override { ffmpeg = pkgs.ffmpeg-headless; };
 
   spotdlDataFolder = "/var/lib/matrix-spotdl";
   musicFolder = "/var/lib/navidrome/music";
