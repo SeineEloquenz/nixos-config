@@ -24,6 +24,8 @@ in
     fqdn = "${subdomain}.${serverDomain}";
     domains = mailDomains;
 
+    messageSizeLimit = 52428800;
+
     enableManageSieve = true;
 
     monitoring.enable = true;
