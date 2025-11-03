@@ -18,6 +18,30 @@
       pkgs.coreutils # For `id` command
     ];
   };
+
+  on_session_start = pkgs.writeShellScriptBin "on_session_start.sh" ''
+    DUMMY="HDMI-2"
+    MODE="3840x2160@60.000"
+    echo "$(date): enabling $DUMMY at $MODE"
+
+    ${lib.getExe pkgs.gnome-monitor-config} set -LpM "$DUMMY" -m "$MODE" -x 0 -y 0 -s 1
+  '';
+  on_session_end = pkgs.writeShellScriptBin "on_session_end.sh" ''
+    UPPER="HDMI-1"
+    UPPER_MODE="2560x1440@74.780"
+
+    LEFT="DP-1"
+    LEFT_MODE="3840x2160@144.050"
+
+    RIGHT="DP-2"
+    RIGHT_MODE="3840x2160@119.999"
+
+
+    ${lib.getExe pkgs.gnome-monitor-config} set \
+    -LpM "$LEFT" -m "$LEFT_MODE" -x 0 -y 1440 -t normal \
+    -LM "$RIGHT" -m "$RIGHT_MODE" -x 3840 -y 1440 -t normal \
+    -LM "$UPPER" -m "$UPPER_MODE" -x 3840 -y 0 -t normal
+  '';
 in {
   # Sunshine Service Configuration
   services.sunshine = {
@@ -28,7 +52,7 @@ in {
       # https://docs.lizardbyte.dev/projects/sunshine/master/md_docs_2configuration.html
       sunshine_name = "glados";
       output_name = 2;
-      min_threads = 4;
+      min_threads = 6;
       origin_web_ui_allowed = "pc";
     };
     applications = {
@@ -39,6 +63,12 @@ in {
             "steam-run-url steam://open/gamepadui"
           ];
           image-path = "steam.png";
+          prep-cmd = [
+            {
+              do = "${on_session_start}/bin/on_session_start.sh";
+              undo = "${on_session_end}/bin/on_session_end.sh";
+            }
+          ];
         }
       ];
     };
