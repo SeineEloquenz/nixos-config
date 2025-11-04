@@ -108,7 +108,7 @@ in {
       qt6Packages.qtstyleplugin-kvantum
       theming.qtTheme.package
       libsForQt5.qt5ct
-      qt6ct
+      qt6Packages.qt6ct
     ];
 
     dconf.settings = {

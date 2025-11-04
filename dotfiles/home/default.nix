@@ -33,7 +33,7 @@
     flare-signal
     foliate
     fractal
-    AusweisApp2
+    ausweisapp
     rquickshare
     televido
     tor-browser
