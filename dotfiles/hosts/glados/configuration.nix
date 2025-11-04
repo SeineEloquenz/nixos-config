@@ -8,6 +8,10 @@
 
   system.graphics.vendor = "amd";
 
+  boot.kernelParams = [
+    "video=DP-1:e"
+  ];
+
   # Additional drives
 
   # SData

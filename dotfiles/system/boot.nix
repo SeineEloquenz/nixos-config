@@ -27,9 +27,6 @@ in
   boot.kernel.sysctl = {
     "vm.swappiness" = 10;
   };
-  boot.kernelParams = [
-    "video=DP-1:e"
-  ];
 
   #Lanzaboote
   sops.secrets = {
