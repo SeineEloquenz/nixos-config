@@ -10,6 +10,7 @@
 
   boot.kernelParams = [
     "video=DP-1:e"
+    "mt7921e.disable_aspm=1"
   ];
 
   # Additional drives
