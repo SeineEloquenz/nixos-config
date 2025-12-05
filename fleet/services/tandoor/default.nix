@@ -13,9 +13,6 @@ in
     inherit port;
     enable = true;
 
-    # Until nixos 25.11
-    package = pkgsUnstable.tandoor-recipes;
-
     address = "0.0.0.0";
 
     # https://docs.tandoor.dev/system/configuration/

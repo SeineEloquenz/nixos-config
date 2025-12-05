@@ -95,14 +95,14 @@ in {
       maintenance_window_start = 3;
       
       mail_smtpmode = "smtp";
-      mail_smtpsecure = "tls";
+      mail_smtpsecure = "ssl";
       mail_sendmailmode = "smtp";
       mail_from_address = "no-reply";
       mail_domain = mailDomain;
       mail_smtpauthtype = "PLAIN";
-      mail_smtpauth = 1;
+      mail_smtpauth = true;
       mail_smtphost = "mail.${mailDomain}";
-      mail_smtpport = "587";
+      mail_smtpport = 587;
       mail_smtpname = "no-reply@${mailDomain}";
 
       preview_max_memory = 8192;

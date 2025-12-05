@@ -21,6 +21,9 @@ in
 
   mailserver = {
     enable = true;
+
+    stateVersion = 3;
+
     fqdn = "${subdomain}.${serverDomain}";
     domains = mailDomains;
 
@@ -60,7 +63,8 @@ in
       $config['managesieve_host'] = "localhost";
       # starttls needed for authentication, so the fqdn required to match
       # the certificate
-      $config['smtp_server'] = "tls://${config.mailserver.fqdn}";
+      $config['imap_host'] = "ssl://${config.mailserver.fqdn}";
+      $config['smtp_host'] = "ssl://${config.mailserver.fqdn}";
       $config['smtp_user'] = "%u";
       $config['smtp_pass'] = "%p";
     '';
