@@ -30,6 +30,7 @@
     traderepublic-to-ghostfolio
 
     eyedropper
+    file-roller
     flare-signal
     foliate
     fractal
