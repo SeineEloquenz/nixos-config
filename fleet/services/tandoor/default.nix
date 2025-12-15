@@ -1,5 +1,4 @@
 { lib
-, pkgsUnstable
 , ... }:
 
 let

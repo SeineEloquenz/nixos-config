@@ -1,7 +1,6 @@
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.11";
-    nixpkgsUnstable.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     colmena.url = "github:zhaofengli/colmena";
     colmena.inputs.nixpkgs.follows = "nixpkgs";
 
@@ -23,14 +22,14 @@
     nixarr.url = "github:rasmus-kirk/nixarr";
     nixarr.inputs.nixpkgs.follows = "nixpkgs";
 
-    nixos-mail.url = "gitlab:simple-nixos-mailserver/nixos-mailserver/nixos-25.11";
+    nixos-mail.url = "gitlab:simple-nixos-mailserver/nixos-mailserver/master";
     nixos-mail.inputs.nixpkgs.follows = "nixpkgs";
 
     homepage.url = "git+https://github.com/SeineEloquenz/homepage?submodules=1";
     homepage.inputs.nixpkgs.follows = "nixpkgs";
 
     justshop.url = "github:SeineEloquenz/justshop";
-    justshop.inputs.nixpkgs.follows = "nixpkgsUnstable";
+    justshop.inputs.nixpkgs.follows = "nixpkgs";
 
     # Remove after https://github.com/NixOS/nixpkgs/pull/270215 has been merged
     mtv-dl.url = "github:jtrees/nixpkgs/init-mtv-dl";
@@ -41,7 +40,6 @@
   outputs = inputs@{
     self,
     nixpkgs,
-    nixpkgsUnstable,
     colmena,
     nixos-generators,
     emberkeyd,
@@ -67,13 +65,12 @@
       ];
     };
     mkStable = mkPkgs nixpkgs;
-    mkUnstable = mkPkgs nixpkgsUnstable;
 
     mkLib = import ./lib;
     lib = nixpkgs.lib.extend(self: super: {
       fleet = mkLib {
         lib = self;
-        inherit fleetInfo inputs foreignModules mkStable mkUnstable;
+        inherit fleetInfo inputs foreignModules mkStable;
       };
     });
 

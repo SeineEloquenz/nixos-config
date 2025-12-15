@@ -1,9 +1,9 @@
 { homeserverUrl }:
 
-{ config, pkgs, pkgsUnstable, lib, ... }:
+{ config, pkgs, lib, ... }:
 let
 
-  spotdl = pkgsUnstable.spotdl.override { ffmpeg = pkgs.ffmpeg-headless; };
+  spotdl = pkgs.spotdl.override { ffmpeg = pkgs.ffmpeg-headless; };
 
   spotdlDataFolder = "/var/lib/matrix-spotdl";
   musicFolder = "/var/lib/navidrome/music";

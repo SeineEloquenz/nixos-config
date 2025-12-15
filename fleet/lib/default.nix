@@ -2,7 +2,6 @@
 , inputs
 , foreignModules
 , mkStable
-, mkUnstable
 , fleetInfo }:
 let
   firstIpOctets = host: lib.take 3 (lib.splitString "."  host);
@@ -95,6 +94,6 @@ in rec {
     extraModules = [
       inputs.colmena.nixosModules.deploymentOptions
     ];
-    specialArgs = { inherit inputs lib fleetInfo; pkgsUnstable = mkUnstable system; };
+    specialArgs = { inherit inputs lib fleetInfo; };
   };
 }
