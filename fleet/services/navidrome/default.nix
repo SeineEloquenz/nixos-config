@@ -106,7 +106,7 @@ in
       output = "${musicFolder}/{artist}/{album}/{title} - {artist}.{output-ext}";
       num_threads = 12;
       spotdl_cmd = "${spotdl}/bin/spotdl";
-      subscription_update_timer = 240;
+      subscription_update_timer = 360;
     };
     secretsFile = "${spotdlDataFolder}/secrets.json";
     stateDir = spotdlDataFolder;
