@@ -8,6 +8,7 @@
 let
 
   subdomain = "mail";
+  fqdn = "${subdomain}.${serverDomain}";
 
 in
 {
@@ -20,11 +21,11 @@ in
   }) accounts;
 
   mailserver = {
+    inherit fqdn;
     enable = true;
 
     stateVersion = 3;
 
-    fqdn = "${subdomain}.${serverDomain}";
     domains = mailDomains;
 
     messageSizeLimit = 52428800;
@@ -44,7 +45,7 @@ in
     forwards = forwards;
     loginAccounts = accounts;
 
-    certificateScheme = "acme-nginx";
+    x509.useACMEHost = fqdn;
   };
   security.acme.acceptTerms = true;
   security.acme.defaults.email = acmeEmail;
