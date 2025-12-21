@@ -34,6 +34,7 @@
     flare-signal
     foliate
     fractal
+    gnome-network-displays
     ausweisapp
     rquickshare
     televido
