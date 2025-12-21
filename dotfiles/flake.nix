@@ -15,7 +15,6 @@
 
     fleet.url = "git+ssh://git@github.com/SeineEloquenz/fleet";
     fleet.inputs.nixpkgs.follows = "nixpkgs";
-    fleet.inputs.nixpkgsUnstable.follows = "nixpkgs";
 
     nix-index-db.url = "github:Mic92/nix-index-database";
     nix-index-db.inputs.nixpkgs.follows = "nixpkgs";
