@@ -1,4 +1,9 @@
-{ config, pkgs, inputs, ... }:
+{ config
+, pkgs
+, lib
+, inputs
+, ... }:
+
 {
   environment.etc."nix/inputs/nixpkgs".source = inputs.nixpkgs.outPath;
 
@@ -32,4 +37,13 @@
       ];
     };
   };
+
+  nixpkgs.config = {
+    allowUnfree = true;
+    android_sdk.accept_license = true;
+  };
+
+  nixpkgs.overlays = lib.mapAttrsToList (n: v: v) (import ../overlays) ++ [
+    (import ../pkgs { inherit lib; inputs = inputs; })
+  ];
 }

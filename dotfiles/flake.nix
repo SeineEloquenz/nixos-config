@@ -40,21 +40,8 @@
   }:
   let
 
-    forAllSystems = lib.genAttrs lib.systems.flakeExposed;
-
-    mkUnstable = system: import nixpkgs {
-      inherit system;
-      config = {
-        allowUnfree = true;
-        android_sdk.accept_license = true;
-      };  
-      overlays = lib.mapAttrsToList (n: v: v) (import ./overlays) ++ [
-        (import ./pkgs { inherit lib; inputs = inputs; })
-      ];
-    };
-
     lib = nixpkgs.lib.extend(self: super: {
-      mine = import ./lib { inherit inputs mkUnstable defaultModules; lib = self; };
+      mine = import ./lib { inherit inputs defaultModules; lib = self; };
     } // home-manager.lib);
 
     defaultModules = [
@@ -78,8 +65,6 @@
       ./system
     ];
   in {
-    legacyPackages = forAllSystems (system: mkUnstable system);
-
     nixosConfigurations = {
       glados = lib.mine.mkSystem {
         hostname = "glados";
@@ -94,6 +79,5 @@
       };
     };
 
-    devShells = forAllSystems (system: (mkUnstable system).callPackage ./shells.nix {});
   };
 }
