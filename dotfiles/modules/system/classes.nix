@@ -17,6 +17,11 @@
       hardware.sensor.iio.enable = true;
 
       services = {
+        logind.settings.Login = {
+           HandleLidSwitch = "suspend"; 
+           HandleLidSwitchExternalPower = "ignore";
+        };
+
         power-profiles-daemon.enable = false;
 
         thermald.enable = true;
