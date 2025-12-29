@@ -35,12 +35,8 @@ in {
   programs.ssh = {
 
     enable = true;
+    enableDefaultConfig = false;
     
-    extraConfig = ''
-      IdentityFile ${config.home.homeDirectory}/.ssh/id_ed25519
-      AddKeysToAgent yes
-    '';
-
     matchBlocks = {
 
       "mail.eloque.nz" = guest;
@@ -64,6 +60,10 @@ in {
 
       "*.${internalDomain}" = guest;
 
+      "*" = {
+        identityFile = "${config.home.homeDirectory}/.ssh/id_ed25519";
+        addKeysToAgent = "yes";
+      };
     };
   };
 }
