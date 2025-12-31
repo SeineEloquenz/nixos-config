@@ -34,12 +34,6 @@ in
         ms-azuretools.vscode-docker
         jnoortheen.nix-ide
         rust-lang.rust-analyzer
-        redhat.java
-        vscjava.vscode-gradle
-        vscjava.vscode-maven
-        vscjava.vscode-java-test
-        vscjava.vscode-java-debug
-        vscjava.vscode-java-dependency
       ] ++ extraExtensions;
 
       userSettings = {
