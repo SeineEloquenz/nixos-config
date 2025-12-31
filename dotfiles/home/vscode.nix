@@ -30,7 +30,6 @@ in
       extensions = with pkgs.vscode-extensions; [
         fill-labs.dependi
         ms-python.python
-        dart-code.flutter
         redhat.vscode-yaml
         ms-azuretools.vscode-docker
         haskell.haskell
