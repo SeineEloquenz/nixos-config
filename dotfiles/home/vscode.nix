@@ -5,14 +5,14 @@ let
     {
       name = "sqltools";
       publisher = "mtxr";
-      version = "0.28.4";
-      hash = "sha256-ExeerCI5yDa/DJqNOwENDjw+xhMPNil6JgCAUNdTXy8=";
+      version = "0.28.5";
+      sha256 = "13za2a9s1jrl26rakfww4hf3pkvkvkkkqx76kji7flwdqr20366q";
     }
     {
       name = "intellij-idea-keybindings";
       publisher = "k--kato";
-      version = "1.7.4";
-      hash = "sha256-oyQS8c7Vzh61jtPuWBnTZ6qGUxGbz1b+z0GLvXOZtsU=";
+      version = "1.7.6";
+      sha256 = "0xlsn9igy5bfk73ahizpfm0aqx5g0d4azb1nxisnmqp87y4phavr";
     }
   ];
 in
