@@ -32,7 +32,6 @@ in
         ms-python.python
         redhat.vscode-yaml
         ms-azuretools.vscode-docker
-        haskell.haskell
         jnoortheen.nix-ide
         rust-lang.rust-analyzer
         redhat.java
