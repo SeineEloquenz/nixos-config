@@ -48,8 +48,15 @@
     };
   }) (builtins.readDir hashed);
 
-  # Mirrors edge fix
   networking.hosts = {
-    "127.0.0.1" = [ "winter15.gosredirector.ea.com" ];
+    "127.0.0.1" = [
+      # Mirror's Edge Fix
+      "winter15.gosredirector.ea.com"
+      # GTA Online Workaround https://www.protondb.com/app/271590#aCf-tZRcvv
+      "paradise-s1.battleye.com"
+      "paradiseenhanced-s1.battleye.com"
+      "test-s1.battleye.com"
+      "testenhanced-s1.battleye.com"
+    ];
   };
 }
