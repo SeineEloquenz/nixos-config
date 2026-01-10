@@ -1,6 +1,6 @@
 [
     {
-        "symbol": "US30303M1027",
+        "symbol": "GF_US30303M1027",
         "profile_data": {
             "assetClass": "EQUITY",
             "assetSubClass": "STOCK",
@@ -20,7 +20,7 @@
         }
     },
     {
-        "symbol": "IE00BK1PV551",
+        "symbol": "GF_IE00BK1PV551",
         "profile_data": {
             "assetClass": "EQUITY",
             "assetSubClass": "ETF",
@@ -42,7 +42,7 @@
         }
     },
     {
-        "symbol": "US64110L1061",
+        "symbol": "GF_US64110L1061",
         "profile_data": {
             "assetClass": "EQUITY",
             "assetSubClass": "STOCK",
@@ -62,7 +62,7 @@
         }
     },
     {
-        "symbol": "LU2009202107",
+        "symbol": "GF_LU2009202107",
         "profile_data": {
             "assetClass": "EQUITY",
             "assetSubClass": "ETF",
@@ -84,7 +84,7 @@
         }
     },
     {
-        "symbol": "IE00BKM4GZ66",
+        "symbol": "GF_IE00BKM4GZ66",
         "profile_data": {
             "assetClass": "EQUITY",
             "assetSubClass": "ETF",
@@ -106,7 +106,7 @@
         }
     },
     {
-        "symbol": "LU1681048630",
+        "symbol": "GF_LU1681048630",
         "profile_data": {
             "assetClass": "EQUITY",
             "assetSubClass": "ETF",
@@ -128,7 +128,7 @@
         }
     },
     {
-        "symbol": "LU0908500753",
+        "symbol": "GF_LU0908500753",
         "profile_data": {
             "assetClass": "EQUITY",
             "assetSubClass": "ETF",
@@ -150,7 +150,7 @@
         }
     },
     {
-        "symbol": "DE0007231334",
+        "symbol": "GF_DE0007231334",
         "profile_data": {
             "assetClass": "EQUITY",
             "assetSubClass": "STOCK",
@@ -170,7 +170,7 @@
         }
     },
     {
-        "symbol": "IE00BYMS5W68",
+        "symbol": "GF_IE00BYMS5W68",
         "profile_data": {
             "assetClass": "EQUITY",
             "assetSubClass": "ETF",
@@ -192,7 +192,7 @@
         }
     },
     {
-        "symbol": "IE00BYZK4552",
+        "symbol": "GF_IE00BYZK4552",
         "profile_data": {
             "assetClass": "EQUITY",
             "assetSubClass": "ETF",
@@ -214,7 +214,7 @@
         }
     },
     {
-        "symbol": "IE00B1XNHC34",
+        "symbol": "GF_IE00B1XNHC34",
         "profile_data": {
             "assetClass": "EQUITY",
             "assetSubClass": "ETF",
@@ -236,7 +236,7 @@
         }
     },
     {
-        "symbol": "IE00B1FZS350",
+        "symbol": "GF_IE00B1FZS350",
         "profile_data": {
             "assetClass": "EQUITY",
             "assetSubClass": "ETF",
@@ -258,7 +258,7 @@
         }
     },
     {
-        "symbol": "US00206R1023",
+        "symbol": "GF_US00206R1023",
         "profile_data": {
             "assetClass": "EQUITY",
             "assetSubClass": "STOCK",
@@ -278,7 +278,7 @@
         }
     },
     {
-        "symbol": "IE00BMG6Z448",
+        "symbol": "GF_IE00BMG6Z448",
         "profile_data": {
             "assetClass": "EQUITY",
             "assetSubClass": "ETF",
@@ -300,7 +300,7 @@
         }
     },
     {
-        "symbol": "IE00B5M1WJ87",
+        "symbol": "GF_IE00B5M1WJ87",
         "profile_data": {
             "assetClass": "EQUITY",
             "assetSubClass": "ETF",
@@ -322,7 +322,7 @@
         }
     },
     {
-        "symbol": "IE00B3RBWM25",
+        "symbol": "GF_IE00B3RBWM25",
         "profile_data": {
             "assetClass": "EQUITY",
             "assetSubClass": "ETF",
@@ -344,7 +344,7 @@
         }
     },
     {
-        "symbol": "IE00B4L5Y983",
+        "symbol": "GF_IE00B4L5Y983",
         "profile_data": {
             "assetClass": "EQUITY",
             "assetSubClass": "ETF",
@@ -366,7 +366,7 @@
         }
     },
     {
-        "symbol": "IE00B4L5YC18",
+        "symbol": "GF_IE00B4L5YC18",
         "profile_data": {
             "assetClass": "EQUITY",
             "assetSubClass": "ETF",
@@ -388,7 +388,7 @@
         }
     },
     {
-        "symbol": "IE00BZCQB185",
+        "symbol": "GF_IE00BZCQB185",
         "profile_data": {
             "assetClass": "EQUITY",
             "assetSubClass": "ETF",
