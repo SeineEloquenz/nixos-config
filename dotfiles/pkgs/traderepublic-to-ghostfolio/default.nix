@@ -7,8 +7,8 @@ let
   script = fetchFromGitHub {
     owner = "SeineEloquenz";
     repo = "trade-republic-to-ghostfolio";
-    rev = "4361d933cade8887914ef212eb9a61b76d3c717c";
-    hash = "sha256-KGcyzwGBZJoUjhvevtw1FoJWs8Le2XzYeTvn1q+zYOM=";
+    rev = "0c7d2fc04d9772e6ec6a8bba6da4b6c92f8de6d3";
+    hash = "sha256-PEgaYxAYc55sONFWY7OebDfXUqfYSU8iqj7hiyMHrrY=";
   } + "/script.py";
 in
 
