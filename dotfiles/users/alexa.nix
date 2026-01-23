@@ -21,7 +21,7 @@ lib.mkMerge [
     extraGroups = [ "scanner" "lp" ];
   })
 
-  (lib.mkIf config.programs.adb.enable {
+  {
     extraGroups = [ "adbusers" ];
-  })
+  }
 ]

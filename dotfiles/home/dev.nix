@@ -2,6 +2,7 @@
 , ...}:
 {
   home.packages = with pkgs; [
+    android-tools
     android-studio
     nix-prefetch-git
     imagemagick
