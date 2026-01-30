@@ -52,7 +52,7 @@ rec {
 
     cache = {
       additionalSpace = "64G";
-      services = [ (import ./services/cache { dns = lib.fleet.hostIp "dns"; }) ];
+      services = [ ./services/cache ];
       targetHost = "10.0.0.129";
       tags = [ "infra" ];
       sv = "24.05";
