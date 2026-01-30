@@ -9,6 +9,8 @@
   services.ncps = {
     enable = true;
 
+    cache.signNarinfo = false;
+
     cache.hostName = config.networking.hostName;
     cache.maxSize = "50G";
 
