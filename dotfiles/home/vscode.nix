@@ -28,6 +28,7 @@ in
       enableExtensionUpdateCheck = false;
 
       extensions = with pkgs.vscode-extensions; [
+        github.copilot-chat
         fill-labs.dependi
         ms-python.python
         redhat.vscode-yaml
@@ -44,6 +45,7 @@ in
         "nix.enableLanguageServer" = true;
         "nix.serverPath" = "${pkgs.nil}/bin/nil";
         "window.titleBarStyle" = "native";
+        "chat.disableAIFeatures" = false;
       };
     };
   };
