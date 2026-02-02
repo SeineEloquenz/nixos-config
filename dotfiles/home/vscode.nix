@@ -46,6 +46,7 @@ in
         "nix.serverPath" = "${pkgs.nil}/bin/nil";
         "window.titleBarStyle" = "native";
         "chat.disableAIFeatures" = false;
+        "editor.formatOnSave" = true;
       };
     };
   };
