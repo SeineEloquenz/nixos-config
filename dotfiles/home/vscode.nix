@@ -47,6 +47,7 @@ in
         "window.titleBarStyle" = "native";
         "chat.disableAIFeatures" = false;
         "editor.formatOnSave" = true;
+        "rust-analyzer.check.command" = "clippy";
       };
     };
   };
