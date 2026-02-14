@@ -1,5 +1,8 @@
 final: prev: {
   steam = prev.steam.override {
-    extraPkgs = pkgs: [ pkgs.ncurses6 ];
+    extraPkgs = pkgs: with pkgs; [
+      ncurses6
+      nspr
+    ];
   };
 }
