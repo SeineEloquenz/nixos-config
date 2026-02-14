@@ -3,6 +3,7 @@ final: prev: {
     extraPkgs = pkgs: with pkgs; [
       ncurses6
       nspr
+      nss
     ];
   };
 }
