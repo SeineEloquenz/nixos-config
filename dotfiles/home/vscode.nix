@@ -52,6 +52,11 @@ in
         "github.copilot.enable" = {
           "*" = false;
         };
+
+        "intellij-idea-keybindings.useCamelHumpsWords" = true;
+
+        "terminal.integrated.fontLigatures.enable" = true;
+        "terminal.integrated.allowChords" = false;
       };
     };
   };
