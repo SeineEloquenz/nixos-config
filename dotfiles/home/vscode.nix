@@ -58,6 +58,8 @@ in
         "terminal.integrated.fontLigatures.enable" = true;
         "terminal.integrated.allowChords" = false;
       };
+
+      keybindings = ./keybindings.json;
     };
   };
 }
