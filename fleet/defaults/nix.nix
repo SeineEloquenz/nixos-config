@@ -8,6 +8,9 @@
       download-buffer-size = "1073741824";
       narinfo-cache-positive-ttl = 60;
       narinfo-cache-negative-ttl = 60;
+
+      connect-timeout = 5;
+      max-silent-time = 30;
     };
     # for nix-direnv, flakes
     extraOptions = ''
