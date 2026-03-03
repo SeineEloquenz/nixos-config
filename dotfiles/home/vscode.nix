@@ -48,6 +48,10 @@ in
         "chat.disableAIFeatures" = false;
         "editor.formatOnSave" = true;
         "rust-analyzer.check.command" = "clippy";
+        
+        "github.copilot.enable" = {
+          "*" = false;
+        };
       };
     };
   };
