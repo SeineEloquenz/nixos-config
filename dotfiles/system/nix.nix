@@ -40,7 +40,7 @@
         narinfo-cache-negative-ttl = 60;
 
         connect-timeout = 5;
-        max-silent-time = 30;
+        max-silent-time = 240;
     };
   };
 
