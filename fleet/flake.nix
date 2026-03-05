@@ -60,33 +60,6 @@
       overlays = [
         (final: prev:  {
           mtv-dl = mtv-dl.legacyPackages.${system}.mtv-dl;
-
-          calibre = prev.calibre.overrideAttrs {
-            installPhase = ''
-            runHook preInstall
-
-            export QMAKE="${prev.qt6.qtbase}/bin/qmake"
-
-            python setup.py install --root=$out \
-            --prefix=$out \
-            --libdir=$out/lib \
-            --staging-root=$out \
-            --staging-libdir=$out/lib \
-            --staging-sharedir=$out/share
-
-            PYFILES="$out/bin/* $out/lib/calibre/calibre/web/feeds/*.py
-            $out/lib/calibre/calibre/ebooks/metadata/*.py
-            $out/lib/calibre/calibre/ebooks/rtf2xml/*.py"
-
-            sed -i "s/env python[0-9.]*/python/" $PYFILES
-            sed -i "2i import sys; sys.argv[0] = 'calibre'" $out/bin/calibre
-
-            mkdir -p $out/share
-            cp -a man-pages $out/share/man
-
-            runHook postInstall
-            '';
-          };
         })
       ];
     };

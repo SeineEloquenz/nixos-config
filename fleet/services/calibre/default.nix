@@ -16,7 +16,6 @@
     options = {
       enableBookUploading = true;
       enableKepubify = false;
-      enableBookConversion = true;
     };
   };
 }
