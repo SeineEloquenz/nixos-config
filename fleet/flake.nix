@@ -60,14 +60,6 @@
       overlays = [
         (final: prev:  {
           mtv-dl = mtv-dl.legacyPackages.${system}.mtv-dl;
-          calibre-web = final.callPackage "${
-            prev.fetchFromGitHub {
-              owner = "stepbrobd";
-              repo = "nixpkgs";
-              rev = "calibre-web";
-              sha256 = "sha256-O+O/6/sOVYK1pDR+A1ctNZDH8vDXzGoDOJDp9u/wwwM=";
-            }
-          }/pkgs/by-name/ca/calibre-web/package.nix" { };
 
           calibre = prev.calibre.overrideAttrs {
             installPhase = ''
