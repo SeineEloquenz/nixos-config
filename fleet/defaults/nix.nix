@@ -10,7 +10,7 @@
       narinfo-cache-negative-ttl = 60;
 
       connect-timeout = 5;
-      max-silent-time = 30;
+      max-silent-time = 90;
     };
     # for nix-direnv, flakes
     extraOptions = ''
