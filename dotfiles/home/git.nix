@@ -1,10 +1,6 @@
 { config, pkgs, ... }:
 {
 
-  home.packages = [
-    pkgs.git-crypt
-  ];
-
   home.file.".ssh/allowed_signers".text = ''
     * ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIItxbSCMoiWOx3nAVAj3Xsu1jiX6IRj4VCxWOxbbSeFH id_ed25519
   '';
