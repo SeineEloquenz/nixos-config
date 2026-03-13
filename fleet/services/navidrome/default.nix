@@ -3,7 +3,9 @@
 { config, pkgs, lib, ... }:
 let
 
-  spotdl = pkgs.spotdl.override { ffmpeg = pkgs.ffmpeg-headless; };
+  ffmpeg = pkgs.ffmpeg-headless;
+
+  spotdl = pkgs.spotdl.override { inherit ffmpeg; };
 
   spotdlDataFolder = "/var/lib/matrix-spotdl";
   musicFolder = "/var/lib/navidrome/music";
@@ -96,7 +98,9 @@ in
   };
 
   environment.systemPackages = [
+    ffmpeg
     spotdlCli
+    pkgs.somedl
   ];
 
   systemd.services.spotdl-web = {

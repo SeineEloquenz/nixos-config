@@ -58,6 +58,7 @@
       inherit system;
       config = { allowUnfree = true; };  
       overlays = [
+        (import ./pkgs)
         (final: prev:  {
           mtv-dl = mtv-dl.legacyPackages.${system}.mtv-dl;
         })
