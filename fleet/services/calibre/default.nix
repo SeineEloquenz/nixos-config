@@ -16,6 +16,7 @@
     options = {
       enableBookUploading = true;
       enableKepubify = false;
+      calibreLibrary = "/var/lib/calibre";
     };
   };
 }
