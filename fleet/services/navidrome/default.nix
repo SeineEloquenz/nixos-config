@@ -9,6 +9,23 @@ let
   musicFolder = "/var/lib/navidrome/music";
 
   spotdlDir = "/var/lib/spotdl-web";
+
+  spotdlCommonArgs = [
+    "--cache-path" "${spotdlDir}/.cache"
+    "--client-id" "$CLIENT_ID"
+    "--client-secret" "$CLIENT_SECRET"
+    "--output" "\"${musicFolder}/{artist}/{album}/{title} - {artist}.{output-ext}\""
+  ];
+
+  spotdlCommonArgsStr = builtins.concatStringsSep " " spotdlCommonArgs;
+
+  spotdlCli = pkgs.writeShellScriptBin "spotdl-web-cli" ''
+    set -a
+    source ${spotdlDir}/.env
+    set +a
+
+    exec ${spotdl}/bin/spotdl "$@" ${spotdlCommonArgsStr}
+  '';
 in
 {
   deployment.keys.matrix-spotdl-secrets = {
@@ -78,13 +95,17 @@ in
     };
   };
 
+  environment.systemPackages = [
+    spotdlCli
+  ];
+
   systemd.services.spotdl-web = {
     description = "spotdl-web | Download spotify songs from the web";
     after = [ "network.target" ];
     wantedBy = [ "multi-user.target" ];
 
     serviceConfig = {
-      ExecStart = "${spotdl}/bin/spotdl web --cache-path ${spotdlDir}/.cache --client-id $CLIENT_ID --client-secret $CLIENT_SECRET --host \"0.0.0.0\" --keep-alive --web-use-output-dir --output \"${musicFolder}/{artist}/{album}/{title} - {artist}.{output-ext}\"";
+      ExecStart = "${spotdl}/bin/spotdl web ${spotdlCommonArgsStr} --host \"0.0.0.0\" --keep-alive --web-use-output-dir";
       EnvironmentFile = "${spotdlDir}/.env";
       User = "navidrome";
       Type = "simple";
