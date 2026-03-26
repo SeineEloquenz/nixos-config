@@ -42,7 +42,7 @@ jobs:
             echo "Null version found"
             echo "updated=false" >> $GITHUB_OUTPUT
           elif [ "${{ steps.get-latest.outputs.version }}" != "${{ steps.get-current.outputs.current }}" ]; then
-            echo "Updating ${{ matrix.servie }} from version ${{ steps.get-current.outputs.current }} to ${{ steps.get-latest.outputs.version }}"
+            echo "Updating ${{ matrix.service }} from version ${{ steps.get-current.outputs.current }} to ${{ steps.get-latest.outputs.version }}"
             sed -i -E 's/version = ".*";/version = "${{ steps.get-latest.outputs.version }}";/' services/${{ matrix.service }}/default.nix
             echo "updated=true" >> $GITHUB_OUTPUT
           else
@@ -54,7 +54,7 @@ jobs:
         if: steps.check-update.outputs.updated == 'true'
         uses: peter-evans/create-pull-request@v6
         with:
-          commit-message: "Update ${{ matrix.version }} to ${{ steps.get-latest.outputs.version }}"
+          commit-message: "Update ${{ matrix.service }} to ${{ steps.get-latest.outputs.version }}"
           title: "Update ${{ matrix.service }} to ${{ steps.get-latest.outputs.version }}"
           body: |
             This pull request updates [${{ matrix.upstream_repo }}](https://github.com/${{ matrix.upstream_repo }}).
