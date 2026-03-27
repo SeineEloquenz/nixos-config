@@ -92,6 +92,8 @@ in {
     autoUpdateApps.enable = true;
 
     settings = {
+      "integrity.check.disabled" = true;
+
       maintenance_window_start = 3;
       
       mail_smtpmode = "smtp";
