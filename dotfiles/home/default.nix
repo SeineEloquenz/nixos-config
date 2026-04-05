@@ -34,6 +34,7 @@
     flare-signal
     foliate
     fractal
+    gelly
     gnome-network-displays
     ausweisapp
     rquickshare
