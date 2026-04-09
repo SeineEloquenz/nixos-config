@@ -94,6 +94,7 @@ in {
     gtk = with theming; {
       enable = true;
       theme = gtkTheme;
+      gtk4.theme = gtkTheme;
       inherit cursorTheme iconTheme font;
     };
 

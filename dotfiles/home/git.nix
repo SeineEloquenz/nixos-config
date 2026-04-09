@@ -12,6 +12,9 @@
 
   programs.git = {
     enable = true;
+
+    signing.format = "openpgp";
+
     lfs.enable = true;
     settings = {
       pull.rebase = true;
