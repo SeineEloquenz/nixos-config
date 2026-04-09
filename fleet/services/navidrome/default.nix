@@ -7,7 +7,6 @@ let
 
   spotdl = pkgs.spotdl.override { inherit ffmpeg; };
 
-  spotdlDataFolder = "/var/lib/matrix-spotdl";
   musicFolder = "/var/lib/navidrome/music";
 
   spotdlDir = "/var/lib/spotdl-web";
@@ -30,14 +29,6 @@ let
   '';
 in
 {
-  deployment.keys.matrix-spotdl-secrets = {
-    name = "secrets.json";
-    user = "navidrome";
-    group = "navidrome";
-    destDir = spotdlDataFolder;
-    keyCommand = lib.fleet.mkKey "navidrome/matrix-spotdl-secrets.json";
-  };
-
   deployment.keys.navidrome-env = {
     name = "navidrome.env";
     user = "navidrome";
@@ -119,21 +110,5 @@ in
       StateDirectory = "spotdl-web";
       WorkingDirectory = "${spotdlDir}";
     };
-  };
-
-  services.matrix-spotdl = {
-    enable = true;
-    user = "navidrome";
-    config = {
-      homeserver = "https://${homeserverUrl}";
-      localpart = "matrix-spotdl";
-      account_storage_path = "${spotdlDataFolder}/account";
-      output = "${musicFolder}/{artist}/{album}/{title} - {artist}.{output-ext}";
-      num_threads = 12;
-      spotdl_cmd = "${spotdl}/bin/spotdl";
-      subscription_update_timer = 360;
-    };
-    secretsFile = "${spotdlDataFolder}/secrets.json";
-    stateDir = spotdlDataFolder;
   };
 }
