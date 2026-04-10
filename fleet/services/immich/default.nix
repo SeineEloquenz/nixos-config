@@ -4,7 +4,7 @@
 , pkgs
 , ... }:
 let
-  version = "v2.7.3";
+  version = "v2.7.4";
 
   dockerPkg = pkgs.docker;
   docker = "${dockerPkg}/bin/docker";
