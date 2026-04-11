@@ -16,6 +16,8 @@ in
 
     # https://docs.tandoor.dev/system/configuration/
     extraConfig = {
+      ALLOWED_HOSTS = [ "recipes.${domain}" ];
+
       MEDIA_ROOT = "/var/lib/tandoor-recipes/media";
 
       SORT_TREE_BY_NAME = 1;
