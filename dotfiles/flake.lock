@@ -202,11 +202,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1776097057,
-        "narHash": "sha256-O9U/6ao/ViIKcKqHYagCkZ+T3ot9FgHSOOUSQH6wHZI=",
+        "lastModified": 1776369822,
+        "narHash": "sha256-qEmsuZu9+7Z58jaXfHx8TSolDaS92dInWHp43HFGFnU=",
         "ref": "refs/heads/main",
-        "rev": "c6b61c9ea70ba2e8eb4630bc9b24d958a533b9a9",
-        "revCount": 729,
+        "rev": "1fff8a339ccfb26db28641e748333ba0da7035f9",
+        "revCount": 731,
         "type": "git",
         "url": "ssh://git@github.com/SeineEloquenz/fleet"
       },
