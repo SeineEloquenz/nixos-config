@@ -44,7 +44,7 @@ in rec {
 
   mkHost =
   { name
-  , additionalSpace ? "2048M"
+  , additionalSpace ? 8192
   , cache ? true
   , services ? []
   , targetUser ? "alexa"
@@ -73,10 +73,12 @@ in rec {
 
         formatConfigs.proxmox = { modulesPath, config, ... }: {
           imports = [ "${toString modulesPath}/virtualisation/proxmox-image.nix" ];
+          virtualisation.diskSize = additionalSpace;
+
           proxmox = {
             cloudInit.enable = false;
             qemuConf = {
-              inherit name additionalSpace;
+              inherit name;
             };
           };
         };
