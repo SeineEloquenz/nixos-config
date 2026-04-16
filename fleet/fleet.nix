@@ -190,6 +190,14 @@ rec {
       sv = "23.05";
     };
 
+    stash = {
+      additionalSpace = 32768;
+      services = [ ./services/stash ];
+      targetHost = "10.0.0.251";
+      tags = [ "stateful" ];
+      sv = "26.05";
+    };
+
     vault = {
       services = [ (import ./services/vaultwarden { domain = "eloque.nz"; mailHost = "eloque.nz"; }) ];
       targetHost = "10.0.0.252";
