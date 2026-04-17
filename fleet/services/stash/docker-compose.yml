@@ -1,6 +1,6 @@
 services:
   stash:
-    image: stashapp/stash:v${STASH_VERSION}
+    image: stashapp/stash:${STASH_VERSION}
     container_name: stash
     restart: unless-stopped
     ports:
