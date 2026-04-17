@@ -1,0 +1,23 @@
+services:
+  stash:
+    image: stashapp/stash:v${STASH_VERSION}
+    container_name: stash
+    restart: unless-stopped
+    ports:
+      - "9999:9999"
+    environment:
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
+      - STASH_STASH=/data/
+      - STASH_GENERATED=/generated/
+      - STASH_METADATA=/metadata/
+      - STASH_CACHE=/cache/
+    devices:
+      - /dev/dri:/dev/dri
+    volumes:
+      - /var/lib/stashapp/config:/root/.stash
+      - /var/lib/stashapp/data:/data
+      - /var/lib/stashapp/metadata:/metadata
+      - /var/lib/stashapp/cache:/cache
+      - /var/lib/stashapp/generated:/generated
+      - /var/lib/stashapp/content:/content

@@ -1,31 +1,44 @@
-{ lib, ... }:
+{ pkgs, lib, ... }:
 
+let
+  version = "0.31.1";
+
+  dockerPkg = pkgs.docker;
+  docker = "${dockerPkg}/bin/docker";
+in
 {
-  deployment.keys.stashjwt = {
-    name = "stashjwt";
-    user = "stash";
-    group = "stash";
-    destDir = "/etc/stash";
-    keyCommand = lib.fleet.mkKey "stashpw";
-  };
+  virtualisation.docker = {
+    enable = true;
+    package = dockerPkg;
 
-  deployment.keys.stashpw = {
-    name = "stashpw";
-    user = "stash";
-    group = "stash";
-    destDir = "/etc/stash";
-    keyCommand = lib.fleet.mkKey "stashjwt";
-  };
-
-  deployment.keys.stashss = {
-    name = "stashss";
-    user = "stash";
-    group = "stash";
-    destDir = "/etc/stash";
-    keyCommand = lib.fleet.mkKey "stashss";
+    autoPrune = {
+      enable = true;
+      dates = "daily";
+      flags = [ "--all" ];
+    };
   };
 
   networking.firewall.allowedTCPPorts = [ 80 ];
+
+  environment.etc."stash/compose.yml".source = ./docker-compose.yml;
+
+  environment.etc."stash/public.env".text = ''
+    STASH_VERSION=${version}
+  '';
+
+  systemd.services.stash-compose = {
+    description = "Stash ${version} docker compose service";
+    after = [ "network.target" ];
+ 
+    serviceConfig = {
+      Type = "simple";
+      ExecStartPre = "${pkgs.bash}/bin/bash -c \"echo ${version}\"";
+      ExecStart = "${docker} compose --env-file /etc/stash/public.env -f /etc/stash/compose.yml up";
+      ExecStop = "${docker} compose --env-file /etc/stash/public.env -f /etc/stash/compose.yml down";
+    };
+
+    wantedBy = [ "multi-user.target" ];
+  };
 
   services.nginx = {
     enable = true;
@@ -44,19 +57,6 @@
       };
 
       quic = true;
-    };
-  };
-
-  services.stash = {
-    enable = true;
-
-    username = "user";
-    passwordFile = "/etc/stash/stashpw";
-    jwtSecretKeyFile = "/etc/stash/stashjwt";
-    sessionStoreKeyFile = "/etc/stash/stashss";
-
-    settings = {
-      plugins_path = lib.mkForce "/var/lib/stash/plugins";
     };
   };
 }
