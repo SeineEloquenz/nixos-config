@@ -16,6 +16,8 @@ jobs:
             upstream_repo: immich-app/immich
           - service: ghostfolio
             upstream_repo: ghostfolio/ghostfolio
+          - service: stash
+            upstream_repo: stashapp/stash
 
     steps:
       - name: Checkout repository
