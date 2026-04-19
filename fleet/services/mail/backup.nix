@@ -2,18 +2,27 @@
 , lib
 , ... }:
 
-let
-  secretName = "mailbackup-server";
-in
 {
-  mailserver.backup = {
+  services.rsnapshot = {
     enable = true;
-    retain = {
-      daily = 2;
-      hourly = 1;
-      weekly = 12;
+
+    extraConfig = ''
+      retain	daily	2
+      retain	hourly	1
+      retain	weekly	12
+
+      snapshot_root	/var/rsnapshot
+
+      cmd_postexec	${pkgs.coreutils}/bin/chown -R backup:virtualMail /var/rsnapshot
+
+      backup	/var/rsnapshot/	localhost/
+    '';
+
+    cronIntervals = {
+      hourly = "0 * * * *";
+      daily  = "30 3 * * *";
+      weekly = "0 4 * * 0";
     };
-    cmdPostexec = "${pkgs.coreutils}/bin/chown -R backup:virtualMail /var/rsnapshot";
   };
 
   services.rsyncd = {
@@ -27,9 +36,12 @@ in
       };
     };
   };
+
   users.users.backup = {
     group = "virtualMail";
     isNormalUser = true;
-    openssh.authorizedKeys.keys = [ "command=\"${pkgs.rrsync}/bin/rrsync -ro /var/rsnapshot/\"  ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIV8sfqNFIuqJUocjvgAX7okClBJp3CXxArAx88RPRNj backup@mail" ];
+    openssh.authorizedKeys.keys = [
+      "command=\"${pkgs.rrsync}/bin/rrsync -ro /var/rsnapshot/\"  ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIV8sfqNFIuqJUocjvgAX7okClBJp3CXxArAx88RPRNj backup@mail"
+    ];
   };
 }
