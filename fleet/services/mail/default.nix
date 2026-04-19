@@ -32,9 +32,6 @@ in
 
     enableManageSieve = true;
 
-    monitoring.enable = true;
-    monitoring.alertAddress = "seine.eloquenz@gmail.com";
-
     fullTextSearch = {
       enable = true;
       autoIndex = true;
