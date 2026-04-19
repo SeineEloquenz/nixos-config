@@ -40,26 +40,6 @@
         "type": "github"
       }
     },
-    "dell-fan-control": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1695230419,
-        "narHash": "sha256-dA/2Y6eFXqwiPKbrmsUM6X+M8podsXJaaKzKVY4B93Y=",
-        "owner": "SeineEloquenz",
-        "repo": "dell-r710-fan-control-nix",
-        "rev": "071a3013d8f3cf60256edb9ea0c209591f78d27c",
-        "type": "github"
-      },
-      "original": {
-        "owner": "SeineEloquenz",
-        "repo": "dell-r710-fan-control-nix",
-        "type": "github"
-      }
-    },
     "dyndns-nc": {
       "inputs": {
         "nixpkgs": [
@@ -361,7 +341,6 @@
     "root": {
       "inputs": {
         "colmena": "colmena",
-        "dell-fan-control": "dell-fan-control",
         "dyndns-nc": "dyndns-nc",
         "emberkeyd": "emberkeyd",
         "homepage": "homepage",
