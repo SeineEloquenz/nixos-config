@@ -7,9 +7,6 @@
     dyndns-nc.url = "github:SeineEloquenz/dyndns-nc-nix";
     dyndns-nc.inputs.nixpkgs.follows = "nixpkgs";
 
-    matrix-spotdl.url = "gitlab:a-0/matrix-spotdl";
-    matrix-spotdl.inputs.nixpkgs.follows = "nixpkgs";
-
     nixarr.url = "github:rasmus-kirk/nixarr";
     nixarr.inputs.nixpkgs.follows = "nixpkgs";
 
@@ -33,7 +30,6 @@
     nixpkgs,
     colmena,
     dyndns-nc,
-    matrix-spotdl,
     nixarr,
     nixos-mail,
     homepage,
@@ -67,7 +63,6 @@
     foreignModules = [
       dyndns-nc.nixosModules.default
       justshop.nixosModules.default
-      matrix-spotdl.nixosModules.default
       nixarr.nixosModules.default
       nixos-mail.nixosModules.default
     ];

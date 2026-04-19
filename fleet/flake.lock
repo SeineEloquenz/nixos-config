@@ -197,26 +197,6 @@
         "type": "github"
       }
     },
-    "matrix-spotdl": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1766072242,
-        "narHash": "sha256-wsnifg4LWCQbdzfvdY39tgyr6jOr9cdb0u0zzBkYpeg=",
-        "owner": "a-0",
-        "repo": "matrix-spotdl",
-        "rev": "abb55da34f9176dbdef7a34c04ab3ae13a72bfa0",
-        "type": "gitlab"
-      },
-      "original": {
-        "owner": "a-0",
-        "repo": "matrix-spotdl",
-        "type": "gitlab"
-      }
-    },
     "mtv-dl": {
       "locked": {
         "lastModified": 1736179657,
@@ -322,7 +302,6 @@
         "dyndns-nc": "dyndns-nc",
         "homepage": "homepage",
         "justshop": "justshop",
-        "matrix-spotdl": "matrix-spotdl",
         "mtv-dl": "mtv-dl",
         "nixarr": "nixarr",
         "nixos-mail": "nixos-mail",
