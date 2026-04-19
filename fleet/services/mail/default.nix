@@ -21,7 +21,7 @@ in
   }) accounts;
 
   mailserver = {
-    inherit fqdn;
+    inherit accounts forwards fqdn;
     enable = true;
 
     stateVersion = 3;
@@ -41,9 +41,6 @@ in
       enforced = "body";
     };
     indexDir = "/var/lib/dovecot/indices";
-
-    forwards = forwards;
-    loginAccounts = accounts;
 
     x509.useACMEHost = fqdn;
   };
