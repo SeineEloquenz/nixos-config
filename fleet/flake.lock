@@ -60,28 +60,6 @@
         "type": "github"
       }
     },
-    "emberkeyd": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1723651924,
-        "narHash": "sha256-RxT8PMwYLkUZQTe6TVLKI+zpGyApidwDk6GOXGIQYQ4=",
-        "ref": "refs/heads/main",
-        "rev": "dcd62051a3f0460c1471bcc7df5cc90d5ced9c6a",
-        "revCount": 16,
-        "submodules": true,
-        "type": "git",
-        "url": "https://github.com/embertalk-org/emberkeyd"
-      },
-      "original": {
-        "submodules": true,
-        "type": "git",
-        "url": "https://github.com/embertalk-org/emberkeyd"
-      }
-    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -342,7 +320,6 @@
       "inputs": {
         "colmena": "colmena",
         "dyndns-nc": "dyndns-nc",
-        "emberkeyd": "emberkeyd",
         "homepage": "homepage",
         "justshop": "justshop",
         "matrix-spotdl": "matrix-spotdl",

@@ -4,9 +4,6 @@
     colmena.url = "github:zhaofengli/colmena";
     colmena.inputs.nixpkgs.follows = "nixpkgs";
 
-    emberkeyd.url = "git+https://github.com/embertalk-org/emberkeyd?submodules=1";
-    emberkeyd.inputs.nixpkgs.follows = "nixpkgs";
-
     dyndns-nc.url = "github:SeineEloquenz/dyndns-nc-nix";
     dyndns-nc.inputs.nixpkgs.follows = "nixpkgs";
 
@@ -35,7 +32,6 @@
     self,
     nixpkgs,
     colmena,
-    emberkeyd,
     dyndns-nc,
     matrix-spotdl,
     nixarr,
@@ -70,7 +66,6 @@
 
     foreignModules = [
       dyndns-nc.nixosModules.default
-      emberkeyd.nixosModules.default
       justshop.nixosModules.default
       matrix-spotdl.nixosModules.default
       nixarr.nixosModules.default
