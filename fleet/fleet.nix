@@ -35,7 +35,7 @@ rec {
 
     ## Nix hosts
     audio = {
-      additionalSpace = 32768;
+      diskSize = 32768;
       services = [ ./services/audiobookshelf ];
       targetHost = "10.0.0.243";
       tags = [ "public" "stateful"];
@@ -43,7 +43,7 @@ rec {
     };
 
     books = {
-      additionalSpace = 16384;
+      diskSize = 16384;
       services = [ ./services/calibre ];
       targetHost = "10.0.0.239";
       tags = [ "public" "stateful" ];
@@ -51,7 +51,7 @@ rec {
     };
 
     cache = {
-      additionalSpace = 65536;
+      diskSize = 65536;
       services = [ ./services/cache ];
       targetHost = "10.0.0.129";
       tags = [ "infra" ];
@@ -108,7 +108,7 @@ rec {
     };
 
     docs = {
-      additionalSpace = 8192;
+      diskSize = 8192;
       services = [ (import ./services/paperless { domain = "eloque.nz"; }) ];
       targetHost = "10.0.0.250";
       sv = "23.11";
@@ -155,7 +155,7 @@ rec {
     };
 
     mail-backup = {
-      additionalSpace = 8192;
+      diskSize = 8192;
       services = [ (import ./services/mailBackup { mailDomain = "mail.eloque.nz"; }) ];
       targetHost = "10.0.0.247";
       tags = [ "infra" "stateful" ];
@@ -191,7 +191,7 @@ rec {
     };
 
     stash = {
-      additionalSpace = 32768;
+      diskSize = 32768;
       services = [ ./services/stash ];
       targetHost = "10.0.0.251";
       tags = [ "stateful" ];

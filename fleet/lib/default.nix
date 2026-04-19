@@ -44,7 +44,7 @@ in rec {
 
   mkHost =
   { name
-  , additionalSpace ? 8192
+  , diskSize ? 8192
   , cache ? true
   , services ? []
   , targetUser ? "alexa"
@@ -68,21 +68,13 @@ in rec {
           tags = tags;
         };
       }
+
       {
-        imports = [ inputs.nixos-generators.nixosModules.all-formats ];
-
-        formatConfigs.proxmox = { modulesPath, config, ... }: {
-          imports = [ "${toString modulesPath}/virtualisation/proxmox-image.nix" ];
-          virtualisation.diskSize = additionalSpace;
-
-          proxmox = {
-            cloudInit.enable = false;
-            qemuConf = {
-              inherit name;
-            };
-          };
+        virtualisation = {
+          inherit diskSize;
         };
       }
+
       (let
         subnetCache = fleetInfo.subnetCaches."${hostSubnet name}";
         subnetCachePriority = 30;

@@ -4,9 +4,6 @@
     colmena.url = "github:zhaofengli/colmena";
     colmena.inputs.nixpkgs.follows = "nixpkgs";
 
-    nixos-generators.url = "github:nix-community/nixos-generators";
-    nixos-generators.inputs.nixpkgs.follows = "nixpkgs";
-
     emberkeyd.url = "git+https://github.com/embertalk-org/emberkeyd?submodules=1";
     emberkeyd.inputs.nixpkgs.follows = "nixpkgs";
 
@@ -41,7 +38,6 @@
     self,
     nixpkgs,
     colmena,
-    nixos-generators,
     emberkeyd,
     dell-fan-control,
     dyndns-nc,

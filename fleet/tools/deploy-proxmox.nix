@@ -14,7 +14,7 @@ in pkgs.writeShellScriptBin "deploy-promox" ''
   fi
 
   echo Building proxmox image for vm $1 to deploy on $3...
-  nix build .#nixosConfigurations.$1.config.formats.proxmox
+  nix build .#nixosConfigurations.$1.config.system.build.image
 
   result=$(readlink -f ./result)
   vma=vzdump-qemu-$1.vma.zst

@@ -4,7 +4,10 @@
 , ... }:
 
 {
-  imports = [ ./hardware-configuration.nix ];
+  imports = [
+    ./hardware-configuration.nix
+    ./proxmox.nix
+  ];
 
   # Bootloader.
   boot.loader.grub.enable = true;
