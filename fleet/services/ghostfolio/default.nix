@@ -2,7 +2,7 @@
 , pkgs
 , ... }:
 let
-  version = "2.255.0";
+  version = "3.0.0";
   dataDir = "/var/lib/ghostfolio";
 
   dockerPkg = pkgs.docker;
@@ -39,7 +39,7 @@ in
     POSTGRES_USER=user
 
     # VARIOUS
-    DATABASE_URL=postgresql://''${POSTGRES_USER}:''${POSTGRES_PASSWORD}@postgres:5432/''${POSTGRES_DB}?connect_timeout=300&sslmode=prefer
+    DATABASE_URL=postgresql://''${POSTGRES_USER}:''${POSTGRES_PASSWORD}@postgres:5432/''${POSTGRES_DB}?connect_timeout=300
   '';
 
   deployment.keys.ghostfolio-env = {
