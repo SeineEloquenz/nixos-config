@@ -197,22 +197,6 @@
         "type": "github"
       }
     },
-    "mtv-dl": {
-      "locked": {
-        "lastModified": 1736179657,
-        "narHash": "sha256-OkvqFat5gffA+RYdpPGtn6lURf9o4xR3cureNvDyXAE=",
-        "owner": "jtrees",
-        "repo": "nixpkgs",
-        "rev": "629ca9981fa42c438612b5a08666bd9fb49b2d93",
-        "type": "github"
-      },
-      "original": {
-        "owner": "jtrees",
-        "ref": "init-mtv-dl",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
     "nix-github-actions": {
       "inputs": {
         "nixpkgs": [
@@ -302,7 +286,6 @@
         "dyndns-nc": "dyndns-nc",
         "homepage": "homepage",
         "justshop": "justshop",
-        "mtv-dl": "mtv-dl",
         "nixarr": "nixarr",
         "nixos-mail": "nixos-mail",
         "nixpkgs": "nixpkgs"

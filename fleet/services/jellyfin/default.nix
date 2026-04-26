@@ -5,6 +5,4 @@
     enable = true;
     openFirewall = true;
   };
-
-  environment.systemPackages = [ pkgs.mtv-dl ];
 }

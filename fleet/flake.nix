@@ -18,9 +18,6 @@
 
     justshop.url = "github:SeineEloquenz/justshop";
     justshop.inputs.nixpkgs.follows = "nixpkgs";
-
-    # Remove after https://github.com/NixOS/nixpkgs/pull/270215 has been merged
-    mtv-dl.url = "github:jtrees/nixpkgs/init-mtv-dl";
   };
 
   description = "Fleet Configuration";
@@ -34,7 +31,6 @@
     nixos-mail,
     homepage,
     justshop,
-    mtv-dl,
   }:
   let
 
@@ -43,9 +39,6 @@
       config = { allowUnfree = true; };  
       overlays = [
         (import ./pkgs)
-        (final: prev:  {
-          mtv-dl = mtv-dl.legacyPackages.${system}.mtv-dl;
-        })
       ];
     };
     mkStable = mkPkgs nixpkgs;
