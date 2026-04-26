@@ -49,7 +49,11 @@
     android_sdk.accept_license = true;
   };
 
-  nixpkgs.overlays = lib.mapAttrsToList (n: v: v) (import ../overlays) ++ [
+  nixpkgs.overlays = [
+    inputs.fleet.inputs.colmena.overlay
+  ]
+  ++ lib.mapAttrsToList (n: v: v) (import ../overlays)
+  ++ [
     (import ../pkgs { inherit lib; inputs = inputs; })
   ];
 }
