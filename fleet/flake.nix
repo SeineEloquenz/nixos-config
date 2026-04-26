@@ -60,27 +60,25 @@
       nixos-mail.nixosModules.default
     ];
 
-    conf = self.nixosConfigurations;
-
   in
   {
 
     nixosConfigurations = with lib; let targetHosts = (lib.mapAttrsToList (name: value: value.targetHost) fleetInfo.hosts);
     in assert length targetHosts == length (unique targetHosts); lib.mapAttrs (name: value: lib.fleet.mkHost value) (lib.filterAttrs (name: value: value.sv != "foreign") fleetInfo.hosts);
 
-    colmena = {
+    colmenaHive = colmena.lib.makeHive ({
       meta = {
         description = "Fleet Configuration";
         nixpkgs = mkStable "x86_64-linux";
-        nodeNixpkgs = builtins.mapAttrs (name: value: value.pkgs) conf;
-        nodeSpecialArgs = builtins.mapAttrs (name: value: value._module.specialArgs) conf;
+        nodeNixpkgs = builtins.mapAttrs (name: value: value.pkgs) self.nixosConfigurations;
+        nodeSpecialArgs = builtins.mapAttrs (name: value: value._module.specialArgs) self.nixosConfigurations;
       };
-    } // builtins.mapAttrs (name: value: { imports = value._module.args.modules; }) conf;
+    } // builtins.mapAttrs (name: value: { imports = value._module.args.modules; }) self.nixosConfigurations);
 
     fleet = fleetInfo;
 
     packages."x86_64-linux" = let pkgs = mkStable "x86_64-linux"; in {
-      colmena = pkgs.colmena;
+      colmena = colmena.packages."x86_64-linux".colmena;
       deploy-proxmox = pkgs.callPackage ./tools/deploy-proxmox.nix { inherit fleetInfo; };
     };
 
