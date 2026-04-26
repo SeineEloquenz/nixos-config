@@ -34,20 +34,19 @@
   }:
   let
 
-    mkPkgs = pkgs: system: import pkgs {
-      inherit system;
+    pkgs = import nixpkgs {
+      system = "x86_64-linux";
       config = { allowUnfree = true; };  
       overlays = [
         (import ./pkgs)
       ];
     };
-    mkStable = mkPkgs nixpkgs;
 
     mkLib = import ./lib;
     lib = nixpkgs.lib.extend(self: super: {
       fleet = mkLib {
         lib = self;
-        inherit fleetInfo inputs foreignModules mkStable;
+        inherit pkgs fleetInfo inputs foreignModules;
       };
     });
 
@@ -69,20 +68,20 @@
     colmenaHive = colmena.lib.makeHive ({
       meta = {
         description = "Fleet Configuration";
-        nixpkgs = mkStable "x86_64-linux";
         nodeNixpkgs = builtins.mapAttrs (name: value: value.pkgs) self.nixosConfigurations;
         nodeSpecialArgs = builtins.mapAttrs (name: value: value._module.specialArgs) self.nixosConfigurations;
+        nixpkgs = pkgs;
       };
     } // builtins.mapAttrs (name: value: { imports = value._module.args.modules; }) self.nixosConfigurations);
 
     fleet = fleetInfo;
 
-    packages."x86_64-linux" = let pkgs = mkStable "x86_64-linux"; in {
+    packages."x86_64-linux" = {
       colmena = colmena.packages."x86_64-linux".colmena;
       deploy-proxmox = pkgs.callPackage ./tools/deploy-proxmox.nix { inherit fleetInfo; };
     };
 
-    devShells."x86_64-linux".default = let pkgs = mkStable "x86_64-linux"; in pkgs.mkShell {
+    devShells."x86_64-linux".default = pkgs.mkShell {
       buildInputs = with pkgs; [ keepassxc ];
     };
   };

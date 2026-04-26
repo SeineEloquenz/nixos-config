@@ -1,7 +1,7 @@
 { lib
+, pkgs
 , inputs
 , foreignModules
-, mkStable
 , fleetInfo }:
 let
   firstIpOctets = host: lib.take 3 (lib.splitString "."  host);
@@ -55,8 +55,7 @@ in rec {
   , hwProfile ? ../profiles/vm
   , sv
   , ... }: lib.nixosSystem {
-    inherit system lib;
-    pkgs = mkStable system;
+    inherit system pkgs lib;
     modules = foreignModules ++ services ++ [
       ../modules
       ../defaults
