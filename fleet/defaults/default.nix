@@ -1,11 +1,19 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
   imports = [
+    ./failure.nix
     ./nix.nix
     ./docs.nix
     ./pkgs.nix
   ];
+
+  systemd.email-notify.enable = true;
 
   i18n.defaultLocale = "en_US.UTF-8";
 

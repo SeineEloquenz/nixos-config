@@ -1,10 +1,17 @@
-{ serverDomain
-, acmeEmail
-, mailDomains
-, accounts
-, forwards ? {} }:
+{
+  serverDomain,
+  acmeEmail,
+  mailDomains,
+  accounts,
+  forwards ? { },
+}:
 
-{ config, lib, fleetInfo, ... }:
+{
+  config,
+  lib,
+  fleetInfo,
+  ...
+}:
 let
 
   subdomain = "mail";
@@ -13,6 +20,8 @@ let
 in
 {
   imports = [ ./backup.nix ];
+
+  systemd.email-notify.enable = lib.mkForce false;
 
   deployment.keys = lib.mapAttrs (name: value: {
     name = name;
@@ -43,7 +52,7 @@ in
   };
   security.acme.acceptTerms = true;
   security.acme.defaults.email = acmeEmail;
-#  security.acme.defaults.server = "https://acme-staging-v02.api.letsencrypt.org/directory";
+  #  security.acme.defaults.server = "https://acme-staging-v02.api.letsencrypt.org/directory";
 
   services.roundcube = {
     enable = true;
@@ -65,7 +74,10 @@ in
     '';
   };
   services.nginx.enable = true;
-  networking.firewall.allowedTCPPorts = [ 80 443 ];
+  networking.firewall.allowedTCPPorts = [
+    80
+    443
+  ];
 
   services.rspamd.locals."whitelist.conf".text = ''
     rules {
