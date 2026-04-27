@@ -8,13 +8,14 @@
   environment.etc."nix/inputs/nixpkgs".source = inputs.nixpkgs.outPath;
 
   nix = {
+    package = pkgs.lix;
+
     registry.me.flake = inputs.self;
     registry.nixpkgs.flake = inputs.nixpkgs;
     settings.auto-optimise-store = true;
-    settings.download-buffer-size = "1073741824";
     # for nix-direnv, flakes
     extraOptions = ''
-      experimental-features = nix-command flakes ca-derivations
+      experimental-features = nix-command flakes
     '';
 
     nixPath = [ "nixpkgs=/etc/nix/inputs/nixpkgs" ];
