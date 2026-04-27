@@ -35,7 +35,6 @@ in
   deployment.keys.tandoor-secrets = {
     name = "tandoor-secrets.env";
     destDir = "/etc";
-    user = "nginx";
     keyCommand = lib.fleet.mkKey "tandoor-secrets.env";
   };
 
