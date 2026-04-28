@@ -1,11 +1,12 @@
-{ inputs, lib, ... }:
+{ inputs, pkgs, lib, ... }:
 {
   nix = {
+    package = pkgs.lix;
+
     registry = lib.mkForce {};
     settings = {
       auto-optimise-store = true;
       trusted-users = [ "alexa" ];
-      download-buffer-size = "1073741824";
       narinfo-cache-positive-ttl = 60;
       narinfo-cache-negative-ttl = 60;
 
@@ -14,7 +15,7 @@
     };
     # for nix-direnv, flakes
     extraOptions = ''
-      experimental-features = nix-command flakes ca-derivations
+      experimental-features = nix-command flakes
     '';
 
     gc = {
