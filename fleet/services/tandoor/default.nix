@@ -4,12 +4,15 @@
 let
   domain = "eloque.nz";
   port = 8080;
+
+  user = "tandoor";
+  group = user;
 in
 {
   networking.firewall.allowedTCPPorts = [ port 80 ];
 
   services.tandoor-recipes = {
-    inherit port;
+    inherit user group port;
     enable = true;
 
     address = "0.0.0.0";
@@ -33,14 +36,15 @@ in
   };
 
   deployment.keys.tandoor-secrets = {
+    inherit user;
     name = "tandoor-secrets.env";
     destDir = "/etc";
     keyCommand = lib.fleet.mkKey "tandoor-secrets.env";
   };
 
-  users.groups.tandoor_recipes = {};
-  users.users.tandoor_recipes = {
-    group = "tandoor_recipes";
+  users.groups.${group} = {};
+  users.users.${user} = {
+    inherit group;
     isSystemUser = true;
   };
 
@@ -51,8 +55,8 @@ in
   };
 
   services.nginx = {
+    inherit user;
     enable = true;
-    user = "tandoor_recipes";
 
     recommendedGzipSettings = true;
     recommendedOptimisation = true;
