@@ -7,9 +7,6 @@
     dyndns-nc.url = "github:SeineEloquenz/dyndns-nc-nix";
     dyndns-nc.inputs.nixpkgs.follows = "nixpkgs";
 
-    nixarr.url = "github:rasmus-kirk/nixarr";
-    nixarr.inputs.nixpkgs.follows = "nixpkgs";
-
     nixos-mail.url = "gitlab:simple-nixos-mailserver/nixos-mailserver/master";
     nixos-mail.inputs.nixpkgs.follows = "nixpkgs";
 
@@ -27,7 +24,6 @@
     nixpkgs,
     colmena,
     dyndns-nc,
-    nixarr,
     nixos-mail,
     homepage,
     justshop,
@@ -55,7 +51,6 @@
     foreignModules = [
       dyndns-nc.nixosModules.default
       justshop.nixosModules.default
-      nixarr.nixosModules.default
       nixos-mail.nixosModules.default
     ];
 

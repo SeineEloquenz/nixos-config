@@ -143,12 +143,6 @@
         "/notifications/hub/negotiate".proxyPass = http "${vaultIp}:8000";
       };
 
-      "videos.eloque.nz" = mkProxy {
-        "/" = {
-          proxyPass = http "${lib.fleet.hostIp "videos"}:8096";
-          proxyWebsockets = true;
-        };
-      };
     };
   };
 }

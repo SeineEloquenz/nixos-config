@@ -206,7 +206,7 @@ rec {
     };
 
     videos = {
-      services = [ ./services/media ];
+      services = [ ];
       targetHost = "10.0.0.242";
       tags = [ "public" "stateful" ];
       sv = "24.05";
