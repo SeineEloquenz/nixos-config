@@ -21,9 +21,11 @@
 
   security.sudo.wheelNeedsPassword = false;
 
+  users.mutableUsers = false;
   users.users.alexa = {
     isNormalUser = true;
     description = "alexa";
+    hashedPassword = "$y$jFT$1TWCQJIFvMWR7.6GTNMxF.$AerpuTbQl0VBgRiRIEcwYjro.JFb0kN5Pa6HDuYHaT7";
     openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGHS8K7sWZiuwXDgrz1ffa+pOoZQ4Is3bjpJNl4t1Gas guests"
     ];
