@@ -26,6 +26,7 @@
     photoloc
     wa-restore-exif
 
+    pytr
     traderepublic-to-ghostfolio
 
     eyedropper
