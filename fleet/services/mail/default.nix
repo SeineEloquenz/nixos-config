@@ -44,7 +44,6 @@ in
     fullTextSearch = {
       enable = true;
       autoIndex = true;
-      enforced = "body";
     };
     indexDir = "/var/lib/dovecot/indices";
 

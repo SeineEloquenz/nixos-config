@@ -7,7 +7,7 @@
     dyndns-nc.url = "github:SeineEloquenz/dyndns-nc-nix";
     dyndns-nc.inputs.nixpkgs.follows = "nixpkgs";
 
-    nixos-mail.url = "gitlab:simple-nixos-mailserver/nixos-mailserver/master";
+    nixos-mail.url = "gitlab:simple-nixos-mailserver/nixos-mailserver";
     nixos-mail.inputs.nixpkgs.follows = "nixpkgs";
 
     homepage.url = "git+https://github.com/SeineEloquenz/homepage?submodules=1";
