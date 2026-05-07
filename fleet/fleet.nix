@@ -118,6 +118,7 @@ rec {
       services = [
         ./services/docker
         ./services/justshop
+        ./services/miniflux
       ];
       targetHost = "10.0.0.241";
       tags = [ "stateful" ];

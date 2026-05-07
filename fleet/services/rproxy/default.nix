@@ -122,6 +122,13 @@
         "/media/".proxyPass = http "${lib.fleet.hostIp "recipes"}";
       };
 
+      "rss.eloque.nz" = mkProxy {
+        "/" = {
+          proxyPass = http "${lib.fleet.hostIp "heap"}:9999";
+          proxyWebsockets = true;
+        };
+      };
+
       "seine.eloque.nz" = mkProxy {
         "/".root = inputs.homepage.packages.x86_64-linux.default;
       };
