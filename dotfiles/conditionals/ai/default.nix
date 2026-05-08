@@ -3,7 +3,11 @@
 {
   services.ollama = {
     enable = true;
-    package = pkgs.ollama-vulkan;
+    package = pkgs.ollama-rocm;
+
+    environmentVariables = {
+      OLLAMA_CONTEXT_LENGTH = "128000";
+    };
 
     syncModels = true;
     loadModels = [
