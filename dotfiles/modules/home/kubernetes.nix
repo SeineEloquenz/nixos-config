@@ -40,7 +40,7 @@ in {
 
     home.sessionVariables = buildKubeconfigVariable cfg.clusters;
 
-    programs.vscode.extensions = if config.programs.vscode.enable then [
+    programs.vscodium.profiles.default.extensions = if config.programs.vscodium.enable then [
       pkgs.vscode-extensions.ms-kubernetes-tools.vscode-kubernetes-tools
     ] else [];
 

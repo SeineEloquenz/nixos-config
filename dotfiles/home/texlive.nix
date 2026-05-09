@@ -1,7 +1,7 @@
 { pkgs
 , ... }:
 {
-  programs.vscode.profiles.default = {
+  programs.vscodium.profiles.default = {
 
     userSettings = {
       "latex-workshop.latex.outDir" = "%DIR%/out";
