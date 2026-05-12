@@ -12,6 +12,7 @@
     syncModels = true;
     loadModels = [
       "qwen3.5:9b"
+      "gemma4:26b"
     ];
   };
 }
