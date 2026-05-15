@@ -10,8 +10,8 @@ python3.pkgs.buildPythonApplication rec {
   src = fetchFromGitHub {
     owner = "ChemistryGull";
     repo = "SomeDL";
-    rev = "v1.3.3";
-    hash = "sha256-LZrXUIqqjd8wQVEagLG1mM849TphCWCQuFZjEN8fNMo=";
+    rev = "v1.4.0";
+    hash = "sha256-wGIYb+PFmvV4W02wP9oREz68zi/5wGz8lT8OwiL9Hfo=";
   };
 
   format = "pyproject"; # change to "setuptools" if no pyproject.toml
