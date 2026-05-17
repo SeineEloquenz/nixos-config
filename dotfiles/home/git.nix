@@ -18,6 +18,8 @@
     lfs.enable = true;
     settings = {
       pull.rebase = true;
+      push.autoSetupRemote = true;
+
       init.defaultBranch = "main";
       core.autoclrf = "input";
 
