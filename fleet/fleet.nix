@@ -34,6 +34,14 @@ rec {
     "rack-0.pve" = mkForeign "192.168.100.131";
 
     ## Nix hosts
+    actual = {
+      diskSize = 8192;
+      services = [ ./services/actual ];
+      targetHost = "10.0.0.248";
+      tags = [ "stateful" ];
+      sv = "26.05";
+    };
+
     audio = {
       diskSize = 32768;
       services = [ ./services/audiobookshelf ];

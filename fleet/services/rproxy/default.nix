@@ -37,6 +37,13 @@
 
     virtualHosts = with lib.fleet.proxy; {
       # eloque.nz
+      "actual.eloque.nz" = mkProxy {
+        "/" = {
+          proxyPass = http "${lib.fleet.hostIp "actual"}:3000";
+          proxyWebsockets = true;
+        };
+      };
+
       "audio.eloque.nz" = mkProxy {
         "/" = {
           proxyPass = http "${lib.fleet.hostIp "audio"}:8000";
