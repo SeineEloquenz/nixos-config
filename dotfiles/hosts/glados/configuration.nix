@@ -2,7 +2,6 @@
 
 {
   imports = [
-    ./../../conditionals/ai
     ./../../conditionals/gaming
     ./../../conditionals/sunshine
   ];
