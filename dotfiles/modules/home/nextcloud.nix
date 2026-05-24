@@ -20,8 +20,6 @@ in
 
   config = lib.mkIf cfg.enable {
 
-    home.packages = [ pkgs.nextcloud-client ];
-
     home.file = let
       nextcloudLink = if (cfg.symlink == "") then {} else {
         Nextcloud = {
