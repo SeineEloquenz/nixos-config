@@ -18,6 +18,10 @@ lib.mkMerge [
     extraGroups = [ "docker" ];
   })
 
+  (lib.mkIf config.virtualisation.podman.enable {
+    extraGroups = [ "podman" ];
+  })
+
   (lib.mkIf config.services.printing.enable {
     extraGroups = [ "scanner" "lp" ];
   })
