@@ -2,8 +2,10 @@
 , ... }:
 
 {
-  virtualisation.docker = {
+  virtualisation.podman = {
     enable = true;
+    dockerCompat = true;
+    dockerSocket.enable = true;
 
     autoPrune = {
       enable = true;
@@ -12,6 +14,6 @@
   };
 
   environment.systemPackages = [
-    pkgs.docker-compose
+    pkgs.podman-compose
   ];
 }
