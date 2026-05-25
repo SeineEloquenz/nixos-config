@@ -31,6 +31,7 @@ rec {
     fancontrol-0 = mkForeign "10.0.0.103";
     pbs = mkForeign "10.100.0.8";
     idrac-0 = mkForeign "192.168.100.130";
+    "luks.rack-0.pve" = mkForeign "192.168.100.128";
     "rack-0.pve" = mkForeign "192.168.100.131";
 
     ## Nix hosts
