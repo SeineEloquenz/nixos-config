@@ -89,7 +89,6 @@ rec {
     };
 
     dns = let ip = "192.168.100.132"; in {
-      alias = [ "idrac" ];
       services = [
         (import ./services/dns {
           inherit ip;
@@ -100,7 +99,6 @@ rec {
         })
         ./services/dyndns
         (import ./services/wireguard { interface = "enu1u1u1"; port = 51820; subnet = "10.100.0"; })
-        ./services/idrac
       ];
       targetHost = ip;
       tags = [ "infra" ];
