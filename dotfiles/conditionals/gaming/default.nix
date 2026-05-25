@@ -16,8 +16,7 @@
 
   programs.gamescope = {
     enable = true;
-# Broken with steam until https://github.com/NixOS/nixpkgs/issues/351516 is fixed
-#    capSysNice = true;
+    capSysNice = true;
     args = [ "--backend sdl" ];
   };
 
