@@ -19,10 +19,6 @@
     nix-index-db.url = "github:Mic92/nix-index-database";
     nix-index-db.inputs.nixpkgs.follows = "nixpkgs";
 
-    idrac-6.url = "github:SeineEloquenz/idrac-6-nix";
-    idrac-6.inputs.nixpkgs.follows = "nixpkgs";
-    idrac-6.inputs.sops-nix.follows = "sops-nix";
-
     orchis-gtk.url = "github:vinceliuice/Orchis-theme";
     orchis-gtk.flake = false;
   };
@@ -34,7 +30,6 @@
     home-manager,
     lanzaboote,
     nix-index-db,
-    idrac-6,
     orchis-gtk,
     fleet
   }:
@@ -50,7 +45,6 @@
       {
         home-manager.sharedModules = [
           sops-nix.homeManagerModules.sops
-          idrac-6.homeManagerModules.idrac-6
           nix-index-db.homeModules.nix-index
           ./modules/home
         ];

@@ -281,29 +281,6 @@
         "url": "https://github.com/SeineEloquenz/homepage"
       }
     },
-    "idrac-6": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "sops-nix": [
-          "sops-nix"
-        ]
-      },
-      "locked": {
-        "lastModified": 1697477705,
-        "narHash": "sha256-QgYU88jIEG9R4jeXJhkMyyt7aE7POcEg3ZvIp4qNZK0=",
-        "owner": "SeineEloquenz",
-        "repo": "idrac-6-nix",
-        "rev": "de380fddfe0b647f0d1448736c3cd75154a23755",
-        "type": "github"
-      },
-      "original": {
-        "owner": "SeineEloquenz",
-        "repo": "idrac-6-nix",
-        "type": "github"
-      }
-    },
     "justshop": {
       "inputs": {
         "nixpkgs": [
@@ -473,7 +450,6 @@
       "inputs": {
         "fleet": "fleet",
         "home-manager": "home-manager",
-        "idrac-6": "idrac-6",
         "lanzaboote": "lanzaboote",
         "nix-index-db": "nix-index-db",
         "nixpkgs": "nixpkgs",
