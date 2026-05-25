@@ -41,6 +41,11 @@ in {
 
       "mail.eloque.nz" = guest;
 
+      "luks.rack-0.pve.${internalDomain}" = beforeInternalWildcard {
+        user = "root";
+        identityFile = "~/.ssh/rack-0";
+      };
+
       "rack-0.pve.${internalDomain}" = beforeInternalWildcard {
         user = "root";
         identityFile = "~/.ssh/rack-0";
