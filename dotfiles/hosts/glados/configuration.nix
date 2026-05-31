@@ -16,7 +16,7 @@
 
   # SData
   fileSystems."/run/media/alexa/SData" = {
-    device = "/dev/disk/by-label/SData";
+    device = "/dev/mapper/luks-SData";
     fsType = "ext4";
   };
 
@@ -27,7 +27,7 @@
 
   # IData
   fileSystems."/run/media/alexa/IData" = {
-    device = "/dev/disk/by-label/IData";
+    device = "/dev/mapper/luks-IData";
     fsType = "ext4";
   };
 

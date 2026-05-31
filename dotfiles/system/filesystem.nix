@@ -7,7 +7,7 @@
   };
 
   fileSystems."/" = {
-    device = "/dev/disk/by-label/root";
+    device = "/dev/mapper/luks-root";
     fsType = "ext4";
   };
 
@@ -27,5 +27,5 @@
     keyFile = "/crypto_keyfile.bin";
   };
 
-  swapDevices = [ { device = "/dev/disk/by-label/swap"; } ];
+  swapDevices = [ { device = "/dev/mapper/luks-swap"; } ];
 }
