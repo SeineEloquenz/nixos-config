@@ -6,12 +6,15 @@
     show_program_path = false;
   };
 
+  environment.defaultPackages = [];
+
   environment.systemPackages = with pkgs; [
     lm_sensors
     usbutils
     tree
     curl
     wget
+    rsync
     git
     git-lfs
     unrar
