@@ -108,7 +108,7 @@
       };
       "dl.music.eloque.nz" = mkProxy {
         "/" = {
-          proxyPass = http "${lib.fleet.hostIp "navidrome"}:8800";
+          proxyPass = http "${lib.fleet.hostIp "navidrome"}:5000";
           proxyWebsockets = true;
           basicAuthFile = "/etc/spotdl-auth";
         };

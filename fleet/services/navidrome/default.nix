@@ -5,28 +5,7 @@ let
 
   ffmpeg = pkgs.ffmpeg-headless;
 
-  spotdl = pkgs.spotdl.override { inherit ffmpeg; };
-
   musicFolder = "/var/lib/navidrome/music";
-
-  spotdlDir = "/var/lib/spotdl-web";
-
-  spotdlCommonArgs = [
-    "--cache-path" "${spotdlDir}/.cache"
-    "--client-id" "$CLIENT_ID"
-    "--client-secret" "$CLIENT_SECRET"
-    "--output" "\"${musicFolder}/{artist}/{album}/{title} - {artist}.{output-ext}\""
-  ];
-
-  spotdlCommonArgsStr = builtins.concatStringsSep " " spotdlCommonArgs;
-
-  spotdlCli = pkgs.writeShellScriptBin "spotdl-web-cli" ''
-    set -a
-    source ${spotdlDir}/.env
-    set +a
-
-    exec ${spotdl}/bin/spotdl "$@" ${spotdlCommonArgsStr}
-  '';
 in
 {
   deployment.keys.navidrome-env = {
@@ -37,15 +16,7 @@ in
     keyCommand = lib.fleet.mkKey "navidrome/env";
   };
 
-  deployment.keys.spotdl-env = {
-    name = ".env";
-    user = "navidrome";
-    group = "navidrome";
-    destDir = "/var/lib/spotdl-web";
-    keyCommand = lib.fleet.mkKey "navidrome/env";
-  };
-
-  networking.firewall.allowedTCPPorts = [ 4533 8800 ];
+  networking.firewall.allowedTCPPorts = [ 4533 5000 ];
 
   services.navidrome.enable = true;
 
@@ -90,25 +61,23 @@ in
 
   environment.systemPackages = [
     ffmpeg
-    spotdlCli
     pkgs.somedl
   ];
 
-  systemd.services.spotdl-web = {
-    description = "spotdl-web | Download spotify songs from the web";
+  systemd.services.somedl-web = {
+    description = "somedl-web | Download spotify songs from the web";
     after = [ "network.target" ];
     wantedBy = [ "multi-user.target" ];
 
     serviceConfig = {
-      ExecStart = "${spotdl}/bin/spotdl web ${spotdlCommonArgsStr} --host \"0.0.0.0\" --keep-alive --web-use-output-dir";
-      EnvironmentFile = "${spotdlDir}/.env";
+      ExecStart = "${pkgs.somedl}/bin/somedl web --host \"0.0.0.0\"";
       User = "navidrome";
       Type = "simple";
       KillMode = "process";
       Restart = "on-failure";
 
-      StateDirectory = "spotdl-web";
-      WorkingDirectory = "${spotdlDir}";
+      StateDirectory = "somedl-web";
+      WorkingDirectory = "/var/lib/somedl-web";
     };
   };
 }
