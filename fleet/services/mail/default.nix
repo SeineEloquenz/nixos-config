@@ -33,7 +33,7 @@ in
     inherit accounts forwards fqdn;
     enable = true;
 
-    stateVersion = 3;
+    stateVersion = 5;
 
     domains = mailDomains;
 
