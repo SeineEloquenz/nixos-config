@@ -10,8 +10,8 @@ python3.pkgs.buildPythonApplication rec {
   src = fetchFromGitHub {
     owner = "ChemistryGull";
     repo = "SomeDL";
-    rev = "v1.4.0";
-    hash = "sha256-wGIYb+PFmvV4W02wP9oREz68zi/5wGz8lT8OwiL9Hfo=";
+    rev = "v1.5.0";
+    hash = "sha256-yedy5beiMuD4ZDuKL8tguGx2MyN3rdXsirQgxF3rBSU=";
   };
 
   format = "pyproject"; # change to "setuptools" if no pyproject.toml
@@ -30,6 +30,8 @@ python3.pkgs.buildPythonApplication rec {
     rich
     ytmusicapi
     tomlkit
+    flask
+    waitress
   ];
 
   meta = with lib; {
