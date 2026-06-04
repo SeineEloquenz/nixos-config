@@ -15,6 +15,7 @@
 
     options = {
       enableBookUploading = true;
+      enableBookConversion = true;
       enableKepubify = false;
       calibreLibrary = "/var/lib/calibre";
     };
