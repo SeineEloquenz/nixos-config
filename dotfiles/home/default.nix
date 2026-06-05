@@ -38,6 +38,7 @@
     ausweisapp
     rquickshare
     televido
+    typesetter
     tor-browser
     tuba
     warp
