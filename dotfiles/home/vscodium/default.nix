@@ -8,12 +8,6 @@ let
       version = "0.28.5";
       sha256 = "13za2a9s1jrl26rakfww4hf3pkvkvkkkqx76kji7flwdqr20366q";
     }
-    {
-      name = "intellij-idea-keybindings";
-      publisher = "k--kato";
-      version = "1.7.6";
-      sha256 = "0xlsn9igy5bfk73ahizpfm0aqx5g0d4azb1nxisnmqp87y4phavr";
-    }
   ];
 in
 
@@ -35,6 +29,7 @@ in
         ms-azuretools.vscode-docker
         jnoortheen.nix-ide
         rust-lang.rust-analyzer
+        k--kato.intellij-idea-keybindings
       ] ++ extraExtensions;
 
       userSettings = {
