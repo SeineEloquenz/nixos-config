@@ -22,7 +22,6 @@ in
       enableExtensionUpdateCheck = false;
 
       extensions = with pkgs.vscode-extensions; [
-        github.copilot-chat
         fill-labs.dependi
         ms-python.python
         redhat.vscode-yaml
