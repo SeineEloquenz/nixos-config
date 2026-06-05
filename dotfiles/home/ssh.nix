@@ -37,7 +37,7 @@ in {
     enable = true;
     enableDefaultConfig = false;
     
-    matchBlocks = {
+    settings = {
 
       "mail.eloque.nz" = guest;
 
