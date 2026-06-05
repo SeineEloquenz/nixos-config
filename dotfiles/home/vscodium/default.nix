@@ -57,6 +57,7 @@ in
 
         "terminal.integrated.fontLigatures.enable" = true;
         "terminal.integrated.allowChords" = false;
+        "terminal.integrated.defaultProfile.linux" = "fish";
       };
 
       keybindings = ./keybindings.json;
