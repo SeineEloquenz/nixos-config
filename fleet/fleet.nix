@@ -63,6 +63,7 @@ rec {
       diskSize = 65536;
       services = [ ./services/cache ];
       targetHost = "10.0.0.129";
+      cache = false;
       tags = [ "infra" ];
       sv = "24.05";
     };
