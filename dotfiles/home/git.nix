@@ -21,7 +21,7 @@
       push.autoSetupRemote = true;
 
       init.defaultBranch = "main";
-      core.autoclrf = "input";
+      core.autocrlf = "input";
 
       commit.gpgsign = true;
       gpg.format = "ssh";
