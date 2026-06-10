@@ -39,7 +39,7 @@
   };
 
   services.journald.extraConfig = ''
-    "SystemMaxUse=512M"
+    SystemMaxUse=512M
   '';
 
   services.openssh.enable = true;
