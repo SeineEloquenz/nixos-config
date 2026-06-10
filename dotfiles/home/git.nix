@@ -13,7 +13,11 @@
   programs.git = {
     enable = true;
 
-    signing.format = "openpgp";
+    signing = {
+      format = "ssh";
+      key = "~/.ssh/id_ed25519.pub";
+      signByDefault = true;
+    };
 
     lfs.enable = true;
     settings = {
@@ -23,12 +27,10 @@
       init.defaultBranch = "main";
       core.autocrlf = "input";
 
-      commit.gpgsign = true;
-      gpg.format = "ssh";
       gpg.ssh.allowedSignersFile = "~/.ssh/allowed_signers";
-      user.name  = "Alexander Linder";
+
+      user.name = "Alexander Linder";
       user.email = "seine@eloque.nz";
-      user.signingkey = "~/.ssh/id_ed25519.pub";
     };
   };
 }
