@@ -2,7 +2,7 @@
 , pkgs
 , ... }:
 let
-  version = "3.9.0";
+  version = "3.10.0";
   dataDir = "/var/lib/ghostfolio";
 
   dockerPkg = pkgs.docker;
