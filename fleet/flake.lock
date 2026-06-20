@@ -257,6 +257,27 @@
         "type": "github"
       }
     },
+    "quits": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "rust-overlay": "rust-overlay"
+      },
+      "locked": {
+        "lastModified": 1781966625,
+        "narHash": "sha256-c4460Vz6J8CPql0gsqoSueQkZsYIDGbd3WcILMUYI10=",
+        "owner": "SeineEloquenz",
+        "repo": "quits",
+        "rev": "049e6dcc62f3c5ebd25bc0dc7c9c7ab14e1d7ee5",
+        "type": "github"
+      },
+      "original": {
+        "owner": "SeineEloquenz",
+        "repo": "quits",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "colmena": "colmena",
@@ -264,7 +285,29 @@
         "homepage": "homepage",
         "justshop": "justshop",
         "nixos-mail": "nixos-mail",
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": "nixpkgs",
+        "quits": "quits"
+      }
+    },
+    "rust-overlay": {
+      "inputs": {
+        "nixpkgs": [
+          "quits",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1781147846,
+        "narHash": "sha256-hBdiQYd40xRtBWBiXHUxuQYWmJBiK19YO1FiYgrmEo0=",
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "rev": "107c334f141854f563f8adf1db781dc453d92639",
+        "type": "github"
+      },
+      "original": {
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "type": "github"
       }
     },
     "stable": {

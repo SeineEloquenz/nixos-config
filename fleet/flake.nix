@@ -4,6 +4,9 @@
     colmena.url = "github:zhaofengli/colmena";
     colmena.inputs.nixpkgs.follows = "nixpkgs";
 
+    quits.url = "github:SeineEloquenz/quits";
+    quits.inputs.nixpkgs.follows = "nixpkgs";
+
     dyndns-nc.url = "github:SeineEloquenz/dyndns-nc-nix";
     dyndns-nc.inputs.nixpkgs.follows = "nixpkgs";
 
@@ -23,6 +26,7 @@
     self,
     nixpkgs,
     colmena,
+    quits,
     dyndns-nc,
     nixos-mail,
     homepage,
@@ -49,6 +53,7 @@
     fleetInfo = import ./fleet.nix { inherit lib; };
 
     foreignModules = [
+      quits.nixosModules.default
       dyndns-nc.nixosModules.default
       justshop.nixosModules.default
       nixos-mail.nixosModules.default

@@ -124,6 +124,7 @@ rec {
 
     heap = {
       services = [
+        ./services/quits
         ./services/docker
         ./services/justshop
         ./services/miniflux

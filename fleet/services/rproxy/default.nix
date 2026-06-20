@@ -121,6 +121,13 @@
         };
       };
 
+      "quits.eloque.nz" = mkProxy {
+        "/" = {
+          proxyPass = http "${lib.fleet.hostIp "heap"}:8080";
+          proxyWebsockets = true;
+        };
+      };
+
       "recipes.eloque.nz" = mkProxy {
         "/" = {
           proxyPass = http "${lib.fleet.hostIp "recipes"}:8080";
