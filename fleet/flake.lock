@@ -265,15 +265,32 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1782227963,
-        "narHash": "sha256-HoMNuRtCa3W9QKaoDy0W0dJnIVEbSFs9Q3OIhIvn2y4=",
+        "lastModified": 1782249786,
+        "narHash": "sha256-O4kk/s10VwFTv4PuNo5ZKILrNtwndc/C8xVRJa0bEHY=",
         "owner": "SeineEloquenz",
         "repo": "quits",
-        "rev": "69df073dd4028e8c4cd3a40ecdd8773efdbe6906",
+        "rev": "2ea5ae05c5d1ecf06da8b305035015ca24dda5a4",
         "type": "github"
       },
       "original": {
         "owner": "SeineEloquenz",
+        "repo": "quits",
+        "type": "github"
+      }
+    },
+    "quits-web": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1782248589,
+        "narHash": "sha256-9RI0eY1YHEkD7BwZ4mojwXtL/YjYTyFR0mc8x5QfAEc=",
+        "owner": "SeineEloquenz",
+        "repo": "quits",
+        "rev": "efef59b34987152e64d38155daad746e9a0b550b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "SeineEloquenz",
+        "ref": "web",
         "repo": "quits",
         "type": "github"
       }
@@ -286,7 +303,8 @@
         "justshop": "justshop",
         "nixos-mail": "nixos-mail",
         "nixpkgs": "nixpkgs",
-        "quits": "quits"
+        "quits": "quits",
+        "quits-web": "quits-web"
       }
     },
     "rust-overlay": {

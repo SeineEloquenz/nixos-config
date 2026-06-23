@@ -7,6 +7,9 @@
     quits.url = "github:SeineEloquenz/quits";
     quits.inputs.nixpkgs.follows = "nixpkgs";
 
+    quits-web.url = "github:SeineEloquenz/quits/web";
+    quits-web.flake = false;
+
     dyndns-nc.url = "github:SeineEloquenz/dyndns-nc-nix";
     dyndns-nc.inputs.nixpkgs.follows = "nixpkgs";
 
@@ -27,6 +30,7 @@
     nixpkgs,
     colmena,
     quits,
+    quits-web,
     dyndns-nc,
     nixos-mail,
     homepage,
@@ -53,7 +57,8 @@
     fleetInfo = import ./fleet.nix { inherit lib; };
 
     foreignModules = [
-      quits.nixosModules.default
+      quits.nixosModules.quits-server
+      quits.nixosModules.quits-web
       dyndns-nc.nixosModules.default
       justshop.nixosModules.default
       nixos-mail.nixosModules.default

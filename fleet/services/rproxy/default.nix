@@ -1,4 +1,5 @@
-{ lib
+{ pkgs
+, lib
 , inputs
 , ... }:
 {
@@ -24,6 +25,13 @@
 
   networking.firewall.allowedTCPPorts = [ 80 443 8448 ];
   networking.firewall.allowedUDPPorts = [ 443 8448 ];
+
+  services.quits-web = {
+    enable = true;
+    package = inputs.quits-web;
+    serverName = "app.quits.eloque.nz";
+    enableACME = true;
+  };
 
   services.nginx = {
     enable = true;
