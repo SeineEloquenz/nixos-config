@@ -43,6 +43,7 @@ in
 
     # TRACKINSIGHT
     TRACKINSIGHT_BASE_URL=http://trackinsight-proxy:8191
+    REQUEST_TIMEOUT=30000
   '';
 
   deployment.keys.ghostfolio-env = {
