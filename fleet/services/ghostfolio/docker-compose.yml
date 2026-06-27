@@ -74,6 +74,30 @@ services:
       timeout: 5s
       retries: 5
 
+  chrome:
+    image: docker.io/chromedp/headless-shell:latest
+    container_name: gf-chrome
+    restart: unless-stopped
+    init: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+  trackinsight-proxy:
+    image: ghcr.io/seineeloquenz/trackinsight-proxy:latest
+    container_name: gf-trackinsight-proxy
+    restart: unless-stopped
+    init: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      CHROME_URL: http://chrome:9222
+    depends_on:
+      - chrome
+
   feeder:
     image: ghcr.io/seineeloquenz/ghostfolio-feeder:master
     env_file:

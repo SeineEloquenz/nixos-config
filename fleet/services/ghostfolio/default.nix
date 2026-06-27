@@ -40,6 +40,9 @@ in
 
     # VARIOUS
     DATABASE_URL=postgresql://''${POSTGRES_USER}:''${POSTGRES_PASSWORD}@postgres:5432/''${POSTGRES_DB}?connect_timeout=300
+
+    # TRACKINSIGHT
+    TRACKINSIGHT_BASE_URL=http://trackinsight-proxy:8191
   '';
 
   deployment.keys.ghostfolio-env = {
