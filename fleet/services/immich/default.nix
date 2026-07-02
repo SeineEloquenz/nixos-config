@@ -4,7 +4,7 @@
 , pkgs
 , ... }:
 let
-  version = "v2.7.5";
+  version = "v3.0.0";
 
   dockerPkg = pkgs.docker;
   docker = "${dockerPkg}/bin/docker";
@@ -32,7 +32,7 @@ in
     UPLOAD_LOCATION=/var/lib/immich
 
     # The Immich version to use. You can pin this to a specific version like "v1.71.0"
-    IMMICH_VERSION=${version}
+    IMMICH_VERSION=${builtins.substring 0 2 version}
 
     # The values below this line do not need to be changed
     ###################################################################################
