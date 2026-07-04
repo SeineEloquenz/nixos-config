@@ -82,6 +82,14 @@ rec {
       sv = "23.05";
     };
 
+    code = {
+      diskSize = 16384;
+      services = [ (import ./services/forgejo { domain = "eloque.nz"; }) ];
+      targetHost = "10.0.0.245";
+      tags = [ "public" "stateful" ];
+      sv = "26.05";
+    };
+
     depot = {
       services = [ ./services/ghostfolio ];
       targetHost = "10.0.0.240";

@@ -79,6 +79,13 @@
         "/.well-known/nodeinfo".return = redirect "index.php/.well-known/nodeinfo";
       };
 
+      "code.eloque.nz" = mkProxy {
+        "/" = {
+          proxyPass = http "${lib.fleet.hostIp "code"}:3000";
+          proxyWebsockets = true;
+        };
+      };
+
       "depot.eloque.nz" = mkProxy {
         "/" = {
           proxyPass = http "${lib.fleet.hostIp "depot"}:3333";
