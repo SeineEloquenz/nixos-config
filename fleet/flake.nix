@@ -1,7 +1,7 @@
 {
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    colmena.url = "github:zhaofengli/colmena";
+    colmena.url = "github:nix-community/colmena";
     colmena.inputs.nixpkgs.follows = "nixpkgs";
 
     quits.url = "github:SeineEloquenz/quits";
