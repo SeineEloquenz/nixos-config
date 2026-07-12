@@ -28,7 +28,7 @@ in
       GUNICORN_MEDIA = 0;
 
       EMAIL_HOST = "mail.${domain}";
-      EMAIL_PORT = 587;
+      EMAIL_PORT = 465;
       EMAIL_HOST_USER = "no-reply@${domain}";
       EMAIL_USE_TLS = 1;
       DEFAULT_FROM_EMAIL = "no-reply@${domain}";     

@@ -25,8 +25,8 @@
       DOMAIN = "https://vault.${domain}";
       SMTP_HOST = "mail.${mailHost}";
       SMTP_FROM = "no-reply@${mailHost}";
-      SMTP_PORT = 587;
-      SMTP_SECURITY = "starttls";
+      SMTP_PORT = 465;
+      SMTP_SECURITY = "force_tls";
       SMTP_USERNAME = "no-reply@${mailHost}";
     };
     environmentFile = "/etc/vaultwarden.env";

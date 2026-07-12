@@ -104,7 +104,7 @@ in {
       mail_smtpauthtype = "PLAIN";
       mail_smtpauth = true;
       mail_smtphost = "mail.${mailDomain}";
-      mail_smtpport = 587;
+      mail_smtpport = 465;
       mail_smtpname = "no-reply@${mailDomain}";
 
       preview_max_memory = 8192;
