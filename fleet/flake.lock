@@ -164,11 +164,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1784113691,
-        "narHash": "sha256-Xbg5QQylibYTXKJggIMKUAl8Cb3Sk6LrETbJhxACZQM=",
+        "lastModified": 1784718435,
+        "narHash": "sha256-83ArqvnT/DguP5wEDYm0JCPx9Z/bKtSGtfg7BswuMXg=",
         "owner": "SeineEloquenz",
         "repo": "justshop",
-        "rev": "e27f3833f85e58a40e9b232648a1731d9ac3f5d7",
+        "rev": "d1c96fd19a7ce901095176cdbd701085893e06cf",
         "type": "github"
       },
       "original": {
@@ -223,11 +223,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1784497964,
-        "narHash": "sha256-vlHUuqAcbcH2RKmHbPiuQzbv1pnzzavXnI62RD0bqCU=",
+        "lastModified": 1784796856,
+        "narHash": "sha256-wWFrV5/Qbm+lyt5x20E/bSbfJiGKMo4RCxZV8cl/WZI=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "241313f4e8e508cb9b13278c2b0fa25b9ca27163",
+        "rev": "e2587caef70cea85dd97d7daab492899902dbf5d",
         "type": "github"
       },
       "original": {
