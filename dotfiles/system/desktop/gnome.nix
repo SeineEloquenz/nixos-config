@@ -11,6 +11,8 @@
   # Enable gnome keyring in pam
   security.pam.services.gdm.enableGnomeKeyring = true;
 
+  services.gnome.rygel.enable = false;
+
   environment.systemPackages = with pkgs; [
     # Gnome Software
     gnome-terminal
