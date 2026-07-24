@@ -5,6 +5,8 @@
   services.calibre-web = {
     enable = true;
 
+    calibrePackage = pkgs.calibre-no-speech;
+
     package = pkgs.calibre-web.overridePythonAttrs (old: rec {
       dependencies = old.dependencies ++ old.optional-dependencies.kobo;
     });
