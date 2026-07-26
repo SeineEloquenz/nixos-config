@@ -69,6 +69,8 @@ in
     after = [ "network.target" ];
     wantedBy = [ "multi-user.target" ];
 
+    path = [ pkgs.ffmpeg-headless ];
+
     serviceConfig = {
       ExecStart = "${pkgs.somedl}/bin/somedl web --host \"0.0.0.0\"";
       User = "navidrome";
