@@ -20,33 +20,12 @@ in
 
   services.navidrome.enable = true;
 
-  systemd.services.navidrome = let
-    settings = {
-      MusicFolder = "${musicFolder}";
-      ScanSchedule = "@every 5m";
-      Address = "0.0.0.0";
-      Port = 4533;
-      TranscodingCacheSize = "2GB";
-    };
-
-    navidromeConfig = builtins.toFile "navidrome.json" (builtins.toJSON (settings // {
-      Spotify.ID = "@spotifyId@";
-      Spotify.Secret = "@spotifySecret@";
-    }));
-
-    navidrome-secrets = pkgs.writeShellScript "navidrome-secrets" ''
-      ${pkgs.gnused}/bin/sed -e "s/@spotifyId@/$CLIENT_ID/" -e "s/@spotifySecret@/$CLIENT_SECRET/" \
-        ${navidromeConfig} > /var/lib/navidrome/navidrome.json
-    '';
-  in {
-    serviceConfig = {
-      EnvironmentFile = "/etc/navidrome.env";
-      ExecStartPre = navidrome-secrets;
-      ExecStart = lib.mkForce ''
-        ${lib.getExe pkgs.navidrome} --configfile navidrome.json
-      '';
-      User = "navidrome";
-    };
+  services.navidrome.settings = {
+    MusicFolder = "${musicFolder}";
+    ScanSchedule = "@every 5m";
+    Address = "0.0.0.0";
+    Port = 4533;
+    TranscodingCacheSize = "2GB";
   };
 
   environment.systemPackages = [
