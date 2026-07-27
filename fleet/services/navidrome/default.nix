@@ -21,11 +21,9 @@ in
   services.navidrome.enable = true;
 
   users.users.navidrome = {
-    home = "/home/navidrome";
-    createHome = true;
     group = "navidrome";
     isSystemUser = true;
-  }; 
+  };
   users.groups.navidrome = {
     members = [ "alexa" ];
   };
@@ -70,6 +68,8 @@ in
     wantedBy = [ "multi-user.target" ];
 
     path = [ pkgs.ffmpeg-headless ];
+
+    environment.HOME = "/var/lib/somedl-web";
 
     serviceConfig = {
       ExecStart = "${pkgs.somedl}/bin/somedl web --host \"0.0.0.0\"";
