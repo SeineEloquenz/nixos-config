@@ -177,6 +177,27 @@
         "type": "github"
       }
     },
+    "navidrome-dl": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1785163679,
+        "narHash": "sha256-yZH3RvauDCjW9FERiQTINLGbG4WnU7VvlRSiIs2rIQk=",
+        "owner": "SeineEloquenz",
+        "repo": "navidrome",
+        "rev": "585aa454af52d717f89cf02c3f03c56e3dea7d7e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "SeineEloquenz",
+        "ref": "dl",
+        "repo": "navidrome",
+        "type": "github"
+      }
+    },
     "nix-github-actions": {
       "inputs": {
         "nixpkgs": [
@@ -281,6 +302,7 @@
         "dyndns-nc": "dyndns-nc",
         "homepage": "homepage",
         "justshop": "justshop",
+        "navidrome-dl": "navidrome-dl",
         "nixos-mail": "nixos-mail",
         "nixpkgs": "nixpkgs",
         "quits": "quits",

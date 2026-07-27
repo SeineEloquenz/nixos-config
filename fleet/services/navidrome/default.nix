@@ -8,17 +8,10 @@ let
   musicFolder = "/var/lib/navidrome/music";
 in
 {
-  deployment.keys.navidrome-env = {
-    name = "navidrome.env";
-    user = "navidrome";
-    group = "navidrome";
-    destDir = "/etc";
-    keyCommand = lib.fleet.mkKey "navidrome/env";
-  };
-
   networking.firewall.allowedTCPPorts = [ 4533 5000 ];
 
   services.navidrome.enable = true;
+  services.navidrome.package = pkgs.navidrome-dl;
 
   services.navidrome.settings = {
     MusicFolder = "${musicFolder}";
@@ -26,6 +19,7 @@ in
     Address = "0.0.0.0";
     Port = 4533;
     TranscodingCacheSize = "2GB";
+    DL.SomedlURL = "http://127.0.0.1:5000";
   };
 
   environment.systemPackages = [
@@ -43,7 +37,7 @@ in
     environment.HOME = "/var/lib/somedl-web";
 
     serviceConfig = {
-      ExecStart = "${pkgs.somedl}/bin/somedl web --host \"0.0.0.0\"";
+      ExecStart = "${pkgs.somedl}/bin/somedl web --host \"127.0.0.1\"";
       User = "navidrome";
       Type = "simple";
       KillMode = "process";

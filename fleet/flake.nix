@@ -21,6 +21,9 @@
 
     justshop.url = "github:SeineEloquenz/justshop";
     justshop.inputs.nixpkgs.follows = "nixpkgs";
+
+    navidrome-dl.url = "github:SeineEloquenz/navidrome/dl";
+    navidrome-dl.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   description = "Fleet Configuration";
@@ -35,6 +38,7 @@
     nixos-mail,
     homepage,
     justshop,
+    navidrome-dl,
   }:
   let
 
@@ -43,6 +47,7 @@
       config = { allowUnfree = true; };  
       overlays = [
         (import ./pkgs)
+        navidrome-dl.overlays.default
       ];
     };
 
