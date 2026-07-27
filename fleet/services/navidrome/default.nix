@@ -20,14 +20,6 @@ in
 
   services.navidrome.enable = true;
 
-  users.users.navidrome = {
-    group = "navidrome";
-    isSystemUser = true;
-  };
-  users.groups.navidrome = {
-    members = [ "alexa" ];
-  };
-
   systemd.services.navidrome = let
     settings = {
       MusicFolder = "${musicFolder}";
