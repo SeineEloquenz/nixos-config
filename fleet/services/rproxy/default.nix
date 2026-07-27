@@ -156,13 +156,11 @@
         "/".return = "301 $scheme://seine.eloque.nz$request_uri";
       };
 
-      "vault.eloque.nz" = let vaultIp = lib.fleet.hostIp "vault"; in mkProxy {
-        "/".proxyPass = http "${vaultIp}:8000";
-        "/notifications/hub" = {
-          proxyPass = http "${vaultIp}:3012";
+      "vault.eloque.nz" = mkProxy {
+        "/" = {
+          proxyPass = http "${lib.fleet.hostIp "vault"}:8000";
           proxyWebsockets = true;
         };
-        "/notifications/hub/negotiate".proxyPass = http "${vaultIp}:8000";
       };
 
     };
