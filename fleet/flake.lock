@@ -229,11 +229,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1784545776,
-        "narHash": "sha256-aU4ftMXSp6Y4Q5iKzSoJdUQcVP5UA4aDQp2DalAJNJE=",
+        "lastModified": 1785242276,
+        "narHash": "sha256-sJI/6nAkckPii1HUCNj4XwPV6E7CZ9t75WX/XQvSyG8=",
         "owner": "simple-nixos-mailserver",
         "repo": "nixos-mailserver",
-        "rev": "a0e427dd77c7d985394bab609c1bc0bbd4d6dd1f",
+        "rev": "d4165c1dc93aa7bb3019e5a90960c121e228cad5",
         "type": "gitlab"
       },
       "original": {
@@ -266,11 +266,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1785179622,
-        "narHash": "sha256-AVwl49mc7IqIsRhAVzI6YA8hzoCYFTWYsyxgryKwfQw=",
+        "lastModified": 1785253160,
+        "narHash": "sha256-46ZX0RLraApKFiJ+ftIrGNSYN+RQ2/cLcd7arZiUaJo=",
         "owner": "SeineEloquenz",
         "repo": "quits",
-        "rev": "d980f2a87defd9257afd2836093a7b8b7820f1e5",
+        "rev": "ad8cbd2f7de890b106a32f5dbf216f4a72dd0ce4",
         "type": "github"
       },
       "original": {
@@ -282,11 +282,11 @@
     "quits-web": {
       "flake": false,
       "locked": {
-        "lastModified": 1785179806,
-        "narHash": "sha256-O3c3uoW7o+aAdXUUYfhmU6i70HpEuUfh3gsoSpI63wQ=",
+        "lastModified": 1785252799,
+        "narHash": "sha256-nFBRn47VtHbeecmQJri8i+qiQF0WPYa5VL/6Q57X5AE=",
         "owner": "SeineEloquenz",
         "repo": "quits",
-        "rev": "4d71e361c4e93e7eea612110deed3c7792a7ac24",
+        "rev": "55e4b79b8cf8b3be31a3a45aeae380cf051dd65b",
         "type": "github"
       },
       "original": {
