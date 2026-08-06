@@ -35,6 +35,7 @@
     fractal
     gelly
     gnome-network-displays
+    orca-slicer
     ausweisapp
     rquickshare
     televido
