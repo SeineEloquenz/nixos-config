@@ -24,6 +24,9 @@
 
     navidrome-dl.url = "github:SeineEloquenz/navidrome/dl";
     navidrome-dl.inputs.nixpkgs.follows = "nixpkgs";
+
+    idrac-kvm.url = "github:SeineEloquenz/idrac-6-rs";
+    idrac-kvm.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   description = "Fleet Configuration";
@@ -39,6 +42,7 @@
     homepage,
     justshop,
     navidrome-dl,
+    idrac-kvm,
   }:
   let
 
@@ -67,6 +71,7 @@
       dyndns-nc.nixosModules.default
       justshop.nixosModules.default
       nixos-mail.nixosModules.default
+      idrac-kvm.nixosModules.web
     ];
 
   in

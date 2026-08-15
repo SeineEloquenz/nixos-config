@@ -157,6 +157,26 @@
         "url": "https://github.com/SeineEloquenz/homepage"
       }
     },
+    "idrac-kvm": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1786798949,
+        "narHash": "sha256-aTOXT59rFjgPaS7/lp02WkVZl+cgCt22piCygowguDI=",
+        "owner": "SeineEloquenz",
+        "repo": "idrac-6-rs",
+        "rev": "047a06bb0406dc813823352ef360502653f45c11",
+        "type": "github"
+      },
+      "original": {
+        "owner": "SeineEloquenz",
+        "repo": "idrac-6-rs",
+        "type": "github"
+      }
+    },
     "justshop": {
       "inputs": {
         "nixpkgs": [
@@ -301,6 +321,7 @@
         "colmena": "colmena",
         "dyndns-nc": "dyndns-nc",
         "homepage": "homepage",
+        "idrac-kvm": "idrac-kvm",
         "justshop": "justshop",
         "navidrome-dl": "navidrome-dl",
         "nixos-mail": "nixos-mail",
