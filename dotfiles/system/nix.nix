@@ -37,6 +37,13 @@
         "http://nix-cache.i.eloque.nz"
       ];
 
+      extra-substituters = [
+        "https://seineeloquenz.cachix.org"
+      ];
+      extra-trusted-public-keys = [
+        "seineeloquenz.cachix.org-1:OmKY3kSYOO2k8x4ay0NMfA4Qp1hEQu6yHxV+zfTuDxI="
+      ];
+
       narinfo-cache-positive-ttl = 60;
       narinfo-cache-negative-ttl = 60;
 
