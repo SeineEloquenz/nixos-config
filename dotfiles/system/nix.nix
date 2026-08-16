@@ -37,11 +37,10 @@
         "http://nix-cache.i.eloque.nz"
       ];
 
-        narinfo-cache-positive-ttl = 60;
-        narinfo-cache-negative-ttl = 60;
+      narinfo-cache-positive-ttl = 60;
+      narinfo-cache-negative-ttl = 60;
 
-        connect-timeout = 5;
-        max-silent-time = 240;
+      connect-timeout = 5;
     };
   };
 
