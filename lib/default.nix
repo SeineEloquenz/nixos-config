@@ -1,7 +1,34 @@
 { lib
 , inputs
-, defaultModules }:
-rec {
+, defaultModules
+, pkgs
+, fleetInfo
+, foreignModules }:
+let
+  firstIpOctets = host: lib.take 3 (lib.splitString "." host);
+  isInt = string: lib.all (c: lib.hasInfix c "0123456789") (lib.stringToCharacters string);
+
+  findFirstIndex = pred: default: list:
+    let
+      resultIndex = lib.foldl' (index: el:
+        if index < 0 then
+          if pred el then
+            - index - 1
+          else
+            index - 1
+        else
+          index
+      ) (-1) list;
+    in
+    if resultIndex < 0 then
+      default
+    else
+      resultIndex;
+
+in rec {
+
+  ## Personal machines (home-manager)
+
   mkHome = { username, hostname, stateVersion, ... }: {
     imports = [
       (import ../home/default.nix { inherit username stateVersion; })
@@ -32,19 +59,86 @@ rec {
 
   importAll = with lib;
     let
-    # Recursively constructs an attrset of a given folder, recursing on directories, value of attrs is the filetype
       getDir = dir: mapAttrs
         (file: type: if type == "directory" then getDir "${dir}/${file}" else type)
         (builtins.readDir dir);
-
-        # Collects all files of a directory as a list of strings of paths
-        files = dir: collect isString (mapAttrsRecursive (path: type: concatStringsSep "/" path) (getDir dir));
-
-        # Filters out directories that belong to home-manager, and don't end with .nix or are this file.
-        # Also, make the strings absolute
-    in with lib; dir: map
+      files = dir: collect isString (mapAttrsRecursive (path: type: concatStringsSep "/" path) (getDir dir));
+    in dir: map
       (file: dir + "/${file}")
       (filter
         (file: file != "default.nix" && hasSuffix ".nix" file)
         (files dir));
+
+  ## Fleet servers (colmena)
+
+  proxy = import ./proxy.nix;
+
+  secretFile = name: builtins.path {
+    name = "secret-${builtins.replaceStrings [ "@" "/" ] [ "-at-" "-" ] name}";
+    path = ../secrets + "/${name}";
+  };
+
+  isIp = host: 4 == lib.length (lib.filter isInt (lib.splitString "." host));
+  updateIp = newHost: host: lib.concatStringsSep "." (firstIpOctets host ++ [ (toString newHost) ]);
+
+  toID = host: findFirstIndex (current: current.name == host) null hosts;
+  privIp = host: "${fleetInfo.privSubnet}.${toString (toID host)}";
+
+  hosts = lib.mapAttrsToList (name: value: value) fleetInfo.hosts;
+  nixHosts = lib.filter (host: host.sv != "foreign") hosts;
+
+  hostIp = host: fleetInfo.hosts.${host}.targetHost;
+  hostSubnet = host: updateIp 0 fleetInfo.hosts.${host}.targetHost;
+  hostGateway = host: updateIp 1 fleetInfo.hosts.${host}.targetHost;
+
+  mkHost =
+  { name
+  , diskSize ? 8192
+  , cache ? true
+  , services ? []
+  , targetUser ? "alexa"
+  , targetHost
+  , tags ? []
+  , tz ? "Europe/Berlin"
+  , system ? "x86_64-linux"
+  , hwProfile ? ../profiles/vm
+  , sv
+  , ... }: lib.nixosSystem {
+    inherit system pkgs lib;
+    modules = foreignModules ++ services ++ [
+      ../defaults
+      hwProfile
+      {
+        deployment = {
+          targetUser = targetUser;
+          targetHost = targetHost;
+          tags = tags;
+        };
+      }
+
+      {
+        virtualisation = {
+          inherit diskSize;
+        };
+      }
+
+      (let
+        subnetCache = fleetInfo.subnetCaches."${hostSubnet name}";
+        subnetCachePriority = 30;
+        upstream = [
+          "https://seineeloquenz.cachix.org?priority=41"
+        ];
+      in {
+        nix.settings.substituters = (if cache then [ "${subnetCache}?priority=${toString subnetCachePriority}" ] else []) ++ upstream;
+        nix.settings.fallback = true;
+        networking.hostName = name;
+        time.timeZone = tz;
+        system.stateVersion = sv;
+      })
+    ];
+    extraModules = [
+      inputs.colmena.nixosModules.deploymentOptions
+    ];
+    specialArgs = { inherit inputs lib fleetInfo; };
+  };
 }

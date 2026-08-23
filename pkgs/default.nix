@@ -18,4 +18,5 @@ in
   traderepublic-to-ghostfolio = super.callPackage ./traderepublic-to-ghostfolio {};
   vscode-update-helper = super.callPackage ./vscode-update-helper {};
   wa-restore-exif = super.callPackage ./wa-restore-exif {};
+  somedl = super.callPackage ./somedl {};
 }
