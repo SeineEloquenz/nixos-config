@@ -1,23 +1,6 @@
+{ pkgs, ... }:
 {
-  config,
-  lib,
-  pkgs,
-  ...
-}:
-
-{
-  imports = [
-    ./failure.nix
-    ./nix.nix
-    ./docs.nix
-    ./pkgs.nix
-  ];
-
   systemd.email-notify.enable = true;
-
-  i18n.defaultLocale = "en_US.UTF-8";
-
-  console.keyMap = "de";
 
   security.sudo.wheelNeedsPassword = false;
 
@@ -33,22 +16,15 @@
     extraGroups = [ "wheel" ];
   };
 
-  programs.htop.enable = true;
-  programs.htop.settings = {
-    show_program_path = false;
-  };
-
   services.journald.extraConfig = ''
     SystemMaxUse=512M
   '';
 
-  services.openssh.enable = true;
   services.openssh.startWhenNeeded = true;
   services.openssh.settings.PasswordAuthentication = false;
 
   networking.firewall.allowedTCPPorts = [ 22 ];
   services.fail2ban.enable = true;
-
   networking.firewall.enable = true;
 
   services.nginx = {
@@ -56,14 +32,5 @@
     recommendedOptimisation = true;
     recommendedProxySettings = true;
     recommendedTlsSettings = true;
-  };
-
-  system.activationScripts.system-diff = {
-    supportsDryActivation = true; # safe: only outputs to stdout
-    text = ''
-      if [ -e /run/current-system ]; then
-        PATH=$PATH:${pkgs.nix}/bin ${pkgs.nvd}/bin/nvd diff /run/current-system $systemConfig
-      fi
-    '';
   };
 }

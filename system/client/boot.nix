@@ -5,7 +5,7 @@ let
     owner = "root";
     mode = "0644";
     path = "/etc/secureboot/GUID";
-    sopsFile = ../secrets/secureboot/GUID;
+    sopsFile = ../../secrets/secureboot/GUID;
     format = "binary";
   };
 
@@ -13,7 +13,7 @@ let
     owner = "root";
     mode = "0400";
     path = "/etc/secureboot/keys/${name}/${name}.${type}";
-    sopsFile = ../secrets/secureboot/keys/${name}/${name}.${type};
+    sopsFile = ../../secrets/secureboot/keys/${name}/${name}.${type};
     format = "binary";
   };
 

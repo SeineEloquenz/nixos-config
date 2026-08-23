@@ -15,11 +15,6 @@ in
     enable = true;
     package = dockerPkg;
 
-    autoPrune = {
-      enable = true;
-      dates = "daily";
-      flags = [ "--all" ];
-    };
   };
 
   environment.etc."ghostfolio/compose.yml".source = ./docker-compose.yml;

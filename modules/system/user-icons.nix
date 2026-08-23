@@ -34,5 +34,7 @@ in
     type = types.attrsOf (types.submodule iconOptions);
   };
 
-  config.environment.systemPackages = [templates];
+  config = lib.mkIf (users != {}) {
+    environment.systemPackages = [templates];
+  };
 }

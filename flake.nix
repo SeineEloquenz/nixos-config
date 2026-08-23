@@ -62,35 +62,40 @@
 
       fleetInfo = import ./hosts.nix { inherit lib; };
 
-      foreignModules = [
+      # Imported by every host
+      commonModules = [
+        inputs.sops-nix.nixosModules.sops
+        ./modules/system
+        ./system/shared
+      ];
+
+      # Fleet servers only
+      serverModules = [
         inputs.quits.nixosModules.quits-server
         inputs.quits.nixosModules.quits-web
         inputs.dyndns-nc.nixosModules.default
         inputs.justshop.nixosModules.default
         inputs.nixos-mail.nixosModules.default
         inputs.idrac-kvm.nixosModules.web
-        inputs.sops-nix.nixosModules.sops
+        ./system/server
       ];
 
-      defaultModules = [
-        inputs.sops-nix.nixosModules.sops
+      # Personal machines only
+      clientModules = [
         inputs.lanzaboote.nixosModules.lanzaboote
-        {
-          home-manager.sharedModules = [
-            inputs.sops-nix.homeManagerModules.sops
-            inputs.nix-index-db.homeModules.nix-index
-            ./modules/home
-          ];
-        }
         home-manager.nixosModules.home-manager
         {
           home-manager.backupFileExtension = "hm-backup";
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
           home-manager.extraSpecialArgs = { inherit inputs lib; };
+          home-manager.sharedModules = [
+            inputs.sops-nix.homeManagerModules.sops
+            inputs.nix-index-db.homeModules.nix-index
+            ./modules/home
+          ];
         }
-        ./modules/system
-        ./system
+        ./system/client
       ];
 
       lib = nixpkgs.lib.extend (
@@ -98,7 +103,7 @@
         let
           mine = import ./lib {
             lib = self;
-            inherit inputs defaultModules pkgs fleetInfo foreignModules;
+            inherit inputs pkgs fleetInfo commonModules serverModules clientModules;
           };
         in
         { inherit mine; }

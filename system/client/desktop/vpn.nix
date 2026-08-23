@@ -10,7 +10,7 @@ in
 
   sops.secrets."mcg-vpn/${config.networking.hostName}" = {
     owner = "root";
-    sopsFile = ./../../secrets/mcg-vpn.yml;
+    sopsFile = ../../../secrets/mcg-vpn.yml;
     format = "yaml";
   };  
 

@@ -24,10 +24,10 @@
   };
 
   config = lib.mkMerge [
-    {
+    (lib.mkIf (config.system.graphics.vendor != null) {
       hardware.graphics.enable = true;
       hardware.graphics.enable32Bit = config.system.graphics.multilib;
-    }
+    })
     (lib.mkIf (config.system.graphics.vendor == "amd") {
       environment.systemPackages = with pkgs; [
         radeontop

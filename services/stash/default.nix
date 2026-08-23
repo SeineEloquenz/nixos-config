@@ -11,11 +11,6 @@ in
     enable = true;
     package = dockerPkg;
 
-    autoPrune = {
-      enable = true;
-      dates = "daily";
-      flags = [ "--all" ];
-    };
   };
 
   networking.firewall.allowedTCPPorts = [ 80 ];

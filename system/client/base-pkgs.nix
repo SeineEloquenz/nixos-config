@@ -1,11 +1,6 @@
 { pkgs, ... }:
 
 {
-  programs.htop.enable = true;
-  programs.htop.settings = {
-    show_program_path = false;
-  };
-
   environment.defaultPackages = [];
 
   environment.systemPackages = with pkgs; [

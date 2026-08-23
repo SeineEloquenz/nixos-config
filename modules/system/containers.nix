@@ -5,7 +5,8 @@
     virtualisation.docker = {
       autoPrune = {
         enable = true;
-        dates = "weekly";
+        dates = "daily";
+        flags = [ "--all" ];
       };
     };
 

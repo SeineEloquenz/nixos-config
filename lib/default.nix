@@ -1,9 +1,10 @@
 { lib
 , inputs
-, defaultModules
 , pkgs
 , fleetInfo
-, foreignModules }:
+, commonModules
+, serverModules
+, clientModules }:
 let
   firstIpOctets = host: lib.take 3 (lib.splitString "." host);
   isInt = string: lib.all (c: lib.hasInfix c "0123456789") (lib.stringToCharacters string);
@@ -79,7 +80,7 @@ in rec {
     hmConfigs = lib.listToAttrs (map (username: { name = username; value = mkHome { inherit username; hostname = name; stateVersion = sv; }; }) users);
   in lib.nixosSystem {
     inherit lib;
-    modules = defaultModules ++ [
+    modules = commonModules ++ clientModules ++ [
       ../hosts/${name}/configuration.nix
       ../hosts/${name}/hardware-configuration.nix
       ({ config, ... }: {
@@ -103,14 +104,12 @@ in rec {
   , targetUser ? "alexa"
   , targetHost
   , tags ? []
-  , tz ? "Europe/Berlin"
   , system ? "x86_64-linux"
   , hwProfile ? ../profiles/vm
   , sv
   , ... }: lib.nixosSystem {
     inherit system pkgs lib;
-    modules = foreignModules ++ services ++ [
-      ../defaults
+    modules = commonModules ++ serverModules ++ services ++ [
       hwProfile
       {
         deployment = {
@@ -136,8 +135,8 @@ in rec {
         nix.settings.substituters = (if cache then [ "${subnetCache}?priority=${toString subnetCachePriority}" ] else []) ++ upstream;
         nix.settings.fallback = true;
         networking.hostName = name;
-        time.timeZone = tz;
         system.stateVersion = sv;
+        deviceClass = "server";
       })
     ];
     extraModules = [

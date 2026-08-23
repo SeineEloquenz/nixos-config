@@ -4,7 +4,7 @@
 
 {
   options.deviceClass = lib.mkOption {
-    type = lib.types.enum [ "desktop" "mobile" ];
+    type = lib.types.enum [ "desktop" "mobile" "server" ];
     description = "The type of device this device is.";
     default = "desktop";
   };

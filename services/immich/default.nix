@@ -16,11 +16,6 @@ in
     enable = true;
     package = dockerPkg;
 
-    autoPrune = {
-      enable = true;
-      dates = "daily";
-      flags = [ "--all" ];
-    };
   };
 
   environment.etc."immich/compose.yml".source = ./docker-compose.yml;
