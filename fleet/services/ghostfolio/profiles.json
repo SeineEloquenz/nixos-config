@@ -1,0 +1,412 @@
+[
+    {
+        "symbol": "GF_US30303M1027",
+        "profile_data": {
+            "assetClass": "EQUITY",
+            "assetSubClass": "STOCK",
+            "comment": "",
+            "currency": "EUR",
+            "name": "Meta Platforms",
+            "scraperConfiguration": {
+                "url": "https://api.boerse-frankfurt.de/v1/data/quote_box/single?isin=US30303M1027&mic=XETR",
+                "selector": "$.lastPrice"
+            },
+            "symbolMapping": {}
+        },
+        "data_source": {
+            "name": "boerse_frankfurt",
+            "ticker": "XETR:US30303M1027",
+            "start_date": "2021-01-01"
+        }
+    },
+    {
+        "symbol": "GF_IE00BK1PV551",
+        "profile_data": {
+            "assetClass": "EQUITY",
+            "assetSubClass": "ETF",
+            "comment": "",
+            "currency": "EUR",
+            "name": "MSCI World USD (Dist)",
+            "scraperConfiguration": {
+                "url": "https://api.boerse-frankfurt.de/v1/data/quote_box/single?isin=IE00BK1PV551&mic=XETR",
+                "selector": "$.lastPrice"
+            },
+            "symbolMapping": {
+                "TRACKINSIGHT": "XDWL"
+            }
+        },
+        "data_source": {
+            "name": "boerse_frankfurt",
+            "ticker": "XETR:IE00BK1PV551",
+            "start_date": "2021-01-01"
+        }
+    },
+    {
+        "symbol": "GF_US64110L1061",
+        "profile_data": {
+            "assetClass": "EQUITY",
+            "assetSubClass": "STOCK",
+            "comment": "",
+            "currency": "EUR",
+            "name": "Netflix",
+            "scraperConfiguration": {
+                "url": "https://api.boerse-frankfurt.de/v1/data/quote_box/single?isin=US64110L1061&mic=XETR",
+                "selector": "$.lastPrice"
+            },
+            "symbolMapping": {}
+        },
+        "data_source": {
+            "name": "boerse_frankfurt",
+            "ticker": "XETR:US64110L1061",
+            "start_date": "2021-01-01"
+        }
+    },
+    {
+        "symbol": "GF_LU2009202107",
+        "profile_data": {
+            "assetClass": "EQUITY",
+            "assetSubClass": "ETF",
+            "comment": "",
+            "currency": "EUR",
+            "name": "MSCI Emerging Markets Ex China USD (Acc)",
+            "scraperConfiguration": {
+                "url": "https://api.boerse-frankfurt.de/v1/data/quote_box/single?isin=LU2009202107&mic=XETR",
+                "selector": "$.lastPrice"
+            },
+            "symbolMapping": {
+                "TRACKINSIGHT": "EMXC"
+            }
+        },
+        "data_source": {
+            "name": "boerse_frankfurt",
+            "ticker": "XETR:LU2009202107",
+            "start_date": "2021-01-01"
+        }
+    },
+    {
+        "symbol": "GF_IE00BKM4GZ66",
+        "profile_data": {
+            "assetClass": "EQUITY",
+            "assetSubClass": "ETF",
+            "comment": "",
+            "currency": "EUR",
+            "name": "Core MSCI EM IMI USD (Acc)",
+            "scraperConfiguration": {
+                "url": "https://api.boerse-frankfurt.de/v1/data/quote_box/single?isin=IE00BKM4GZ66&mic=XETR",
+                "selector": "$.lastPrice"
+            },
+            "symbolMapping": {
+                "TRACKINSIGHT": "EMIM"
+            }
+        },
+        "data_source": {
+            "name": "boerse_frankfurt",
+            "ticker": "XETR:IE00BKM4GZ66",
+            "start_date": "2021-01-01"
+        }
+    },
+    {
+        "symbol": "GF_LU1681048630",
+        "profile_data": {
+            "assetClass": "EQUITY",
+            "assetSubClass": "ETF",
+            "comment": "",
+            "currency": "EUR",
+            "name": "S&P Global Luxury EUR (Acc)",
+            "scraperConfiguration": {
+                "url": "https://api.boerse-frankfurt.de/v1/data/quote_box/single?isin=LU1681048630&mic=XETR",
+                "selector": "$.lastPrice"
+            },
+            "symbolMapping": {
+                "TRACKINSIGHT": "GLUX"
+            }
+        },
+        "data_source": {
+            "name": "boerse_frankfurt",
+            "ticker": "XETR:LU1681048630",
+            "start_date": "2021-01-01"
+        }
+    },
+    {
+        "symbol": "GF_LU0908500753",
+        "profile_data": {
+            "assetClass": "EQUITY",
+            "assetSubClass": "ETF",
+            "comment": "",
+            "currency": "EUR",
+            "name": "Core STOXX Europe 600 EUR (Acc)",
+            "scraperConfiguration": {
+                "url": "https://api.boerse-frankfurt.de/v1/data/quote_box/single?isin=LU0908500753&mic=XETR",
+                "selector": "$.lastPrice"
+            },
+            "symbolMapping": {
+                "TRACKINSIGHT": "MEUDN"
+            }
+        },
+        "data_source": {
+            "name": "boerse_frankfurt",
+            "ticker": "XETR:LU0908500753",
+            "start_date": "2021-01-01"
+        }
+    },
+    {
+        "symbol": "GF_DE0007231334",
+        "profile_data": {
+            "assetClass": "EQUITY",
+            "assetSubClass": "STOCK",
+            "comment": "",
+            "currency": "EUR",
+            "name": "Sixt (Vz)",
+            "scraperConfiguration": {
+                "url": "https://api.boerse-frankfurt.de/v1/data/quote_box/single?isin=DE0007231334&mic=XETR",
+                "selector": "$.lastPrice"
+            },
+            "symbolMapping": {}
+        },
+        "data_source": {
+            "name": "boerse_frankfurt",
+            "ticker": "XETR:DE0007231334",
+            "start_date": "2021-01-01"
+        }
+    },
+    {
+        "symbol": "GF_IE00BYMS5W68",
+        "profile_data": {
+            "assetClass": "EQUITY",
+            "assetSubClass": "ETF",
+            "comment": "",
+            "currency": "EUR",
+            "name": "Invesco KBW NASDAQ Fintech UCITS ETF",
+            "scraperConfiguration": {
+                "url": "https://api.boerse-frankfurt.de/v1/data/quote_box/single?isin=IE00BYMS5W68&mic=XETR",
+                "selector": "$.lastPrice"
+            },
+            "symbolMapping": {
+                "TRACKINSIGHT": "FTEK"
+            }
+        },
+        "data_source": {
+            "name": "boerse_frankfurt",
+            "ticker": "XETR:IE00BYMS5W68",
+            "start_date": "2021-01-01"
+        }
+    },
+    {
+        "symbol": "GF_IE00BYZK4552",
+        "profile_data": {
+            "assetClass": "EQUITY",
+            "assetSubClass": "ETF",
+            "comment": "",
+            "currency": "EUR",
+            "name": "iShares Automation & Robotics UCITS ETF",
+            "scraperConfiguration": {
+                "url": "https://api.boerse-frankfurt.de/v1/data/quote_box/single?isin=IE00BYZK4552&mic=XETR",
+                "selector": "$.lastPrice"
+            },
+            "symbolMapping": {
+                "TRACKINSIGHT": "RBOT"
+            }
+        },
+        "data_source": {
+            "name": "boerse_frankfurt",
+            "ticker": "XETR:IE00BYZK4552",
+            "start_date": "2021-01-01"
+        }
+    },
+    {
+        "symbol": "GF_IE00B1XNHC34",
+        "profile_data": {
+            "assetClass": "EQUITY",
+            "assetSubClass": "ETF",
+            "comment": "",
+            "currency": "EUR",
+            "name": "Global Clean Energy USD (Dist)",
+            "scraperConfiguration": {
+                "url": "https://api.boerse-frankfurt.de/v1/data/quote_box/single?isin=IE00B1XNHC34&mic=XETR",
+                "selector": "$.lastPrice"
+            },
+            "symbolMapping": {
+                "TRACKINSIGHT": "DNRG"
+            }
+        },
+        "data_source": {
+            "name": "boerse_frankfurt",
+            "ticker": "XETR:IE00B1XNHC34",
+            "start_date": "2021-01-01"
+        }
+    },
+    {
+        "symbol": "GF_IE00B1FZS350",
+        "profile_data": {
+            "assetClass": "EQUITY",
+            "assetSubClass": "ETF",
+            "comment": "",
+            "currency": "EUR",
+            "name": "Developed Markets Property Yield USD (Dist)",
+            "scraperConfiguration": {
+                "url": "https://api.boerse-frankfurt.de/v1/data/quote_box/single?isin=IE00B1FZS350&mic=XETR",
+                "selector": "$.lastPrice"
+            },
+            "symbolMapping": {
+                "TRACKINSIGHT": "IDWP"
+            }
+        },
+        "data_source": {
+            "name": "boerse_frankfurt",
+            "ticker": "XETR:IE00B1FZS350",
+            "start_date": "2021-01-01"
+        }
+    },
+    {
+        "symbol": "GF_US00206R1023",
+        "profile_data": {
+            "assetClass": "EQUITY",
+            "assetSubClass": "STOCK",
+            "comment": "",
+            "currency": "EUR",
+            "name": "AT&T",
+            "scraperConfiguration": {
+                "url": "https://api.boerse-frankfurt.de/v1/data/quote_box/single?isin=US00206R1023&mic=XETR",
+                "selector": "$.lastPrice"
+            },
+            "symbolMapping": {}
+        },
+        "data_source": {
+            "name": "boerse_frankfurt",
+            "ticker": "XETR:US00206R1023",
+            "start_date": "2021-01-01"
+        }
+    },
+    {
+        "symbol": "GF_IE00BMG6Z448",
+        "profile_data": {
+            "assetClass": "EQUITY",
+            "assetSubClass": "ETF",
+            "comment": "",
+            "currency": "EUR",
+            "name": "MSCI EM ex-China USD (Acc)",
+            "scraperConfiguration": {
+                "url": "https://api.boerse-frankfurt.de/v1/data/quote_box/single?isin=IE00BMG6Z448&mic=XETR",
+                "selector": "$.lastPrice"
+            },
+            "symbolMapping": {
+                "TRACKINSIGHT": "EXCH"
+            }
+        },
+        "data_source": {
+            "name": "boerse_frankfurt",
+            "ticker": "XETR:IE00BMG6Z448",
+            "start_date": "2021-01-01"
+        }
+    },
+    {
+        "symbol": "GF_IE00B5M1WJ87",
+        "profile_data": {
+            "assetClass": "EQUITY",
+            "assetSubClass": "ETF",
+            "comment": "",
+            "currency": "EUR",
+            "name": "S&P Euro Dividend Aristocrats (Dist)",
+            "scraperConfiguration": {
+                "url": "https://api.boerse-frankfurt.de/v1/data/quote_box/single?isin=IE00B5M1WJ87&mic=XETR",
+                "selector": "$.lastPrice"
+            },
+            "symbolMapping": {
+                "TRACKINSIGHT": "SPYW"
+            }
+        },
+        "data_source": {
+            "name": "boerse_frankfurt",
+            "ticker": "XETR:IE00B5M1WJ87",
+            "start_date": "2021-01-01"
+        }
+    },
+    {
+        "symbol": "GF_IE00B3RBWM25",
+        "profile_data": {
+            "assetClass": "EQUITY",
+            "assetSubClass": "ETF",
+            "comment": "",
+            "currency": "EUR",
+            "name": "FTSE All-World USD (Dist)",
+            "scraperConfiguration": {
+                "url": "https://api.boerse-frankfurt.de/v1/data/quote_box/single?isin=IE00B3RBWM25&mic=XETR",
+                "selector": "$.lastPrice"
+            },
+            "symbolMapping": {
+                "TRACKINSIGHT": "VWRD"
+            }
+        },
+        "data_source": {
+            "name": "boerse_frankfurt",
+            "ticker": "XETR:IE00B3RBWM25",
+            "start_date": "2021-01-01"
+        }
+    },
+    {
+        "symbol": "GF_IE00B4L5Y983",
+        "profile_data": {
+            "assetClass": "EQUITY",
+            "assetSubClass": "ETF",
+            "comment": "",
+            "currency": "EUR",
+            "name": "Core MSCI World USD (Acc)",
+            "scraperConfiguration": {
+                "url": "https://api.boerse-frankfurt.de/v1/data/quote_box/single?isin=IE00B4L5Y983&mic=XETR",
+                "selector": "$.lastPrice"
+            },
+            "symbolMapping": {
+                "TRACKINSIGHT": "IWDA"
+            }
+        },
+        "data_source": {
+            "name": "boerse_frankfurt",
+            "ticker": "XETR:IE00B4L5Y983",
+            "start_date": "2021-01-01"
+        }
+    },
+    {
+        "symbol": "GF_IE00B4L5YC18",
+        "profile_data": {
+            "assetClass": "EQUITY",
+            "assetSubClass": "ETF",
+            "comment": "",
+            "currency": "EUR",
+            "name": "MSCI EM USD (Acc)",
+            "scraperConfiguration": {
+                "url": "https://api.boerse-frankfurt.de/v1/data/quote_box/single?isin=IE00B4L5YC18&mic=XETR",
+                "selector": "$.lastPrice"
+            },
+            "symbolMapping": {
+                "TRACKINSIGHT": "IEMA"
+            }
+        },
+        "data_source": {
+            "name": "boerse_frankfurt",
+            "ticker": "XETR:IE00B4L5YC18",
+            "start_date": "2021-01-01"
+        }
+    },
+    {
+        "symbol": "GF_IE00BZCQB185",
+        "profile_data": {
+            "assetClass": "EQUITY",
+            "assetSubClass": "ETF",
+            "comment": "",
+            "currency": "EUR",
+            "name": "MSCI India USD (Acc)",
+            "scraperConfiguration": {
+                "url": "https://api.boerse-frankfurt.de/v1/data/quote_box/single?isin=IE00BZCQB185&mic=XETR",
+                "selector": "$.lastPrice"
+            },
+            "symbolMapping": {
+                "TRACKINSIGHT": "QDV5"
+            }
+        },
+        "data_source": {
+            "name": "boerse_frankfurt",
+            "ticker": "XETR:IE00BZCQB185",
+            "start_date": "2021-01-01"
+        }
+    }
+]
