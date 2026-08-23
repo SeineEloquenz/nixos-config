@@ -57,7 +57,7 @@
   };
 
   nixpkgs.overlays = [
-    inputs.fleet.inputs.colmena.overlay
+    inputs.colmena.overlay
   ]
   ++ lib.mapAttrsToList (n: v: v) (import ../overlays)
   ++ [

@@ -1,5 +1,5 @@
 { inputs, ... }:
 
 {
-  networking.hosts = inputs.fleet.fleet.routing;
+  networking.hosts = inputs.self.fleet.routing;
 }
