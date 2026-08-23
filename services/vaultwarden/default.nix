@@ -5,7 +5,7 @@
 
 {
   sops.secrets.vaultwarden = {
-    sopsFile = lib.fleet.secretFile "vault/vaultwarden.env";
+    sopsFile = lib.mine.secretFile "vault/vaultwarden.env";
     format = "binary";
     path = "/etc/vaultwarden.env";
     owner = "vaultwarden";

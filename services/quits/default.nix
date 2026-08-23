@@ -2,7 +2,7 @@
 
 {
   sops.secrets.quits-env = {
-    sopsFile = lib.fleet.secretFile "heap/quits-env";
+    sopsFile = lib.mine.secretFile "heap/quits-env";
     format = "binary";
     path = "/etc/quits-server.env";
   };

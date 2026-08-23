@@ -44,7 +44,7 @@ in
   '';
 
   sops.secrets.immich-env = {
-    sopsFile = lib.fleet.secretFile "cloud/immich-env";
+    sopsFile = lib.mine.secretFile "cloud/immich-env";
     format = "binary";
     path = "/etc/immich/secrets.env";
   };

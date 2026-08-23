@@ -16,7 +16,7 @@ let
   secretDir = "/etc";
 
   mkCloudSecret = { name, keyPath }: {
-    sopsFile = lib.fleet.secretFile keyPath;
+    sopsFile = lib.mine.secretFile keyPath;
     format = "binary";
     path = "${secretDir}/${name}";
     owner = "nextcloud";

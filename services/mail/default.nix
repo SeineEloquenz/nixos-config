@@ -24,7 +24,7 @@ in
   systemd.email-notify.enable = lib.mkForce false;
 
   sops.secrets = lib.mapAttrs (name: value: {
-    sopsFile = lib.fleet.secretFile "mail/${name}";
+    sopsFile = lib.mine.secretFile "mail/${name}";
     format = "binary";
     path = "/etc/mailserver/${name}";
   }) accounts;

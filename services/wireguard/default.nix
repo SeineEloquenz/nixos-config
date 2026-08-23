@@ -14,7 +14,7 @@ let
 in
 {
   sops.secrets.wg-private = {
-    sopsFile = lib.fleet.secretFile "dns/wireguard-private";
+    sopsFile = lib.mine.secretFile "dns/wireguard-private";
     format = "binary";
     path = "/etc/wireguard/private";
   };

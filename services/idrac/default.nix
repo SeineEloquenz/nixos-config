@@ -2,7 +2,7 @@
 
 {
   sops.secrets.idrac-env = {
-    sopsFile = lib.fleet.secretFile "idrac-env";
+    sopsFile = lib.mine.secretFile "idrac-env";
     format = "binary";
     path = "/etc/idrac.env";
   };

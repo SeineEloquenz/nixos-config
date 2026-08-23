@@ -36,7 +36,7 @@ in
   };
 
   sops.secrets.tandoor-secrets = {
-    sopsFile = lib.fleet.secretFile "recipes/tandoor-secrets.env";
+    sopsFile = lib.mine.secretFile "recipes/tandoor-secrets.env";
     format = "binary";
     path = "/etc/tandoor-secrets.env";
     owner = user;

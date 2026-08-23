@@ -43,7 +43,7 @@ in
   '';
 
   sops.secrets.ghostfolio-env = {
-    sopsFile = lib.fleet.secretFile "depot/ghostfolio-env";
+    sopsFile = lib.mine.secretFile "depot/ghostfolio-env";
     format = "binary";
     path = "/etc/ghostfolio/secrets.env";
   };
@@ -75,7 +75,7 @@ in
   '';
 
   sops.secrets.ghostfolio-feeder-env = {
-    sopsFile = lib.fleet.secretFile "depot/ghostfolio-feeder-env";
+    sopsFile = lib.mine.secretFile "depot/ghostfolio-feeder-env";
     format = "binary";
     path = "/etc/ghostfolio/feeder-secrets.env";
   };

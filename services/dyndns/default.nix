@@ -5,7 +5,7 @@ let
 in
 {
   sops.secrets.dyndns-nc = {
-    sopsFile = lib.fleet.secretFile "dyndns/dyndns.php";
+    sopsFile = lib.mine.secretFile "dyndns/dyndns.php";
     format = "binary";
     path = "${configDir}/${configName}";
   };

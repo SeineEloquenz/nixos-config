@@ -4,7 +4,7 @@
 , ... }:
 {
   sops.secrets.claim-auth = {
-    sopsFile = lib.fleet.secretFile "rproxy/claim-auth";
+    sopsFile = lib.mine.secretFile "rproxy/claim-auth";
     format = "binary";
     path = "/etc/claim-auth";
     owner = "nginx";
@@ -36,25 +36,25 @@
 
     clientMaxBodySize = "25G";
 
-    virtualHosts = with lib.fleet.proxy; {
+    virtualHosts = with lib.mine.proxy; {
       # eloque.nz
       "actual.eloque.nz" = mkProxy {
         "/" = {
-          proxyPass = http "${lib.fleet.hostIp "actual"}:3000";
+          proxyPass = http "${lib.mine.hostIp "actual"}:3000";
           proxyWebsockets = true;
         };
       };
 
       "audio.eloque.nz" = mkProxy {
         "/" = {
-          proxyPass = http "${lib.fleet.hostIp "audio"}:8000";
+          proxyPass = http "${lib.mine.hostIp "audio"}:8000";
           proxyWebsockets = true;
         };
       };
 
       "books.eloque.nz" = mkProxy {
         "/" = {
-          proxyPass = http "${lib.fleet.hostIp "books"}:8083";
+          proxyPass = http "${lib.mine.hostIp "books"}:8083";
         } // {
           extraConfig = ''
             proxy_busy_buffers_size 1024k;
@@ -65,7 +65,7 @@
       };
 
       "cloud.eloque.nz" = mkProxy {
-        "/".proxyPass = httpWithReq (lib.fleet.hostIp "cloud");
+        "/".proxyPass = httpWithReq (lib.mine.hostIp "cloud");
         "/.well-known/carddav".return = redirect "remote.php/dav";
         "/.well-known/caldav".return = redirect "remote.php/dav";
         "/.well-known/webfinger".return = redirect "index.php/.well-known/webfinger";
@@ -74,34 +74,34 @@
 
       "code.eloque.nz" = mkProxy {
         "/" = {
-          proxyPass = http "${lib.fleet.hostIp "code"}:3000";
+          proxyPass = http "${lib.mine.hostIp "code"}:3000";
           proxyWebsockets = true;
         };
       };
 
       "depot.eloque.nz" = mkProxy {
         "/" = {
-          proxyPass = http "${lib.fleet.hostIp "depot"}:3333";
+          proxyPass = http "${lib.mine.hostIp "depot"}:3333";
           proxyWebsockets = true;
         };
       };
 
       "docs.eloque.nz" = mkProxy {
         "/" = {
-          proxyPass = http "${lib.fleet.hostIp "docs"}:8000";
+          proxyPass = http "${lib.mine.hostIp "docs"}:8000";
           proxyWebsockets = true;
         };
       };
 
       "justshop.eloque.nz" = mkProxy {
         "/" = {
-          proxyPass = http "${lib.fleet.hostIp "heap"}:80";
+          proxyPass = http "${lib.mine.hostIp "heap"}:80";
           proxyWebsockets = true;
         };
       };
 
       "matrix.eloque.nz" = mkProxy {
-        "/".proxyPass = http "${lib.fleet.hostIp "matrix"}:8008";
+        "/".proxyPass = http "${lib.mine.hostIp "matrix"}:8008";
       } // {
         listen = [
           { addr = "0.0.0.0"; port = 443; ssl = true; }
@@ -112,34 +112,34 @@
       };
 
       "music.eloque.nz" = mkProxy {
-        "/".proxyPass = http "${lib.fleet.hostIp "navidrome"}:4533";
+        "/".proxyPass = http "${lib.mine.hostIp "navidrome"}:4533";
       };
 
       "photos.eloque.nz" = mkProxy {
         "/" = {
-          proxyPass = http "${lib.fleet.hostIp "cloud"}:2283";
+          proxyPass = http "${lib.mine.hostIp "cloud"}:2283";
           proxyWebsockets = true;
         };
       };
 
       "quits.eloque.nz" = mkProxy {
         "/" = {
-          proxyPass = http "${lib.fleet.hostIp "heap"}:8080";
+          proxyPass = http "${lib.mine.hostIp "heap"}:8080";
           proxyWebsockets = true;
         };
       };
 
       "recipes.eloque.nz" = mkProxy {
         "/" = {
-          proxyPass = http "${lib.fleet.hostIp "recipes"}:8080";
+          proxyPass = http "${lib.mine.hostIp "recipes"}:8080";
           proxyWebsockets = true;
         };
-        "/media/".proxyPass = http "${lib.fleet.hostIp "recipes"}";
+        "/media/".proxyPass = http "${lib.mine.hostIp "recipes"}";
       };
 
       "rss.eloque.nz" = mkProxy {
         "/" = {
-          proxyPass = http "${lib.fleet.hostIp "heap"}:9999";
+          proxyPass = http "${lib.mine.hostIp "heap"}:9999";
           proxyWebsockets = true;
         };
       };
@@ -148,7 +148,7 @@
         "/".root = inputs.homepage.packages.x86_64-linux.default;
       };
 
-      "syncv3.eloque.nz" = mkProxy { "/".proxyPass = http "${lib.fleet.hostIp "matrix"}:8009"; };
+      "syncv3.eloque.nz" = mkProxy { "/".proxyPass = http "${lib.mine.hostIp "matrix"}:8009"; };
 
       "eloque.nz" = mkProxy {
         "/.well-known/matrix/server".return = "200 '{\"m.server\": \"matrix.eloque.nz\"}'";
@@ -158,7 +158,7 @@
 
       "vault.eloque.nz" = mkProxy {
         "/" = {
-          proxyPass = http "${lib.fleet.hostIp "vault"}:8000";
+          proxyPass = http "${lib.mine.hostIp "vault"}:8000";
           proxyWebsockets = true;
         };
       };

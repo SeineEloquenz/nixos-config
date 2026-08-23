@@ -8,7 +8,7 @@ in
   services.dell-fan-control.enable = true;
 
   sops.secrets.dell-fan-control = {
-    sopsFile = lib.fleet.secretFile "fan-control/${server}";
+    sopsFile = lib.mine.secretFile "fan-control/${server}";
     format = "binary";
     path = "/etc/fan_control.yaml";
     owner = user;

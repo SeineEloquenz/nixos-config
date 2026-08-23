@@ -75,7 +75,7 @@ rec {
       services = [
         (import ./services/immich {} )
         (import ./services/nextcloud {
-          rproxy = lib.fleet.hostIp "rproxy";
+          rproxy = lib.mine.hostIp "rproxy";
           domain = "eloque.nz";
           mailDomain = "eloque.nz";
         })

@@ -28,7 +28,7 @@ let
 
   routingConf = let
     mkEntry = subdomain: host: "local-data: \"${subdomain}.${domain} A ${toString host}\"";
-    entries = lib.mapAttrsToList mkEntry (lib.filterAttrs (name: value: lib.fleet.isIp value) routing);
+    entries = lib.mapAttrsToList mkEntry (lib.filterAttrs (name: value: lib.mine.isIp value) routing);
   in pkgs.writeText "routing" (lib.concatStringsSep "\n" entries);
 
 in {

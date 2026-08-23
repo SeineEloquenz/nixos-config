@@ -26,7 +26,7 @@
 
   config = lib.mkIf config.systemd.email-notify.enable {
     sops.secrets."no-reply-pw" = {
-      sopsFile = lib.fleet.secretFile "shared/no-reply-pw";
+      sopsFile = lib.mine.secretFile "shared/no-reply-pw";
       format = "binary";
       path = "/etc/no-reply-pw";
     };

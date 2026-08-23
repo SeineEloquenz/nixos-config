@@ -5,15 +5,15 @@
 
 {
 
-  services.nginx.virtualHosts."mollysocket.eloque.nz" = lib.fleet.proxy.mkProxy {
+  services.nginx.virtualHosts."mollysocket.eloque.nz" = lib.mine.proxy.mkProxy {
     "/" = {
-      proxyPass = lib.fleet.proxy.http "localhost:8080";
+      proxyPass = lib.mine.proxy.http "localhost:8080";
       proxyWebsockets = true;
     };
   };
 
   sops.secrets.mollysocket-key = {
-    sopsFile = lib.fleet.secretFile "mail/mollysocket-key";
+    sopsFile = lib.mine.secretFile "mail/mollysocket-key";
     format = "binary";
     path = "/etc/mollysocket-key";
   };

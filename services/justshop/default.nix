@@ -5,7 +5,7 @@
   networking.firewall.allowedTCPPorts = [ 80 ];
 
   sops.secrets.justshop = {
-    sopsFile = lib.fleet.secretFile "heap/justshop";
+    sopsFile = lib.mine.secretFile "heap/justshop";
     format = "binary";
     path = "/etc/justshop";
     owner = "nginx";

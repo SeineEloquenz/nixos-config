@@ -3,7 +3,7 @@
 { options, config, pkgs, lib, ... }:
 let
   mkMatrixSecret = { name, keyPath }: {
-    sopsFile = lib.fleet.secretFile keyPath;
+    sopsFile = lib.mine.secretFile keyPath;
     format = "binary";
     path = "${secretDir}/${name}";
     owner = user;
@@ -54,7 +54,7 @@ in
         tls = false;
         type = "http";
         x_forwarded = true;
-        bind_addresses = [ (lib.fleet.hostIp config.networking.hostName) "127.0.0.1" ];
+        bind_addresses = [ (lib.mine.hostIp config.networking.hostName) "127.0.0.1" ];
         resources = [{
           names = [ "client" "federation" ];
           compress = false;

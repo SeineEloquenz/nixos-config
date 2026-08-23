@@ -101,14 +101,9 @@
             inherit inputs defaultModules pkgs fleetInfo foreignModules;
           };
         in
-        {
-          inherit mine;
-          fleet = mine; # transitional alias until fleet code is renamed to lib.mine
-        }
+        { inherit mine; }
         // home-manager.lib
       );
-
-      forAllSystems = lib.genAttrs [ "x86_64-linux" "aarch64-linux" ];
 
       buildableHosts = lib.filterAttrs (name: value: (value.class or "foreign") != "foreign") fleetInfo.hosts;
 

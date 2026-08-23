@@ -1,7 +1,7 @@
 { lib, ... }:
 {
   sops.secrets.gitlab-runner = {
-    sopsFile = lib.fleet.secretFile "gitlab-runner.toml";
+    sopsFile = lib.mine.secretFile "gitlab-runner.toml";
     format = "binary";
     path = "/etc/gitlab-runner.toml";
   };
