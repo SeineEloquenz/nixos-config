@@ -15,9 +15,17 @@ rec {
     "192.168.100.0" = "http://10.0.0.129:8501";
   };
 
-  routing = lib.mapAttrs' (name: value: { name = value.targetHost; value = [ "${name}.${internalDomain}" ]; }) hosts;
+  routing = lib.mapAttrs' (name: value: { name = value.targetHost; value = [ "${name}.${internalDomain}" ]; })
+    (lib.filterAttrs (name: value: value ? targetHost) hosts);
 
-  hosts = lib.mapAttrs (name: value: (value // { inherit name; })) {
+  hosts = lib.mapAttrs (name: value: (value // {
+    inherit name;
+    class = value.class or (if value.sv == "foreign" then "foreign" else "server");
+  })) {
+
+    ## Personal machines
+    glados = { class = "desktop"; users = [ "alexa" ]; sv = "22.11"; };
+    y7     = { class = "mobile";  users = [ "alexa" ]; sv = "23.05"; };
 
     ## Foreign hosts
     core-0 = mkForeign "192.168.100.1";
@@ -98,7 +106,7 @@ rec {
           inherit ip;
           domain = internalDomain;
           adBlock = true;
-          routing = lib.mapAttrs (name: value: value.targetHost) hosts;
+          routing = lib.mapAttrs (name: value: value.targetHost) (lib.filterAttrs (n: v: v ? targetHost) hosts);
           allowedSubnets = [ "192.168.100" "10.0.0" "10.100.0" ];
         })
         ./services/dyndns

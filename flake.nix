@@ -60,7 +60,7 @@
         overlays = [ pkgsOverlay navidrome-dl.overlays.default ];
       };
 
-      fleetInfo = import ./fleet.nix { inherit lib; };
+      fleetInfo = import ./hosts.nix { inherit lib; };
 
       foreignModules = [
         inputs.quits.nixosModules.quits-server
@@ -110,25 +110,13 @@
 
       forAllSystems = lib.genAttrs [ "x86_64-linux" "aarch64-linux" ];
 
-      personalHosts = {
-        glados = lib.mine.mkSystem {
-          hostname = "glados";
-          users = [ "alexa" ];
-          stateVersion = "22.11";
-        };
-        y7 = lib.mine.mkSystem {
-          hostname = "y7";
-          users = [ "alexa" ];
-          deviceClass = "mobile";
-          stateVersion = "23.05";
-        };
-      };
+      buildableHosts = lib.filterAttrs (name: value: (value.class or "foreign") != "foreign") fleetInfo.hosts;
 
       serverHosts = lib.mapAttrs (name: value: lib.mine.mkHost value)
-        (lib.filterAttrs (name: value: value.sv != "foreign") fleetInfo.hosts);
+        (lib.filterAttrs (name: value: value.class == "server") fleetInfo.hosts);
     in
     {
-      nixosConfigurations = personalHosts // serverHosts;
+      nixosConfigurations = lib.mapAttrs (name: value: lib.mine.mkHost value) buildableHosts;
 
       colmenaHive = colmena.lib.makeHive ({
         meta = {

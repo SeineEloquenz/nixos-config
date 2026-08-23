@@ -27,35 +27,7 @@ let
 
 in rec {
 
-  ## Personal machines (home-manager)
-
-  mkHome = { username, hostname, stateVersion, ... }: {
-    imports = [
-      (import ../home/default.nix { inherit username stateVersion; })
-      ../hosts/${hostname}/users/${username}.nix
-    ];
-  };
-
-  mkSystem = { hostname, system ? "x86_64-linux", users, deviceClass ? "desktop", stateVersion }:
-  let
-    mkUserConfigs = config: lib.listToAttrs (map (username: { name = username; value = (import ../users/${username}.nix { inherit config lib; }); }) users);
-    hmConfigs   = lib.listToAttrs (map (username: { name = username; value = mkHome { inherit username hostname stateVersion; }; }) users);
-  in lib.nixosSystem {
-    inherit lib;
-    modules = defaultModules ++ [
-      ../hosts/${hostname}/configuration.nix
-      ../hosts/${hostname}/hardware-configuration.nix
-      ({ config, ... }: {
-        inherit deviceClass;
-        system.stateVersion = stateVersion;
-        networking.hostName = hostname;
-        home-manager.users = hmConfigs;
-        users.users = mkUserConfigs config;
-        nixpkgs.hostPlatform = system;
-      })
-    ];
-    specialArgs = { inherit inputs lib; };
-  };
+  ## Shared helpers
 
   importAll = with lib;
     let
@@ -68,8 +40,6 @@ in rec {
       (filter
         (file: file != "default.nix" && hasSuffix ".nix" file)
         (files dir));
-
-  ## Fleet servers (colmena)
 
   proxy = import ./proxy.nix;
 
@@ -91,7 +61,41 @@ in rec {
   hostSubnet = host: updateIp 0 fleetInfo.hosts.${host}.targetHost;
   hostGateway = host: updateIp 1 fleetInfo.hosts.${host}.targetHost;
 
-  mkHost =
+  ## Host builder (dispatches on class)
+
+  mkHost = spec: if spec.class == "server" then mkServer spec else mkPersonal spec;
+
+  # Personal machines (home-manager)
+  mkHome = { username, hostname, stateVersion }: {
+    imports = [
+      (import ../home/default.nix { inherit username stateVersion; })
+      ../hosts/${hostname}/users/${username}.nix
+    ];
+  };
+
+  mkPersonal = { name, class ? "desktop", system ? "x86_64-linux", users, sv, ... }:
+  let
+    mkUserConfigs = config: lib.listToAttrs (map (username: { name = username; value = (import ../users/${username}.nix { inherit config lib; }); }) users);
+    hmConfigs = lib.listToAttrs (map (username: { name = username; value = mkHome { inherit username; hostname = name; stateVersion = sv; }; }) users);
+  in lib.nixosSystem {
+    inherit lib;
+    modules = defaultModules ++ [
+      ../hosts/${name}/configuration.nix
+      ../hosts/${name}/hardware-configuration.nix
+      ({ config, ... }: {
+        deviceClass = class;
+        system.stateVersion = sv;
+        networking.hostName = name;
+        home-manager.users = hmConfigs;
+        users.users = mkUserConfigs config;
+        nixpkgs.hostPlatform = system;
+      })
+    ];
+    specialArgs = { inherit inputs lib; };
+  };
+
+  # Fleet servers (colmena)
+  mkServer =
   { name
   , diskSize ? 8192
   , cache ? true
