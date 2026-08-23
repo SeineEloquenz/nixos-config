@@ -1,11 +1,11 @@
 { lib, ...}:
 
 {
-  deployment.keys.idrac-env = {
-    name = "idrac.env";
-    destDir = "/etc";
-    keyCommand = lib.fleet.mkKey "idrac-env";
-  };    
+  sops.secrets.idrac-env = {
+    sopsFile = lib.fleet.secretFile "idrac-env";
+    format = "binary";
+    path = "/etc/idrac.env";
+  };
 
   virtualisation.oci-containers = {
     backend = "podman";

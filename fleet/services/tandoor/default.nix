@@ -35,11 +35,11 @@ in
     };
   };
 
-  deployment.keys.tandoor-secrets = {
-    inherit user;
-    name = "tandoor-secrets.env";
-    destDir = "/etc";
-    keyCommand = lib.fleet.mkKey "tandoor-secrets.env";
+  sops.secrets.tandoor-secrets = {
+    sopsFile = lib.fleet.secretFile "recipes/tandoor-secrets.env";
+    format = "binary";
+    path = "/etc/tandoor-secrets.env";
+    owner = user;
   };
 
   users.groups.${group} = {};

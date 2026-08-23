@@ -3,11 +3,11 @@
 { options, config, pkgs, lib, ... }:
 let
   mkMatrixSecret = { name, keyPath }: {
-    inherit name;
-    user = user;
+    sopsFile = lib.fleet.secretFile keyPath;
+    format = "binary";
+    path = "${secretDir}/${name}";
+    owner = user;
     group = user;
-    destDir = secretDir;
-    keyCommand = lib.fleet.mkKey keyPath;
   };
 
   listenPort = 8008;
@@ -17,7 +17,7 @@ let
 in
 
 {
-  deployment.keys = {
+  sops.secrets = {
     matrix-mail = mkMatrixSecret {
       name = "mail.conf";
       keyPath = "matrix/mail.conf";

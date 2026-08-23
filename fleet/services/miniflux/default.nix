@@ -3,11 +3,10 @@
 {
   networking.firewall.allowedTCPPorts = [ 9999 ];
 
-  deployment.keys."miniflux-env" = {
-    name = "miniflux.env";
-    destDir = "/etc";
-    user = "miniflux";
-    keyCommand = lib.fleet.mkKey "miniflux-env";
+  sops.secrets.miniflux-env = {
+    sopsFile = lib.fleet.secretFile "heap/miniflux-env";
+    format = "binary";
+    path = "/etc/miniflux.env";
   };
 
   services.miniflux = {

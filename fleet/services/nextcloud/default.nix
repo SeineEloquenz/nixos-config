@@ -16,11 +16,11 @@ let
   secretDir = "/etc";
 
   mkCloudSecret = { name, keyPath }: {
-    name = name;
-    destDir = secretDir;
-    user = "nextcloud";
+    sopsFile = lib.fleet.secretFile keyPath;
+    format = "binary";
+    path = "${secretDir}/${name}";
+    owner = "nextcloud";
     group = "nextcloud";
-    keyCommand = lib.fleet.mkKey "${keyPath}";
   };
 
   localhost = config.networking.hostName;
@@ -34,14 +34,14 @@ let
   dataDir = "${datapath}/nextcloud";
 
 in {
-  deployment.keys = {
+  sops.secrets = {
     admin-pass = mkCloudSecret {
       name = "nextcloud-admin-pass";
-      keyPath = "nextcloud/admin-pass";
+      keyPath = "cloud/nextcloud-admin-pass";
     };
     secrets-json = mkCloudSecret {
       name = "nextcloud-secrets.json";
-      keyPath = "nextcloud/secrets.json";
+      keyPath = "cloud/nextcloud-secrets.json";
     };
   };
 

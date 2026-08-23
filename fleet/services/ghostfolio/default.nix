@@ -42,10 +42,10 @@ in
     DATABASE_URL=postgresql://''${POSTGRES_USER}:''${POSTGRES_PASSWORD}@postgres:5432/''${POSTGRES_DB}?connect_timeout=300
   '';
 
-  deployment.keys.ghostfolio-env = {
-    name = "secrets.env";
-    destDir = "/etc/ghostfolio";
-    keyCommand = lib.fleet.mkKey "ghostfolio-env";
+  sops.secrets.ghostfolio-env = {
+    sopsFile = lib.fleet.secretFile "depot/ghostfolio-env";
+    format = "binary";
+    path = "/etc/ghostfolio/secrets.env";
   };
 
   systemd.services.ghostfolio-compose = {
@@ -74,9 +74,9 @@ in
     PYTHONWARNINGS="ignore"
   '';
 
-  deployment.keys.ghostfolio-feeder-env = {
-    name = "feeder-secrets.env";
-    destDir = "/etc/ghostfolio";
-    keyCommand = lib.fleet.mkKey "ghostfolio-feeder-env";
+  sops.secrets.ghostfolio-feeder-env = {
+    sopsFile = lib.fleet.secretFile "depot/ghostfolio-feeder-env";
+    format = "binary";
+    path = "/etc/ghostfolio/feeder-secrets.env";
   };
 }

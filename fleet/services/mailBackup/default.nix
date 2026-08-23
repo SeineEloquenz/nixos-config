@@ -8,10 +8,11 @@ let
   secretName = "mailbackup-client";
 in
 {
-  deployment.keys.mailbackup-client = {
-    name = secretName;
-    destDir = "/etc";
-    keyCommand = lib.fleet.mkKey secretName;
+  sops.secrets.mailbackup-client = {
+    sopsFile = lib.fleet.secretFile "mail-backup/${secretName}";
+    format = "binary";
+    path = "/etc/${secretName}";
+    mode = "0600";
   };
 
   systemd.services.mailbackup = {

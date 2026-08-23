@@ -19,10 +19,10 @@ let
   '';
 in
 {
-  deployment.keys.freeepic = {
-    name = "config.json";
-    destDir = "/var/lib/freeepic";
-    keyCommand = lib.fleet.mkKey "epic.json";
+  sops.secrets.freeepic = {
+    sopsFile = lib.fleet.secretFile "epic.json";
+    format = "binary";
+    path = "/var/lib/freeepic/config.json";
   };
 
   networking.firewall.allowedTCPPorts = [ port ];

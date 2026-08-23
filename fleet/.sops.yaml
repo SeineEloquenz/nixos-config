@@ -1,0 +1,102 @@
+keys:
+  - &admin age1a0f9f4k4zt8nmd3syj234ywzwh9jat4asu9fx8spdccyj263m52sr2xlve
+  - &actual age1mdc64wuzvc69rna5vqfkzennv3nrae4j0htrnn8cy5h20rnfhfds2p6975
+  - &audio age1k48dgw50267e55jasv8g2njx4un7vafjaaalrp4axpgqwmryxcaqs0tfjk
+  - &books age1v60uhzsay0sadyhwukcghajftjh8q5ctu8taj5q0n82uezxe9qrsc8xnuf
+  - &cache age1frswqsm2z6qr8ymewl724gzczkpv3eypk9dxmy0pjdj95rvhjdqszxl38a
+  - &cloud age1cfugxyfarp3r60ew48p52j2gvwc720frfp9us57kfx4fue4cac6qkwvart
+  - &code age1ndj6p5rl2q42kwdvme2mrzxkwh42k8fsetpcxuf05c7ckmtmrqyqrtjx8w
+  - &depot age12f4c4um2exjtpkej5uypun40yncwvms5dslnkh880u5rnt9u9fvq9wwx9s
+  - &dns age1snxyfrqmt78nu3ps2d0zeud9z30gcgrl7vglqufxtcrx9vj7td2sfzrpx7
+  - &docs age15x6cpk7xrg2ndcrpdzym7e7s65fhsst57m5tln65sk0x7h33wy5qwzgtny
+  - &dyndns-0 age1azlxqyvm89drc3gz6r86xyvat5htjsuee7jdkmazc093rfv2qf2qhm576d
+  - &heap age1lgrtvqayywx8dpjdhlnuv7empsmnz00yx6yav2xpupdxjr5u0veser5lqz
+  - &mail age12jra3da7pju9dgw0hxwmm5ykfg02cg5z6dnydq8ks80zm6zxpdhsqrrxg7
+  - &mail-backup age16yxxsuepp58k8w7lmtmwtmxny7lhmkye9anfyegsr8jtv5l53erqvct54d
+  - &matrix age1vgn5kk3xwk3u70qlps4d95wv9rs2rp0x45m63f5ra220jlw794tqgkk5an
+  - &navidrome age102h52yf4t3hzvcczvjsj0l6ddf0jqx0kvtfxv0pfgeerwlmj8vuqymw480
+  - &recipes age1j7hsks83nfftf4hww03xv2ea29vz87fdmff5lprx3jzje070gfpsl0q475
+  - &rproxy age1m26ty82t34e5jah7zlasl4dk8dqg2mmsg4d9cw4krd0mgdsxzaxswaxuyp
+  - &stash age1lwr5y2dgnjgmmh2tdu5hwvc4y2ng668qex3unuu4j09s8ashyu5su0lxmz
+  - &vault age1vkzyk0pzqdse0amfgmpre7g5wr2lfr6ppk5ez0r4vlevnhyg3ass8w6228
+  - &videos age1sqjvp3uwjhpdvrk8a28d6hgw46kccdtev8adfyxqp28nx0d88e9swjka95
+creation_rules:
+  - path_regex: ^secrets/cloud/
+    key_groups:
+      - age:
+          - *admin
+          - *cloud
+  - path_regex: ^secrets/matrix/
+    key_groups:
+      - age:
+          - *admin
+          - *matrix
+  - path_regex: ^secrets/vault/
+    key_groups:
+      - age:
+          - *admin
+          - *vault
+  - path_regex: ^secrets/heap/
+    key_groups:
+      - age:
+          - *admin
+          - *heap
+  - path_regex: ^secrets/depot/
+    key_groups:
+      - age:
+          - *admin
+          - *depot
+  - path_regex: ^secrets/recipes/
+    key_groups:
+      - age:
+          - *admin
+          - *recipes
+  - path_regex: ^secrets/dns/
+    key_groups:
+      - age:
+          - *admin
+          - *dns
+  - path_regex: ^secrets/rproxy/
+    key_groups:
+      - age:
+          - *admin
+          - *rproxy
+  - path_regex: ^secrets/mail-backup/
+    key_groups:
+      - age:
+          - *admin
+          - *mail-backup
+  - path_regex: ^secrets/mail/
+    key_groups:
+      - age:
+          - *admin
+          - *mail
+  - path_regex: ^secrets/dyndns/
+    key_groups:
+      - age:
+          - *admin
+          - *dns
+          - *dyndns-0
+  - path_regex: ^secrets/shared/
+    key_groups:
+      - age:
+          - *admin
+          - *actual
+          - *audio
+          - *books
+          - *cache
+          - *cloud
+          - *code
+          - *depot
+          - *dns
+          - *docs
+          - *dyndns-0
+          - *heap
+          - *mail-backup
+          - *matrix
+          - *navidrome
+          - *recipes
+          - *rproxy
+          - *stash
+          - *vault
+          - *videos

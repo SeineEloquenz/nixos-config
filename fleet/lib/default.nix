@@ -27,7 +27,10 @@ let
 in rec {
   proxy = import ./proxy.nix;
 
-  mkKey = secret: [ "keepassxc-cli" "show" "--key-file" "${fleetInfo.keyPath}" "--no-password" "--attributes" "notes" "${fleetInfo.secretDb}" "${secret}" ];
+  secretFile = name: builtins.path {
+    name = "secret-${builtins.replaceStrings [ "@" "/" ] [ "-at-" "-" ] name}";
+    path = ../secrets + "/${name}";
+  };
 
   isIp = host: 4 == lib.length (lib.filter isInt (lib.splitString "." host));
   updateIp = newHost: host: lib.concatStringsSep "." (firstIpOctets host ++ [ (toString newHost) ]);
@@ -77,8 +80,12 @@ in rec {
       (let
         subnetCache = fleetInfo.subnetCaches."${hostSubnet name}";
         subnetCachePriority = 30;
+        upstream = [
+          "https://seineeloquenz.cachix.org?priority=41"
+        ];
       in {
-        nix.settings.substituters = (if cache then [ "${subnetCache}?priority=${toString subnetCachePriority}" ] else []);
+        nix.settings.substituters = (if cache then [ "${subnetCache}?priority=${toString subnetCachePriority}" ] else []) ++ upstream;
+        nix.settings.fallback = true;
         networking.hostName = name;
         time.timeZone = tz;
         system.stateVersion = sv;

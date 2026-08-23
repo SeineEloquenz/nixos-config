@@ -4,10 +4,10 @@ let
   configDir = "/var/lib/dyndns-nc";
 in
 {
-  deployment.keys.dyndns-nc = {
-    name = configName;
-    destDir = configDir;
-    keyCommand = lib.fleet.mkKey "dyndns.php";
+  sops.secrets.dyndns-nc = {
+    sopsFile = lib.fleet.secretFile "dyndns/dyndns.php";
+    format = "binary";
+    path = "${configDir}/${configName}";
   };
 
   services.dyndns-nc = {

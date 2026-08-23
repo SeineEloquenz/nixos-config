@@ -1,9 +1,9 @@
 { lib, ... }:
 {
-  deployment.keys.gitlab-runner = {
-    name = "gitlab-runner.toml";
-    destDir = "/etc";
-    keyCommand = lib.fleet.mkKey "gitlab-runner.toml";
+  sops.secrets.gitlab-runner = {
+    sopsFile = lib.fleet.secretFile "gitlab-runner.toml";
+    format = "binary";
+    path = "/etc/gitlab-runner.toml";
   };
 
   services.gitlab-runner = {

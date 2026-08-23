@@ -12,10 +12,10 @@
     };
   };
 
-  deployment.keys.mollysocket-key = {
-    name = "mollysocket-key";
-    destDir = "/etc";
-    keyCommand = lib.fleet.mkKey "mollysocket-key";
+  sops.secrets.mollysocket-key = {
+    sopsFile = lib.fleet.secretFile "mail/mollysocket-key";
+    format = "binary";
+    path = "/etc/mollysocket-key";
   };
 
   services.mollysocket = {

@@ -23,10 +23,10 @@ in
 
   systemd.email-notify.enable = lib.mkForce false;
 
-  deployment.keys = lib.mapAttrs (name: value: {
-    name = name;
-    destDir = "/etc/mailserver";
-    keyCommand = lib.fleet.mkKey "mail/${name}";
+  sops.secrets = lib.mapAttrs (name: value: {
+    sopsFile = lib.fleet.secretFile "mail/${name}";
+    format = "binary";
+    path = "/etc/mailserver/${name}";
   }) accounts;
 
   mailserver = {

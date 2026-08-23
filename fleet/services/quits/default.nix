@@ -1,10 +1,10 @@
 { lib, ... }:
 
 {
-  deployment.keys.quits-env = {
-    name = "quits-server.env";
-    destDir = "/etc";
-    keyCommand = lib.fleet.mkKey "quits-env";
+  sops.secrets.quits-env = {
+    sopsFile = lib.fleet.secretFile "heap/quits-env";
+    format = "binary";
+    path = "/etc/quits-server.env";
   };
 
   services.quits-server = {

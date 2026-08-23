@@ -7,10 +7,10 @@ in
 {
   services.dell-fan-control.enable = true;
 
-  deployment.keys.dell-fan-control = {
-    name = "fan_control.yaml";
-    destDir = "/etc";
-    user = user;
-    keyCommand = lib.fleet.mkKey "fan-control/${server}";
+  sops.secrets.dell-fan-control = {
+    sopsFile = lib.fleet.secretFile "fan-control/${server}";
+    format = "binary";
+    path = "/etc/fan_control.yaml";
+    owner = user;
   };
 }

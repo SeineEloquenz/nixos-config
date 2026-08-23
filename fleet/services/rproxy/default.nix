@@ -3,11 +3,11 @@
 , inputs
 , ... }:
 {
-  deployment.keys."claim-auth" = {
-    name = "claim-auth";
-    destDir = "/etc";
-    user = "nginx";
-    keyCommand = lib.fleet.mkKey "claim-auth";
+  sops.secrets.claim-auth = {
+    sopsFile = lib.fleet.secretFile "rproxy/claim-auth";
+    format = "binary";
+    path = "/etc/claim-auth";
+    owner = "nginx";
   };
 
   security.acme = {

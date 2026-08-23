@@ -25,11 +25,10 @@
   };
 
   config = lib.mkIf config.systemd.email-notify.enable {
-    deployment.keys."no-reply-pw" = {
-      name = "no-reply-pw";
-      destDir = "/etc";
-      user = "root";
-      keyCommand = lib.fleet.mkKey "no-reply-pw";
+    sops.secrets."no-reply-pw" = {
+      sopsFile = lib.fleet.secretFile "shared/no-reply-pw";
+      format = "binary";
+      path = "/etc/no-reply-pw";
     };
 
     programs.msmtp = {

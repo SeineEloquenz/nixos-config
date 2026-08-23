@@ -4,12 +4,12 @@
 { lib, ... }:
 
 {
-  deployment.keys.vaultwarden = {
-    name = "vaultwarden.env";
-    destDir = "/etc";
-    user = "vaultwarden";
+  sops.secrets.vaultwarden = {
+    sopsFile = lib.fleet.secretFile "vault/vaultwarden.env";
+    format = "binary";
+    path = "/etc/vaultwarden.env";
+    owner = "vaultwarden";
     group = "vaultwarden";
-    keyCommand = lib.fleet.mkKey "vaultwarden.env";
   };
 
   networking.firewall.allowedTCPPorts = [ 8000 3012 ];

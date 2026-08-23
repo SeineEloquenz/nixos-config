@@ -6,11 +6,6 @@ let
   };
 in
 rec {
-  deployingUser = "alexa";
-  fleetDir = "/home/${deployingUser}/.fleet";
-  secretDb = "${fleetDir}/secrets.kdbx";
-  keyPath = "/home/${deployingUser}/.config/fleet";
-
   internalDomain = "i.eloque.nz";
 
   privSubnet = "10.1.0";
@@ -71,7 +66,7 @@ rec {
     cloud = {
       services = [
         (import ./services/immich {} )
-        (import ./services/nextcloud { 
+        (import ./services/nextcloud {
           rproxy = lib.fleet.hostIp "rproxy";
           domain = "eloque.nz";
           mailDomain = "eloque.nz";

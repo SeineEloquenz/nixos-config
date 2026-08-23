@@ -4,11 +4,11 @@
 {
   networking.firewall.allowedTCPPorts = [ 80 ];
 
-  deployment.keys."justshop" = {
-    name = "justshop";
-    destDir = "/etc";
-    user = "nginx";
-    keyCommand = lib.fleet.mkKey "justshop";
+  sops.secrets.justshop = {
+    sopsFile = lib.fleet.secretFile "heap/justshop";
+    format = "binary";
+    path = "/etc/justshop";
+    owner = "nginx";
   };
 
   services.justshop.enable = true;

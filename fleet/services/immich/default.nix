@@ -43,10 +43,10 @@ in
     REDIS_HOSTNAME=immich_redis
   '';
 
-  deployment.keys.immich-env = {
-    name = "secrets.env";
-    destDir = "/etc/immich";
-    keyCommand = lib.fleet.mkKey "immich/env";
+  sops.secrets.immich-env = {
+    sopsFile = lib.fleet.secretFile "cloud/immich-env";
+    format = "binary";
+    path = "/etc/immich/secrets.env";
   };
 
   systemd.services.immich-compose = {

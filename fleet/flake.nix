@@ -27,6 +27,9 @@
 
     idrac-kvm.url = "github:SeineEloquenz/idrac-6-rs";
     idrac-kvm.inputs.nixpkgs.follows = "nixpkgs";
+
+    sops-nix.url = "github:Mic92/sops-nix";
+    sops-nix.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   description = "Fleet Configuration";
@@ -43,6 +46,8 @@
     justshop,
     navidrome-dl,
     idrac-kvm,
+    sops-nix,
+    ...
   }:
   let
 
@@ -72,6 +77,7 @@
       justshop.nixosModules.default
       nixos-mail.nixosModules.default
       idrac-kvm.nixosModules.web
+      sops-nix.nixosModules.sops
     ];
 
   in
@@ -97,7 +103,7 @@
     };
 
     devShells."x86_64-linux".default = pkgs.mkShell {
-      buildInputs = with pkgs; [ keepassxc ];
+      buildInputs = with pkgs; [ sops age ssh-to-age ];
     };
   };
 }

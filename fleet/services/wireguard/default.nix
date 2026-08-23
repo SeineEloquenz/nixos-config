@@ -13,10 +13,10 @@ let
 
 in
 {
-  deployment.keys.wg-private = {
-    name = "private";
-    destDir = "/etc/wireguard";
-    keyCommand = lib.fleet.mkKey "wireguard/private";
+  sops.secrets.wg-private = {
+    sopsFile = lib.fleet.secretFile "dns/wireguard-private";
+    format = "binary";
+    path = "/etc/wireguard/private";
   };
 
   networking.nat.enable = true;
