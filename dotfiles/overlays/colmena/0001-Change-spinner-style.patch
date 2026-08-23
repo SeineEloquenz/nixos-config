@@ -1,0 +1,31 @@
+From 98e37bfcaa1155d47e7ff6d5d21f6cea184f3c3d Mon Sep 17 00:00:00 2001
+From: Alexander Linder <seine@eloque.nz>
+Date: Sun, 18 Aug 2024 12:57:51 +0200
+Subject: [PATCH] Change spinner style
+
+---
+ src/progress/spinner.rs | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/src/progress/spinner.rs b/src/progress/spinner.rs
+index 530851a..b4382c1 100644
+--- a/src/progress/spinner.rs
++++ b/src/progress/spinner.rs
+@@ -228,12 +228,12 @@ fn get_spinner_style(label_width: usize, style: LineStyle) -> ProgressStyle {
+     match style {
+         LineStyle::Normal | LineStyle::Success | LineStyle::SuccessNoop => {
+             ProgressStyle::default_spinner()
+-                .tick_chars("🕛🕐🕑🕒🕓🕔🕕🕖🕗🕘🕙🕚✅")
++                .tick_chars("⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏✔")
+                 .template(&template)
+                 .unwrap()
+         }
+         LineStyle::Failure => ProgressStyle::default_spinner()
+-            .tick_chars("❌❌")
++            .tick_chars("✖✖")
+             .template(&template)
+             .unwrap(),
+     }
+-- 
+2.45.2
+
