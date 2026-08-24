@@ -1,6 +1,5 @@
 { lib
 , inputs
-, pkgs
 , fleetInfo
 , commonModules
 , serverModules
@@ -27,8 +26,6 @@ let
       resultIndex;
 
 in rec {
-
-  ## Shared helpers
 
   importAll = with lib;
     let
@@ -62,11 +59,8 @@ in rec {
   hostSubnet = host: updateIp 0 fleetInfo.hosts.${host}.targetHost;
   hostGateway = host: updateIp 1 fleetInfo.hosts.${host}.targetHost;
 
-  ## Host builder (dispatches on class)
-
   mkHost = spec: if spec.class == "server" then mkServer spec else mkPersonal spec;
 
-  # Personal machines (home-manager)
   mkHome = { username, hostname, stateVersion }: {
     imports = [
       (import ../home/default.nix { inherit username stateVersion; })
@@ -95,7 +89,6 @@ in rec {
     specialArgs = { inherit inputs lib; };
   };
 
-  # Fleet servers (colmena)
   mkServer =
   { name
   , diskSize ? 8192
@@ -108,7 +101,7 @@ in rec {
   , hwProfile ? ../profiles/vm
   , sv
   , ... }: lib.nixosSystem {
-    inherit system pkgs lib;
+    inherit lib;
     modules = commonModules ++ serverModules ++ services ++ [
       hwProfile
       {
@@ -137,6 +130,7 @@ in rec {
         networking.hostName = name;
         system.stateVersion = sv;
         deviceClass = "server";
+        nixpkgs.hostPlatform = system;
       })
     ];
     extraModules = [

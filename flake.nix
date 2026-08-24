@@ -57,19 +57,17 @@
       pkgs = import nixpkgs {
         inherit system;
         config.allowUnfree = true;
-        overlays = [ pkgsOverlay navidrome-dl.overlays.default ];
+        overlays = import ./overlays/all.nix { inherit lib inputs; };
       };
 
       fleetInfo = import ./hosts.nix { inherit lib; };
 
-      # Imported by every host
       commonModules = [
         inputs.sops-nix.nixosModules.sops
         ./modules/system
         ./system/shared
       ];
 
-      # Fleet servers only
       serverModules = [
         inputs.quits.nixosModules.quits-server
         inputs.quits.nixosModules.quits-web
@@ -80,7 +78,6 @@
         ./system/server
       ];
 
-      # Personal machines only
       clientModules = [
         inputs.lanzaboote.nixosModules.lanzaboote
         home-manager.nixosModules.home-manager
@@ -103,7 +100,7 @@
         let
           mine = import ./lib {
             lib = self;
-            inherit inputs pkgs fleetInfo commonModules serverModules clientModules;
+            inherit inputs fleetInfo commonModules serverModules clientModules;
           };
         in
         { inherit mine; }
