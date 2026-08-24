@@ -1,6 +1,6 @@
 { lib
 , inputs
-, fleetInfo
+, hostsInfo
 , commonModules
 , serverModules
 , clientModules }:
@@ -50,14 +50,14 @@ in rec {
   updateIp = newHost: host: lib.concatStringsSep "." (firstIpOctets host ++ [ (toString newHost) ]);
 
   toID = host: findFirstIndex (current: current.name == host) null hosts;
-  privIp = host: "${fleetInfo.privSubnet}.${toString (toID host)}";
+  privIp = host: "${hostsInfo.privSubnet}.${toString (toID host)}";
 
-  hosts = lib.mapAttrsToList (name: value: value) fleetInfo.hosts;
+  hosts = lib.mapAttrsToList (name: value: value) hostsInfo.hosts;
   nixHosts = lib.filter (host: host.sv != "foreign") hosts;
 
-  hostIp = host: fleetInfo.hosts.${host}.targetHost;
-  hostSubnet = host: updateIp 0 fleetInfo.hosts.${host}.targetHost;
-  hostGateway = host: updateIp 1 fleetInfo.hosts.${host}.targetHost;
+  hostIp = host: hostsInfo.hosts.${host}.targetHost;
+  hostSubnet = host: updateIp 0 hostsInfo.hosts.${host}.targetHost;
+  hostGateway = host: updateIp 1 hostsInfo.hosts.${host}.targetHost;
 
   mkHost = spec: if spec.class == "server" then mkServer spec else mkPersonal spec;
 
@@ -119,7 +119,7 @@ in rec {
       }
 
       (let
-        subnetCache = fleetInfo.subnetCaches."${hostSubnet name}";
+        subnetCache = hostsInfo.subnetCaches."${hostSubnet name}";
         subnetCachePriority = 30;
         upstream = [
           "https://seineeloquenz.cachix.org?priority=41"
@@ -136,6 +136,6 @@ in rec {
     extraModules = [
       inputs.colmena.nixosModules.deploymentOptions
     ];
-    specialArgs = { inherit inputs lib fleetInfo; };
+    specialArgs = { inherit inputs lib hostsInfo; };
   };
 }

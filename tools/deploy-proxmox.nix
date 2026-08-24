@@ -1,6 +1,6 @@
 { pkgs
 , lib
-, fleetInfo
+, hostsInfo
 , ...
 }:
 
@@ -10,7 +10,7 @@ let
 
   ipCase = lib.concatStringsSep "\n" (lib.mapAttrsToList
     (name: h: "    ${name}) node_ip='${h.targetHost}' ;;")
-    (lib.filterAttrs (n: h: (h.sv or "foreign") != "foreign") fleetInfo.hosts));
+    (lib.filterAttrs (n: h: (h.sv or "foreign") != "foreign") hostsInfo.hosts));
 
 in pkgs.writeShellScriptBin "deploy-promox" ''
   if [ "$#" -ne 5 ]; then
@@ -39,7 +39,7 @@ ${ipCase}
 
   result=$(readlink -f ./result)
   vma=vzdump-qemu-$node.vma.zst
-  target=root@$3.pve.${fleetInfo.internalDomain}
+  target=root@$3.pve.${hostsInfo.internalDomain}
 
   echo Transferring image for vm $node to $3...
   scp $result/$vma $target:${vzdump}

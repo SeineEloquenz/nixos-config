@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, lib, config, ... }:
 {
   systemd.email-notify.enable = true;
 
@@ -27,7 +27,7 @@
   services.fail2ban.enable = true;
   networking.firewall.enable = true;
 
-  services.nginx = {
+  services.nginx = lib.mkIf config.services.nginx.enable {
     recommendedGzipSettings = true;
     recommendedOptimisation = true;
     recommendedProxySettings = true;

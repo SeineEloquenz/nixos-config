@@ -9,7 +9,7 @@
 {
   config,
   lib,
-  fleetInfo,
+  hostsInfo,
   ...
 }:
 let

@@ -60,7 +60,7 @@
         overlays = import ./overlays/all.nix { inherit lib inputs; };
       };
 
-      fleetInfo = import ./hosts.nix { inherit lib; };
+      hostsInfo = import ./hosts.nix { inherit lib; };
 
       commonModules = [
         inputs.sops-nix.nixosModules.sops
@@ -100,17 +100,17 @@
         let
           mine = import ./lib {
             lib = self;
-            inherit inputs fleetInfo commonModules serverModules clientModules;
+            inherit inputs hostsInfo commonModules serverModules clientModules;
           };
         in
         { inherit mine; }
         // home-manager.lib
       );
 
-      buildableHosts = lib.filterAttrs (name: value: (value.class or "foreign") != "foreign") fleetInfo.hosts;
+      buildableHosts = lib.filterAttrs (name: value: (value.class or "foreign") != "foreign") hostsInfo.hosts;
 
       serverHosts = lib.mapAttrs (name: value: lib.mine.mkHost value)
-        (lib.filterAttrs (name: value: value.class == "server") fleetInfo.hosts);
+        (lib.filterAttrs (name: value: value.class == "server") hostsInfo.hosts);
     in
     {
       nixosConfigurations = lib.mapAttrs (name: value: lib.mine.mkHost value) buildableHosts;
@@ -124,12 +124,12 @@
         };
       } // builtins.mapAttrs (name: value: { imports = value._module.args.modules; }) serverHosts);
 
-      fleet = fleetInfo;
+      hosts = hostsInfo;
 
       packages.${system} =
         {
           colmena = colmena.packages.${system}.colmena;
-          deploy-proxmox = pkgs.callPackage ./tools/deploy-proxmox.nix { inherit fleetInfo; };
+          deploy-proxmox = pkgs.callPackage ./tools/deploy-proxmox.nix { inherit hostsInfo; };
         }
         // lib.filterAttrs (_: lib.isDerivation) (pkgsOverlay pkgs pkgs);
 
