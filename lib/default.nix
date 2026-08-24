@@ -68,7 +68,7 @@ in rec {
     ];
   };
 
-  mkPersonal = { name, class ? "desktop", system ? "x86_64-linux", users, sv, ... }:
+  mkPersonal = { name, class ? "desktop", system ? "x86_64-linux", users, tags ? [], sv, ... }:
   let
     mkUserConfigs = config: lib.listToAttrs (map (username: { name = username; value = (import ../users/${username}.nix { inherit config lib; }); }) users);
     hmConfigs = lib.listToAttrs (map (username: { name = username; value = mkHome { inherit username; hostname = name; stateVersion = sv; }; }) users);
@@ -77,6 +77,13 @@ in rec {
     modules = commonModules ++ clientModules ++ [
       ../hosts/${name}/configuration.nix
       ../hosts/${name}/hardware-configuration.nix
+      {
+        deployment = {
+          allowLocalDeployment = true;
+          targetHost = null;
+          tags = [ class ] ++ tags;
+        };
+      }
       ({ config, ... }: {
         deviceClass = class;
         system.stateVersion = sv;
@@ -86,11 +93,15 @@ in rec {
         nixpkgs.hostPlatform = system;
       })
     ];
+    extraModules = [
+      inputs.colmena.nixosModules.deploymentOptions
+    ];
     specialArgs = { inherit inputs lib; };
   };
 
   mkServer =
   { name
+  , class ? "server"
   , diskSize ? 8192
   , cache ? true
   , services ? []
@@ -108,7 +119,7 @@ in rec {
         deployment = {
           targetUser = targetUser;
           targetHost = targetHost;
-          tags = tags;
+          tags = [ class ] ++ tags;
         };
       }
 

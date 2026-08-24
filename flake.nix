@@ -109,32 +109,40 @@
 
       buildableHosts = lib.filterAttrs (name: value: (value.class or "foreign") != "foreign") hostsInfo.hosts;
 
-      serverHosts = lib.mapAttrs (name: value: lib.mine.mkHost value)
-        (lib.filterAttrs (name: value: value.class == "server") hostsInfo.hosts);
+      hiveHosts = lib.mapAttrs (name: value: lib.mine.mkHost value) buildableHosts;
     in
     {
-      nixosConfigurations = lib.mapAttrs (name: value: lib.mine.mkHost value) buildableHosts;
+      nixosConfigurations = hiveHosts;
 
       colmenaHive = colmena.lib.makeHive ({
         meta = {
           description = "Fleet";
-          nodeNixpkgs = builtins.mapAttrs (name: value: value.pkgs) serverHosts;
-          nodeSpecialArgs = builtins.mapAttrs (name: value: value._module.specialArgs) serverHosts;
+          nodeNixpkgs = builtins.mapAttrs (name: value: value.pkgs) hiveHosts;
+          nodeSpecialArgs = builtins.mapAttrs (name: value: value._module.specialArgs) hiveHosts;
           nixpkgs = pkgs;
         };
-      } // builtins.mapAttrs (name: value: { imports = value._module.args.modules; }) serverHosts);
+      } // builtins.mapAttrs (name: value: { imports = value._module.args.modules; }) hiveHosts);
 
       hosts = hostsInfo;
 
       packages.${system} =
         {
           colmena = colmena.packages.${system}.colmena;
+          deploy = pkgs.callPackage ./tools/deploy.nix { };
           deploy-proxmox = pkgs.callPackage ./tools/deploy-proxmox.nix { inherit hostsInfo; };
         }
         // lib.filterAttrs (_: lib.isDerivation) (pkgsOverlay pkgs pkgs);
 
       devShells.${system}.default = pkgs.mkShell {
-        buildInputs = with pkgs; [ sops age ssh-to-age colmena ];
+        buildInputs = [
+          pkgs.sops
+          pkgs.age
+          pkgs.ssh-to-age
+          pkgs.colmena
+          pkgs.nvd
+          pkgs.nix-output-monitor
+          self.packages.${system}.deploy
+        ];
       };
     };
 }
