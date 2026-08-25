@@ -2,7 +2,7 @@ name: Update docker versions
 
 on:
   schedule:
-    - cron: '0 * * * *'  # hourly; adjust as needed
+    - cron: "0 * * * *" # hourly; adjust as needed
   workflow_dispatch:
 
 jobs:
@@ -15,7 +15,10 @@ jobs:
           - service: immich
             upstream_repo: immich-app/immich
           - service: ghostfolio
-            upstream_repo: ghostfolio/ghostfolio
+            upstream_repo: SeineEloquenz/ghostfolio
+            version_source: tags
+            strip_v_prefix: true
+            release_notes_repo: ghostfolio/ghostfolio
           - service: stash
             upstream_repo: stashapp/stash
 
@@ -25,8 +28,24 @@ jobs:
 
       - name: Get latest upstream version
         id: get-latest
+        env:
+          UPSTREAM_REPO: ${{ matrix.upstream_repo }}
+          VERSION_SOURCE: ${{ matrix.version_source || 'releases' }}
+          STRIP_V_PREFIX: ${{ matrix.strip_v_prefix || false }}
         run: |
-          latest=$(curl -s https://api.github.com/repos/${{ matrix.upstream_repo }}/releases/latest | jq -r .tag_name)
+          if [ "$VERSION_SOURCE" = "tags" ]; then
+            # For repos that tag releases without publishing GitHub Releases.
+            latest=$(git ls-remote --tags --refs "https://github.com/$UPSTREAM_REPO.git" \
+              | sed 's#.*refs/tags/##' \
+              | grep -E '^v?[0-9]+\.[0-9]+\.[0-9]+$' \
+              | sort -V \
+              | tail -1)
+          else
+            latest=$(curl -s "https://api.github.com/repos/$UPSTREAM_REPO/releases/latest" | jq -r .tag_name)
+          fi
+          if [ "$STRIP_V_PREFIX" = "true" ]; then
+            latest="${latest#v}"
+          fi
           echo "Latest version: $latest"
           echo "version=$latest" >> $GITHUB_OUTPUT
 
@@ -39,13 +58,16 @@ jobs:
 
       - name: Compare versions and update if needed
         id: check-update
+        env:
+          LATEST: ${{ steps.get-latest.outputs.version }}
+          CURRENT: ${{ steps.get-current.outputs.current }}
         run: |
-          if [ "${{ steps.get-latest.outputs.version }}" == "null" ]; then
+          if [ -z "$LATEST" ] || [ "$LATEST" == "null" ]; then
             echo "Null version found"
             echo "updated=false" >> $GITHUB_OUTPUT
-          elif [ "${{ steps.get-latest.outputs.version }}" != "${{ steps.get-current.outputs.current }}" ]; then
-            echo "Updating ${{ matrix.service }} from version ${{ steps.get-current.outputs.current }} to ${{ steps.get-latest.outputs.version }}"
-            sed -i -E 's/version = ".*";/version = "${{ steps.get-latest.outputs.version }}";/' services/${{ matrix.service }}/default.nix
+          elif [ "$LATEST" != "$CURRENT" ]; then
+            echo "Updating ${{ matrix.service }} from version $CURRENT to $LATEST"
+            sed -i -E "s/version = \".*\";/version = \"$LATEST\";/" services/${{ matrix.service }}/default.nix
             echo "updated=true" >> $GITHUB_OUTPUT
           else
             echo "Version is already up to date."
@@ -63,10 +85,10 @@ jobs:
 
             - 📦 Current version: `${{ steps.get-current.outputs.current }}`
             - 🆕 New version: `${{ steps.get-latest.outputs.version }}`
-            - 🔗 [Release Notes](https://github.com/${{ matrix.upstream_repo }}/releases/tag/${{ steps.get-latest.outputs.version }})
+            - 🔗 [Release Notes](https://github.com/${{ matrix.release_notes_repo || matrix.upstream_repo }}/releases/tag/${{ steps.get-latest.outputs.version }})
 
             ---
             _This PR was generated automatically by a GitHub Actions workflow._
           branch: update-${{ matrix.service }}-${{ steps.get-latest.outputs.version }}
-          base: main  # adjust if your default branch is not 'main'
+          base: main # adjust if your default branch is not 'main'
 
