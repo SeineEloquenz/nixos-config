@@ -3,6 +3,8 @@
   nix = {
     package = pkgs.lix;
 
+    channel.enable = false;
+
     settings = {
       auto-optimise-store = true;
 
