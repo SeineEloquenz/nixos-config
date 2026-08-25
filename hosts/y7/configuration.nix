@@ -7,4 +7,5 @@
   ];
 
   system.graphics.vendor = "amd";
+  system.graphics.multilib = false;
 }
