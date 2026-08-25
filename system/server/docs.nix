@@ -1,3 +1,6 @@
 {
-  documentation.enable = false;
+  documentation = {
+    enable = false;
+    man.enable = false;
+  };
 }
