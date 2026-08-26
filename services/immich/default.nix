@@ -10,6 +10,11 @@ let
   docker = "${dockerPkg}/bin/docker";
 in
 {
+  services.fleetTelemetry.scrape = {
+    immich-api = "127.0.0.1:8081";
+    immich-jobs = "127.0.0.1:8082";
+  };
+
   networking.firewall.allowedTCPPorts = [ 2283 ];
 
   virtualisation.docker = {
@@ -28,6 +33,10 @@ in
 
     # The Immich version to use. You can pin this to a specific version like "v1.71.0"
     IMMICH_VERSION=${builtins.substring 0 2 version}
+
+    IMMICH_TELEMETRY_INCLUDE=all
+    IMMICH_API_METRICS_PORT=8081
+    IMMICH_MICROSERVICES_METRICS_PORT=8082
 
     # The values below this line do not need to be changed
     ###################################################################################
