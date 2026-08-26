@@ -3,6 +3,8 @@
 {
   imports = [ ./hardware-configuration.nix ];
 
+  services.fleetTelemetry.collectionInterval = "300s";
+
   swapDevices = [
     { device = "/swapfile"; size = 2048; }
   ];

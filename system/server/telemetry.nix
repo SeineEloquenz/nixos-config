@@ -9,7 +9,7 @@ let
   otlpPort = 4317;
 
   telemetryPort = 8888;
-  collectionInterval = "60s";
+
   queueSize = 5000;
 
   stateDir = "/var/lib/opentelemetry-collector";
@@ -19,7 +19,13 @@ let
 in
 {
   options.services.fleetTelemetry = {
-    enable = lib.mkEnableOption "fleet OTLP telemetry agent";
+    enable = lib.mkEnableOption "fleet OTLP telemetry agent" // { default = true; };
+
+    collectionInterval = lib.mkOption {
+      type = lib.types.str;
+      default = "60s";
+      description = "How often host metrics are sampled.";
+    };
 
     endpoint = lib.mkOption {
       type = lib.types.str;
@@ -55,7 +61,7 @@ in
 
         receivers = {
           hostmetrics = {
-            collection_interval = collectionInterval;
+            collection_interval = cfg.collectionInterval;
             scrapers = {
               cpu = { };
               load = { };

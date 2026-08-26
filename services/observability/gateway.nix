@@ -13,6 +13,14 @@ let
 
   collectionInterval = "60s";
 
+  stateDir = "/var/lib/opentelemetry-collector";
+
+  queue = {
+    enabled = true;
+    storage = "file_storage";
+    queue_size = 5000;
+  };
+
   caCert = ../../files/otel/ca.pem;
   serverCert = ../../files/otel/obs-server.pem;
 
@@ -52,6 +60,9 @@ let
   );
 in
 {
+  # the gateway owns opentelemetry-collector on this host; the agent would collide on the unit
+  services.fleetTelemetry.enable = false;
+
   networking.firewall.allowedTCPPorts = [ otlpPort ];
 
   users.groups.otel = { };
@@ -73,6 +84,11 @@ in
     package = pkgs.opentelemetry-collector-contrib;
 
     settings = {
+      extensions.file_storage = {
+        directory = stateDir;
+        create_directory = true;
+      };
+
       receivers = {
         otlp.protocols.grpc = {
           endpoint = "${bind}:${toString otlpPort}";
@@ -141,7 +157,10 @@ in
       };
 
       exporters = {
-        "otlphttp/loki".endpoint = lokiOtlp;
+        "otlphttp/loki" = {
+          endpoint = lokiOtlp;
+          sending_queue = queue;
+        };
 
         prometheusremotewrite = {
           endpoint = prometheusWrite;
@@ -150,6 +169,8 @@ in
       };
 
       service = {
+        extensions = [ "file_storage" ];
+
         telemetry.metrics.readers = [
           {
             pull.exporter.prometheus = {
