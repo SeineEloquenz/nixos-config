@@ -134,7 +134,7 @@
         // lib.filterAttrs (_: lib.isDerivation) (pkgsOverlay pkgs pkgs);
 
       devShells.${system}.default = pkgs.mkShell {
-        buildInputs = with pkgs; [ sops age ssh-to-age colmena ];
+        buildInputs = [ pkgs.sops pkgs.age pkgs.ssh-to-age pkgs.colmena ];
       };
     };
 }
