@@ -56,6 +56,36 @@ creation_rules:
   - path_regex: ^secrets/dyndns/
     key_groups:
       - age: [ *admin, *dns, *dyndns-0 ]
+  - path_regex: ^secrets/actual/
+    key_groups:
+      - age: [ *admin, *actual ]
+  - path_regex: ^secrets/audio/
+    key_groups:
+      - age: [ *admin, *audio ]
+  - path_regex: ^secrets/books/
+    key_groups:
+      - age: [ *admin, *books ]
+  - path_regex: ^secrets/cache/
+    key_groups:
+      - age: [ *admin, *cache ]
+  - path_regex: ^secrets/code/
+    key_groups:
+      - age: [ *admin, *code ]
+  - path_regex: ^secrets/docs/
+    key_groups:
+      - age: [ *admin, *docs ]
+  - path_regex: ^secrets/dyndns-0/
+    key_groups:
+      - age: [ *admin, *dyndns-0 ]
+  - path_regex: ^secrets/navidrome/
+    key_groups:
+      - age: [ *admin, *navidrome ]
+  - path_regex: ^secrets/stash/
+    key_groups:
+      - age: [ *admin, *stash ]
+  - path_regex: ^secrets/videos/
+    key_groups:
+      - age: [ *admin, *videos ]
   - path_regex: ^secrets/shared/
     key_groups:
       - age:
