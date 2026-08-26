@@ -115,6 +115,14 @@ in
         };
 
         journald = { };
+
+        prometheus.config.scrape_configs = [
+          {
+            job_name = "otelcol";
+            scrape_interval = collectionInterval;
+            static_configs = [ { targets = [ "127.0.0.1:${toString telemetryPort}" ]; } ];
+          }
+        ];
       };
 
       processors = {
@@ -200,7 +208,7 @@ in
           };
 
           "metrics/local" = {
-            receivers = [ "hostmetrics" ];
+            receivers = [ "hostmetrics" "prometheus" ];
             processors = [ "memory_limiter" "resourcedetection" "batch" ];
             exporters = [ "prometheusremotewrite" ];
           };

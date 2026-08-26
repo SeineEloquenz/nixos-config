@@ -27,6 +27,12 @@ in
       description = "How often host metrics are sampled.";
     };
 
+    scrape = lib.mkOption {
+      type = with lib.types; attrsOf str;
+      default = { };
+      description = "Loopback Prometheus endpoints to scrape, keyed by job name.";
+    };
+
     endpoint = lib.mkOption {
       type = lib.types.str;
       default = "${gatewayHost}.${hostsInfo.internalDomain}:${toString otlpPort}";
@@ -35,6 +41,8 @@ in
   };
 
   config = lib.mkIf cfg.enable {
+    services.fleetTelemetry.scrape.otelcol = "127.0.0.1:${toString telemetryPort}";
+
     users.groups.otel = { };
 
     sops.secrets.otel-client-key = {
@@ -75,6 +83,12 @@ in
           };
 
           journald = { };
+
+          prometheus.config.scrape_configs = lib.mapAttrsToList (job: target: {
+            job_name = job;
+            scrape_interval = cfg.collectionInterval;
+            static_configs = [ { targets = [ target ]; } ];
+          }) cfg.scrape;
         };
 
         processors = {
@@ -130,7 +144,7 @@ in
             };
 
             metrics = {
-              receivers = [ "hostmetrics" ];
+              receivers = [ "hostmetrics" "prometheus" ];
               processors = [ "memory_limiter" "resourcedetection" "batch" ];
               exporters = [ "otlp" ];
             };
