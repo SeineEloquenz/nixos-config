@@ -2,6 +2,8 @@
 , ... }:
 
 {
+  services.fleetTelemetry.enable = true;
+
   networking.firewall.allowedTCPPorts = [ 8501 ];
 
   services.ncps = {

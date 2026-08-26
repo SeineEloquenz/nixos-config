@@ -1,0 +1,136 @@
+{ config, lib, pkgs, hostsInfo, ... }:
+
+let
+  cfg = config.services.fleetTelemetry;
+
+  host = config.networking.hostName;
+
+  gatewayHost = "obs";
+  otlpPort = 4317;
+
+  telemetryPort = 8888;
+  collectionInterval = "60s";
+  queueSize = 5000;
+
+  stateDir = "/var/lib/opentelemetry-collector";
+
+  caCert = ../../files/otel/ca.pem;
+  clientCert = ../../files/otel + "/${host}.pem";
+in
+{
+  options.services.fleetTelemetry = {
+    enable = lib.mkEnableOption "fleet OTLP telemetry agent";
+
+    endpoint = lib.mkOption {
+      type = lib.types.str;
+      default = "${gatewayHost}.${hostsInfo.internalDomain}:${toString otlpPort}";
+      description = "OTLP gateway this host pushes its telemetry to.";
+    };
+  };
+
+  config = lib.mkIf cfg.enable {
+    users.groups.otel = { };
+
+    sops.secrets.otel-client-key = {
+      sopsFile = lib.mine.secretFile "${host}/otel-client-key.pem";
+      format = "binary";
+      mode = "0440";
+      group = "otel";
+    };
+
+    systemd.services.opentelemetry-collector = {
+      path = [ pkgs.systemd ];
+      serviceConfig.SupplementaryGroups = [ "otel" ];
+    };
+
+    services.opentelemetry-collector = {
+      enable = true;
+      package = pkgs.opentelemetry-collector-contrib;
+
+      settings = {
+        extensions.file_storage = {
+          directory = stateDir;
+          create_directory = true;
+        };
+
+        receivers = {
+          hostmetrics = {
+            collection_interval = collectionInterval;
+            scrapers = {
+              cpu = { };
+              load = { };
+              memory = { };
+              disk = { };
+              filesystem = { };
+              network = { };
+              paging = { };
+              processes = { };
+            };
+          };
+
+          journald = { };
+        };
+
+        processors = {
+          memory_limiter = {
+            check_interval = "5s";
+            limit_percentage = 20;
+            spike_limit_percentage = 5;
+          };
+
+          resourcedetection = {
+            detectors = [ "system" ];
+            system.hostname_sources = [ "os" ];
+          };
+
+          batch = {
+            send_batch_size = 8192;
+            timeout = "10s";
+          };
+        };
+
+        exporters.otlp = {
+          endpoint = cfg.endpoint;
+          tls = {
+            ca_file = caCert;
+            cert_file = clientCert;
+            key_file = config.sops.secrets.otel-client-key.path;
+            min_version = "1.3";
+          };
+          sending_queue = {
+            enabled = true;
+            storage = "file_storage";
+            queue_size = queueSize;
+          };
+        };
+
+        service = {
+          extensions = [ "file_storage" ];
+
+          telemetry.metrics.readers = [
+            {
+              pull.exporter.prometheus = {
+                host = "127.0.0.1";
+                port = telemetryPort;
+              };
+            }
+          ];
+
+          pipelines = {
+            logs = {
+              receivers = [ "journald" ];
+              processors = [ "memory_limiter" "resourcedetection" "batch" ];
+              exporters = [ "otlp" ];
+            };
+
+            metrics = {
+              receivers = [ "hostmetrics" ];
+              processors = [ "memory_limiter" "resourcedetection" "batch" ];
+              exporters = [ "otlp" ];
+            };
+          };
+        };
+      };
+    };
+  };
+}
