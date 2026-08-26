@@ -198,6 +198,14 @@ rec {
       sv = "23.05";
     };
 
+    obs = {
+      diskSize = 16384;
+      services = [ ./services/observability ];
+      targetHost = "10.0.0.246";
+      tags = [ "infra" "stateful" ];
+      sv = "26.11";
+    };
+
     recipes = {
       services = [ ./services/tandoor ];
       targetHost = "10.0.0.244";
