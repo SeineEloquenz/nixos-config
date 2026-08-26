@@ -89,6 +89,9 @@ creation_rules:
   - path_regex: ^secrets/videos/
     key_groups:
       - age: [ *admin, *videos ]
+  - path_regex: ^secrets/otel-ca-key\.pem$
+    key_groups:
+      - age: [ *admin ]
   - path_regex: ^secrets/shared/
     key_groups:
       - age:
