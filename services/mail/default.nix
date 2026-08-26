@@ -23,8 +23,7 @@ in
 
   systemd.email-notify.enable = lib.mkForce false;
 
-  # netcup has no route to obs until the ingress is public (router forward + otlp.eloque.nz)
-  services.fleetTelemetry.enable = false;
+  services.fleetTelemetry.endpoint = "otlp.eloque.nz:4317";
 
   sops.secrets = lib.mapAttrs (name: value: {
     sopsFile = lib.mine.secretFile "mail/${name}";
