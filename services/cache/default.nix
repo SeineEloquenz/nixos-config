@@ -7,6 +7,8 @@
   services.ncps = {
     enable = true;
 
+    analytics.reporting.enable = false;
+
     cache = {
       signNarinfo = false;
 
