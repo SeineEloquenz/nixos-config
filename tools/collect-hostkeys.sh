@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Print `- &<host> <age-recipient>` lines for the keys: section of .sops.yaml,
-# derived from each nix host's public SSH host key (via ssh-to-age). Public data
+# derived from each fleet server's public SSH host key (via ssh-to-age). Public data
 # only. Run inside `nix develop` (needs ssh-to-age).
 set -euo pipefail
 
@@ -13,9 +13,9 @@ mapfile -t rows < <(nix-instantiate --eval --strict --raw -E '
   let
     lib.mapAttrs = f: s:
       builtins.listToAttrs (map (n: { name = n; value = f n s.${n}; }) (builtins.attrNames s));
-    f = import ./fleet.nix { inherit lib; };
+    f = import ./hosts.nix { inherit lib; };
     hosts = f.hosts;
-    nix = builtins.filter (n: (hosts.${n}.sv or "foreign") != "foreign") (builtins.attrNames hosts);
+    nix = builtins.filter (n: (hosts.${n}.class or "foreign") == "server") (builtins.attrNames hosts);
   in builtins.concatStringsSep "\n" (map (n: n + " " + hosts.${n}.targetHost) nix)')
 
 for row in "${rows[@]}"; do

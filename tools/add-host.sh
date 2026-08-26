@@ -4,7 +4,7 @@
 # and a recipient of the shared no-reply-pw secret; then re-encrypt that shared
 # secret so the host can decrypt on first boot.
 #
-# The host's block (services, targetHost, ...) must already exist in fleet.nix. Its
+# The host's block (services, targetHost, ...) must already exist in hosts.nix. Its
 # own secrets then live under secrets/<host>/ and need no further .sops.yaml edits.
 # Run inside `nix develop` (needs sops + ssh-to-age). Then hand the key to
 # deploy-proxmox.
@@ -22,8 +22,8 @@ keyfile="${2:-./keys/$host}"
 for b in ssh-keygen ssh-to-age sops; do
   command -v "$b" >/dev/null || { echo "missing: $b (run inside 'nix develop')" >&2; exit 1; }
 done
-grep -qE "^[[:space:]]*$host = " fleet.nix \
-  || { echo "no '$host = { ... }' block in fleet.nix — add the host entry first" >&2; exit 1; }
+grep -qE "^[[:space:]]*$host = " hosts.nix \
+  || { echo "no '$host = { ... }' block in hosts.nix — add the host entry first" >&2; exit 1; }
 grep -qE "^  - &$host " .sops.yaml && { echo "$host already present in .sops.yaml" >&2; exit 1; }
 
 if [ -f "$keyfile" ]; then
