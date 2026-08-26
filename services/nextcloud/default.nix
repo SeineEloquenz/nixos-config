@@ -49,6 +49,23 @@ in {
     80
   ];
 
+  sops.secrets.nextcloud-metrics-token = {
+    sopsFile = lib.mine.secretFile "cloud/nextcloud-metrics-token";
+    format = "binary";
+    path = "${secretDir}/nextcloud-metrics-token";
+    owner = "nextcloud-exporter";
+  };
+
+  services.prometheus.exporters.nextcloud = {
+    enable = true;
+    listenAddress = "127.0.0.1";
+    port = 9205;
+    url = "http://127.0.0.1";
+    tokenFile = "${secretDir}/nextcloud-metrics-token";
+  };
+
+  services.fleetTelemetry.scrape.nextcloud = "127.0.0.1:9205";
+
   services.nextcloud = {
     enable = true;
     inherit package;
@@ -70,6 +87,8 @@ in {
       default_phone_region = "DE";
 
       overwrite_protocol = "https";
+
+      log_type = "systemd";
 
       trusted_domains = [
         localhost
