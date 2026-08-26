@@ -105,6 +105,7 @@ in
 
           batch = {
             send_batch_size = 8192;
+            send_batch_max_size = 8192;
             timeout = "10s";
           };
         };
