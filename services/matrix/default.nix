@@ -10,6 +10,7 @@ let
     group = user;
   };
 
+  metricsPort = 9008;
   listenPort = 8008;
   user = "matrix-synapse";
   secretDir = "/etc/matrix-secrets";
@@ -28,6 +29,8 @@ in
     };
   };
 
+  services.fleetTelemetry.scrape.synapse = "127.0.0.1:${toString metricsPort}";
+
   networking.firewall.allowedTCPPorts = [ listenPort ];
 
   services.matrix-synapse = {
@@ -38,6 +41,8 @@ in
       presence.enabled = true;
       report_stats = false;
       encryption_enabled_by_default_for_room_type = "all";
+
+      enable_metrics = true;
 
       enable_registration = false;
 
@@ -59,6 +64,13 @@ in
           names = [ "client" "federation" ];
           compress = false;
         }];
+      }
+      {
+        port = metricsPort;
+        tls = false;
+        type = "metrics";
+        bind_addresses = [ "127.0.0.1" ];
+        resources = [ ];
       }];
 
       extraConfigFiles = [
