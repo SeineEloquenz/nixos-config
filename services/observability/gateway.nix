@@ -15,6 +15,41 @@ let
 
   caCert = ../../files/otel/ca.pem;
   serverCert = ../../files/otel/obs-server.pem;
+
+  severityByPriority = {
+    "0" = "FATAL"; "1" = "FATAL"; "2" = "FATAL";
+    "3" = "ERROR";
+    "4" = "WARN";
+    "5" = "INFO"; "6" = "INFO";
+    "7" = "DEBUG";
+  };
+
+  journalAttributes = {
+    "syslog.identifier" = "SYSLOG_IDENTIFIER";
+    "systemd.pid" = "_PID";
+    "systemd.transport" = "_TRANSPORT";
+    "systemd.invocation_id" = "_SYSTEMD_INVOCATION_ID";
+    "process.command" = "_COMM";
+    "process.uid" = "_UID";
+  };
+
+  # SYSLOG_IDENTIFIER first so the unit overrides it; entries without a unit
+  # (sudo, sshd-session, systemd itself) would otherwise land in unknown_service
+  serviceNameStatements = [
+    ''set(resource.attributes["service.name"], body["SYSLOG_IDENTIFIER"]) where body["SYSLOG_IDENTIFIER"] != nil''
+    ''set(resource.attributes["service.name"], body["_SYSTEMD_UNIT"]) where body["_SYSTEMD_UNIT"] != nil''
+  ];
+
+  attributeStatements = lib.mapAttrsToList (
+    attr: field: ''set(attributes["${attr}"], body["${field}"]) where body["${field}"] != nil''
+  ) journalAttributes;
+
+  severityStatements = lib.flatten (
+    lib.mapAttrsToList (prio: name: [
+      ''set(severity_number, SEVERITY_NUMBER_${name}) where body["PRIORITY"] == "${prio}"''
+      ''set(severity_text, "${name}") where body["PRIORITY"] == "${prio}"''
+    ]) severityByPriority
+  );
 in
 {
   networking.firewall.allowedTCPPorts = [ otlpPort ];
@@ -75,12 +110,33 @@ in
 
         resourcedetection = {
           detectors = [ "system" ];
-          system.hostname_sources = [ "os" ];
+          system = {
+            hostname_sources = [ "os" ];
+            resource_attributes = {
+              "host.name".enabled = true;
+              "os.type".enabled = false;
+            };
+          };
         };
 
         batch = {
           send_batch_size = 8192;
           timeout = "10s";
+        };
+
+        "transform/journal" = {
+          error_mode = "ignore";
+          log_statements = [
+            {
+              context = "log";
+              statements =
+                serviceNameStatements
+                ++ attributeStatements
+                ++ severityStatements
+                # every statement above reads the journald map body; replacing it must stay last
+                ++ [ ''set(body, body["MESSAGE"]) where body["MESSAGE"] != nil'' ];
+            }
+          ];
         };
       };
 
@@ -106,13 +162,13 @@ in
         pipelines = {
           logs = {
             receivers = [ "otlp" ];
-            processors = [ "memory_limiter" "batch" ];
+            processors = [ "memory_limiter" "transform/journal" "batch" ];
             exporters = [ "otlphttp/loki" ];
           };
 
           "logs/local" = {
             receivers = [ "journald" ];
-            processors = [ "memory_limiter" "resourcedetection" "batch" ];
+            processors = [ "memory_limiter" "resourcedetection" "transform/journal" "batch" ];
             exporters = [ "otlphttp/loki" ];
           };
 

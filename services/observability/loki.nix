@@ -68,6 +68,16 @@ in
         max_label_names_per_series = maxLabelsPerSeries;
         ingestion_rate_mb = ingestRateMb;
         ingestion_burst_size_mb = ingestBurstMb;
+
+        otlp_config.resource_attributes = {
+          ignore_defaults = false;
+          attributes_config = [
+            {
+              action = "index_label";
+              attributes = [ "host.name" ];
+            }
+          ];
+        };
       };
 
       analytics.reporting_enabled = false;
