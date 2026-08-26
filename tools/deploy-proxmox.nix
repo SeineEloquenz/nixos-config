@@ -10,7 +10,7 @@ let
 
   ipCase = lib.concatStringsSep "\n" (lib.mapAttrsToList
     (name: h: "    ${name}) node_ip='${h.targetHost}' ;;")
-    (lib.filterAttrs (n: h: (h.sv or "foreign") != "foreign") hostsInfo.hosts));
+    (lib.filterAttrs (n: h: (h.class or "foreign") == "server") hostsInfo.hosts));
 
 in pkgs.writeShellScriptBin "deploy-promox" ''
   if [ "$#" -ne 5 ]; then
