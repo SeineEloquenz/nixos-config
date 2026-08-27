@@ -1,0 +1,180 @@
+{ config, lib, hostsInfo, ... }:
+
+let
+  secretDir = "/etc/grafana";
+
+  recipient = "ops@eloque.nz";
+  sender = "no-reply@eloque.nz";
+  mailHost = "mail.eloque.nz:465";
+
+  reportingHosts = lib.attrNames (
+    lib.filterAttrs (_: v: (v.class or "foreign") == "server") hostsInfo.hosts
+  );
+
+  query =
+    {
+      datasourceUid,
+      expr,
+      window,
+      queryType ? "",
+    }:
+    {
+      refId = "A";
+      inherit queryType datasourceUid;
+      relativeTimeRange = {
+        from = window;
+        to = 0;
+      };
+      model = {
+        refId = "A";
+        inherit expr queryType;
+        instant = true;
+      };
+    };
+
+  above = value: {
+    refId = "B";
+    queryType = "";
+    datasourceUid = "__expr__";
+    model = {
+      refId = "B";
+      type = "threshold";
+      expression = "A";
+      conditions = [ { evaluator = { type = "gt"; params = [ value ]; }; } ];
+    };
+  };
+
+  rule =
+    {
+      uid,
+      title,
+      summary,
+      datasourceUid,
+      expr,
+      pending,
+      window ? 600,
+      over ? 0,
+      queryType ? "",
+    }:
+    {
+      inherit uid title;
+      condition = "B";
+      data = [
+        (query { inherit datasourceUid expr window queryType; })
+        (above over)
+      ];
+      for = pending;
+      noDataState = "OK";
+      execErrState = "Error";
+      annotations.summary = summary;
+      labels = { };
+      isPaused = false;
+    };
+
+  # a host that stops pushing disappears from Prometheus entirely, so absence has to be
+  # asserted per known host rather than derived from the data
+  hostDownRules = map (h: rule {
+    uid = "fleet-host-down-${h}";
+    title = "Host ${h} stopped reporting";
+    summary = "${h} has sent no telemetry for 10 minutes.";
+    datasourceUid = "prometheus";
+    expr = ''absent(otelcol_process_uptime_total{host_name="${h}"})'';
+    pending = "10m";
+  }) reportingHosts;
+in
+{
+  sops.secrets.grafana-smtp-password = {
+    sopsFile = lib.mine.secretFile "obs/no-reply-pw";
+    format = "binary";
+    path = "${secretDir}/smtp-password";
+    owner = "grafana";
+    group = "grafana";
+  };
+
+  services.grafana.settings.smtp = {
+    enabled = true;
+    host = mailHost;
+    user = sender;
+    password = "$__file{${secretDir}/smtp-password}";
+    from_address = sender;
+    from_name = "Grafana";
+    startTLS_policy = "NoStartTLS";
+  };
+
+  services.grafana.provision.alerting = {
+    contactPoints.settings = {
+      apiVersion = 1;
+      contactPoints = [
+        {
+          orgId = 1;
+          name = "ops";
+          receivers = [
+            {
+              uid = "ops-email";
+              type = "email";
+              settings.addresses = recipient;
+            }
+          ];
+        }
+      ];
+    };
+
+    policies.settings = {
+      apiVersion = 1;
+      policies = [
+        {
+          orgId = 1;
+          receiver = "ops";
+          group_by = [ "alertname" "host_name" ];
+          group_wait = "30s";
+          group_interval = "5m";
+          repeat_interval = "12h";
+        }
+      ];
+    };
+
+    rules.settings = {
+      apiVersion = 1;
+      groups = [
+        {
+          orgId = 1;
+          name = "fleet";
+          folder = "Fleet";
+          interval = "1m";
+          rules = hostDownRules ++ [
+
+            (rule {
+              uid = "fleet-unit-failed";
+              title = "systemd unit failed";
+              summary = "{{ $labels.service_name }} failed on {{ $labels.host_name }}.";
+              datasourceUid = "loki";
+              queryType = "instant";
+              expr = ''sum by (host_name, service_name) (count_over_time({host_name=~".+", service_name!~"serial-getty@.*|user@.*|sshd@.*|init\\.scope"} |~ "Failed with result" [10m]))'';
+              pending = "5m";
+            })
+
+            (rule {
+              uid = "fleet-export-failing";
+              title = "Telemetry agent failing to export";
+              summary = "{{ $labels.host_name }} cannot deliver telemetry; check its client certificate.";
+              datasourceUid = "prometheus";
+              expr = ''sum by (host_name) (rate(otelcol_exporter_send_failed_log_records_total[10m]))'';
+              pending = "15m";
+            })
+
+            (rule {
+              uid = "fleet-filesystem-full";
+              title = "Filesystem above 85%";
+              summary = "{{ $labels.mountpoint }} on {{ $labels.host_name }} is {{ humanize $values.A.Value }}% full.";
+              datasourceUid = "prometheus";
+              expr = ''100 * sum by (host_name, mountpoint) (system_filesystem_usage_bytes{state="used", type=~"ext4|vfat"}) / sum by (host_name, mountpoint) (system_filesystem_usage_bytes{type=~"ext4|vfat"})'';
+              over = 85;
+              pending = "15m";
+            })
+
+          ];
+        }
+      ];
+    };
+  };
+}

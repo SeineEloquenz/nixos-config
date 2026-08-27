@@ -21,8 +21,6 @@ in
 {
   imports = [ ./backup.nix ];
 
-  systemd.email-notify.enable = lib.mkForce false;
-
   services.fleetTelemetry.endpoint = "otlp.eloque.nz:4317";
 
   sops.secrets = lib.mapAttrs (name: value: {

@@ -1,7 +1,5 @@
 { pkgs, lib, config, ... }:
 {
-  systemd.email-notify.enable = true;
-
   security.sudo.wheelNeedsPassword = false;
 
   users.mutableUsers = false;

@@ -1,9 +1,6 @@
 #!/usr/bin/env bash
 # Prepare a new host for provisioning: generate its ed25519 host key and add it to
-# .sops.yaml as a `keys:` anchor, a per-host rule (`^secrets/<host>/` -> admin+host),
-# and a recipient of the shared no-reply-pw secret; then re-encrypt that shared
-# secret so the host can decrypt on first boot.
-#
+# .sops.yaml as a `keys:` anchor and a per-host rule (`^secrets/<host>/` -> admin+host).
 # The host's block (services, targetHost, ...) must already exist in hosts.nix. Its
 # own secrets then live under secrets/<host>/ and need no further .sops.yaml edits.
 # Run inside `nix develop` (needs sops + ssh-to-age). Then hand the key to
@@ -37,7 +34,6 @@ age="$(ssh-to-age < "$keyfile.pub")"
 
 tmp="$(mktemp)"
 awk -v host="$host" -v age="$age" '
-  function flush() { if (inshared) { print "          - *" host; inshared = 0 } }
   /^creation_rules:/ && !done {
     print "  - &" host " " age
     print
@@ -49,16 +45,10 @@ awk -v host="$host" -v age="$age" '
     done = 1
     next
   }
-  /^  - path_regex:/ { flush(); inshared = ($0 ~ /\^secrets\/shared\//) }
   { print }
-  END { flush() }
 ' .sops.yaml > "$tmp"
 mv "$tmp" .sops.yaml
-echo "added $host to .sops.yaml (anchor, ^secrets/$host/ rule, shared recipient)"
+echo "added $host to .sops.yaml (anchor, ^secrets/$host/ rule)"
 
-if [ -f secrets/shared/no-reply-pw ]; then
-  sops updatekeys --yes secrets/shared/no-reply-pw
-  echo "re-encrypted secrets/shared/no-reply-pw"
-fi
 echo "next: put $host's secrets under secrets/$host/, then"
 echo "      deploy-proxmox $host <vm-id> <rack> <storage> $keyfile"
