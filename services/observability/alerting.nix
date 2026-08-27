@@ -146,10 +146,9 @@ in
             (rule {
               uid = "fleet-unit-failed";
               title = "systemd unit failed";
-              summary = "{{ $labels.service_name }} failed on {{ $labels.host_name }}.";
-              datasourceUid = "loki";
-              queryType = "instant";
-              expr = ''sum by (host_name, service_name) (count_over_time({host_name=~".+", service_name!~"serial-getty@.*|user@.*|sshd@.*|init\\.scope"} |~ "Failed with result" [10m]))'';
+              summary = "{{ $labels.name }} is failed on {{ $labels.host_name }}.";
+              datasourceUid = "prometheus";
+              expr = ''max by (host_name, name) (node_systemd_unit_state{state="failed", name!~"serial-getty@.*|user@.*|sshd@.*"})'';
               pending = "5m";
             })
 

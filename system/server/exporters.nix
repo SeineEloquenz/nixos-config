@@ -9,6 +9,7 @@ let
     postgres = 9187;
     mysql = 9104;
     nginx = 9113;
+    systemd = 9100;
   };
 
   scrape = name: port: { "${name}" = "${bind}:${toString port}"; };
@@ -21,43 +22,62 @@ let
   '';
 in
 {
-  config = lib.mkIf cfg.enable (lib.mkMerge [
+  config = lib.mkMerge [
 
-    (lib.mkIf config.services.postgresql.enable {
-      services.prometheus.exporters.postgres = {
+    {
+      # unconditional: the gateway host runs no agent, yet its own units still need alerting
+      services.prometheus.exporters.node = {
         enable = true;
         listenAddress = bind;
-        port = ports.postgres;
-        runAsLocalSuperUser = true;
+        port = ports.systemd;
+        enabledCollectors = [ "systemd" ];
+        extraFlags = [
+          "--collector.disable-defaults"
+          ''--collector.systemd.unit-include=.+\.(service|socket)''
+        ];
       };
 
-      services.fleetTelemetry.scrape = scrape "postgres" ports.postgres;
-    })
+      services.fleetTelemetry.scrape = scrape "systemd" ports.systemd;
+    }
 
-    (lib.mkIf config.services.mysql.enable {
-      services.prometheus.exporters.mysqld = {
-        enable = true;
-        listenAddress = bind;
-        port = ports.mysql;
-        runAsLocalSuperUser = true;
-        configFile = mysqlClientConf;
-      };
+    (lib.mkIf cfg.enable (lib.mkMerge [
 
-      services.fleetTelemetry.scrape = scrape "mysql" ports.mysql;
-    })
+      (lib.mkIf config.services.postgresql.enable {
+        services.prometheus.exporters.postgres = {
+          enable = true;
+          listenAddress = bind;
+          port = ports.postgres;
+          runAsLocalSuperUser = true;
+        };
 
-    (lib.mkIf config.services.nginx.enable {
-      services.nginx.statusPage = true;
+        services.fleetTelemetry.scrape = scrape "postgres" ports.postgres;
+      })
 
-      services.prometheus.exporters.nginx = {
-        enable = true;
-        listenAddress = bind;
-        port = ports.nginx;
-        scrapeUri = "http://${bind}/nginx_status";
-      };
+      (lib.mkIf config.services.mysql.enable {
+        services.prometheus.exporters.mysqld = {
+          enable = true;
+          listenAddress = bind;
+          port = ports.mysql;
+          runAsLocalSuperUser = true;
+          configFile = mysqlClientConf;
+        };
 
-      services.fleetTelemetry.scrape = scrape "nginx" ports.nginx;
-    })
+        services.fleetTelemetry.scrape = scrape "mysql" ports.mysql;
+      })
 
-  ]);
+      (lib.mkIf config.services.nginx.enable {
+        services.nginx.statusPage = true;
+
+        services.prometheus.exporters.nginx = {
+          enable = true;
+          listenAddress = bind;
+          port = ports.nginx;
+          scrapeUri = "http://${bind}/nginx_status";
+        };
+
+        services.fleetTelemetry.scrape = scrape "nginx" ports.nginx;
+      })
+
+    ]))
+  ];
 }

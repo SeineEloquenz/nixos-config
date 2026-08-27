@@ -24,6 +24,10 @@ let
   caCert = ../../files/otel/ca.pem;
   serverCert = ../../files/otel/obs-server.pem;
 
+  localScrape = {
+    otelcol = "127.0.0.1:${toString telemetryPort}";
+  } // config.services.fleetTelemetry.scrape;
+
   severityByPriority = {
     "0" = "FATAL"; "1" = "FATAL"; "2" = "FATAL";
     "3" = "ERROR";
@@ -44,8 +48,8 @@ let
   # SYSLOG_IDENTIFIER first so the unit overrides it; entries without a unit
   # (sudo, sshd-session, systemd itself) would otherwise land in unknown_service
   serviceNameStatements = [
-    ''set(resource.attributes["service.name"], body["SYSLOG_IDENTIFIER"]) where body["SYSLOG_IDENTIFIER"] != nil''
-    ''set(resource.attributes["service.name"], body["_SYSTEMD_UNIT"]) where body["_SYSTEMD_UNIT"] != nil''
+    ''set(attributes["service.name"], body["SYSLOG_IDENTIFIER"]) where body["SYSLOG_IDENTIFIER"] != nil''
+    ''set(attributes["service.name"], body["_SYSTEMD_UNIT"]) where body["_SYSTEMD_UNIT"] != nil''
   ];
 
   attributeStatements = lib.mapAttrsToList (
@@ -116,13 +120,11 @@ in
 
         journald = { };
 
-        prometheus.config.scrape_configs = [
-          {
-            job_name = "otelcol";
-            scrape_interval = collectionInterval;
-            static_configs = [ { targets = [ "127.0.0.1:${toString telemetryPort}" ]; } ];
-          }
-        ];
+        prometheus.config.scrape_configs = lib.mapAttrsToList (job: target: {
+          job_name = job;
+          scrape_interval = collectionInterval;
+          static_configs = [ { targets = [ target ]; } ];
+        }) localScrape;
       };
 
       processors = {
@@ -163,6 +165,8 @@ in
             }
           ];
         };
+
+        "groupbyattrs/journal".keys = [ "service.name" ];
       };
 
       exporters = {
@@ -192,13 +196,13 @@ in
         pipelines = {
           logs = {
             receivers = [ "otlp" ];
-            processors = [ "memory_limiter" "transform/journal" "batch" ];
+            processors = [ "memory_limiter" "transform/journal" "groupbyattrs/journal" "batch" ];
             exporters = [ "otlphttp/loki" ];
           };
 
           "logs/local" = {
             receivers = [ "journald" ];
-            processors = [ "memory_limiter" "resourcedetection" "transform/journal" "batch" ];
+            processors = [ "memory_limiter" "resourcedetection" "transform/journal" "groupbyattrs/journal" "batch" ];
             exporters = [ "otlphttp/loki" ];
           };
 
