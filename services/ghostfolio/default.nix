@@ -1,4 +1,5 @@
-{ lib
+{ config
+, lib
 , pkgs
 , ... }:
 let
@@ -44,6 +45,13 @@ in
   };
 
   systemd.services.ghostfolio-compose = {
+    restartTriggers = [
+      config.environment.etc."ghostfolio/compose.yml".source
+      config.environment.etc."ghostfolio/public.env".source
+      config.environment.etc."ghostfolio/profiles.json".source
+      config.environment.etc."ghostfolio/feeder-public.env".source
+    ];
+
     description = "Ghostfolio ${version} docker compose service";
     after = [ "network.target" ];
  

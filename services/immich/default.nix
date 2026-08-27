@@ -1,6 +1,7 @@
 {}:
 
-{ lib
+{ config
+, lib
 , pkgs
 , ... }:
 let
@@ -54,6 +55,11 @@ in
   };
 
   systemd.services.immich-compose = {
+    restartTriggers = [
+      config.environment.etc."immich/compose.yml".source
+      config.environment.etc."immich/public.env".source
+    ];
+
     description = "Immich ${version} docker compose service";
     after = [ "network.target" ];
  

@@ -1,4 +1,4 @@
-{ pkgs, lib, ... }:
+{ config, pkgs, lib, ... }:
 
 let
   version = "v0.31.1";
@@ -22,6 +22,11 @@ in
   '';
 
   systemd.services.stash-compose = {
+    restartTriggers = [
+      config.environment.etc."stash/compose.yml".source
+      config.environment.etc."stash/public.env".source
+    ];
+
     description = "Stash ${version} docker compose service";
     after = [ "network.target" ];
  
