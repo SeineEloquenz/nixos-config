@@ -1,6 +1,8 @@
-{ modulesPath
-, config
-, ... }:
+{
+  modulesPath,
+  config,
+  ...
+}:
 
 {
   imports = [
@@ -12,6 +14,10 @@
 
     qemuConf = {
       name = config.networking.hostName;
+    };
+
+    qemuExtraConf = {
+      cpu = "x86-64-v2-AES";
     };
   };
 }
