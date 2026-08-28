@@ -37,6 +37,7 @@ let
   };
 
   journalAttributes = {
+    "systemd.unit" = "_SYSTEMD_UNIT";
     "syslog.identifier" = "SYSLOG_IDENTIFIER";
     "systemd.pid" = "_PID";
     "systemd.transport" = "_TRANSPORT";
@@ -50,6 +51,14 @@ let
   serviceNameStatements = [
     ''set(attributes["service.name"], body["SYSLOG_IDENTIFIER"]) where body["SYSLOG_IDENTIFIER"] != nil''
     ''set(attributes["service.name"], body["_SYSTEMD_UNIT"]) where body["_SYSTEMD_UNIT"] != nil''
+  ];
+
+  # any template instance can be unbounded (sshd@ embeds the peer address,
+  # systemd-coredump@ one per dump); service.name is a Loki index label, so each
+  # distinct value opens its own stream. The full unit stays in systemd.unit.
+  serviceNameNormalise = [
+    ''replace_pattern(attributes["service.name"], "^([^@]+)@.+$", "$1@")''
+    ''replace_pattern(attributes["service.name"], "^session-[0-9]+\\.scope$", "session.scope")''
   ];
 
   attributeStatements = lib.mapAttrsToList (
@@ -158,6 +167,7 @@ in
               context = "log";
               statements =
                 serviceNameStatements
+                ++ serviceNameNormalise
                 ++ attributeStatements
                 ++ severityStatements
                 # every statement above reads the journald map body; replacing it must stay last

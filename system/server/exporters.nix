@@ -33,7 +33,8 @@ in
         enabledCollectors = [ "systemd" ];
         extraFlags = [
           "--collector.disable-defaults"
-          ''--collector.systemd.unit-include=.+\.(service|socket)''
+          ''--collector.systemd.unit-include=.+\.service''
+          ''--collector.systemd.unit-exclude=(nix-daemon|sshd|modprobe|.*getty|systemd-fsck|systemd-coredump|user|user-runtime-dir|session)@.*''
         ];
       };
 
