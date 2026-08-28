@@ -19,6 +19,7 @@
   # ttyS0 exists but nothing is attached, so agetty exits and systemd restarts it forever
   systemd.services."serial-getty@ttyS0".enable = false;
 
+  networking.useDHCP = false;
   networking.defaultGateway = { address = lib.mine.hostGateway config.networking.hostName; interface = "ens18"; };
   networking.nameservers = [ "1.1.1.1" ];
   networking.interfaces.ens18.ipv4 = {
