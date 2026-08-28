@@ -22,10 +22,8 @@ in
 
     script = ''
       mkdir -p /var/mailbackup
-      rsync -avz -e "ssh -i /etc/mailbackup-client" --delete backup@${mailDomain}: /var/mailbackup
+      rsync -aHvz -e "ssh -i /etc/mailbackup-client" --delete backup@${mailDomain}: /var/mailbackup
     '';
-
-    wantedBy = [ "multi-user.target" ];
   };
 
   systemd.timers.mailbackup = {

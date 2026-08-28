@@ -1,5 +1,4 @@
 { pkgs
-, lib
 , ... }:
 
 {
@@ -15,13 +14,14 @@
 
       cmd_postexec	${pkgs.coreutils}/bin/chown -R backup:virtualMail /var/rsnapshot
 
-      backup	/var/rsnapshot/	localhost/
+      backup	/var/vmail/	localhost/
     '';
 
     cronIntervals = {
       hourly = "0 * * * *";
       daily  = "30 3 * * *";
       weekly = "0 4 * * 0";
+      yearly = "30 4 1 1 *";
     };
   };
 
