@@ -5,12 +5,12 @@
 
 python3.pkgs.buildPythonApplication rec {
   pname = "somedl";
-  version = "unstable-2026-03-02";
+  version = "1.7.1";
 
   src = fetchFromGitHub {
     owner = "ChemistryGull";
     repo = "SomeDL";
-    rev = "v1.7.1";
+    rev = "v${version}";
     hash = "sha256-K+P+WOyptl5SE8NmTJI8vj+0cdQyaQPunDQWhs3IUOM=";
   };
 

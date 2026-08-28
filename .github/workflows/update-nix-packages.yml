@@ -1,0 +1,20 @@
+name: Update nix packages
+
+on:
+  schedule:
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+
+jobs:
+  update:
+    strategy:
+      fail-fast: false
+      matrix:
+        package:
+          - somedl
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: SeineEloquenz/ci/.github/workflows/update-nix-package.yml@main
+    with:
+      package: ${{ matrix.package }}
