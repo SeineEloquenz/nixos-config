@@ -1,5 +1,7 @@
 { pkgs, lib, config, ... }:
 {
+  systemd.globalEnvironment.NO_COLOR = "1";
+
   security.sudo.wheelNeedsPassword = false;
 
   users.mutableUsers = false;
