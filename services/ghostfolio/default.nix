@@ -58,8 +58,8 @@ in
     serviceConfig = {
       Type = "simple";
       ExecStartPre = "${pkgs.bash}/bin/bash -c \"echo ${version}\"";
-      ExecStart = "${docker} compose --env-file /etc/ghostfolio/public.env --env-file /etc/ghostfolio/secrets.env -f /etc/ghostfolio/compose.yml up";
-      ExecStop = "${docker} compose --env-file /etc/ghostfolio/public.env --env-file /etc/ghostfolio/secrets.env -f /etc/ghostfolio/compose.yml down";
+      ExecStart = "${docker} compose --ansi never --env-file /etc/ghostfolio/public.env --env-file /etc/ghostfolio/secrets.env -f /etc/ghostfolio/compose.yml up";
+      ExecStop = "${docker} compose --ansi never --env-file /etc/ghostfolio/public.env --env-file /etc/ghostfolio/secrets.env -f /etc/ghostfolio/compose.yml down";
     };
 
     wantedBy = [ "multi-user.target" ];

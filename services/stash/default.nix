@@ -33,8 +33,8 @@ in
     serviceConfig = {
       Type = "simple";
       ExecStartPre = "${pkgs.bash}/bin/bash -c \"echo ${version}\"";
-      ExecStart = "${docker} compose --env-file /etc/stash/public.env -f /etc/stash/compose.yml up";
-      ExecStop = "${docker} compose --env-file /etc/stash/public.env -f /etc/stash/compose.yml down";
+      ExecStart = "${docker} compose --ansi never --env-file /etc/stash/public.env -f /etc/stash/compose.yml up";
+      ExecStop = "${docker} compose --ansi never --env-file /etc/stash/public.env -f /etc/stash/compose.yml down";
     };
 
     wantedBy = [ "multi-user.target" ];
