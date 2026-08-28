@@ -199,7 +199,7 @@ rec {
     };
 
     obs = {
-      diskSize = 16384;
+      diskSize = 32768;
       services = [ ./services/observability ];
       targetHost = "10.0.0.246";
       tags = [ "infra" "stateful" ];

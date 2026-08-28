@@ -7,7 +7,7 @@ let
 
   dataDir = "/var/lib/loki";
 
-  retention = "336h";
+  retention = "720h";
   maxSampleAge = "168h";
   maxLabelsPerSeries = 15;
   ingestRateMb = 4;

@@ -5,7 +5,7 @@ let
   port = 9090;
 
   retentionTime = "90d";
-  retentionSize = "3GB";
+  retentionSize = "10GB";
 in
 {
   services.prometheus = {
