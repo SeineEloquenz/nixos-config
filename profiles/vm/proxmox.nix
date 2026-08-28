@@ -18,6 +18,7 @@
 
     qemuExtraConf = {
       cpu = "x86-64-v2-AES";
+      onboot = 1;
     };
   };
 }
