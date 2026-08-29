@@ -103,6 +103,15 @@ in
             system.hostname_sources = [ "os" ];
           };
 
+          "resource/scrape" = {
+            attributes = [
+              {
+                pattern = "^(host|service|process|telemetry|os|container)_";
+                action = "delete";
+              }
+            ];
+          };
+
           batch = {
             send_batch_size = 8192;
             send_batch_max_size = 8192;
@@ -146,7 +155,7 @@ in
 
             metrics = {
               receivers = [ "hostmetrics" "prometheus" ];
-              processors = [ "memory_limiter" "resourcedetection" "batch" ];
+              processors = [ "memory_limiter" "resourcedetection" "resource/scrape" "batch" ];
               exporters = [ "otlp" ];
             };
           };
