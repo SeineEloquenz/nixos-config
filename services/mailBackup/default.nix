@@ -22,7 +22,7 @@ in
 
     script = ''
       mkdir -p /var/mailbackup
-      rsync -aHvz -e "ssh -i /etc/mailbackup-client" --delete backup@${mailDomain}: /var/mailbackup
+      rsync -aHz --stats -e "ssh -i /etc/mailbackup-client" --delete backup@${mailDomain}: /var/mailbackup
     '';
   };
 

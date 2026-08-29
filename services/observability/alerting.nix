@@ -74,13 +74,14 @@ let
 
   # a host that stops pushing disappears from Prometheus entirely, so absence has to be
   # asserted per known host rather than derived from the data
+  # 25m rides through the nightly ISP reconnect that cuts mail off for ~17 min
   hostDownRules = map (h: rule {
     uid = "fleet-host-down-${h}";
     title = "Host ${h} stopped reporting";
-    summary = "${h} has sent no telemetry for 10 minutes.";
+    summary = "${h} has sent no telemetry for 25 minutes.";
     datasourceUid = "prometheus";
     expr = ''absent(otelcol_process_uptime_total{host_name="${h}"})'';
-    pending = "10m";
+    pending = "25m";
   }) reportingHosts;
 in
 {
@@ -159,7 +160,7 @@ in
               summary = "{{ $labels.host_name }} cannot deliver telemetry; check its client certificate.";
               datasourceUid = "prometheus";
               expr = ''sum by (host_name) (rate(otelcol_exporter_send_failed_log_records_total[10m]))'';
-              pending = "15m";
+              pending = "25m";
             })
 
             (rule {

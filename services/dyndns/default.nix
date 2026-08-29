@@ -13,6 +13,6 @@ in
   services.dyndns-nc = {
     enable = true;
     configPath = "${configDir}/${configName}";
-    frequency = "*-*-* *:00/5:00";
+    frequency = "*-*-* *:*:00";
   };
 }
