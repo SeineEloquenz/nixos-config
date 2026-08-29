@@ -9,6 +9,7 @@ let
     postgres = 9187;
     mysql = 9104;
     nginx = 9113;
+    nginxStatus = 8999;
     systemd = 9100;
   };
 
@@ -108,13 +109,20 @@ in
       })
 
       (lib.mkIf config.services.nginx.enable {
-        services.nginx.statusPage = true;
+        # services.nginx.statusPage would claim 127.0.0.1 and localhost on port 80
+        services.nginx.virtualHosts."nginx-status" = {
+          listen = [ { addr = bind; port = ports.nginxStatus; } ];
+          locations."/nginx_status".extraConfig = ''
+            stub_status on;
+            access_log off;
+          '';
+        };
 
         services.prometheus.exporters.nginx = {
           enable = true;
           listenAddress = bind;
           port = ports.nginx;
-          scrapeUri = "http://${bind}/nginx_status";
+          scrapeUri = "http://${bind}:${toString ports.nginxStatus}/nginx_status";
         };
 
         services.fleetTelemetry.scrape = scrape "nginx" ports.nginx;
