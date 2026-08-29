@@ -80,6 +80,37 @@ let
       };
     };
 
+
+  # reads unified-alerting state directly, so it needs no datasource query
+  alertList =
+    {
+      title,
+      x,
+      y,
+      w ? 24,
+      h ? 6,
+      labelFilter ? "",
+    }:
+    {
+      type = "alertlist";
+      inherit title;
+      gridPos = { inherit x y w h; };
+      options = {
+        viewMode = "list";
+        groupMode = "default";
+        maxItems = 20;
+        sortOrder = 3;
+        alertInstanceLabelFilter = labelFilter;
+        stateFilter = {
+          firing = true;
+          pending = true;
+          error = true;
+          noData = false;
+          normal = false;
+        };
+      };
+    };
+
   fleetOverview = {
     uid = "fleet-overview";
     title = "Fleet overview";
@@ -128,11 +159,16 @@ let
         x = 20; y = 0; w = 4;
       })
 
+      (alertList {
+        title = "Firing alerts";
+        x = 0; y = 4;
+      })
+
       {
         type = "table";
         title = "Failed units";
         datasource = prom;
-        gridPos = { x = 0; y = 4; w = 12; h = 7; };
+        gridPos = { x = 0; y = 10; w = 12; h = 7; };
         targets = [ {
           refId = "A";
           expr = ''node_systemd_unit_state{state="failed", name!~"serial-getty@.*|user@.*|sshd@.*"} == 1'';
@@ -169,13 +205,13 @@ let
           datasource = loki;
         } ];
         ds = loki;
-        x = 12; y = 4; h = 7;
+        x = 12; y = 10; h = 7;
       })
 
       (timeseries {
         title = "Load average (1m)";
         targets = [ { refId = "A"; expr = "system_cpu_load_average_1m"; legendFormat = "{{host_name}}"; datasource = prom; } ];
-        x = 0; y = 11;
+        x = 0; y = 17;
       })
       (timeseries {
         title = "Memory used";
@@ -186,7 +222,7 @@ let
           datasource = prom;
         } ];
         unit = "percent";
-        x = 12; y = 11;
+        x = 12; y = 17;
       })
 
       (timeseries {
@@ -198,14 +234,14 @@ let
           datasource = prom;
         } ];
         unit = "percent";
-        x = 0; y = 19;
+        x = 0; y = 25;
       })
       (timeseries {
         title = "Log volume by host";
         targets = [ { refId = "A"; expr = ''sum by (host_name) (rate({host_name=~".+"}[5m]))''; legendFormat = "{{host_name}}"; datasource = loki; } ];
         ds = loki;
         stack = true;
-        x = 12; y = 19;
+        x = 12; y = 25;
       })
     ];
   };
@@ -335,6 +371,12 @@ let
         x = 18; y = 0;
       })
 
+      (alertList {
+        title = "Alerts for $host";
+        labelFilter = ''{host_name="$host"}'';
+        x = 0; y = 4;
+      })
+
       (timeseries {
         title = "Load average";
         targets = [
@@ -342,14 +384,14 @@ let
           { refId = "B"; expr = ''system_cpu_load_average_5m{host_name="$host"}''; legendFormat = "5m"; datasource = prom; }
           { refId = "C"; expr = ''system_cpu_load_average_15m{host_name="$host"}''; legendFormat = "15m"; datasource = prom; }
         ];
-        x = 0; y = 4;
+        x = 0; y = 10;
       })
       (timeseries {
         title = "Memory by state";
         targets = [ { refId = "A"; expr = ''system_memory_usage_bytes{host_name="$host"}''; legendFormat = "{{state}}"; datasource = prom; } ];
         unit = "bytes";
         stack = true;
-        x = 12; y = 4;
+        x = 12; y = 10;
       })
 
       (timeseries {
@@ -361,13 +403,13 @@ let
           datasource = prom;
         } ];
         unit = "percent";
-        x = 0; y = 12;
+        x = 0; y = 18;
       })
       (timeseries {
         title = "Network throughput";
         targets = [ { refId = "A"; expr = ''sum by (direction) (rate(system_network_io_bytes_total{host_name="$host"}[5m]))''; legendFormat = "{{direction}}"; datasource = prom; } ];
         unit = "Bps";
-        x = 12; y = 12;
+        x = 12; y = 18;
       })
 
       (timeseries {
@@ -376,21 +418,21 @@ let
           { refId = "A"; expr = ''sum by (state) (pg_stat_activity_count{host_name="$host"})''; legendFormat = "postgres {{state}}"; datasource = prom; }
           { refId = "B"; expr = ''mysql_global_status_threads_connected{host_name="$host"}''; legendFormat = "mysql connected"; datasource = prom; }
         ];
-        x = 0; y = 20;
+        x = 0; y = 26;
       })
       (timeseries {
         title = "Log lines by unit";
         targets = [ { refId = "A"; expr = ''topk(10, sum by (service_name) (rate({host_name="$host"}[5m])))''; legendFormat = "{{service_name}}"; datasource = loki; } ];
         ds = loki;
         stack = true;
-        x = 12; y = 20;
+        x = 12; y = 26;
       })
 
       {
         type = "logs";
         title = "Logs";
         datasource = loki;
-        gridPos = { x = 0; y = 28; w = 24; h = 12; };
+        gridPos = { x = 0; y = 34; w = 24; h = 12; };
         targets = [ { refId = "A"; expr = ''{host_name="$host"}''; datasource = loki; } ];
         options = {
           showTime = true;
