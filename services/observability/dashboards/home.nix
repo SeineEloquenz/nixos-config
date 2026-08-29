@@ -12,8 +12,6 @@ let
     fsTotal
     ;
 
-  unitFilter = ''name!~"serial-getty@.*|user@.*|sshd@.*"'';
-
   withoutLoginNoise = ''service_name!~"sshd@|user@"'';
 
   percent = warn: crit: [
@@ -72,7 +70,7 @@ in
         x = 0; y = 8; w = 24; h = 13;
         targets = [
           (tableTarget "A" "max by (host_name) (node_systemd_system_running)")
-          (tableTarget "B" ''sum by (host_name) (node_systemd_unit_state{state="failed", ${unitFilter}})'')
+          (tableTarget "B" ''sum by (host_name) (node_systemd_unit_state{state="failed"})'')
           (tableTarget "C" "sum by (host_name) (system_cpu_load_average_1m)")
           (tableTarget "D" ''100 * sum by (host_name) (system_memory_usage_bytes{state="used"}) / sum by (host_name) (system_memory_usage_bytes)'')
           (tableTarget "E" "max by (host_name) (100 * sum by (host_name, mountpoint) (system_filesystem_usage_bytes${fsFilter}) / sum by (host_name, mountpoint) (system_filesystem_usage_bytes${fsTotal}))")

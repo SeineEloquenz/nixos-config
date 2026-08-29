@@ -82,7 +82,8 @@ in
             };
           };
 
-          journald = { };
+          # persists the read cursor, so a restart does not skip the journal it missed
+          journald.storage = "file_storage";
 
           prometheus.config.scrape_configs = lib.mapAttrsToList (job: target: {
             job_name = job;
@@ -100,7 +101,13 @@ in
 
           resourcedetection = {
             detectors = [ "system" ];
-            system.hostname_sources = [ "os" ];
+            system = {
+              hostname_sources = [ "os" ];
+              resource_attributes = {
+                "host.name".enabled = true;
+                "os.type".enabled = false;
+              };
+            };
           };
 
           "resource/scrape" = {
@@ -115,6 +122,14 @@ in
           batch = {
             send_batch_size = 8192;
             send_batch_max_size = 8192;
+            timeout = "10s";
+          };
+
+          # journald bodies reach here unparsed at roughly 1 KB each, so 8192 of them
+          # would run past the gateway's OTLP receive limit and the queue would never drain
+          "batch/logs" = {
+            send_batch_size = 1024;
+            send_batch_max_size = 1024;
             timeout = "10s";
           };
         };
@@ -151,7 +166,7 @@ in
           pipelines = {
             logs = {
               receivers = [ "journald" ];
-              processors = [ "memory_limiter" "resourcedetection" "batch" ];
+              processors = [ "memory_limiter" "resourcedetection" "batch/logs" ];
               exporters = [ "otlp" ];
             };
 

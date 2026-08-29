@@ -1,9 +1,25 @@
 { config, lib, pkgs, ... }:
 
 let
-  cfg = config.services.fleetTelemetry;
-
   bind = "127.0.0.1";
+
+  # one instance per connection, device or login, so failures are transient and the
+  # instance names unbounded. Long-running templates (kresd@, systemd-nspawn@) are
+  # absent on purpose so their failures still alert.
+  transientUnits = [
+    "container-getty"
+    "getty"
+    "modprobe"
+    "nix-daemon"
+    "serial-getty"
+    "session"
+    "sshd"
+    "sshd-vsock"
+    "systemd-coredump"
+    "systemd-fsck"
+    "user"
+    "user-runtime-dir"
+  ];
 
   ports = {
     postgres = 9187;
@@ -28,7 +44,8 @@ let
   certExporter = pkgs.writeShellScript "cert-expiry-metrics" ''
     set -u
     PATH=${lib.makeBinPath [ pkgs.openssl pkgs.coreutils pkgs.gnused pkgs.gnugrep ]}
-    tmp=$(mktemp)
+    # same filesystem as the destination, so the rename below is atomic
+    tmp=$(mktemp -p ${textfileDir})
     for f in ${lib.concatStringsSep " " certGlobs}; do
       [ -r "$f" ] || continue
       end=$(openssl x509 -enddate -noout -in "$f" 2>/dev/null | cut -d= -f2) || continue
@@ -37,8 +54,8 @@ let
       cn=$(openssl x509 -subject -noout -in "$f" 2>/dev/null | grep -oE 'CN *= *[^,]+' | sed 's/CN *= *//' | head -1)
       printf 'ssl_cert_not_after_seconds{path="%s",cn="%s"} %s\n' "$f" "''${cn:-unknown}" "$ts"
     done > "$tmp"
+    chmod 0644 "$tmp"
     mv "$tmp" ${textfileDir}/ssl_cert.prom
-    chmod 0644 ${textfileDir}/ssl_cert.prom
   '';
 
   scrape = name: port: { "${name}" = "${bind}:${toString port}"; };
@@ -51,10 +68,9 @@ let
   '';
 in
 {
-  config = lib.mkMerge [
+  config = lib.mkIf config.services.opentelemetry-collector.enable (lib.mkMerge [
 
     {
-      # unconditional: the gateway host runs no agent, yet its own units still need alerting
       services.prometheus.exporters.node = {
         enable = true;
         listenAddress = bind;
@@ -64,7 +80,8 @@ in
           "--collector.disable-defaults"
           "--collector.textfile.directory=${textfileDir}"
           ''--collector.systemd.unit-include=.+\.service''
-          ''--collector.systemd.unit-exclude=(nix-daemon|sshd|modprobe|.*getty|systemd-fsck|systemd-coredump|user|user-runtime-dir|session)@.*''
+          # the sole unit filter, queries downstream rely on these never being exported
+          ''--collector.systemd.unit-exclude=(${lib.concatStringsSep "|" transientUnits})@.*''
         ];
       };
 
@@ -81,63 +98,62 @@ in
         };
         startAt = "hourly";
       };
+
+      systemd.timers.cert-expiry-metrics.timerConfig.Persistent = true;
     }
 
-    (lib.mkIf cfg.enable (lib.mkMerge [
+    (lib.mkIf config.services.postgresql.enable {
+      services.prometheus.exporters.postgres = {
+        enable = true;
+        listenAddress = bind;
+        port = ports.postgres;
+        runAsLocalSuperUser = true;
+      };
 
-      (lib.mkIf config.services.postgresql.enable {
-        services.prometheus.exporters.postgres = {
-          enable = true;
-          listenAddress = bind;
-          port = ports.postgres;
-          runAsLocalSuperUser = true;
-        };
+      services.fleetTelemetry.scrape = scrape "postgres" ports.postgres;
+    })
 
-        services.fleetTelemetry.scrape = scrape "postgres" ports.postgres;
-      })
+    (lib.mkIf config.services.mysql.enable {
+      services.prometheus.exporters.mysqld = {
+        enable = true;
+        listenAddress = bind;
+        port = ports.mysql;
+        runAsLocalSuperUser = true;
+        configFile = mysqlClientConf;
+      };
 
-      (lib.mkIf config.services.mysql.enable {
-        services.prometheus.exporters.mysqld = {
-          enable = true;
-          listenAddress = bind;
-          port = ports.mysql;
-          runAsLocalSuperUser = true;
-          configFile = mysqlClientConf;
-        };
+      services.fleetTelemetry.scrape = scrape "mysql" ports.mysql;
+    })
 
-        services.fleetTelemetry.scrape = scrape "mysql" ports.mysql;
-      })
-
-      (lib.mkIf config.services.nginx.enable {
-        # services.nginx.statusPage would claim 127.0.0.1 and localhost on port 80
-        services.nginx.virtualHosts."nginx-status" = {
-          listen = [ { addr = bind; port = ports.nginxStatus; } ];
-          locations."/nginx_status".extraConfig = ''
-            stub_status on;
-            access_log off;
-          '';
-        };
-
-        services.prometheus.exporters.nginx = {
-          enable = true;
-          listenAddress = bind;
-          port = ports.nginx;
-          scrapeUri = "http://${bind}:${toString ports.nginxStatus}/nginx_status";
-        };
-
-        services.fleetTelemetry.scrape = scrape "nginx" ports.nginx;
-
-        # journald over /dev/log
-        services.nginx.commonHttpConfig = ''
-          log_format json_access escape=json
-            '{"remote_addr":"$remote_addr","method":"$request_method","uri":"$uri",'
-            '"status":$status,"bytes":$body_bytes_sent,"host":"$host",'
-            '"request_time":$request_time,"upstream_time":"$upstream_response_time",'
-            '"referer":"$http_referer","user_agent":"$http_user_agent"}';
-          access_log syslog:server=unix:/dev/log,nohostname,tag=nginx_access,severity=info json_access;
+    (lib.mkIf config.services.nginx.enable {
+      # services.nginx.statusPage would claim 127.0.0.1 and localhost on port 80
+      services.nginx.virtualHosts."nginx-status" = {
+        listen = [ { addr = bind; port = ports.nginxStatus; } ];
+        locations."/nginx_status".extraConfig = ''
+          stub_status on;
+          access_log off;
         '';
-      })
+      };
 
-    ]))
-  ];
+      services.prometheus.exporters.nginx = {
+        enable = true;
+        listenAddress = bind;
+        port = ports.nginx;
+        scrapeUri = "http://${bind}:${toString ports.nginxStatus}/nginx_status";
+      };
+
+      services.fleetTelemetry.scrape = scrape "nginx" ports.nginx;
+
+      # journald over /dev/log
+      services.nginx.commonHttpConfig = ''
+        log_format json_access escape=json
+          '{"remote_addr":"$remote_addr","method":"$request_method","uri":"$uri",'
+          '"status":$status,"bytes":$body_bytes_sent,"host":"$host",'
+          '"request_time":$request_time,"upstream_time":"$upstream_response_time",'
+          '"referer":"$http_referer","user_agent":"$http_user_agent"}';
+        access_log syslog:server=unix:/dev/log,nohostname,tag=nginx_access,severity=info json_access;
+      '';
+    })
+
+  ]);
 }

@@ -36,7 +36,7 @@ in
       })
       (stat {
         title = "Failed units";
-        expr = ''count(node_systemd_unit_state{state="failed", name!~"serial-getty@.*|user@.*|sshd@.*"} == 1) or vector(0)'';
+        expr = ''count(node_systemd_unit_state{state="failed"} == 1) or vector(0)'';
         thresholds = { mode = "absolute"; steps = [ { color = "green"; value = null; } { color = "red"; value = 1; } ]; };
         x = 8; y = 0; w = 4;
       })
@@ -71,7 +71,7 @@ in
         title = "Failed units";
         x = 0; y = 10; w = 12; h = 7;
         targets = [
-          (tableTarget "A" ''node_systemd_unit_state{state="failed", name!~"serial-getty@.*|user@.*|sshd@.*"} == 1'')
+          (tableTarget "A" ''node_systemd_unit_state{state="failed"} == 1'')
         ];
         transformations = [
           {

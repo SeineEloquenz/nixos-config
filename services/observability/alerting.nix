@@ -150,14 +150,17 @@ in
               title = "systemd unit failed";
               summary = "{{ $labels.name }} is failed on {{ $labels.host_name }}.";
               datasourceUid = "prometheus";
-              expr = ''max by (host_name, name) (node_systemd_unit_state{state="failed", name!~"serial-getty@.*|user@.*|sshd@.*"})'';
+              expr = ''max by (host_name, name) (node_systemd_unit_state{state="failed"})'';
               pending = "5m";
             })
 
+            # a host that cannot export at all never delivers this counter either, so total
+            # failure surfaces as fleet-host-down. What lands here is downstream rejection,
+            # most often obs hitting Loki's ingestion limit.
             (rule {
               uid = "fleet-export-failing";
-              title = "Telemetry agent failing to export";
-              summary = "{{ $labels.host_name }} cannot deliver telemetry; check its client certificate.";
+              title = "Telemetry export failing";
+              summary = "{{ $labels.host_name }} is failing to deliver telemetry downstream.";
               datasourceUid = "prometheus";
               expr = ''sum by (host_name) (rate(otelcol_exporter_send_failed_log_records_total[10m]))'';
               pending = "25m";

@@ -107,6 +107,8 @@ in
       receivers = {
         otlp.protocols.grpc = {
           endpoint = "${bind}:${toString otlpPort}";
+          # agents ship journald bodies unparsed, which overruns the 4 MiB default
+          max_recv_msg_size_mib = 16;
           tls = {
             cert_file = serverCert;
             key_file = config.sops.secrets.otel-server-key.path;
@@ -129,7 +131,8 @@ in
           };
         };
 
-        journald = { };
+        # persists the read cursor, so a restart does not skip the journal it missed
+        journald.storage = "file_storage";
 
         prometheus.config.scrape_configs = lib.mapAttrsToList (job: target: {
           job_name = job;
@@ -154,6 +157,15 @@ in
               "os.type".enabled = false;
             };
           };
+        };
+
+        "resource/scrape" = {
+          attributes = [
+            {
+              pattern = "^(host|service|process|telemetry|os|container)_";
+              action = "delete";
+            }
+          ];
         };
 
         batch = {
@@ -228,7 +240,7 @@ in
 
           "metrics/local" = {
             receivers = [ "hostmetrics" "prometheus" ];
-            processors = [ "memory_limiter" "resourcedetection" "batch" ];
+            processors = [ "memory_limiter" "resourcedetection" "resource/scrape" "batch" ];
             exporters = [ "prometheusremotewrite" ];
           };
         };

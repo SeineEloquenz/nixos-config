@@ -46,7 +46,7 @@ in
       })
       (stat {
         title = "Failed units";
-        expr = ''count(node_systemd_unit_state{host_name="$host", state="failed", name!~"serial-getty@.*|user@.*|sshd@.*"} == 1) or vector(0)'';
+        expr = ''count(node_systemd_unit_state{host_name="$host", state="failed"} == 1) or vector(0)'';
         thresholds = { mode = "absolute"; steps = [ { color = "green"; value = null; } { color = "red"; value = 1; } ]; };
         x = 6; y = 0;
       })
