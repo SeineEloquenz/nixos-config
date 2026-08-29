@@ -187,7 +187,7 @@ in
         {
           name = "fleet";
           orgId = 1;
-          folder = "Fleet";
+          folder = "";
           type = "file";
           disableDeletion = true;
           allowUiUpdates = false;
