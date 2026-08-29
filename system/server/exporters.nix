@@ -12,6 +12,34 @@ let
     systemd = 9100;
   };
 
+
+  host = config.networking.hostName;
+
+  # ACME renewal failures already surface as failed units; this catches the other case,
+  # a cert quietly ageing out. Also covers the mTLS PKI, which nothing else watches.
+  certGlobs =
+    [ "/var/lib/acme/*/cert.pem" ]
+    ++ lib.optional (builtins.pathExists (../../files/otel + "/${host}.pem")) "${../../files/otel + "/${host}.pem"}"
+    ++ lib.optional (host == "obs") "${../../files/otel/obs-server.pem}";
+
+  textfileDir = "/var/lib/node-exporter-textfile";
+
+  certExporter = pkgs.writeShellScript "cert-expiry-metrics" ''
+    set -u
+    PATH=${lib.makeBinPath [ pkgs.openssl pkgs.coreutils pkgs.gnused pkgs.gnugrep ]}
+    tmp=$(mktemp)
+    for f in ${lib.concatStringsSep " " certGlobs}; do
+      [ -r "$f" ] || continue
+      end=$(openssl x509 -enddate -noout -in "$f" 2>/dev/null | cut -d= -f2) || continue
+      [ -n "$end" ] || continue
+      ts=$(date -d "$end" +%s 2>/dev/null) || continue
+      cn=$(openssl x509 -subject -noout -in "$f" 2>/dev/null | grep -oE 'CN *= *[^,]+' | sed 's/CN *= *//' | head -1)
+      printf 'ssl_cert_not_after_seconds{path="%s",cn="%s"} %s\n' "$f" "''${cn:-unknown}" "$ts"
+    done > "$tmp"
+    mv "$tmp" ${textfileDir}/ssl_cert.prom
+    chmod 0644 ${textfileDir}/ssl_cert.prom
+  '';
+
   scrape = name: port: { "${name}" = "${bind}:${toString port}"; };
 
   # mysqld_exporter requires an explicit user even for socket auth
@@ -30,15 +58,28 @@ in
         enable = true;
         listenAddress = bind;
         port = ports.systemd;
-        enabledCollectors = [ "systemd" "pressure" ];
+        enabledCollectors = [ "systemd" "pressure" "textfile" ];
         extraFlags = [
           "--collector.disable-defaults"
+          "--collector.textfile.directory=${textfileDir}"
           ''--collector.systemd.unit-include=.+\.service''
           ''--collector.systemd.unit-exclude=(nix-daemon|sshd|modprobe|.*getty|systemd-fsck|systemd-coredump|user|user-runtime-dir|session)@.*''
         ];
       };
 
       services.fleetTelemetry.scrape = scrape "systemd" ports.systemd;
+
+      # acme renews on its own schedule, so poll rather than hook into it
+      systemd.tmpfiles.rules = [ "d ${textfileDir} 0755 root root -" ];
+
+      systemd.services.cert-expiry-metrics = {
+        description = "Write TLS certificate expiry metrics for node_exporter";
+        serviceConfig = {
+          Type = "oneshot";
+          ExecStart = certExporter;
+        };
+        startAt = "hourly";
+      };
     }
 
     (lib.mkIf cfg.enable (lib.mkMerge [

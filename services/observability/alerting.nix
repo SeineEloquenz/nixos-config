@@ -32,7 +32,7 @@ let
       };
     };
 
-  above = value: {
+  threshold = op: value: {
     refId = "B";
     queryType = "";
     datasourceUid = "__expr__";
@@ -40,7 +40,7 @@ let
       refId = "B";
       type = "threshold";
       expression = "A";
-      conditions = [ { evaluator = { type = "gt"; params = [ value ]; }; } ];
+      conditions = [ { evaluator = { type = op; params = [ value ]; }; } ];
     };
   };
 
@@ -54,6 +54,7 @@ let
       pending,
       window ? 600,
       over ? 0,
+      op ? "gt",
       queryType ? "",
     }:
     {
@@ -61,7 +62,7 @@ let
       condition = "B";
       data = [
         (query { inherit datasourceUid expr window queryType; })
-        (above over)
+        (threshold op over)
       ];
       for = pending;
       noDataState = "OK";
@@ -181,6 +182,17 @@ in
               expr = ''rate(node_pressure_memory_stalled_seconds_total[5m])'';
               over = 0.1;
               pending = "10m";
+            })
+
+            (rule {
+              uid = "fleet-cert-expiring";
+              title = "TLS certificate expiring";
+              summary = "{{ $labels.cn }} on {{ $labels.host_name }} expires in {{ humanize $values.A.Value }} days ({{ $labels.path }}).";
+              datasourceUid = "prometheus";
+              expr = ''(min by (host_name, cn, path) (ssl_cert_not_after_seconds) - time()) / 86400'';
+              op = "lt";
+              over = 21;
+              pending = "1h";
             })
 
           ];
