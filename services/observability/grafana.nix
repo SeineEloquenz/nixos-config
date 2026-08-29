@@ -64,12 +64,15 @@ in
 
       "auth.anonymous".enabled = false;
       "auth.basic".enabled = false;
+      auth.login_maximum_inactive_lifetime_duration = "30d";
 
       analytics = {
         reporting_enabled = false;
         check_for_updates = false;
         feedback_links_enabled = false;
       };
+
+      snapshots.external_enabled = false;
     };
 
     provision = {
@@ -94,6 +97,7 @@ in
             uid = "prometheus";
             access = "proxy";
             url = prometheusUrl;
+            jsonData.timeInterval = "60s";
             editable = false;
           }
         ];
