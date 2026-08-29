@@ -30,7 +30,7 @@ in
         enable = true;
         listenAddress = bind;
         port = ports.systemd;
-        enabledCollectors = [ "systemd" ];
+        enabledCollectors = [ "systemd" "pressure" ];
         extraFlags = [
           "--collector.disable-defaults"
           ''--collector.systemd.unit-include=.+\.service''

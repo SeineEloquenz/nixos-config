@@ -171,6 +171,18 @@ in
               pending = "15m";
             })
 
+            (rule {
+              uid = "fleet-memory-pressure";
+              title = "Host stalling on memory";
+              summary = "{{ $labels.host_name }} is fully stalled on memory {{ humanizePercentage $values.A.Value }} of the time.";
+              datasourceUid = "prometheus";
+              # memory *level* does not catch this: obs sat at 70% used while stalling 24% of
+              # the time, wedging Loki for two hours. PSI is the signal that moved.
+              expr = ''rate(node_pressure_memory_stalled_seconds_total[5m])'';
+              over = 0.1;
+              pending = "10m";
+            })
+
           ];
         }
       ];
