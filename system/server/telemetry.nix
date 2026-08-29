@@ -137,6 +137,8 @@ in
         service = {
           extensions = [ "file_storage" ];
 
+          telemetry.resource."service.instance.id" = host;
+
           telemetry.metrics.readers = [
             {
               pull.exporter.prometheus = {
