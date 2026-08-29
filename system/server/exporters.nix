@@ -126,6 +126,16 @@ in
         };
 
         services.fleetTelemetry.scrape = scrape "nginx" ports.nginx;
+
+        # journald over /dev/log
+        services.nginx.commonHttpConfig = ''
+          log_format json_access escape=json
+            '{"remote_addr":"$remote_addr","method":"$request_method","uri":"$uri",'
+            '"status":$status,"bytes":$body_bytes_sent,"host":"$host",'
+            '"request_time":$request_time,"upstream_time":"$upstream_response_time",'
+            '"referer":"$http_referer","user_agent":"$http_user_agent"}';
+          access_log syslog:server=unix:/dev/log,nohostname,tag=nginx_access,severity=info json_access;
+        '';
       })
 
     ]))

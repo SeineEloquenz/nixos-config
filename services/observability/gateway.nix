@@ -51,6 +51,8 @@ let
   serviceNameStatements = [
     ''set(attributes["service.name"], body["SYSLOG_IDENTIFIER"]) where body["SYSLOG_IDENTIFIER"] != nil''
     ''set(attributes["service.name"], body["_SYSTEMD_UNIT"]) where body["_SYSTEMD_UNIT"] != nil''
+    # nginx access logs arrive tagged over /dev/log but attributed to nginx.service
+    ''set(attributes["service.name"], "nginx-access") where body["SYSLOG_IDENTIFIER"] == "nginx_access"''
   ];
 
   # any template instance can be unbounded (sshd@ embeds the peer address,
