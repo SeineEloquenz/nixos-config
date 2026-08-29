@@ -444,10 +444,555 @@ let
     ];
   };
 
+  logs =
+    {
+      title ? "Logs",
+      expr,
+      x ? 0,
+      y,
+      w ? 24,
+      h ? 12,
+    }:
+    {
+      type = "logs";
+      inherit title;
+      datasource = loki;
+      gridPos = { inherit x y w h; };
+      targets = [ { refId = "A"; inherit expr; datasource = loki; } ];
+      options = {
+        showTime = true;
+        sortOrder = "Descending";
+        wrapLogMessage = true;
+        enableLogDetails = true;
+      };
+    };
+
+  promTarget = refId: expr: legend: {
+    inherit refId expr;
+    legendFormat = legend;
+    datasource = prom;
+  };
+
+  synapse = {
+    uid = "service-synapse";
+    title = "Matrix (Synapse)";
+    tags = [ "service" ];
+    timezone = "browser";
+    refresh = "1m";
+    time = { from = "now-6h"; to = "now"; };
+    panels = [
+      (stat {
+        title = "Users";
+        expr = "sum(synapse_non_deactivated_user_count)";
+        x = 0; y = 0; w = 6;
+      })
+      (stat {
+        title = "Rooms";
+        expr = "synapse_notifier_rooms";
+        x = 6; y = 0; w = 6;
+      })
+      (stat {
+        title = "Cache hit ratio";
+        expr = "sum(synapse_util_caches_cache_hits) / sum(synapse_util_caches_cache)";
+        unit = "percentunit";
+        decimals = 3;
+        x = 12; y = 0; w = 6;
+      })
+      (stat {
+        title = "Requests/s";
+        expr = "sum(rate(synapse_http_server_requests_received_total[5m]))";
+        unit = "reqps";
+        decimals = 2;
+        x = 18; y = 0; w = 6;
+      })
+
+      (alertList {
+        title = "Alerts";
+        labelFilter = ''{host_name="matrix"}'';
+        x = 0;
+        y = 4;
+        h = 5;
+      })
+
+      (timeseries {
+        title = "Request rate by servlet";
+        targets = [ (promTarget "A" "sum by (servlet) (rate(synapse_http_server_response_time_seconds_count[5m]))" "{{servlet}}") ];
+        unit = "reqps";
+        x = 0; y = 9;
+      })
+      (timeseries {
+        title = "Mean response time";
+        targets = [ (promTarget "A" "sum(rate(synapse_http_server_response_time_seconds_sum[5m])) / sum(rate(synapse_http_server_response_time_seconds_count[5m]))" "mean") ];
+        unit = "s";
+        x = 12; y = 9;
+      })
+
+      (timeseries {
+        title = "Federation received";
+        targets = [
+          (promTarget "A" "sum(rate(synapse_federation_server_received_pdus_total[5m]))" "PDUs")
+          (promTarget "B" "sum(rate(synapse_federation_server_received_edus_total[5m]))" "EDUs")
+        ];
+        x = 0; y = 17;
+      })
+      (timeseries {
+        title = "Database transactions";
+        targets = [
+          (promTarget "A" "sum(rate(synapse_storage_transaction_time_count_total[5m]))" "transactions/s")
+          (promTarget "B" "sum(rate(synapse_storage_query_time_count[5m]))" "queries/s")
+        ];
+        x = 12; y = 17;
+      })
+
+      (timeseries {
+        title = "Logins and registrations";
+        targets = [
+          (promTarget "A" "sum(rate(synapse_user_logins_total[1h]))" "logins")
+          (promTarget "B" "sum(rate(synapse_user_registrations_total[1h]))" "registrations")
+        ];
+        x = 0; y = 25;
+      })
+      (timeseries {
+        title = "Largest caches";
+        targets = [ (promTarget "A" "topk(10, synapse_util_caches_cache_size)" "{{name}}") ];
+        x = 12; y = 25;
+      })
+
+      (logs {
+        expr = ''{host_name="matrix", service_name="matrix-synapse.service"}'';
+        y = 33;
+      })
+    ];
+  };
+
+  nextcloud = {
+    uid = "service-nextcloud";
+    title = "Nextcloud";
+    tags = [ "service" ];
+    timezone = "browser";
+    refresh = "1m";
+    time = { from = "now-24h"; to = "now"; };
+    panels = [
+      (stat {
+        title = "Status";
+        expr = "nextcloud_up";
+        mappings = [
+          { type = "value"; options = { "0" = { text = "Down"; color = "red"; index = 0; }; "1" = { text = "Up"; color = "green"; index = 1; }; }; }
+        ];
+        x = 0; y = 0; w = 6;
+      })
+      (stat {
+        title = "Users";
+        expr = "nextcloud_users_total";
+        x = 6; y = 0; w = 6;
+      })
+      (stat {
+        title = "Files";
+        expr = "nextcloud_files_total";
+        x = 12; y = 0; w = 6;
+      })
+      (stat {
+        title = "Free space";
+        expr = "nextcloud_free_space_bytes";
+        unit = "bytes";
+        x = 18; y = 0; w = 6;
+      })
+
+      (alertList {
+        title = "Alerts";
+        labelFilter = ''{host_name="cloud"}'';
+        x = 0;
+        y = 4;
+        h = 5;
+      })
+
+      (timeseries {
+        title = "Active users";
+        targets = [
+          (promTarget "A" "nextcloud_active_users_hourly_total" "hourly")
+          (promTarget "B" "nextcloud_active_users_daily_total" "daily")
+        ];
+        x = 0; y = 9;
+      })
+      (timeseries {
+        title = "Shares by type";
+        targets = [ (promTarget "A" "nextcloud_shares_total" "{{type}}") ];
+        x = 12; y = 9;
+      })
+
+      (timeseries {
+        title = "Database size";
+        targets = [ (promTarget "A" "nextcloud_database_size_bytes" "database") ];
+        unit = "bytes";
+        x = 0; y = 17;
+      })
+      (timeseries {
+        title = "Free space";
+        targets = [ (promTarget "A" "nextcloud_free_space_bytes" "free") ];
+        unit = "bytes";
+        x = 12; y = 17;
+      })
+
+      (timeseries {
+        title = "nginx requests on cloud";
+        targets = [ (promTarget "A" ''sum(rate(nginx_http_requests_total{host_name="cloud"}[5m]))'' "requests/s") ];
+        unit = "reqps";
+        x = 0; y = 25;
+      })
+      (timeseries {
+        title = "PHP-FPM log volume";
+        targets = [ {
+          refId = "A";
+          expr = ''sum by (service_name) (rate({host_name="cloud", service_name=~"phpfpm-nextcloud.service|nextcloud-cron.service"}[5m]))'';
+          legendFormat = "{{service_name}}";
+          datasource = loki;
+        } ];
+        ds = loki;
+        x = 12; y = 25;
+      })
+
+      (logs {
+        expr = ''{host_name="cloud", service_name=~"phpfpm-nextcloud.service|nextcloud-cron.service|nextcloud-setup.service|nextcloud-update-db.service|nextcloud-update-plugins.service"}'';
+        y = 33;
+      })
+    ];
+  };
+
+  immich = {
+    uid = "service-immich";
+    title = "Immich";
+    tags = [ "service" ];
+    timezone = "browser";
+    refresh = "1m";
+    time = { from = "now-24h"; to = "now"; };
+    panels = [
+      (stat {
+        title = "API memory";
+        expr = ''sum(process_memory_usage{job="immich-api"})'';
+        unit = "bytes";
+        x = 0; y = 0; w = 6;
+      })
+      (stat {
+        title = "Jobs memory";
+        expr = ''sum(process_memory_usage{job="immich-jobs"})'';
+        unit = "bytes";
+        x = 6; y = 0; w = 6;
+      })
+      (stat {
+        title = "Video encode failures";
+        expr = "sum(immich_jobs_asset_encode_video_failed_total)";
+        thresholds = { mode = "absolute"; steps = [ { color = "green"; value = null; } { color = "red"; value = 1; } ]; };
+        x = 12; y = 0; w = 6;
+      })
+      (stat {
+        title = "Thumbnail failures";
+        expr = "sum(immich_jobs_asset_generate_thumbnails_failed_total)";
+        thresholds = { mode = "absolute"; steps = [ { color = "green"; value = null; } { color = "red"; value = 1; } ]; };
+        x = 18; y = 0; w = 6;
+      })
+
+      (alertList {
+        title = "Alerts";
+        labelFilter = ''{host_name="cloud"}'';
+        x = 0;
+        y = 4;
+        h = 5;
+      })
+
+      # PromQL cannot rate() across a __name__ regex: rate drops __name__, so the
+      # remaining labels collide and the query errors. Each job is named explicitly.
+      (timeseries {
+        title = "Job throughput";
+        targets = [
+          (promTarget "A" "sum(rate(immich_jobs_ocr_success_total[15m]))" "ocr")
+          (promTarget "B" "sum(rate(immich_jobs_facial_recognition_success_total[15m]))" "facial recognition")
+          (promTarget "C" "sum(rate(immich_jobs_smart_search_success_total[15m]))" "smart search")
+          (promTarget "D" "sum(rate(immich_jobs_asset_detect_faces_success_total[15m]))" "detect faces")
+          (promTarget "E" "sum(rate(immich_jobs_asset_detect_duplicates_success_total[15m]))" "detect duplicates")
+          (promTarget "F" "sum(rate(immich_jobs_sidecar_check_success_total[15m]))" "sidecar check")
+        ];
+        unit = "ops";
+        x = 0; y = 9;
+      })
+      (timeseries {
+        title = "Job failures";
+        targets = [
+          (promTarget "A" "sum(rate(immich_jobs_asset_encode_video_failed_total[1h]))" "encode video")
+          (promTarget "B" "sum(rate(immich_jobs_asset_generate_thumbnails_failed_total[1h]))" "generate thumbnails")
+          (promTarget "C" "sum(rate(immich_jobs_ocr_failed_total[1h]))" "ocr")
+          (promTarget "D" "sum(rate(immich_jobs_asset_extract_metadata_failed_total[1h]))" "extract metadata")
+          (promTarget "E" "sum(rate(immich_jobs_asset_detect_faces_failed_total[1h]))" "detect faces")
+        ];
+        unit = "ops";
+        x = 12; y = 9;
+      })
+
+      (timeseries {
+        title = "Process CPU";
+        targets = [ (promTarget "A" ''process_cpu_utilization{job=~"immich-.*"}'' "{{job}}") ];
+        unit = "percentunit";
+        x = 0; y = 17;
+      })
+      (timeseries {
+        title = "Process memory";
+        targets = [ (promTarget "A" ''process_memory_usage{job=~"immich-.*"}'' "{{job}}") ];
+        unit = "bytes";
+        x = 12; y = 17;
+      })
+
+      (timeseries {
+        title = "Skipped jobs";
+        targets = [
+          (promTarget "A" "sum(rate(immich_jobs_facial_recognition_skipped_total[15m]))" "facial recognition")
+          (promTarget "B" "sum(rate(immich_jobs_storage_template_migration_single_skipped_total[15m]))" "storage template migration")
+        ];
+        unit = "ops";
+        x = 0; y = 25;
+      })
+      (timeseries {
+        title = "Container log volume";
+        targets = [ {
+          refId = "A";
+          expr = ''sum(rate({host_name="cloud", service_name="immich-compose.service"}[5m]))'';
+          legendFormat = "lines/s";
+          datasource = loki;
+        } ];
+        ds = loki;
+        x = 12; y = 25;
+      })
+
+      (logs {
+        expr = ''{host_name="cloud", service_name="immich-compose.service"}'';
+        y = 33;
+      })
+    ];
+  };
+
+  miniflux = {
+    uid = "service-miniflux";
+    title = "Miniflux";
+    tags = [ "service" ];
+    timezone = "browser";
+    refresh = "1m";
+    time = { from = "now-24h"; to = "now"; };
+    panels = [
+      (stat {
+        title = "Feeds";
+        expr = "sum(miniflux_feeds)";
+        x = 0; y = 0; w = 6;
+      })
+      (stat {
+        title = "Broken feeds";
+        expr = "sum(miniflux_broken_feeds)";
+        thresholds = { mode = "absolute"; steps = [ { color = "green"; value = null; } { color = "red"; value = 1; } ]; };
+        x = 6; y = 0; w = 6;
+      })
+      (stat {
+        title = "Entries";
+        expr = "sum(miniflux_entries)";
+        x = 12; y = 0; w = 6;
+      })
+      (stat {
+        title = "Users";
+        expr = "sum(miniflux_users)";
+        x = 18; y = 0; w = 6;
+      })
+
+      (alertList {
+        title = "Alerts";
+        labelFilter = ''{host_name="heap"}'';
+        x = 0;
+        y = 4;
+        h = 5;
+      })
+
+      (timeseries {
+        title = "Entries by status";
+        targets = [ (promTarget "A" "miniflux_entries" "{{status}}") ];
+        x = 0; y = 9;
+      })
+      (timeseries {
+        title = "Feeds";
+        targets = [
+          (promTarget "A" "sum(miniflux_feeds)" "total")
+          (promTarget "B" "sum(miniflux_broken_feeds)" "broken")
+        ];
+        x = 12; y = 9;
+      })
+
+      (timeseries {
+        title = "Database connections";
+        targets = [
+          (promTarget "A" "miniflux_db_open_connections" "open")
+          (promTarget "B" "miniflux_db_connections_in_use" "in use")
+          (promTarget "C" "miniflux_db_connections_idle" "idle")
+        ];
+        x = 0; y = 17;
+      })
+      (timeseries {
+        title = "Log volume";
+        targets = [ {
+          refId = "A";
+          expr = ''sum(rate({host_name="heap", service_name="miniflux.service"}[5m]))'';
+          legendFormat = "lines/s";
+          datasource = loki;
+        } ];
+        ds = loki;
+        x = 12; y = 17;
+      })
+
+      (logs {
+        expr = ''{host_name="heap", service_name="miniflux.service"}'';
+        y = 25;
+      })
+    ];
+  };
+
+
+  lokiTarget = refId: expr: legend: {
+    inherit refId expr;
+    legendFormat = legend;
+    datasource = loki;
+  };
+
+  nginx = {
+    uid = "service-nginx";
+    title = "nginx";
+    tags = [ "service" ];
+    timezone = "browser";
+    refresh = "1m";
+    time = { from = "now-6h"; to = "now"; };
+    panels = [
+      (stat {
+        title = "Requests/s";
+        expr = "sum(rate(nginx_http_requests_total[5m]))";
+        unit = "reqps";
+        decimals = 2;
+        x = 0; y = 0; w = 6;
+      })
+      (stat {
+        title = "Active connections";
+        expr = "sum(nginx_connections_active)";
+        x = 6; y = 0; w = 6;
+      })
+      (stat {
+        title = "Instances up";
+        expr = "sum(nginx_up)";
+        x = 12; y = 0; w = 6;
+      })
+      (stat {
+        title = "Failed requests/s";
+        expr = ''sum(rate({service_name="nginx-access"} | json | status >= 400 [5m]))'';
+        ds = loki;
+        unit = "reqps";
+        decimals = 2;
+        thresholds = { mode = "absolute"; steps = [ { color = "green"; value = null; } { color = "yellow"; value = 1; } { color = "red"; value = 5; } ]; };
+        x = 18; y = 0; w = 6;
+      })
+
+      (alertList {
+        title = "Alerts";
+        x = 0;
+        y = 4;
+        h = 5;
+      })
+
+      (timeseries {
+        title = "Request rate by host";
+        targets = [ (promTarget "A" "sum by (host_name) (rate(nginx_http_requests_total[5m]))" "{{host_name}}") ];
+        unit = "reqps";
+        x = 0; y = 9;
+      })
+      (timeseries {
+        title = "HTTP status codes";
+        targets = [ (lokiTarget "A" ''sum by (status) (rate({service_name="nginx-access"} | json [5m]))'' "{{status}}") ];
+        ds = loki;
+        unit = "reqps";
+        stack = true;
+        x = 12; y = 9;
+      })
+
+      (timeseries {
+        title = "Response time";
+        targets = [
+          (lokiTarget "A" ''quantile_over_time(0.99, {service_name="nginx-access"} | json | unwrap request_time [5m]) by (host_name)'' "p99 {{host_name}}")
+          (lokiTarget "B" ''quantile_over_time(0.95, {service_name="nginx-access"} | json | unwrap request_time [5m]) by (host_name)'' "p95 {{host_name}}")
+          (lokiTarget "C" ''avg_over_time({service_name="nginx-access"} | json | unwrap request_time [5m]) by (host_name)'' "avg {{host_name}}")
+        ];
+        ds = loki;
+        unit = "s";
+        x = 12; y = 17;
+      })
+      (timeseries {
+        title = "Requests by vhost";
+        targets = [ (lokiTarget "A" ''topk(10, sum by (host) (rate({service_name="nginx-access"} | json [5m])))'' "{{host}}") ];
+        ds = loki;
+        unit = "reqps";
+        x = 0; y = 17;
+      })
+
+      (timeseries {
+        title = "Connection states";
+        targets = [
+          (promTarget "A" "sum(nginx_connections_active)" "active")
+          (promTarget "B" "sum(nginx_connections_reading)" "reading")
+          (promTarget "C" "sum(nginx_connections_writing)" "writing")
+          (promTarget "D" "sum(nginx_connections_waiting)" "waiting")
+        ];
+        x = 0; y = 25;
+      })
+      (timeseries {
+        title = "Failed requests by status";
+        targets = [ (lokiTarget "A" ''sum by (status) (rate({service_name="nginx-access"} | json | status >= 400 [5m]))'' "{{status}}") ];
+        ds = loki;
+        unit = "reqps";
+        x = 12; y = 25;
+      })
+
+      (timeseries {
+        title = "Bytes served";
+        targets = [ (lokiTarget "A" ''sum(rate({service_name="nginx-access"} | json | unwrap bytes [5m])) by (host_name)'' "{{host_name}}") ];
+        ds = loki;
+        unit = "Bps";
+        x = 0; y = 33;
+      })
+      (timeseries {
+        title = "Top failing URIs";
+        targets = [ (lokiTarget "A" ''topk(10, sum by (uri) (count_over_time({service_name="nginx-access"} | json | status >= 400 [30m])))'' "{{uri}}") ];
+        ds = loki;
+        x = 12; y = 33;
+      })
+
+      (timeseries {
+        title = "Top clients by failed requests";
+        targets = [ (lokiTarget "A" ''topk(10, sum by (remote_addr) (count_over_time({service_name="nginx-access"} | json | status >= 400 [30m])))'' "{{remote_addr}}") ];
+        ds = loki;
+        x = 0; y = 41;
+      })
+      (timeseries {
+        title = "Requests by method";
+        targets = [ (lokiTarget "A" ''sum by (method) (rate({service_name="nginx-access"} | json [5m]))'' "{{method}}") ];
+        ds = loki;
+        unit = "reqps";
+        x = 12; y = 41;
+      })
+
+      (logs {
+        title = "Failed requests";
+        expr = ''{service_name="nginx-access"} | json | status >= 400 | line_format `{{printf "%-3s" .status}} {{printf "%-6s" .method}} {{.host}}{{.uri}}  ·  {{.remote_addr}}  ·  {{.request_time}}s  ·  {{.bytes}}B  ·  {{.host_name}}`'';
+        y = 49;
+      })
+    ];
+  };
   dashboards = {
     "fleet-overview" = fleetOverview;
     "telemetry-health" = telemetryHealth;
     "host-detail" = hostDetail;
+    "service-synapse" = synapse;
+    "service-nextcloud" = nextcloud;
+    "service-immich" = immich;
+    "service-miniflux" = miniflux;
+    "service-nginx" = nginx;
   };
 
   dashboardDir = pkgs.runCommand "grafana-dashboards" { } (
