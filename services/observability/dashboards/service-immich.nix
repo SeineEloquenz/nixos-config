@@ -23,25 +23,13 @@ in
         title = "API memory";
         expr = ''sum(process_memory_usage{job="immich-api"})'';
         unit = "bytes";
-        x = 0; y = 0; w = 6;
+        x = 0; y = 0; w = 12;
       })
       (stat {
         title = "Jobs memory";
         expr = ''sum(process_memory_usage{job="immich-jobs"})'';
         unit = "bytes";
-        x = 6; y = 0; w = 6;
-      })
-      (stat {
-        title = "Video encode failures";
-        expr = "sum(immich_jobs_asset_encode_video_failed_total)";
-        thresholds = { mode = "absolute"; steps = [ { color = "green"; value = null; } { color = "red"; value = 1; } ]; };
-        x = 12; y = 0; w = 6;
-      })
-      (stat {
-        title = "Thumbnail failures";
-        expr = "sum(immich_jobs_asset_generate_thumbnails_failed_total)";
-        thresholds = { mode = "absolute"; steps = [ { color = "green"; value = null; } { color = "red"; value = 1; } ]; };
-        x = 18; y = 0; w = 6;
+        x = 12; y = 0; w = 12;
       })
 
       (alertList {
