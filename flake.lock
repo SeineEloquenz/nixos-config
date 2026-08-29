@@ -278,11 +278,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1787948288,
-        "narHash": "sha256-jDNlVGK0n5pQ7ads8y9ms2Tcdbrjws2KtGtiHgKkHS4=",
+        "lastModified": 1787993574,
+        "narHash": "sha256-ecxWo/3WARul3PiWsoPZTavJRBwfiKifXWhrsKj+SlE=",
         "owner": "SeineEloquenz",
         "repo": "navidrome",
-        "rev": "6ee0bbf85ca07a8cf2693048d8af8e35493ecc8e",
+        "rev": "d94ab3d5c47ccd03c71e018ac0ad93bfea761a32",
         "type": "github"
       },
       "original": {
