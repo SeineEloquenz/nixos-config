@@ -1,0 +1,199 @@
+{ config, lib, pkgs, ... }:
+
+let
+  cfg = config.services.fleetDashboards;
+
+  prom = { type = "prometheus"; uid = "prometheus"; };
+  loki = { type = "loki"; uid = "loki"; };
+
+  fsFilter = ''{state="used", type=~"ext4|vfat"}'';
+  fsTotal = ''{type=~"ext4|vfat"}'';
+
+  target = expr: {
+    refId = "A";
+    inherit expr;
+    instant = true;
+    datasource = prom;
+  };
+
+  stat =
+    {
+      title,
+      expr,
+      x,
+      y,
+      w ? 6,
+      h ? 4,
+      unit ? "none",
+      ds ? prom,
+      decimals ? 0,
+      mappings ? [ ],
+      thresholds ? null,
+    }:
+    {
+      type = "stat";
+      inherit title;
+      datasource = ds;
+      gridPos = { inherit x y w h; };
+      targets = [ ((target expr) // { datasource = ds; }) ];
+      fieldConfig = {
+        defaults = {
+          inherit unit decimals mappings;
+        } // lib.optionalAttrs (thresholds != null) { inherit thresholds; };
+        overrides = [ ];
+      };
+      options = {
+        reduceOptions = { calcs = [ "lastNotNull" ]; };
+        graphMode = "none";
+      };
+    };
+
+  timeseries =
+    {
+      title,
+      targets,
+      x,
+      y,
+      w ? 12,
+      h ? 8,
+      unit ? "short",
+      ds ? prom,
+      stack ? false,
+    }:
+    {
+      type = "timeseries";
+      inherit title targets;
+      datasource = ds;
+      gridPos = { inherit x y w h; };
+      fieldConfig = {
+        defaults = {
+          inherit unit;
+          custom = {
+            fillOpacity = if stack then 40 else 10;
+            stacking.mode = if stack then "normal" else "none";
+          };
+        };
+        overrides = [ ];
+      };
+      options.legend = {
+        displayMode = "table";
+        placement = "right";
+        calcs = [ "lastNotNull" "max" ];
+      };
+    };
+
+
+  # reads unified-alerting state directly, so it needs no datasource query
+  alertList =
+    {
+      title,
+      x,
+      y,
+      w ? 24,
+      h ? 6,
+      labelFilter ? "",
+    }:
+    {
+      type = "alertlist";
+      inherit title;
+      gridPos = { inherit x y w h; };
+      options = {
+        viewMode = "list";
+        groupMode = "default";
+        maxItems = 20;
+        sortOrder = 3;
+        alertInstanceLabelFilter = labelFilter;
+        stateFilter = {
+          firing = true;
+          pending = true;
+          error = true;
+          noData = false;
+          normal = false;
+        };
+      };
+    };
+
+  logs =
+    {
+      title ? "Logs",
+      expr,
+      x ? 0,
+      y,
+      w ? 24,
+      h ? 12,
+    }:
+    {
+      type = "logs";
+      inherit title;
+      datasource = loki;
+      gridPos = { inherit x y w h; };
+      targets = [ { refId = "A"; inherit expr; datasource = loki; } ];
+      options = {
+        showTime = true;
+        sortOrder = "Descending";
+        wrapLogMessage = true;
+        enableLogDetails = true;
+      };
+    };
+
+  promTarget = refId: expr: legend: {
+    inherit refId expr;
+    legendFormat = legend;
+    datasource = prom;
+  };
+  lokiTarget = refId: expr: legend: {
+    inherit refId expr;
+    legendFormat = legend;
+    datasource = loki;
+  };
+
+  dashboardDir = pkgs.runCommand "grafana-dashboards" { } (
+    "mkdir -p $out\n"
+    + lib.concatStringsSep "\n" (
+      lib.mapAttrsToList (
+        name: dash: "cp ${pkgs.writeText "${name}.json" (builtins.toJSON dash)} $out/${name}.json"
+      ) cfg
+    )
+  );
+in
+{
+  options.services.fleetDashboards = lib.mkOption {
+    type = with lib.types; attrsOf anything;
+    default = { };
+    description = "Grafana dashboards to provision, keyed by file name.";
+  };
+
+  config = {
+    # every dashboard in this directory is imported as a module by importAll, so the
+    # panel helpers reach them as a module argument rather than a let-binding
+    _module.args.dashboardLib = {
+      inherit
+        prom
+        loki
+        fsFilter
+        fsTotal
+        stat
+        timeseries
+        alertList
+        logs
+        promTarget
+        lokiTarget
+        ;
+    };
+
+    services.grafana.provision.dashboards.settings = {
+      apiVersion = 1;
+      providers = [
+        {
+          name = "fleet";
+          orgId = 1;
+          folder = "Fleet";
+          type = "file";
+          disableDeletion = true;
+          allowUiUpdates = false;
+          options.path = dashboardDir;
+        }
+      ];
+    };
+  };
+}
