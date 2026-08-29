@@ -83,6 +83,37 @@ let
     };
 
 
+  table =
+    {
+      title,
+      targets,
+      x,
+      y,
+      w ? 12,
+      h ? 8,
+      ds ? prom,
+      transformations ? [ ],
+      overrides ? [ ],
+    }:
+    {
+      type = "table";
+      inherit title transformations;
+      datasource = ds;
+      gridPos = { inherit x y w h; };
+      targets = map (t: t // { datasource = ds; }) targets;
+      fieldConfig = {
+        defaults.custom.align = "auto";
+        inherit overrides;
+      };
+      options.cellHeight = "sm";
+    };
+
+  tableTarget = refId: expr: {
+    inherit refId expr;
+    instant = true;
+    format = "table";
+  };
+
   # reads unified-alerting state directly, so it needs no datasource query
   alertList =
     {
@@ -176,10 +207,14 @@ in
         timeseries
         alertList
         logs
+        table
+        tableTarget
         promTarget
         lokiTarget
         ;
     };
+
+    services.grafana.settings.dashboards.default_home_dashboard_path = "${dashboardDir}/home.json";
 
     services.grafana.provision.dashboards.settings = {
       apiVersion = 1;

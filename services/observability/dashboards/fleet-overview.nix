@@ -5,6 +5,8 @@ let
     stat
     timeseries
     alertList
+    table
+    tableTarget
     prom
     loki
     fsFilter
@@ -65,18 +67,12 @@ in
         x = 0; y = 4;
       })
 
-      {
-        type = "table";
+      (table {
         title = "Failed units";
-        datasource = prom;
-        gridPos = { x = 0; y = 10; w = 12; h = 7; };
-        targets = [ {
-          refId = "A";
-          expr = ''node_systemd_unit_state{state="failed", name!~"serial-getty@.*|user@.*|sshd@.*"} == 1'';
-          instant = true;
-          format = "table";
-          datasource = prom;
-        } ];
+        x = 0; y = 10; w = 12; h = 7;
+        targets = [
+          (tableTarget "A" ''node_systemd_unit_state{state="failed", name!~"serial-getty@.*|user@.*|sshd@.*"} == 1'')
+        ];
         transformations = [
           {
             id = "organize";
@@ -95,7 +91,7 @@ in
             };
           }
         ];
-      }
+      })
 
       (timeseries {
         title = "Error-level lines by host";
