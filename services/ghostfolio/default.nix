@@ -26,6 +26,8 @@ in
 
     COMPOSE_PROJECT_NAME=ghostfolio
 
+    NO_COLOR=1
+
     # CACHE
     REDIS_HOST=redis
     REDIS_PORT=6379
@@ -75,6 +77,7 @@ in
     CRONTAB="00 * * * *"
     TZ="UTC"
     PYTHONWARNINGS="ignore"
+    NO_COLOR=1
   '';
 
   sops.secrets.ghostfolio-feeder-env = {

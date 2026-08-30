@@ -6,6 +6,7 @@ services:
     ports:
       - "9999:9999"
     environment:
+      - NO_COLOR=1
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
       - STASH_STASH=/data/

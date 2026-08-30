@@ -96,6 +96,7 @@ services:
       - no-new-privileges:true
     environment:
       CHROME_URL: http://chrome:9222
+      NO_COLOR: '1'
     depends_on:
       - chrome
 

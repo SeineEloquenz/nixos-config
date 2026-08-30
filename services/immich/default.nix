@@ -34,6 +34,7 @@ in
 
     # The Immich version to use. You can pin this to a specific version like "v1.71.0"
     IMMICH_VERSION=${builtins.substring 0 2 version}
+    NO_COLOR=1
 
     IMMICH_TELEMETRY_INCLUDE=all
     IMMICH_API_METRICS_PORT=8081
