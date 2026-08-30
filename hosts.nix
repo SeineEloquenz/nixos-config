@@ -15,6 +15,24 @@ rec {
     "192.168.100.0" = "http://10.0.0.129:8501";
   };
 
+  sites = {
+    "actual.eloque.nz"   = { host = "actual";    port = 3000; };
+    "audio.eloque.nz"    = { host = "audio";     port = 8000; };
+    "books.eloque.nz"    = { host = "books";     port = 8083; };
+    "cloud.eloque.nz"    = { host = "cloud"; };
+    "code.eloque.nz"     = { host = "code";      port = 3000; };
+    "depot.eloque.nz"    = { host = "depot";     port = 3333; };
+    "docs.eloque.nz"     = { host = "docs";      port = 8000; };
+    "justshop.eloque.nz" = { host = "heap"; };
+    "matrix.eloque.nz"   = { host = "matrix";    port = 8008; extraPorts = [ 8448 ]; };
+    "music.eloque.nz"    = { host = "navidrome"; port = 4533; };
+    "photos.eloque.nz"   = { host = "cloud";     port = 2283; };
+    "quits.eloque.nz"    = { host = "heap";      port = 8080; };
+    "recipes.eloque.nz"  = { host = "recipes";   port = 8080; };
+    "rss.eloque.nz"      = { host = "heap";      port = 9999; };
+    "vault.eloque.nz"    = { host = "vault";     port = 8000; };
+  };
+
   routing = lib.mapAttrs' (name: value: { name = value.targetHost; value = [ "${name}.${internalDomain}" ]; })
     (lib.filterAttrs (name: value: value ? targetHost) hosts);
 
@@ -75,7 +93,6 @@ rec {
       services = [
         (import ./services/immich {} )
         (import ./services/nextcloud {
-          rproxy = lib.mine.hostIp "rproxy";
           domain = "eloque.nz";
           mailDomain = "eloque.nz";
         })

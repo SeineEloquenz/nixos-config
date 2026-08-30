@@ -9,13 +9,11 @@ let
   group = user;
 in
 {
-  networking.firewall.allowedTCPPorts = [ port 80 ];
-
   services.tandoor-recipes = {
     inherit user group port;
     enable = true;
 
-    address = "0.0.0.0";
+    address = "127.0.0.1";
 
     # https://docs.tandoor.dev/system/configuration/
     extraConfig = {
@@ -61,9 +59,6 @@ in
     recommendedGzipSettings = true;
     recommendedOptimisation = true;
 
-    virtualHosts.tandoor-media = {
-      default = true;
-      locations."/".alias = "/var/lib/tandoor-recipes/";
-    };
+    virtualHosts."recipes.${domain}".locations."/media/".alias = "/var/lib/tandoor-recipes/media/";
   };
 }

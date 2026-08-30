@@ -7,6 +7,7 @@ let
     alertList
     logs
     promTarget
+    lokiTarget
     loki
     ;
 in
@@ -79,9 +80,11 @@ in
         x = 12; y = 17;
       })
 
+      # cloud's nginx also fronts immich, so this has to filter on the vhost rather than count every request the host serves
       (timeseries {
-        title = "nginx requests on cloud";
-        targets = [ (promTarget "A" ''sum(rate(nginx_http_requests_total{host_name="cloud"}[5m]))'' "requests/s") ];
+        title = "nginx requests";
+        targets = [ (lokiTarget "A" ''sum by (status) (rate({service_name="nginx-access", host_name="cloud"} | json | host = "cloud.eloque.nz" [5m]))'' "{{status}}") ];
+        ds = loki;
         unit = "reqps";
         x = 0; y = 25;
       })

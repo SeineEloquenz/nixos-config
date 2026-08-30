@@ -14,6 +14,4 @@
   };
 
   http = target: "http://${target}";
-  httpWithReq = target: "http://${target}\$request_uri";
-  redirect = target: "301 \$scheme://\$host/${target}";
 }

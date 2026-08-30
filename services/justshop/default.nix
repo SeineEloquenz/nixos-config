@@ -2,8 +2,6 @@
 , ... }:
 
 {
-  networking.firewall.allowedTCPPorts = [ 80 ];
-
   sops.secrets.justshop = {
     sopsFile = lib.mine.secretFile "heap/justshop";
     format = "binary";
@@ -22,16 +20,19 @@
 
     clientMaxBodySize = "50M";
 
-    virtualHosts.justshop = {
-      default = true;
+    # site.nix only adds these where it owns the root location
+    virtualHosts."justshop.eloque.nz" = {
+      extraConfig = ''
+        proxy_buffering off;
+        add_header Strict-Transport-Security "max-age=31536000; includeSubdomains";
+      '';
+
       locations."/" = {
         proxyPass = "http://127.0.0.1:3030";
         proxyWebsockets = true;
 
         basicAuthFile = "/etc/justshop";
       };
-
-      quic = true;
     };
   };
 }

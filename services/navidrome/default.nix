@@ -8,15 +8,13 @@ let
   musicFolder = "/var/lib/navidrome/music";
 in
 {
-  networking.firewall.allowedTCPPorts = [ 4533 5000 ];
-
   services.navidrome.enable = true;
   services.navidrome.package = pkgs.navidrome-dl;
 
   services.navidrome.settings = {
     MusicFolder = "${musicFolder}";
     ScanSchedule = "@every 5m";
-    Address = "0.0.0.0";
+    Address = "127.0.0.1";
     Port = 4533;
     TranscodingCacheSize = "2GB";
     DL.SomedlURL = "http://127.0.0.1:5000";

@@ -1,9 +1,9 @@
 {
   services.actual = {
     enable = true;
-    openFirewall = true;
 
     settings = {
+      hostname = "127.0.0.1";
       port = 3000;
     };
   };

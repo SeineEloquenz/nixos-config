@@ -1,6 +1,6 @@
 { domain }:
 
-{ options, config, pkgs, lib, ... }:
+{ options, pkgs, lib, ... }:
 let
   mkMatrixSecret = { name, keyPath }: {
     sopsFile = lib.mine.secretFile keyPath;
@@ -31,8 +31,6 @@ in
 
   services.fleetTelemetry.scrape.synapse = "127.0.0.1:${toString metricsPort}";
 
-  networking.firewall.allowedTCPPorts = [ listenPort ];
-
   services.matrix-synapse = {
     enable = true;
     settings = {
@@ -59,7 +57,7 @@ in
         tls = false;
         type = "http";
         x_forwarded = true;
-        bind_addresses = [ (lib.mine.hostIp config.networking.hostName) "127.0.0.1" ];
+        bind_addresses = [ "127.0.0.1" ];
         resources = [{
           names = [ "client" "federation" ];
           compress = false;

@@ -54,6 +54,7 @@ let
     ''set(attributes["service.name"], body["_SYSTEMD_UNIT"]) where body["_SYSTEMD_UNIT"] != nil''
     # nginx access logs arrive tagged over /dev/log but attributed to nginx.service
     ''set(attributes["service.name"], "nginx-access") where body["SYSLOG_IDENTIFIER"] == "nginx_access"''
+    ''set(attributes["service.name"], "nginx-stream") where body["SYSLOG_IDENTIFIER"] == "nginx_stream"''
     # docker writes every container line as docker.service, so this has to follow the unit
     ''set(attributes["service.name"], body["CONTAINER_NAME"]) where body["CONTAINER_NAME"] != nil''
   ];

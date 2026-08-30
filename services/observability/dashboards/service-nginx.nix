@@ -134,10 +134,26 @@ in
         x = 12; y = 41;
       })
 
+      # rproxy splices these connections without ever parsing a request, so they appear nowhere in nginx_http_requests_total or the access log
+      (timeseries {
+        title = "SNI routing (rproxy stream)";
+        targets = [ (lokiTarget "A" ''sum by (sni) (rate({service_name="nginx-stream"} | json [5m]))'' "{{sni}}") ];
+        ds = loki;
+        unit = "reqps";
+        x = 0; y = 49;
+      })
+      (timeseries {
+        title = "Failed SNI sessions";
+        targets = [ (lokiTarget "A" ''sum by (sni, status) (rate({service_name="nginx-stream"} | json | status != "200" [5m]))'' "{{sni}} {{status}}") ];
+        ds = loki;
+        unit = "reqps";
+        x = 12; y = 49;
+      })
+
       (logs {
         title = "Failed requests";
         expr = ''{service_name="nginx-access"} | json | status >= 400 | line_format `{{printf "%-3s" .status}} {{printf "%-6s" .method}} {{.host}}{{.uri}}  ·  {{.remote_addr}}  ·  {{.request_time}}s  ·  {{.bytes}}B  ·  {{.host_name}}`'';
-        y = 49;
+        y = 57;
       })
     ];
   };

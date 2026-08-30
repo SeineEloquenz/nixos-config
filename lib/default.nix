@@ -52,6 +52,8 @@ in rec {
   toID = host: findFirstIndex (current: current.name == host) null hosts;
   privIp = host: "${hostsInfo.privSubnet}.${toString (toID host)}";
 
+  sites = hostsInfo.sites;
+
   hosts = lib.mapAttrsToList (name: value: value) hostsInfo.hosts;
   nixHosts = lib.filter (host: host.sv != "foreign") hosts;
 

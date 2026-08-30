@@ -8,8 +8,6 @@ let
   sshDomain = "${hostName}.i.eloque.nz";       # internal DNS -> LAN/VPN SSH
 in
 {
-  networking.firewall.allowedTCPPorts = [ httpPort ];
-
   services.forgejo = {
     enable = true;
     database.type = "sqlite3";
@@ -18,7 +16,7 @@ in
       server = {
         DOMAIN = "code.${domain}";
         ROOT_URL = "https://code.${domain}/";
-        HTTP_ADDR = "0.0.0.0";
+        HTTP_ADDR = "127.0.0.1";
         HTTP_PORT = httpPort;
 
         # git-over-SSH via the host's own OpenSSH (LAN/VPN only)

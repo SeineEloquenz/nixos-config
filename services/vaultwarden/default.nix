@@ -12,13 +12,11 @@
     group = "vaultwarden";
   };
 
-  networking.firewall.allowedTCPPorts = [ 8000 3012 ];
-
   services.vaultwarden = {
     enable = true;
 
     config = {
-      ROCKET_ADDRESS = "0.0.0.0";
+      ROCKET_ADDRESS = "127.0.0.1";
       ROCKET_LOG = "critical";
       WEBSOCKET_ENABLED = true;
       SIGNUPS_ALLOWED = false;

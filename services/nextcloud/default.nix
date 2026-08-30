@@ -1,5 +1,4 @@
-{ rproxy
-, domain
+{ domain
 , extraDomains ? []
 , mailDomain }:
 
@@ -45,10 +44,6 @@ in {
     };
   };
 
-  networking.firewall.allowedTCPPorts = [
-    80
-  ];
-
   sops.secrets.nextcloud-metrics-token = {
     sopsFile = lib.mine.secretFile "cloud/nextcloud-metrics-token";
     format = "binary";
@@ -60,7 +55,7 @@ in {
     enable = true;
     listenAddress = "127.0.0.1";
     port = 9205;
-    url = "http://127.0.0.1";
+    url = "https://${host}";
     tokenFile = "${secretDir}/nextcloud-metrics-token";
   };
 
@@ -76,6 +71,7 @@ in {
     configureRedis = true;
 
     hostName = host;
+    https = true;
 
     webfinger = true;
 
@@ -86,17 +82,11 @@ in {
     settings = {
       default_phone_region = "DE";
 
-      overwrite_protocol = "https";
-
       log_type = "systemd";
 
       trusted_domains = [
         localhost
       ] ++ extraDomains;
-
-      trusted_proxies = [
-        rproxy
-      ];
     };
 
     config = {

@@ -13,7 +13,7 @@ services:
       - public.env
       - secrets.env
     ports:
-      - 3333:3333
+      - 127.0.0.1:3333:3333
     depends_on:
       postgres:
         condition: service_healthy

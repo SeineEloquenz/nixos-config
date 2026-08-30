@@ -16,8 +16,6 @@ in
     immich-jobs = "127.0.0.1:8082";
   };
 
-  networking.firewall.allowedTCPPorts = [ 2283 ];
-
   virtualisation.docker = {
     enable = true;
     package = dockerPkg;

@@ -10,8 +10,6 @@ let
   docker = "${dockerPkg}/bin/docker";
 in
 {
-  networking.firewall.allowedTCPPorts = [ 3333 ];
-
   virtualisation.docker = {
     enable = true;
     package = dockerPkg;
