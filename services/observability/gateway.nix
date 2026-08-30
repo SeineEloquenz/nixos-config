@@ -98,6 +98,12 @@ let
     { level = "INFO"; pattern = ''\\[[0-9]+\\] (LOG|INFO|NOTICE|DETAIL|STATEMENT|HINT):''; }
     { level = "WARN"; pattern = ''\\[[0-9]+\\] WARNING:''; }
     { level = "ERROR"; pattern = ''\\[[0-9]+\\] (ERROR|FATAL|PANIC):''; }
+    # nest.js: [Nest] 7  - 08/30/2026, 12:00:36 PM    WARN [Context] message
+    { level = "INFO"; pattern = ''^\\[Nest\\] [^\\[]+ LOG \\[''; }
+    { level = "WARN"; pattern = ''^\\[Nest\\] [^\\[]+ WARN \\[''; }
+    { level = "ERROR"; pattern = ''^\\[Nest\\] [^\\[]+ ERROR \\[''; }
+    { level = "FATAL"; pattern = ''^\\[Nest\\] [^\\[]+ FATAL \\[''; }
+    { level = "DEBUG"; pattern = ''^\\[Nest\\] [^\\[]+ (DEBUG|VERBOSE) \\[''; }
   ];
 
   containerSeverityStatements = lib.concatMap ({ level, pattern }: [
