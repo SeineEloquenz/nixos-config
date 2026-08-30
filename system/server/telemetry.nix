@@ -16,6 +16,8 @@ let
 
   caCert = ../../files/otel/ca.pem;
   clientCert = ../../files/otel + "/${host}.pem";
+
+  dockerLogs = config.virtualisation.docker.enable;
 in
 {
   options.services.fleetTelemetry = {
@@ -56,6 +58,14 @@ in
       path = [ pkgs.systemd ];
       serviceConfig.SupplementaryGroups = [ "otel" ];
     };
+
+    virtualisation.docker.daemon.settings = lib.mkIf dockerLogs {
+      log-driver = "journald";
+      log-opts.tag = "{{.Name}}";
+    };
+
+    # every container shares docker.service's bucket
+    services.journald.rateLimitBurst = lib.mkIf dockerLogs 100000;
 
     services.opentelemetry-collector = {
       enable = true;

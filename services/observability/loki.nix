@@ -68,6 +68,7 @@ in
         max_label_names_per_series = maxLabelsPerSeries;
         ingestion_rate_mb = ingestRateMb;
         ingestion_burst_size_mb = ingestBurstMb;
+        discover_log_levels = true;
 
         otlp_config.resource_attributes = {
           ignore_defaults = false;

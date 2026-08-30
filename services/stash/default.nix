@@ -31,6 +31,8 @@ in
     after = [ "network.target" ];
  
     serviceConfig = {
+      # compose relays container output; docker's log driver already shipped it
+      StandardOutput = "null";
       Type = "simple";
       ExecStartPre = "${pkgs.bash}/bin/bash -c \"echo ${version}\"";
       ExecStart = "${docker} compose --ansi never --env-file /etc/stash/public.env -f /etc/stash/compose.yml up";
