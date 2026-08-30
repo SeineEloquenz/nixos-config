@@ -79,13 +79,14 @@ services:
     container_name: gf-chrome
     restart: unless-stopped
     init: true
+    shm_size: 512mb
     cap_drop:
       - ALL
     security_opt:
       - no-new-privileges:true
 
   trackinsight-proxy:
-    image: ghcr.io/seineeloquenz/trackinsight-proxy:latest
+    image: ghcr.io/seineeloquenz/trackinsight-proxy/image:latest
     container_name: gf-trackinsight-proxy
     restart: unless-stopped
     init: true
