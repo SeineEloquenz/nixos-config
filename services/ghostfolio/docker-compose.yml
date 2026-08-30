@@ -80,6 +80,8 @@ services:
     restart: unless-stopped
     init: true
     shm_size: 512mb
+    command:
+      - --enable-unsafe-swiftshader
     cap_drop:
       - ALL
     security_opt:
