@@ -6,8 +6,6 @@
     channel.enable = false;
 
     settings = {
-      auto-optimise-store = true;
-
       min-free = 1024 * 1024 * 1024;
       max-free = 3 * 1024 * 1024 * 1024;
 
