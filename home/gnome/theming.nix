@@ -3,6 +3,14 @@
 {
   xdg.hideDesktop = [ "kvantummanager" "qt5ct" "qt6ct" ];
 
+  neotinea = {
+    enable = true;
+    accent = "pink";
+    # extensions.nix already enables user-theme
+    shell.enableExtension = false;
+    shell.activitiesIcon = "nixos";
+  };
+
   theming = {
     enable = true;
 
@@ -12,11 +20,6 @@
       name = "Orchis-Dark-Solid";
       kvantumName = "Orchis-dark-solid";
       package = pkgs.orchis-kde;
-    };
-
-    gtkTheme = {
-      name = "Orchis-Pink-Dark-Compact";
-      package = pkgs.orchis-gtk.pink;
     };
 
     cursorTheme = {

@@ -292,6 +292,26 @@
         "type": "github"
       }
     },
+    "neotinea": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1788275634,
+        "narHash": "sha256-cQWLd9QXm15LlwH3A4KKWeueygeYpvgwBHwyqcAsloU=",
+        "owner": "SeineEloquenz",
+        "repo": "neotinea",
+        "rev": "251b8c21b99105464f0b07f0aeed9a957bb067f8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "SeineEloquenz",
+        "repo": "neotinea",
+        "type": "github"
+      }
+    },
     "nix-github-actions": {
       "inputs": {
         "nixpkgs": [
@@ -372,22 +392,6 @@
         "type": "github"
       }
     },
-    "orchis-gtk": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1787585281,
-        "narHash": "sha256-YLazicufjGKJERHhWwVoFiK6ojkJGWNa1gnTs1lV4+8=",
-        "owner": "vinceliuice",
-        "repo": "Orchis-theme",
-        "rev": "c3a729f7bad0f460e4a35e96394408a87bb31c55",
-        "type": "github"
-      },
-      "original": {
-        "owner": "vinceliuice",
-        "repo": "Orchis-theme",
-        "type": "github"
-      }
-    },
     "pre-commit": {
       "inputs": {
         "flake-compat": "flake-compat_2",
@@ -458,10 +462,10 @@
         "justshop": "justshop",
         "lanzaboote": "lanzaboote",
         "navidrome-dl": "navidrome-dl",
+        "neotinea": "neotinea",
         "nix-index-db": "nix-index-db",
         "nixos-mail": "nixos-mail",
         "nixpkgs": "nixpkgs",
-        "orchis-gtk": "orchis-gtk",
         "quits": "quits",
         "quits-web": "quits-web",
         "sops-nix": "sops-nix"

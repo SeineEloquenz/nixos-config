@@ -16,8 +16,8 @@
     nix-index-db.url = "github:Mic92/nix-index-database";
     nix-index-db.inputs.nixpkgs.follows = "nixpkgs";
 
-    orchis-gtk.url = "github:vinceliuice/Orchis-theme";
-    orchis-gtk.flake = false;
+    neotinea.url = "github:SeineEloquenz/neotinea";
+    neotinea.inputs.nixpkgs.follows = "nixpkgs";
 
     colmena.url = "github:nix-community/colmena";
     colmena.inputs.nixpkgs.follows = "nixpkgs";
@@ -98,6 +98,7 @@
           home-manager.sharedModules = [
             inputs.sops-nix.homeManagerModules.sops
             inputs.nix-index-db.homeModules.nix-index
+            inputs.neotinea.homeModules.default
             ./modules/home
           ];
         }
