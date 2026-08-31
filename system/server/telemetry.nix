@@ -43,6 +43,13 @@ in
   };
 
   config = lib.mkIf cfg.enable {
+    assertions = [
+      {
+        assertion = builtins.pathExists clientCert;
+        message = "${host} has no telemetry client certificate in files/otel. Run tools/gen-otel-pki.sh to issue one.";
+      }
+    ];
+
     services.fleetTelemetry.scrape.otelcol = "127.0.0.1:${toString telemetryPort}";
 
     users.groups.otel = { };

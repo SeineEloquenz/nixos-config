@@ -12,6 +12,9 @@ let
   maxLabelsPerSeries = 15;
   ingestRateMb = 4;
   ingestBurstMb = 8;
+  perStreamRateLimit = "1MB";
+  perStreamBurst = "4MB";
+  maxStreams = 5000;
 
   schemaFrom = "2026-01-01";
 in
@@ -68,6 +71,16 @@ in
         max_label_names_per_series = maxLabelsPerSeries;
         ingestion_rate_mb = ingestRateMb;
         ingestion_burst_size_mb = ingestBurstMb;
+
+        # one runaway service would otherwise take the whole global budget and push every
+        # other host's logs into rejection
+        per_stream_rate_limit = perStreamRateLimit;
+        per_stream_rate_limit_burst = perStreamBurst;
+
+        # backstop for the gateway's service.name normalisation, a missed unbounded unit
+        # would otherwise open one stream per instance
+        max_global_streams_per_user = maxStreams;
+
         discover_log_levels = true;
 
         otlp_config.resource_attributes = {
