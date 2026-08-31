@@ -14,10 +14,6 @@
   services.nginx = {
     enable = true;
 
-    recommendedGzipSettings = true;
-    recommendedOptimisation = true;
-    recommendedProxySettings = true;
-
     clientMaxBodySize = "50M";
 
     # site.nix only adds these where it owns the root location

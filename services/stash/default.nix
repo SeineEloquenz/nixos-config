@@ -45,10 +45,6 @@ in
   services.nginx = {
     enable = true;
 
-    recommendedGzipSettings = true;
-    recommendedOptimisation = true;
-    recommendedProxySettings = true;
-
     clientMaxBodySize = "50M";
 
     virtualHosts.justshop = {
@@ -57,8 +53,6 @@ in
         proxyPass = "http://127.0.0.1:9999";
         proxyWebsockets = true;
       };
-
-      quic = true;
     };
   };
 }

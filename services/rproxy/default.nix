@@ -35,7 +35,7 @@ let
     };
   };
 
-  localHosts = lib.mapAttrs (_: vhost: vhost // { quic = false; }) {
+  localHosts = {
     "seine.eloque.nz" = mkProxy {
       "/".root = inputs.homepage.packages.x86_64-linux.default;
     };
@@ -75,11 +75,6 @@ in
 
   services.nginx = {
     enable = true;
-
-    recommendedGzipSettings = true;
-    recommendedOptimisation = true;
-    recommendedProxySettings = true;
-    recommendedTlsSettings = true;
 
     defaultListen = [
       { addr = "0.0.0.0"; port = 80; ssl = false; }

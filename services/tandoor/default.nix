@@ -56,9 +56,6 @@ in
     inherit user;
     enable = true;
 
-    recommendedGzipSettings = true;
-    recommendedOptimisation = true;
-
     virtualHosts."recipes.${domain}".locations."/media/".alias = "/var/lib/tandoor-recipes/media/";
   };
 }
