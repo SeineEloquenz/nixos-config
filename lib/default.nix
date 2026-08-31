@@ -3,7 +3,8 @@
 , hostsInfo
 , commonModules
 , serverModules
-, clientModules }:
+, clientModules
+, pkgsFor }:
 let
   firstIpOctets = host: lib.take 3 (lib.splitString "." host);
   isInt = string: lib.all (c: lib.hasInfix c "0123456789") (lib.stringToCharacters string);
@@ -85,13 +86,13 @@ in rec {
         networking.hostName = name;
         home-manager.users = hmConfigs;
         users.users = mkUserConfigs config;
-        nixpkgs.hostPlatform = system;
+        nixpkgs.pkgs = pkgsFor.${system};
       })
     ];
     specialArgs = { inherit inputs lib; };
   };
 
-  mkServer =
+  serverSpec =
   { name
   , diskSize ? 8192
   , cache ? true
@@ -102,8 +103,9 @@ in rec {
   , system ? "x86_64-linux"
   , hwProfile ? ../profiles/vm
   , sv
-  , ... }: lib.nixosSystem {
-    inherit lib;
+  , ... }: {
+    inherit system;
+    specialArgs = { inherit inputs lib hostsInfo; };
     modules = commonModules ++ serverModules ++ services ++ [
       hwProfile
       {
@@ -132,12 +134,19 @@ in rec {
         networking.hostName = name;
         system.stateVersion = sv;
         deviceClass = "server";
-        nixpkgs.hostPlatform = system;
       })
     ];
+  };
+
+  mkServer = spec:
+  let
+    node = serverSpec spec;
+  in lib.nixosSystem {
+    inherit lib;
+    inherit (node) specialArgs;
+    modules = node.modules ++ [ { nixpkgs.pkgs = pkgsFor.${node.system}; } ];
     extraModules = [
       inputs.colmena.nixosModules.deploymentOptions
     ];
-    specialArgs = { inherit inputs lib hostsInfo; };
   };
 }

@@ -54,11 +54,20 @@
 
       pkgsOverlay = import ./pkgs { inherit lib inputs; };
 
-      pkgs = import nixpkgs {
-        inherit system;
-        config.allowUnfree = true;
-        overlays = import ./overlays/all.nix { inherit lib inputs; };
+      nixpkgsConfig = {
+        allowUnfree = true;
+        android_sdk.accept_license = true;
       };
+
+      pkgsFor = lib.genAttrs [ "x86_64-linux" "aarch64-linux" ] (
+        s: import nixpkgs {
+          system = s;
+          config = nixpkgsConfig;
+          overlays = import ./overlays/all.nix { inherit lib inputs; };
+        }
+      );
+
+      pkgs = pkgsFor.${system};
 
       hostsInfo = import ./hosts.nix { inherit lib; };
 
@@ -100,7 +109,7 @@
         let
           mine = import ./lib {
             lib = self;
-            inherit inputs hostsInfo commonModules serverModules clientModules;
+            inherit inputs hostsInfo commonModules serverModules clientModules pkgsFor;
           };
         in
         { inherit mine; }
@@ -109,20 +118,23 @@
 
       buildableHosts = lib.filterAttrs (name: value: (value.class or "foreign") != "foreign") hostsInfo.hosts;
 
-      serverHosts = lib.mapAttrs (name: value: lib.mine.mkHost value)
+      nixosConfigurations = lib.mapAttrs (name: value: lib.mine.mkHost value) buildableHosts;
+
+      serverSpecs = lib.mapAttrs (name: value: lib.mine.serverSpec value)
         (lib.filterAttrs (name: value: value.class == "server") hostsInfo.hosts);
     in
     {
-      nixosConfigurations = lib.mapAttrs (name: value: lib.mine.mkHost value) buildableHosts;
+      inherit nixosConfigurations;
 
       colmenaHive = colmena.lib.makeHive ({
         meta = {
           description = "Fleet";
-          nodeNixpkgs = builtins.mapAttrs (name: value: value.pkgs) serverHosts;
-          nodeSpecialArgs = builtins.mapAttrs (name: value: value._module.specialArgs) serverHosts;
           nixpkgs = pkgs;
+          nodeNixpkgs = lib.mapAttrs (name: value: pkgsFor.${value.system})
+            (lib.filterAttrs (name: value: value.system != system) serverSpecs);
+          nodeSpecialArgs = lib.mapAttrs (name: value: value.specialArgs) serverSpecs;
         };
-      } // builtins.mapAttrs (name: value: { imports = value._module.args.modules; }) serverHosts);
+      } // lib.mapAttrs (name: value: { imports = value.modules; }) serverSpecs);
 
       hosts = hostsInfo;
 
