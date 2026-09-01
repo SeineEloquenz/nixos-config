@@ -38,7 +38,6 @@ in
         "editor.renderWhitespace" = "all";
         "nix.enableLanguageServer" = true;
         "nix.serverPath" = "${pkgs.nil}/bin/nil";
-        "window.titleBarStyle" = "native";
         "chat.titleBar.signIn.enabled" = false;
         "chat.disableAIFeatures" = false;
         "editor.formatOnSave" = true;
