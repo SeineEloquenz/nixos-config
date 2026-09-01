@@ -48,8 +48,6 @@ in
     restartTriggers = [
       config.environment.etc."ghostfolio/compose.yml".source
       config.environment.etc."ghostfolio/public.env".source
-      config.environment.etc."ghostfolio/profiles.json".source
-      config.environment.etc."ghostfolio/feeder-public.env".source
     ];
 
     description = "Ghostfolio ${version} docker compose service";
@@ -65,24 +63,5 @@ in
     };
 
     wantedBy = [ "multi-user.target" ];
-  };
-
-  # Feeder
-  environment.etc."ghostfolio/profiles.json".source = ./profiles.json;
-
-  environment.etc."ghostfolio/feeder-public.env".text = ''
-    DATA_DIR=${dataDir}
-
-    HOST=http://ghostfolio:3333
-    CRONTAB="00 * * * *"
-    TZ="UTC"
-    PYTHONWARNINGS="ignore"
-    NO_COLOR=1
-  '';
-
-  sops.secrets.ghostfolio-feeder-env = {
-    sopsFile = lib.mine.secretFile "depot/ghostfolio-feeder-env";
-    format = "binary";
-    path = "/etc/ghostfolio/feeder-secrets.env";
   };
 }
