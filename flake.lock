@@ -438,11 +438,11 @@
     "quits-web": {
       "flake": false,
       "locked": {
-        "lastModified": 1786823923,
-        "narHash": "sha256-M0l/00g/EyazOitbw0NA6FYi1ajcRyDkhfCvt0iRut4=",
+        "lastModified": 1788467787,
+        "narHash": "sha256-L6k6Y4hLh8liJtPXBDUz9k+Dkaiz+MGWDVRQyJ8MXa8=",
         "owner": "SeineEloquenz",
         "repo": "quits",
-        "rev": "3a3b52e444ef4d622d5c07f4600294e48e9f8d1a",
+        "rev": "5a2a708b5e9c18052a079e92712331d6b9cfc919",
         "type": "github"
       },
       "original": {
