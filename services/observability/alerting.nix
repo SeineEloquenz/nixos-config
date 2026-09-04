@@ -116,6 +116,7 @@ in
               type = "email";
               settings.addresses = recipient;
             }
+
           ];
         }
       ];
@@ -199,6 +200,103 @@ in
               pending = "1h";
             })
 
+          ];
+        }
+        {
+          orgId = 1;
+          name = "quits";
+          folder = "Services";
+          interval = "1m";
+          rules = [
+
+            (rule {
+              uid = "quits-down";
+              title = "Quits relay stopped reporting";
+              summary = "quits-server on heap has exported no metrics for 10 minutes.";
+              datasourceUid = "prometheus";
+              expr = ''absent(quits_build_info{host_name="heap"})'';
+              pending = "10m";
+            })
+
+            (rule {
+              uid = "quits-5xx";
+              title = "Quits relay returning server errors";
+              summary = "{{ humanizePercentage $values.A.Value }} of requests to quits-server are failing.";
+              datasourceUid = "prometheus";
+              expr = ''sum by (host_name) (rate(quits_http_requests_total{status=~"5.."}[10m])) / sum by (host_name) (rate(quits_http_requests_total[10m]))'';
+              over = 0.05;
+              pending = "10m";
+            })
+
+            (rule {
+              uid = "quits-push-latency";
+              title = "Quits pushes are slow";
+              summary = "p95 push latency on {{ $labels.host_name }} is {{ humanizeDuration $values.A.Value }}.";
+              datasourceUid = "prometheus";
+              expr = ''histogram_quantile(0.95, sum by (host_name, le) (rate(quits_http_request_duration_seconds_bucket{route="/v1/groups/{id}/changes", method="POST"}[10m])))'';
+              over = 1;
+              pending = "15m";
+            })
+
+            (rule {
+              uid = "quits-ratelimited";
+              title = "Quits relay is rate limiting";
+              summary = "quits-server on {{ $labels.host_name }} is rejecting {{ humanize $values.A.Value }} requests/s as rate limited.";
+              datasourceUid = "prometheus";
+              expr = ''sum by (host_name) (rate(quits_http_requests_total{status="429"}[15m]))'';
+              over = 1;
+              pending = "30m";
+            })
+
+
+            # These now fail the push with 413/507 rather than being silently swallowed by a 200,
+            # so the client reports them and stops retrying. The alert therefore means users are
+            # blocked, not that data was lost. "stale" is excluded on purpose: that is an ordinary
+            # last-write-wins loser, not a refusal.
+            (rule {
+              uid = "quits-records-dropped";
+              title = "Quits clients are blocked by relay limits";
+              summary = "quits-server on {{ $labels.host_name }} is refusing records that clients cannot store, so their groups have stopped syncing.";
+              datasourceUid = "prometheus";
+              expr = ''sum by (host_name) (rate(quits_records_rejected_total{reason=~"group_full|oversize"}[1h]))'';
+              pending = "30m";
+            })
+
+            (rule {
+              uid = "quits-creates-refused";
+              title = "Quits is refusing new groups";
+              summary = "quits-server on {{ $labels.host_name }} is at its group cap and turning users away.";
+              datasourceUid = "prometheus";
+              expr = ''sum by (host_name) (rate(quits_group_creates_total{outcome="capacity"}[15m]))'';
+              pending = "15m";
+            })
+
+
+            # `quits_max_groups` is 0 when the cap is disabled, and a bare ratio against it is
+            # +Inf, which clears any threshold. The `and on` guard drops those instances instead
+            # of alerting forever on a relay that has no cap at all.
+            (rule {
+              uid = "quits-group-cap";
+              title = "Quits is near its group cap";
+              summary = "quits-server on {{ $labels.host_name }} is {{ humanize $values.A.Value }}% of the way to its group cap.";
+              datasourceUid = "prometheus";
+              expr = ''100 * max by (host_name) (quits_groups) / max by (host_name) (quits_max_groups) and on (host_name) (max by (host_name) (quits_max_groups) > 0)'';
+              over = 80;
+              pending = "15m";
+            })
+
+            # Absent when reaping is disabled entirely, which noDataState = OK swallows. What this
+            # catches is the reaper task dying while the relay keeps serving, where storage grows
+            # with nothing else to notice.
+            (rule {
+              uid = "quits-reaper-stalled";
+              title = "Quits reaper has stalled";
+              summary = "The reaper on {{ $labels.host_name }} last completed {{ humanizeDuration $values.A.Value }} ago.";
+              datasourceUid = "prometheus";
+              expr = ''time() - max by (host_name) (quits_reaper_last_success_timestamp_seconds)'';
+              over = 14400;
+              pending = "30m";
+            })
           ];
         }
       ];
