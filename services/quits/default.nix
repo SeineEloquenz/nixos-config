@@ -15,7 +15,7 @@
     metrics.enable = true;
 
     extraEnvironment = {
-      QUITS_MAX_GROUPS = "100";
+      QUITS_MAX_GROUPS = "10000";
     };
   };
 

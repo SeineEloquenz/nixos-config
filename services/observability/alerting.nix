@@ -223,7 +223,7 @@ in
               title = "Quits relay returning server errors";
               summary = "{{ humanizePercentage $values.A.Value }} of requests to quits-server are failing.";
               datasourceUid = "prometheus";
-              expr = ''sum by (host_name) (rate(quits_http_requests_total{status=~"5.."}[10m])) / sum by (host_name) (rate(quits_http_requests_total[10m]))'';
+              expr = ''sum by (host_name) (rate(quits_http_requests_total{status=~"5..", status!="507"}[10m])) / sum by (host_name) (rate(quits_http_requests_total[10m]))'';
               over = 0.05;
               pending = "10m";
             })

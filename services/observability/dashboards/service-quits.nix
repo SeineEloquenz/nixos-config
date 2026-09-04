@@ -53,7 +53,7 @@ in
       })
       (stat {
         title = "Server error rate";
-        expr = ''sum(rate(quits_http_requests_total{status=~"5.."}[5m])) / sum(rate(quits_http_requests_total[5m]))'';
+        expr = ''sum(rate(quits_http_requests_total{status=~"5..", status!="507"}[5m])) / sum(rate(quits_http_requests_total[5m]))'';
         unit = "percentunit";
         decimals = 2;
         thresholds = { mode = "absolute"; steps = [ { color = "green"; value = null; } { color = "red"; value = 0.05; } ]; };

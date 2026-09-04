@@ -16,6 +16,8 @@ let
     datasource = prom;
   };
 
+  neutral = { mode = "absolute"; steps = [ { color = "text"; value = null; } ]; };
+
   stat =
     {
       title,
@@ -28,7 +30,7 @@ let
       ds ? prom,
       decimals ? 0,
       mappings ? [ ],
-      thresholds ? null,
+      thresholds ? neutral,
     }:
     {
       type = "stat";
@@ -38,8 +40,8 @@ let
       targets = [ ((target expr) // { datasource = ds; }) ];
       fieldConfig = {
         defaults = {
-          inherit unit decimals mappings;
-        } // lib.optionalAttrs (thresholds != null) { inherit thresholds; };
+          inherit unit decimals mappings thresholds;
+        };
         overrides = [ ];
       };
       options = {
