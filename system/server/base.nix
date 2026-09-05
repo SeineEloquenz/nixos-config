@@ -16,9 +16,9 @@
     extraGroups = [ "wheel" ];
   };
 
-  services.journald.extraConfig = ''
-    SystemMaxUse=512M
-  '';
+  services.journald.settings.Journal = {
+    SystemMaxUse = "512M";
+  };
 
   services.openssh.startWhenNeeded = true;
   services.openssh.settings.PasswordAuthentication = false;

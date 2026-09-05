@@ -34,7 +34,7 @@
     nixos-mail.url = "gitlab:simple-nixos-mailserver/nixos-mailserver";
     nixos-mail.inputs.nixpkgs.follows = "nixpkgs";
 
-    homepage.url = "git+https://github.com/SeineEloquenz/homepage?submodules=1";
+    homepage.url = "git+https://github.com/SeineEloquenz/homepage";
     homepage.inputs.nixpkgs.follows = "nixpkgs";
 
     justshop.url = "github:SeineEloquenz/justshop";
