@@ -88,13 +88,24 @@ in
       })
 
       (timeseries {
+        title = "Sync traffic by client version";
+        targets = [
+          (promTarget "A" ''sum by (version) (rate(quits_client_requests_total[5m]))'' "{{version}}")
+        ];
+        unit = "reqps";
+        stack = true;
+        x = 0; y = 17;
+        w = 24;
+      })
+
+      (timeseries {
         title = "Records applied and rejected";
         targets = [
           (promTarget "A" ''sum(rate(quits_records_applied_total[5m]))'' "applied")
           (promTarget "B" ''sum by (reason) (rate(quits_records_rejected_total[5m]))'' "rejected: {{reason}}")
         ];
         unit = "reqps";
-        x = 0; y = 17;
+        x = 0; y = 25;
       })
       (timeseries {
         title = "Batch sizes";
@@ -104,7 +115,7 @@ in
           (promTarget "C" (quantile "0.95" "quits_pull_records_bucket") "pull p95")
           (promTarget "D" (quantile "0.5" "quits_pull_records_bucket") "pull p50")
         ];
-        x = 12; y = 17;
+        x = 12; y = 25;
       })
 
       (timeseries {
@@ -114,7 +125,7 @@ in
           (promTarget "B" "max(quits_group_records_max)" "largest group")
           (promTarget "C" "max(quits_max_records_per_group > 0)" "per-group limit")
         ];
-        x = 0; y = 25;
+        x = 0; y = 33;
       })
       (timeseries {
         title = "Storage";
@@ -123,7 +134,7 @@ in
           (promTarget "B" "max(quits_storage_payload_bytes)" "payloads")
         ];
         unit = "bytes";
-        x = 12; y = 25;
+        x = 12; y = 33;
       })
 
       (timeseries {
@@ -132,32 +143,32 @@ in
           (promTarget "A" ''sum by (rule) (increase(quits_reaper_groups_removed_total[1h]))'' "removed: {{rule}}")
           (promTarget "B" ''sum by (outcome) (increase(quits_reaper_runs_total[1h]))'' "runs: {{outcome}}")
         ];
-        x = 0; y = 33;
+        x = 0; y = 41;
       })
       (timeseries {
         title = "Database connections";
         targets = [
           (promTarget "A" ''sum by (state) (quits_db_connections)'' "{{state}}")
         ];
-        x = 12; y = 33;
+        x = 12; y = 41;
       })
 
       (timeseries {
         title = "Log volume";
         targets = [ (lokiTarget "A" ''sum(rate(${stream}[5m]))'' "lines/s") ];
         ds = loki;
-        x = 0; y = 41;
+        x = 0; y = 49;
       })
       (timeseries {
         title = "Log rate by level";
         targets = [ (lokiTarget "A" ''sum by (detected_level) (rate(${stream}[5m]))'' "{{detected_level}}") ];
         ds = loki;
-        x = 12; y = 41;
+        x = 12; y = 49;
       })
 
       (logs {
         expr = stream;
-        y = 49;
+        y = 57;
       })
     ];
   };
