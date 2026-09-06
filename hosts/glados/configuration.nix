@@ -3,6 +3,7 @@
 {
   imports = [
     ./../../conditionals/gaming
+    ./../../conditionals/modding
   ];
 
   system.graphics.vendor = "amd";

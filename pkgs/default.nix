@@ -10,4 +10,8 @@ self: super:
   vscode-update-helper = super.callPackage ./vscode-update-helper {};
   wa-restore-exif = super.callPackage ./wa-restore-exif {};
   somedl = super.callPackage ./somedl {};
+
+  io-pdx-mesh = super.callPackage ./io-pdx-mesh {};
+  blender-mcp = super.callPackage ./blender-mcp {};
+  blender-pdx = self.callPackage ./blender-pdx {};
 }
