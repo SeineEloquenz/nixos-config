@@ -72,7 +72,7 @@ in
     };
 
     # every container shares docker.service's bucket
-    services.journald.rateLimitBurst = lib.mkIf dockerLogs 100000;
+    services.journald.settings.Journal.RateLimitBurst = lib.mkIf dockerLogs 100000;
 
     services.opentelemetry-collector = {
       enable = true;
