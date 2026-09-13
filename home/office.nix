@@ -9,6 +9,5 @@
     abiword
     gnumeric
     pdfarranger
-    rnote
   ];
 }
