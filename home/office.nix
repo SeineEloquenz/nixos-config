@@ -3,7 +3,6 @@
 
 {
   home.packages = with pkgs; [
-    pinta
     inkscape
     imagemagick
     abiword
