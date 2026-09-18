@@ -14,4 +14,6 @@ self: super:
   io-pdx-mesh = super.callPackage ./io-pdx-mesh {};
   blender-mcp = super.callPackage ./blender-mcp {};
   blender-pdx = self.callPackage ./blender-pdx {};
+
+  codex-rotate = super.callPackage ./codex-rotate {};
 }
