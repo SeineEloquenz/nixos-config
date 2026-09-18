@@ -6,6 +6,10 @@
     "amdgpu.dcdebugmask=0x10"
   ];
 
+  imports = [
+    ./../../conditionals/modding
+  ];
+
   system.graphics.vendor = "amd";
   system.graphics.multilib = false;
 }
