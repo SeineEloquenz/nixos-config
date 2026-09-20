@@ -51,12 +51,15 @@ in
     ];
 
     description = "Ghostfolio ${version} docker compose service";
-    after = [ "network.target" ];
+    after = [ "network.target" "docker.service" ];
+    requires = [ "docker.service" ];
  
     serviceConfig = {
       # compose relays container output; docker's log driver already shipped it
       StandardOutput = "null";
       Type = "simple";
+      Restart = "on-failure";
+      RestartSec = 30;
       ExecStartPre = "${pkgs.bash}/bin/bash -c \"echo ${version}\"";
       ExecStart = "${docker} compose --ansi never --env-file /etc/ghostfolio/public.env --env-file /etc/ghostfolio/secrets.env -f /etc/ghostfolio/compose.yml up";
       ExecStop = "${docker} compose --ansi never --env-file /etc/ghostfolio/public.env --env-file /etc/ghostfolio/secrets.env -f /etc/ghostfolio/compose.yml down";
