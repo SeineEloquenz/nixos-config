@@ -7,23 +7,22 @@
 
     extraConfig = ''
       retain	daily	2
-      retain	hourly	1
       retain	weekly	12
 
       snapshot_root	/var/rsnapshot
 
-      cmd_postexec	${pkgs.coreutils}/bin/chown -R backup:virtualMail /var/rsnapshot
+      rsync_long_args	--delete --numeric-ids --relative --delete-excluded --chmod=Dg+rx,Fg+r
 
       backup	/var/vmail/	localhost/
     '';
 
     cronIntervals = {
-      hourly = "0 * * * *";
       daily  = "30 3 * * *";
       weekly = "0 4 * * 0";
-      yearly = "30 4 1 1 *";
     };
   };
+
+  systemd.tmpfiles.rules = [ "d /var/rsnapshot 0750 root virtualMail -" ];
 
   services.rsyncd = {
     enable = true;
