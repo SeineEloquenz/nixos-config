@@ -17,9 +17,6 @@
       trusted-substituters = [
         "http://nix-cache.i.eloque.nz"
       ];
-      extra-substituters = [
-        "https://seineeloquenz.cachix.org"
-      ];
     };
   };
 }

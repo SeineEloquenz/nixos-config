@@ -125,11 +125,8 @@ in rec {
       (let
         subnetCache = hostsInfo.subnetCaches."${hostSubnet name}";
         subnetCachePriority = 30;
-        upstream = [
-          "https://seineeloquenz.cachix.org?priority=41"
-        ];
       in {
-        nix.settings.substituters = (if cache then [ "${subnetCache}?priority=${toString subnetCachePriority}" ] else []) ++ upstream;
+        nix.settings.substituters = if cache then [ "${subnetCache}?priority=${toString subnetCachePriority}" ] else [];
         nix.settings.fallback = true;
         networking.hostName = name;
         system.stateVersion = sv;
