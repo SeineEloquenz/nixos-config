@@ -12,9 +12,15 @@
     remotePlay.openFirewall = true;
     localNetworkGameTransfers.openFirewall = true;
     extraCompatPackages = with pkgs; [ proton-ge-bin ];
+    extraPackages = with pkgs; [
+      ncurses6
+      nspr
+      nss
+    ];
   };
 
-  environment.systemPackages = with pkgs; [
-    steam-run
+  environment.systemPackages = [
+    # carries the extraPackages above, unlike pkgs.steam-run
+    config.programs.steam.package.run
   ];
 }
