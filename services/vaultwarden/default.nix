@@ -17,8 +17,6 @@
 
     config = {
       ROCKET_ADDRESS = "127.0.0.1";
-      ROCKET_LOG = "critical";
-      WEBSOCKET_ENABLED = true;
       SIGNUPS_ALLOWED = false;
       DOMAIN = "https://vault.${domain}";
       SMTP_HOST = "mail.${mailHost}";
