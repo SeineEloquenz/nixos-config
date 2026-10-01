@@ -1,6 +1,9 @@
-{ config, lib, pkgs, ... }:
+{ config, lib, pkgs, osConfig, ... }:
 
 let
+  flake = ''(builtins.getFlake "${osConfig.programs.nh.flake}")'';
+  host = "${flake}.nixosConfigurations.${osConfig.networking.hostName}";
+
   extraExtensions = pkgs.vscode-utils.extensionsFromVscodeMarketplace [
     {
       name = "sqltools";
@@ -37,7 +40,14 @@ in
         "git.autofetch" = true;
         "editor.renderWhitespace" = "all";
         "nix.enableLanguageServer" = true;
-        "nix.serverPath" = "${pkgs.nil}/bin/nil";
+        "nix.serverPath" = "${pkgs.nixd}/bin/nixd";
+        "nix.serverSettings".nixd = {
+          nixpkgs.expr = "import ${flake}.inputs.nixpkgs { }";
+          options = {
+            nixos.expr = "${host}.options";
+            home-manager.expr = "${host}.options.home-manager.users.type.getSubOptions [ ]";
+          };
+        };
         "chat.titleBar.signIn.enabled" = false;
         "chat.disableAIFeatures" = false;
         "editor.formatOnSave" = true;
