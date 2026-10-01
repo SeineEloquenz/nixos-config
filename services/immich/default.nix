@@ -60,7 +60,8 @@ in
     ];
 
     description = "Immich ${version} docker compose service";
-    after = [ "network.target" ];
+    after = [ "network.target" "docker.service" ];
+    requires = [ "docker.service" ];
  
     serviceConfig = {
       # compose relays container output; docker's log driver already shipped it
