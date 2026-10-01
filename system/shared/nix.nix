@@ -20,12 +20,5 @@
     extraOptions = ''
       experimental-features = nix-command flakes
     '';
-
-    gc = {
-      automatic = true;
-      persistent = true;
-      dates = "daily";
-      options = "--delete-older-than 2d";
-    };
   };
 }
