@@ -21,7 +21,7 @@
     iputils
     traceroute
     ncdu
-    tldr
+    tealdeer
     bat
     ripgrep
     fd
