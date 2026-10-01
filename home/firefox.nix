@@ -1,10 +1,5 @@
 { config, pkgs, ... }:{
 
-  home.sessionVariables = {
-    MOZ_ENABLE_WAYLAND = 1;
-    MOZ_USE_XINPUT2 = 1;
-  };
-
   programs.firefox = {
     enable = true;
 
@@ -29,11 +24,9 @@
             "${activityStream}.feeds.topsites" = true;
             "${activityStream}.feeds.section.highlights" = true;
             "${activityStream}.feeds.section.topstories" = false;
-            "${activityStream}.feeds.section.highlights.includePocket" = false;
-            "${activityStream}.section.highlights.includePocket" = false;
             "${activityStream}.showSearch" = true;
             "${activityStream}.showSponsoredTopSites" = false;
-            "${activityStream}.showSponsorsed" = false;
+            "${activityStream}.showSponsored" = false;
           };
 
           searchBar = {
@@ -44,7 +37,6 @@
           telemetry = {
             "browser.newtabpage.activity-stream.telemetry" = false;
             "browser.newtabpage.activity-stream.feeds.telemetry" = false;
-            "browser.ping-centre.telemetry" = false;
             "toolkit.telemetry.reportingpolicy.firstRun" = false;
             "toolkit.telemetry.unified" = false;
             "toolkit.telemetry.archive.enabled" = false;
@@ -55,18 +47,12 @@
             "toolkit.telemetry.firstShutdownPing.enabled" = false;
             "datareporting.healthreport.uploadEnabled" = false;
             "datareporting.policy.dataSubmissionEnabled" = false;
-            "app.shield.optoutstudies.enable" = false;
+            "app.shield.optoutstudies.enabled" = false;
           };
 
           https = {
             "dom.security.https_only_mode" = true;
             "dom.security.https_only_mode_ever_enabled" = true;
-          };
-
-          graphics = {
-            "media.ffmpeg.vaapi.enabled" = true;
-            "media.rdd-ffmpeg.enabled" = true;
-            "media.navigator.medidataencoder_vpx_enabled" = true;
           };
 
           general_settings = {
@@ -75,7 +61,6 @@
             "browser.urlbar.showSearchSuggestionsFirst" = false;
             "extensions.htmlaboutaddons.inline-options.enabled" = false;
             "extensions.htmlaboutaddons.recommendations.enabled" = false;
-            "extensions.pocket.enabled" = false;
             "browser.fullscreen.autohide" = false;
           };
 
@@ -90,7 +75,7 @@
             "browser.download.useDownloadDir" = true;
           };
         in
-          general_settings // https // newTab // searchBar // telemetry // graphics // downloads;
+          general_settings // https // newTab // searchBar // telemetry // passwords // downloads;
       };
     };
   };
