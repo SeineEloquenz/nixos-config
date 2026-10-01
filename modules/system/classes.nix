@@ -10,9 +10,6 @@
   };
 
   config = lib.mkMerge [
-    (lib.mkIf (config.deviceClass == "desktop") {
-      powerManagement.cpuFreqGovernor = "schedutil";
-    })
     (lib.mkIf (config.deviceClass == "mobile") {
       hardware.sensor.iio.enable = true;
 
@@ -24,13 +21,13 @@
 
         power-profiles-daemon.enable = false;
 
-        thermald.enable = true;
-
         tlp = {
           enable = true;
           settings = {
             CPU_SCALING_GOVERNOR_ON_AC = "performance";
-            CPU_SCALING_GOVERNOR_ON_BAT = "schedutil";
+            CPU_SCALING_GOVERNOR_ON_BAT = "powersave";
+            CPU_ENERGY_PERF_POLICY_ON_AC = "performance";
+            CPU_ENERGY_PERF_POLICY_ON_BAT = "power";
           };
         };
       };
