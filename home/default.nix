@@ -38,7 +38,6 @@
     orca-slicer
     ausweisapp
     rquickshare
-    televido
     typesetter
     tor-browser
     tuba
