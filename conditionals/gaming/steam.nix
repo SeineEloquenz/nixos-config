@@ -2,7 +2,6 @@
 
 {
   programs.steam.enable = true;
-  hardware.steam-hardware.enable = true;
 
   environment.sessionVariables = {
     GDK_SCALE = "1";

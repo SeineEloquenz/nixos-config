@@ -6,7 +6,6 @@
   # Enable the GNOME Desktop Environment.
   services.displayManager.gdm.enable = true;
   services.desktopManager.gnome.enable = true;
-  programs.xwayland.enable = true;
 
   # Enable gnome keyring in pam
   security.pam.services.gdm.enableGnomeKeyring = true;
