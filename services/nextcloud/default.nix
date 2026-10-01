@@ -141,6 +141,8 @@ in {
     secretFile = "${secretDir}/nextcloud-secrets.json";
   };
 
+  services.redis.package = pkgs.valkey;
+
   services.nginx.virtualHosts."${host}".extraConfig = ''
     proxy_buffering off;
   '';
