@@ -1,7 +1,6 @@
 { config, pkgs, ... }:
 
 {
-  xdg.portal.enable = true;
   xdg.portal.xdgOpenUsePortal = true;
   environment.sessionVariables = rec {
     # XDG variables

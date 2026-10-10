@@ -12,18 +12,19 @@
 
   services.gnome.rygel.enable = false;
 
+  # registers the D-Bus service and user unit, not just the package
+  programs.gnome-terminal.enable = true;
+
   environment.systemPackages = with pkgs; [
     # Gnome Software
-    gnome-terminal
     gnome-tweaks
     gnome-sound-recorder
-    gnome-music
     gnome-firmware
     # Third Party software
-    baobab
     resources
   ];
 
+  # the gnome-session portal config only applies with XDG_CURRENT_DESKTOP=GNOME
   xdg.portal.config.common.default = [ "gnome" ];
   xdg.mime.defaultApplications = {
     "application/pdf" = "org.gnome.Papers.desktop";
@@ -33,10 +34,6 @@
     "image/svg+xml" = "org.gnome.Loupe.desktop";
     "image/png" = "org.gnome.Loupe.desktop";
   };
-
-  services.udev.packages = with pkgs; [
-    gnome-settings-daemon
-  ];
 
   environment.gnome.excludePackages = (with pkgs; [
     epiphany
