@@ -2,7 +2,7 @@
   services.printing.enable = true;
   services.printing.drivers = with pkgs; [
     gutenprint
-    hplipWithPlugin
+    (hplipWithPlugin.override { withQt5 = false; })
     brlaser
     brgenml1lpr
     brgenml1cupswrapper
