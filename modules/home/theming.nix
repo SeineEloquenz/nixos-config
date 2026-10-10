@@ -69,7 +69,7 @@ in {
     qt = {
       enable = true;
       style.name = "kvantum";
-      platformTheme.name = "qt5ct";
+      platformTheme.name = "qtct";
     };
 
     home.file.".face".source = osConfig.users.users.${config.home.username}.icon;
@@ -84,13 +84,8 @@ in {
       inherit cursorTheme iconTheme font;
     };
 
-    home.packages = with pkgs; [
-      libsForQt5.qtstyleplugin-kvantum
-      qt6Packages.qtstyleplugin-kvantum
-      theming.qtTheme.package
-      libsForQt5.qt5ct
-      qt6Packages.qt6ct
-    ];
+    # kvantum and qt5ct/qt6ct come with the qt module above
+    home.packages = [ theming.qtTheme.package ];
 
     dconf.settings = {
 
