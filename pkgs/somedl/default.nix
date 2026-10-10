@@ -14,16 +14,13 @@ python3.pkgs.buildPythonApplication rec {
     hash = "sha256-K+P+WOyptl5SE8NmTJI8vj+0cdQyaQPunDQWhs3IUOM=";
   };
 
-  format = "pyproject"; # change to "setuptools" if no pyproject.toml
+  pyproject = true;
 
-  nativeBuildInputs = with python3.pkgs; [
-    setuptools
-    wheel
-  ];
+  build-system = with python3.pkgs; [ setuptools ];
 
   doCheck = false;
 
-  propagatedBuildInputs = with python3.pkgs; [
+  dependencies = with python3.pkgs; [
     yt-dlp
     requests
     mutagen
