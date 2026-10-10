@@ -36,11 +36,13 @@
     (lib.mkIf (config.system.graphics.vendor == "nvidia") {
       services.xserver.videoDrivers = [ "nvidia" ];
       hardware.nvidia = {
+        # open kernel modules need Turing (RTX 20xx / GTX 16xx) or newer
+        open = lib.mkDefault true;
         modesetting.enable = true;
         nvidiaPersistenced = true;
       };
 
-      virtualisation.docker.enableNvidia = true;
+      hardware.nvidia-container-toolkit.enable = config.virtualisation.docker.enable || config.virtualisation.podman.enable;
     })
   ];
 }
