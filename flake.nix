@@ -12,6 +12,7 @@
 
     lanzaboote.url = "github:nix-community/lanzaboote";
     lanzaboote.inputs.nixpkgs.follows = "nixpkgs";
+    lanzaboote.inputs.pre-commit.follows = "nixos-mail/git-hooks";
 
     nix-index-db.url = "github:Mic92/nix-index-database";
     nix-index-db.inputs.nixpkgs.follows = "nixpkgs";
@@ -21,9 +22,11 @@
 
     colmena.url = "github:nix-community/colmena";
     colmena.inputs.nixpkgs.follows = "nixpkgs";
+    colmena.inputs.stable.follows = "nixpkgs";
 
     quits.url = "github:SeineEloquenz/quits";
     quits.inputs.nixpkgs.follows = "nixpkgs";
+    quits.inputs.rust-overlay.follows = "lanzaboote/rust-overlay";
 
     quits-web.url = "github:SeineEloquenz/quits/web";
     quits-web.flake = false;
