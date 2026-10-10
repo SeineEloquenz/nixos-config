@@ -141,7 +141,7 @@
 
       packages.${system} =
         {
-          colmena = colmena.packages.${system}.colmena;
+          inherit (pkgs) colmena;
           deploy-proxmox = pkgs.callPackage ./tools/deploy-proxmox.nix { inherit hostsInfo; };
         }
         // lib.filterAttrs (_: lib.isDerivation) (pkgsOverlay pkgs pkgs);
