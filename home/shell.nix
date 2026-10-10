@@ -4,18 +4,13 @@
   programs.fish.enable = true;
   xdg.hideDesktop = [ "fish" ];
 
-  # Crude fix until tide supports declarative configuration
-  programs.fish.interactiveShellInit = ''
-    set fish_greeting # Disable greeting
-    bind \b 'backward-kill-word'
-    bind \e\[3\;5~ 'kill-word'
-  '';
+  # greeting, keybindings, sponge, done and grc come from system/shared/shell.nix
 
-  programs.fish.plugins = with pkgs.fishPlugins; [
-    { name = "tide"; src = tide; }
-    { name = "sponge"; src = sponge; }
-    { name = "done"; src = done; }
-    { name = "grc"; src = grc; }
+  # nixpkgs fish plugins ship share/fish/vendor_*, which programs.fish.plugins
+  # does not load, so tide has to come in through the profile
+  home.packages = [ pkgs.fishPlugins.tide ];
+
+  programs.fish.plugins = [
     {
       name = "tide-transient-prompt";
       src = pkgs.fetchFromGitHub {
@@ -46,8 +41,4 @@
         --transient=Yes" &> /dev/null
     '';
   };
-
-  home.packages = [
-    pkgs.fishPlugins.tide
-  ];
 }
