@@ -89,7 +89,7 @@ in {
       Restart = "on-failure";
       TimeoutStopSec = "10s";
       KillMode = "mixed";
-      type = "simple";
+      Type = "simple";
     };
   };
 
