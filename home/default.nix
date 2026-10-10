@@ -22,7 +22,6 @@
   };
 
   home.packages = with pkgs; [
-    comma
     photoloc
     wa-restore-exif
 
@@ -45,4 +44,5 @@
   ];
 
   programs.nix-index.enable = true;
+  programs.nix-index-database.comma.enable = true;
 }
