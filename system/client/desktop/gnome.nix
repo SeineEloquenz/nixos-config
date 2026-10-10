@@ -38,8 +38,6 @@
     gnome-settings-daemon
   ];
 
-  programs.geary.enable = true;
-
   environment.gnome.excludePackages = (with pkgs; [
     epiphany
     gnome-tour
