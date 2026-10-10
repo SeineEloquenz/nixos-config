@@ -31,7 +31,7 @@ in
     UPLOAD_LOCATION=/var/lib/immich
 
     # The Immich version to use. You can pin this to a specific version like "v1.71.0"
-    IMMICH_VERSION=${builtins.substring 0 2 version}
+    IMMICH_VERSION=${version}
     NO_COLOR=1
 
     IMMICH_TELEMETRY_INCLUDE=all
