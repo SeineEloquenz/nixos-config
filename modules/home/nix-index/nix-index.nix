@@ -13,8 +13,8 @@ let
     mkdir -p $out/etc/profile.d
     substitute ${./command-not-found.sh}                  \
       $out/etc/profile.d/command-not-found.sh             \
-      --replace @nix-locate@ ${nix-locate}/bin/nix-locate \
-      --replace @tput@ ${pkgs.ncurses}/bin/tput
+      --replace-fail @nix-locate@ ${nix-locate}/bin/nix-locate \
+      --replace-fail @tput@ ${pkgs.ncurses}/bin/tput
   '';
 
   nix-index = pkgs.symlinkJoin {
