@@ -55,12 +55,6 @@ in
     owner = "nginx";
   };
 
-  security.acme = {
-    acceptTerms = true;
-    defaults.email = "seine@eloque.nz";
-#    defaults.server = "https://acme-staging-v02.api.letsencrypt.org/directory";
-  };
-
   # 8443 stays off this list, it is the stream block's private handoff to the
   # http block and must not be reachable from outside
   networking.firewall.allowedTCPPorts =

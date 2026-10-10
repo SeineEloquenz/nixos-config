@@ -168,7 +168,6 @@ rec {
         (import ./services/mail {
           serverDomain = "eloque.nz";
           mailDomains = [ "eloque.nz" "a-linder.de" ];
-          acmeEmail = "seine@eloque.nz";
           accounts = {
             "me@a-linder.de" = {
               hashedPasswordFile = "/etc/mailserver/me@a-linder.de";

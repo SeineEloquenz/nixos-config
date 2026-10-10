@@ -1,6 +1,5 @@
 {
   serverDomain,
-  acmeEmail,
   mailDomains,
   accounts,
   forwards ? { },
@@ -49,9 +48,6 @@ in
 
     x509.useACMEHost = fqdn;
   };
-  security.acme.acceptTerms = true;
-  security.acme.defaults.email = acmeEmail;
-  #  security.acme.defaults.server = "https://acme-staging-v02.api.letsencrypt.org/directory";
 
   services.roundcube = {
     enable = true;

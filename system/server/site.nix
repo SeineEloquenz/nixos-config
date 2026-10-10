@@ -58,9 +58,4 @@ lib.mkIf (mine != {}) {
 
   networking.firewall.allowedTCPPorts =
     [ 80 ] ++ lib.concatMap tlsPorts (lib.attrValues mine);
-
-  security.acme = {
-    acceptTerms = true;
-    defaults.email = "seine@eloque.nz";
-  };
 }

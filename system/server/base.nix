@@ -27,6 +27,12 @@
   services.fail2ban.enable = true;
   networking.firewall.enable = true;
 
+  security.acme = {
+    acceptTerms = true;
+    defaults.email = "seine@eloque.nz";
+    # defaults.server = "https://acme-staging-v02.api.letsencrypt.org/directory";
+  };
+
   services.nginx = lib.mkIf config.services.nginx.enable {
     recommendedGzipSettings = true;
     recommendedOptimisation = true;
