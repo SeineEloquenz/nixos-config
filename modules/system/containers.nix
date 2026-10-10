@@ -1,4 +1,4 @@
-{ config, pkgs, lib, ... }:
+{ config, lib, ... }:
 
 {
   config = lib.mkIf config.virtualisation.docker.enable {
@@ -9,10 +9,5 @@
         flags = [ "--all" ];
       };
     };
-
-    environment.systemPackages = [
-      pkgs.docker-compose
-    ];
-
   };
 }
