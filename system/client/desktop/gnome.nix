@@ -26,7 +26,7 @@
 
   xdg.portal.config.common.default = [ "gnome" ];
   xdg.mime.defaultApplications = {
-    "application/pdf" = "org.gnome.Evince.desktop";
+    "application/pdf" = "org.gnome.Papers.desktop";
     "application/x-wine-extension-ini" = "org.gnome.TextEditor.desktop";
     "application/zip" = "org.gnome.FileRoller.desktop";
     "image/jpeg" = "org.gnome.Loupe.desktop";

@@ -15,7 +15,7 @@ in
       temperature-unit = "centigrade";
     };
 
-    "org/gnome/evince" = {
+    "org/gnome/papers" = {
       page-cache-size = hm.gvariant.mkUint32 1000;
     };
   };
