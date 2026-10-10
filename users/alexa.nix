@@ -25,8 +25,4 @@ lib.mkMerge [
   (lib.mkIf config.services.printing.enable {
     extraGroups = [ "scanner" "lp" ];
   })
-
-  {
-    extraGroups = [ "adbusers" ];
-  }
 ]
