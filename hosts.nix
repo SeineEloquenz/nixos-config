@@ -158,6 +158,7 @@ rec {
         ./services/justshop
         ./services/miniflux
         ./services/filmpalast
+        ./services/restock
       ];
       targetHost = "10.0.0.241";
       tags = [ "stateful" ];
