@@ -157,6 +157,7 @@ rec {
         ./services/docker
         ./services/justshop
         ./services/miniflux
+        ./services/filmpalast
       ];
       targetHost = "10.0.0.241";
       tags = [ "stateful" ];
