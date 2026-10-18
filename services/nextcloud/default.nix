@@ -157,7 +157,7 @@ in {
     environment.NEXTCLOUD_CONFIG_DIR = "${dataDir}/config";
     serviceConfig.Type = "oneshot";
     serviceConfig.ExecStart = "${config.services.nextcloud.occ}/bin/nextcloud-occ preview:pre-generate";
-    startAt = "60m";
+    startAt = "hourly";
   };
 
   services.mysqlBackup = {
