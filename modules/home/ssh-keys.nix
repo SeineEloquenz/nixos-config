@@ -21,7 +21,7 @@ in {
   options.ssh = {
     keys = mkOption {
       type = types.listOf types.str;
-      default = {};
+      default = [];
     };
   };
 
