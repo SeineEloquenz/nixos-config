@@ -1,36 +1,19 @@
 { lib
-, pkgs
-, stdenv
+, writeShellApplication
+, curl
+, jq
+, unzip
 }:
 
-let
+writeShellApplication {
+  name = "vscode-check-update";
 
-  binPath = with pkgs; lib.makeBinPath [ bash jq unzip ];
+  runtimeInputs = [ curl jq unzip ];
 
-  wrap = program: ''
-    chmod +x $out/bin/${program}
-    wrapProgram $out/bin/${program} \
-       --prefix PATH : "${binPath}"
-  '';
+  text = builtins.readFile ./update-vscode.sh;
 
-in stdenv.mkDerivation {
-  name = "vscode-update-helper";
-
-  src = ./.;
-
-  buildInputs = with pkgs; [
-    makeWrapper
-  ];
-
-  installPhase = ''
-    mkdir -p $out/bin
-    cp $src/update-vscode.sh $out/bin/vscode-check-update
-    ${wrap "vscode-check-update"}
-  '';
-
-  meta = with lib; {
-    mainProgram = "vscode-check-update";
+  meta = {
     description = "VSCode extension update checker";
-    platforms = platforms.unix;
+    platforms = lib.platforms.unix;
   };
 }
