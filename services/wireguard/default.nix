@@ -8,6 +8,7 @@
 let
 
   ipt = "${pkgs.iptables}/bin/iptables";
+  wg = "wg0";
 
   mkPeer = name: host: pubKey: { publicKey = pubKey; allowedIPs = [ "${subnet}.${toString host}/32" ]; };
 
@@ -21,20 +22,20 @@ in
 
   networking.nat.enable = true;
   networking.nat.externalInterface = interface;
-  networking.nat.internalInterfaces = [ "wg0" ];
+  networking.nat.internalInterfaces = [ wg ];
   networking.firewall.allowedUDPPorts = [ port ];
 
-  networking.wireguard.interfaces.wg0 = {
+  networking.wireguard.interfaces.${wg} = {
     ips = [ "${subnet}.1/24" ];
 
     listenPort = port;
 
     postSetup = ''
-      ${ipt} -A FORWARD -i %i -j ACCEPT;${ipt} -A FORWARD -o %i -j ACCEPT; ${ipt} -t nat -A POSTROUTING -o ${interface} -j MASQUERADE
+      ${ipt} -A FORWARD -i ${wg} -j ACCEPT;${ipt} -A FORWARD -o ${wg} -j ACCEPT; ${ipt} -t nat -A POSTROUTING -o ${interface} -j MASQUERADE
     '';
 
     postShutdown = ''
-      ${ipt} -D FORWARD -i %i -j ACCEPT;${ipt} -D FORWARD -o %i -j ACCEPT; ${ipt} -t nat -D POSTROUTING -o ${interface} -j MASQUERADE
+      ${ipt} -D FORWARD -i ${wg} -j ACCEPT;${ipt} -D FORWARD -o ${wg} -j ACCEPT; ${ipt} -t nat -D POSTROUTING -o ${interface} -j MASQUERADE
     '';
 
     privateKeyFile = "/etc/wireguard/private";
