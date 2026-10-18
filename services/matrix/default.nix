@@ -70,11 +70,11 @@ in
         bind_addresses = [ "127.0.0.1" ];
         resources = [ ];
       }];
-
-      extraConfigFiles = [
-        "${secretDir}/mail.conf"
-      ];
     };
+
+    extraConfigFiles = [
+      "${secretDir}/mail.conf"
+    ];
   };
 
   services.postgresql = {
