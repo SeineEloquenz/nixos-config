@@ -48,7 +48,7 @@ in
 
     clientMaxBodySize = "50M";
 
-    virtualHosts.justshop = {
+    virtualHosts.stash = {
       default = true;
       locations."/" = {
         proxyPass = "http://127.0.0.1:9999";
