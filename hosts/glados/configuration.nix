@@ -7,6 +7,13 @@
 
   system.graphics.vendor = "amd";
 
+  hardware.amdgpu.opencl.enable = true;
+
+  services.xmrig.settings.opencl = {
+    enabled = true;
+    loader = "${pkgs.ocl-icd}/lib/libOpenCL.so";
+  };
+
   boot.kernelParams = [
     "video=DP-1:e"
     "mt7921e.disable_aspm=1"
