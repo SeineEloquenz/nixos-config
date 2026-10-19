@@ -159,7 +159,6 @@ rec {
         ./services/miniflux
         ./services/filmpalast
         ./services/restock
-        ./services/xmrig
       ];
       targetHost = "10.0.0.241";
       tags = [ "stateful" ];
