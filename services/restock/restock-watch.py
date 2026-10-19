@@ -5,6 +5,7 @@ import json
 import os
 import re
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -14,7 +15,7 @@ USER_AGENT = "restock-watch (personal restock notifier)"
 
 def fetch(url):
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(request, timeout=60) as response:
+    with urllib.request.urlopen(request, timeout=20) as response:
         body = response.read()
     if body[:2] == b"\x1f\x8b":
         body = gzip.decompress(body)
@@ -85,6 +86,13 @@ def symphonylabs(match):
     return products
 
 
+def is_outage(error):
+    """Whether an error means the shop is down, rather than something we need to fix."""
+    if isinstance(error, urllib.error.HTTPError):
+        return error.code >= 500 or error.code == 429
+    return isinstance(error, (urllib.error.URLError, TimeoutError, ConnectionError))
+
+
 def notify(topic_url, restocked):
     request = urllib.request.Request(
         topic_url,
@@ -105,14 +113,23 @@ def main():
     state_file = Path(os.environ.get("STATE_DIRECTORY", ".")) / "stock.json"
     previous = json.loads(state_file.read_text()) if state_file.exists() else {}
 
-    current, failed = {}, False
-    for shop in (astrovials, serapharma, symphonylabs):
+    shops = (astrovials, serapharma, symphonylabs)
+    current, failed, down = {}, False, 0
+    for shop in shops:
         try:
             for product in shop(match):
                 current[product["key"]] = product
         except Exception as error:
-            failed = True
-            print(f"{shop.__name__} failed: {error}", file=sys.stderr)
+            if is_outage(error):
+                down += 1
+                print(f"{shop.__name__} unreachable: {error}", file=sys.stderr)
+            else:
+                failed = True
+                print(f"{shop.__name__} failed: {error}", file=sys.stderr)
+    # A single shop being down is their problem; all of them at once points
+    # to our network.
+    if down == len(shops):
+        failed = True
 
     restocked = [p for key, p in current.items() if p["in_stock"] and not previous.get(key)]
     for product in current.values():
