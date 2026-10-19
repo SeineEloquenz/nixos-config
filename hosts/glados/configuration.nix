@@ -7,6 +7,11 @@
 
   system.graphics.vendor = "amd";
 
+  services.hardware.openrgb = {
+    enable = true;
+    motherboard = "amd";
+  };
+
   # CPU-only MoneroOcean benchmark (2026-10-18). Variants are derived like
   # xmrig-mo does after a benchmark, since it doesn't derive them on load.
   services.xmrig.settings.algo-perf = let
