@@ -127,8 +127,6 @@ in {
       "opcache.interned_strings_buffer" = "32";
       "opcache.memory_consumption" = "256";
       "opcache.revalidate_freq" = "60";
-      # Mitigates CVE-2026-109618 and CVE-2026-109619. Remove once nixpkgs ships the fixed PHP releases.
-      "session.upload_progress.enabled" = "Off";
     };
 
     secretFile = "${secretDir}/nextcloud-secrets.json";
