@@ -22,6 +22,9 @@
     };
   };
 
+  # The pre-start migration loads the whole app from a cold cache after each deploy.
+  systemd.services.calibre-web.serviceConfig.TimeoutStartSec = "5min";
+
   services.nginx.virtualHosts."books.eloque.nz".locations."/".extraConfig = ''
     proxy_busy_buffers_size 1024k;
     proxy_buffers 4 512k;
