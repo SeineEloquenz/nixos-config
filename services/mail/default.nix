@@ -68,6 +68,11 @@ in
       $config['smtp_pass'] = "%p";
     '';
   };
+  # Mitigates CVE-2026-109618 and CVE-2026-109619. Remove once nixpkgs ships the fixed PHP releases.
+  services.phpfpm.pools.roundcube.phpOptions = ''
+    session.upload_progress.enabled = Off
+  '';
+
   services.nginx.enable = true;
   networking.firewall.allowedTCPPorts = [
     80
