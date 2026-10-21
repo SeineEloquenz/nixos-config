@@ -6,7 +6,6 @@
 }:
 
 {
-  config,
   lib,
   hostsInfo,
   ...
@@ -49,26 +48,13 @@ in
     x509.useACMEHost = fqdn;
   };
 
-  services.roundcube = {
-    enable = true;
-    # this is the url of the vhost, not necessarily the same as the fqdn of
-    # the mailserver
-    hostName = "${config.mailserver.fqdn}";
-
-    plugins = [ "managesieve" ];
-
-    extraConfig = ''
-      $config['managesieve_port'] = 4190;
-      $config['managesieve_host'] = "localhost";
-      # starttls needed for authentication, so the fqdn required to match
-      # the certificate
-      $config['imap_host'] = "ssl://${config.mailserver.fqdn}";
-      $config['smtp_host'] = "ssl://${config.mailserver.fqdn}";
-      $config['smtp_user'] = "%u";
-      $config['smtp_pass'] = "%p";
-    '';
-  };
   services.nginx.enable = true;
+  # Issues the ACME certificate used by mailserver.x509.useACMEHost.
+  services.nginx.virtualHosts.${fqdn} = {
+    forceSSL = true;
+    enableACME = true;
+    locations."/".return = "404";
+  };
   networking.firewall.allowedTCPPorts = [
     80
     443
