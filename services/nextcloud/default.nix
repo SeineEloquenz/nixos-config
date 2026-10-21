@@ -28,20 +28,12 @@ let
 
   datapath = "/data";
 
-  adminuser = "admin";
-
   dataDir = "${datapath}/nextcloud";
 
 in {
-  sops.secrets = {
-    admin-pass = mkCloudSecret {
-      name = "nextcloud-admin-pass";
-      keyPath = "cloud/nextcloud-admin-pass";
-    };
-    secrets-json = mkCloudSecret {
-      name = "nextcloud-secrets.json";
-      keyPath = "cloud/nextcloud-secrets.json";
-    };
+  sops.secrets.secrets-json = mkCloudSecret {
+    name = "nextcloud-secrets.json";
+    keyPath = "cloud/nextcloud-secrets.json";
   };
 
   sops.secrets.nextcloud-metrics-token = {
@@ -90,7 +82,6 @@ in {
     };
 
     config = {
-      adminpassFile = "${secretDir}/nextcloud-admin-pass";
       dbtype = "mysql";
       dbuser = "nextcloud";
       dbname = "nextcloud";
