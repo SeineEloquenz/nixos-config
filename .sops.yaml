@@ -22,7 +22,13 @@ keys:
   - &vault age1vkzyk0pzqdse0amfgmpre7g5wr2lfr6ppk5ez0r4vlevnhyg3ass8w6228
   - &videos age1sqjvp3uwjhpdvrk8a28d6hgw46kccdtev8adfyxqp28nx0d88e9swjka95
   - &obs age1pkhms78nc8uzhunk4zfxjfssymzw7ll3cuuu90p7fdj607a3syfsk4jkqr
+  - &auth age1t72uq8r2stnpse3yf422yujnqpfdj4xg54xedsgnqay575p8xfvs7302na
 creation_rules:
+  - path_regex: ^secrets/auth/
+    key_groups:
+      - age:
+          - *admin
+          - *auth
   - path_regex: ^secrets/obs/
     key_groups:
       - age: [ *admin, *obs ]
@@ -89,6 +95,33 @@ creation_rules:
   - path_regex: ^secrets/videos/
     key_groups:
       - age: [ *admin, *videos ]
+  - path_regex: ^secrets/sso/actual$
+    key_groups:
+      - age: [ *admin, *auth, *actual ]
+  - path_regex: ^secrets/sso/forgejo$
+    key_groups:
+      - age: [ *admin, *auth, *code ]
+  - path_regex: ^secrets/sso/ghostfolio$
+    key_groups:
+      - age: [ *admin, *auth, *depot ]
+  - path_regex: ^secrets/sso/miniflux$
+    key_groups:
+      - age: [ *admin, *auth, *heap ]
+  - path_regex: ^secrets/sso/nextcloud$
+    key_groups:
+      - age: [ *admin, *auth, *cloud ]
+  - path_regex: ^secrets/sso/paperless$
+    key_groups:
+      - age: [ *admin, *auth, *docs ]
+  - path_regex: ^secrets/sso/synapse$
+    key_groups:
+      - age: [ *admin, *auth, *matrix ]
+  - path_regex: ^secrets/sso/tandoor$
+    key_groups:
+      - age: [ *admin, *auth, *recipes ]
+  - path_regex: ^secrets/sso/
+    key_groups:
+      - age: [ *admin, *auth ]
   - path_regex: ^secrets/otel-ca-key\.pem$
     key_groups:
       - age: [ *admin ]

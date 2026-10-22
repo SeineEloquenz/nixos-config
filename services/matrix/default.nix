@@ -1,6 +1,6 @@
 { domain }:
 
-{ options, pkgs, lib, ... }:
+{ config, options, pkgs, lib, ... }:
 let
   mkMatrixSecret = { name, keyPath }: {
     sopsFile = lib.mine.secretFile keyPath;
@@ -27,6 +27,7 @@ in
       name = "registration-shared-secret";
       keyPath = "matrix/registration-shared-secret";
     };
+    oidc-synapse = lib.mine.sso.secret "synapse" // { owner = user; };
   };
 
   services.fleetTelemetry.scrape.synapse = "127.0.0.1:${toString metricsPort}";
@@ -43,6 +44,24 @@ in
       enable_metrics = true;
 
       enable_registration = false;
+
+      password_config.enabled = !lib.mine.sso.only;
+
+      oidc_providers = [{
+        idp_id = "kanidm";
+        idp_name = "OpenID";
+        issuer = lib.mine.sso.issuer "synapse";
+        client_id = "synapse";
+        client_secret_path = config.sops.secrets.oidc-synapse.path;
+        scopes = [ "openid" "profile" "email" ];
+        pkce_method = "always";
+        allow_existing_users = true;
+        user_mapping_provider.config = {
+          localpart_template = "{{ 'seine' if user.preferred_username == 'seineeloquenz' else user.preferred_username }}";
+          display_name_template = "{{ user.name }}";
+          email_template = "{{ user.email }}";
+        };
+      }];
 
       registration_shared_secret_path = "${secretDir}/registration-shared-secret";
 

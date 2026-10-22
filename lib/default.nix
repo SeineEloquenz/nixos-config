@@ -38,6 +38,16 @@ in rec {
 
   sites = hostsInfo.sites;
 
+  sso = rec {
+    url = "https://auth.eloque.nz";
+    issuer = client: "${url}/oauth2/openid/${client}";
+    only = hostsInfo.ssoOnly;
+    secret = client: {
+      sopsFile = secretFile "sso/${client}";
+      format = "binary";
+    };
+  };
+
   hosts = lib.mapAttrsToList (name: value: value) hostsInfo.hosts;
   nixHosts = lib.filter (host: host.sv != "foreign") hosts;
 

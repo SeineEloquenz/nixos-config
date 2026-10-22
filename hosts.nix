@@ -10,6 +10,9 @@ rec {
 
   privSubnet = "10.1.0";
 
+  # true disables local logins, so only flip it once every account is linked to Kanidm
+  ssoOnly = false;
+
   subnetCaches = {
     "10.0.0.0" = "http://10.0.0.129:8501";
     "192.168.100.0" = "http://10.0.0.129:8501";
@@ -18,6 +21,7 @@ rec {
   sites = {
     "actual.eloque.nz"   = { host = "actual";    port = 3000; };
     "audio.eloque.nz"    = { host = "audio";     port = 8000; };
+    "auth.eloque.nz"     = { host = "auth"; };
     "books.eloque.nz"    = { host = "books";     port = 8083; };
     "cloud.eloque.nz"    = { host = "cloud"; };
     "code.eloque.nz"     = { host = "code";      port = 3000; };
@@ -70,6 +74,13 @@ rec {
       targetHost = "10.0.0.243";
       tags = [ "public" "stateful"];
       sv = "24.05";
+    };
+
+    auth = {
+      services = [ (import ./services/auth { domain = "eloque.nz"; }) ];
+      targetHost = "10.0.0.238";
+      tags = [ "infra" "public" "stateful" ];
+      sv = "26.11";
     };
 
     books = {

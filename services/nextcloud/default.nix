@@ -91,8 +91,13 @@ in {
 
     autoUpdateApps.enable = true;
 
+    extraApps = { inherit (package.packages.apps) user_oidc; };
+
     settings = {
       "integrity.check.disabled" = true;
+
+      allow_multiple_user_backends = if lib.mine.sso.only then 0 else 1;
+      user_oidc.use_pkce = true;
 
       maintenance_window_start = 3;
       
@@ -141,6 +146,31 @@ in {
   systemd.services."nextcloud-setup" = {
     requires = [ "mysql.service" ];
     after = [ "mysql.service" ];
+  };
+
+  sops.secrets.oidc-nextcloud = lib.mine.sso.secret "nextcloud";
+
+  systemd.services.nextcloud-oidc-provider = {
+    after = [ "nextcloud-setup.service" ];
+    requires = [ "nextcloud-setup.service" ];
+    wantedBy = [ "multi-user.target" ];
+    restartTriggers = [ config.sops.secrets.oidc-nextcloud.sopsFile ];
+    environment.NEXTCLOUD_CONFIG_DIR = "${dataDir}/config";
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+    };
+    script = ''
+      ${config.services.nextcloud.occ}/bin/nextcloud-occ user_oidc:provider OpenID \
+        --clientid=nextcloud \
+        --clientsecret="$(< ${config.sops.secrets.oidc-nextcloud.path})" \
+        --discoveryuri=${lib.mine.sso.issuer "nextcloud"}/.well-known/openid-configuration \
+        --scope="openid email profile" \
+        --unique-uid=0 \
+        --mapping-uid=preferred_username \
+        --mapping-display-name=name \
+        --mapping-email=email
+    '';
   };
 
   systemd.services.nextcloud-preview-cron = {

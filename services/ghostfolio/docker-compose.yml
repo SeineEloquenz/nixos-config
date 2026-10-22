@@ -12,6 +12,7 @@ services:
     env_file:
       - public.env
       - secrets.env
+      - oidc.env
     ports:
       - 127.0.0.1:3333:3333
     depends_on:
