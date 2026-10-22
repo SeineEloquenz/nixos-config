@@ -15,7 +15,7 @@
 
     settings = {
       trusted-substituters = [
-        "http://nix-cache.i.eloque.nz"
+        "http://cache.i.eloque.nz:8501"
       ];
     };
   };
