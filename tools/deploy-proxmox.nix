@@ -12,7 +12,7 @@ let
     (name: h: "    ${name}) node_ip='${h.targetHost}' ;;")
     (lib.filterAttrs (n: h: (h.class or "foreign") == "server") hostsInfo.hosts));
 
-in pkgs.writeShellScriptBin "deploy-promox" ''
+in pkgs.writeShellScriptBin "deploy-proxmox" ''
   if [ "$#" -ne 5 ]; then
     echo "Usage: $0 <node-name> <vm-id> <rack-id> <storage> <host-key-file>"
     echo "  <host-key-file> is the pre-generated ed25519 private host key. Run"
