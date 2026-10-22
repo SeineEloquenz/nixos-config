@@ -21,7 +21,6 @@
   };
 
   services.openssh.startWhenNeeded = true;
-  services.openssh.settings.PasswordAuthentication = false;
 
   networking.firewall.allowedTCPPorts = [ 22 ];
   services.fail2ban.enable = true;
