@@ -93,6 +93,12 @@ def is_outage(error):
     return isinstance(error, (urllib.error.URLError, TimeoutError, ConnectionError))
 
 
+def merge_state(previous, current, failed_shops):
+    """Shops that failed keep their last known state, the rest is replaced by this run."""
+    kept = {key: in_stock for key, in_stock in previous.items() if key.split(":")[0] in failed_shops}
+    return kept | {key: p["in_stock"] for key, p in current.items()}
+
+
 def notify(topic_url, restocked):
     request = urllib.request.Request(
         topic_url,
@@ -114,12 +120,13 @@ def main():
     previous = json.loads(state_file.read_text()) if state_file.exists() else {}
 
     shops = (astrovials, serapharma, symphonylabs)
-    current, failed, down = {}, False, 0
+    current, failed, down, failed_shops = {}, False, 0, set()
     for shop in shops:
         try:
             for product in shop(match):
                 current[product["key"]] = product
         except Exception as error:
+            failed_shops.add(shop.__name__)
             if is_outage(error):
                 down += 1
                 print(f"{shop.__name__} unreachable: {error}", file=sys.stderr)
@@ -136,10 +143,7 @@ def main():
         print(f"{product['name']}: {'in stock' if product['in_stock'] else 'sold out'}")
     if restocked:
         notify(topic_url, restocked)
-    # Shops that failed keep their last known state, so a temporary outage
-    # does not register as sold out and trigger a duplicate restock notice.
-    state = previous | {key: p["in_stock"] for key, p in current.items()}
-    state_file.write_text(json.dumps(state, sort_keys=True))
+    state_file.write_text(json.dumps(merge_state(previous, current, failed_shops), sort_keys=True))
     sys.exit(1 if failed else 0)
 
 

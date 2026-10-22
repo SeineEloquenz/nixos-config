@@ -149,6 +149,10 @@
         }
         // lib.filterAttrs (_: lib.isDerivation) (pkgsOverlay pkgs pkgs);
 
+      checks.${system}.restock-watch = pkgs.runCommand "restock-watch-test" { } ''
+        ${pkgs.python3}/bin/python3 ${./services/restock}/test_restock_watch.py && touch $out
+      '';
+
       devShells.${system}.default = pkgs.mkShell {
         buildInputs = [ pkgs.sops pkgs.age pkgs.ssh-to-age pkgs.colmena pkgs.openssl ];
       };
