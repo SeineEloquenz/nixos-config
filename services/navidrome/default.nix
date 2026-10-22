@@ -1,10 +1,5 @@
-{ homeserverUrl }:
-
-{ config, pkgs, lib, ... }:
+{ pkgs, ... }:
 let
-
-  ffmpeg = pkgs.ffmpeg-headless;
-
   musicFolder = "/var/lib/navidrome/music";
 in
 {
@@ -21,7 +16,7 @@ in
   };
 
   environment.systemPackages = [
-    ffmpeg
+    pkgs.ffmpeg-headless
     pkgs.somedl
   ];
 

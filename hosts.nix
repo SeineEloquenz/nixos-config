@@ -226,7 +226,7 @@ rec {
     };
 
     navidrome = {
-      services = [ (import ./services/navidrome { homeserverUrl = "matrix.eloque.nz"; }) ];
+      services = [ ./services/navidrome ];
       targetHost = "10.0.0.254";
       tags = [ "public" "stateful" ];
       sv = "23.05";
