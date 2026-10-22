@@ -23,6 +23,12 @@ in
   options.services.fleetTelemetry = {
     enable = lib.mkEnableOption "fleet OTLP telemetry agent" // { default = true; };
 
+    forward = lib.mkOption {
+      type = lib.types.bool;
+      default = true;
+      description = "Push collected telemetry to the OTLP gateway.";
+    };
+
     collectionInterval = lib.mkOption {
       type = lib.types.str;
       default = "60s";
@@ -42,104 +48,127 @@ in
     };
   };
 
-  config = lib.mkIf cfg.enable {
-    assertions = [
-      {
-        assertion = builtins.pathExists clientCert;
-        message = "${host} has no telemetry client certificate in files/otel. Run tools/gen-otel-pki.sh to issue one.";
-      }
-    ];
+  config = lib.mkIf cfg.enable (lib.mkMerge [
+    {
+      services.fleetTelemetry.scrape.otelcol = "127.0.0.1:${toString telemetryPort}";
 
-    services.fleetTelemetry.scrape.otelcol = "127.0.0.1:${toString telemetryPort}";
+      users.groups.otel = { };
 
-    users.groups.otel = { };
+      systemd.services.opentelemetry-collector = {
+        path = [ pkgs.systemd ];
+        serviceConfig.SupplementaryGroups = [ "otel" ];
+      };
 
-    sops.secrets.otel-client-key = {
-      sopsFile = lib.mine.secretFile "${host}/otel-client-key.pem";
-      format = "binary";
-      mode = "0440";
-      group = "otel";
-    };
+      virtualisation.docker.daemon.settings = lib.mkIf dockerLogs {
+        log-driver = "journald";
+        log-opts.tag = "{{.Name}}";
+      };
 
-    systemd.services.opentelemetry-collector = {
-      path = [ pkgs.systemd ];
-      serviceConfig.SupplementaryGroups = [ "otel" ];
-    };
+      # every container shares docker.service's bucket
+      services.journald.settings.Journal.RateLimitBurst = lib.mkIf dockerLogs 100000;
 
-    virtualisation.docker.daemon.settings = lib.mkIf dockerLogs {
-      log-driver = "journald";
-      log-opts.tag = "{{.Name}}";
-    };
+      services.opentelemetry-collector = {
+        enable = true;
+        package = pkgs.opentelemetry-collector-contrib;
 
-    # every container shares docker.service's bucket
-    services.journald.settings.Journal.RateLimitBurst = lib.mkIf dockerLogs 100000;
+        settings = {
+          extensions.file_storage = {
+            directory = stateDir;
+            create_directory = true;
+          };
 
-    services.opentelemetry-collector = {
-      enable = true;
-      package = pkgs.opentelemetry-collector-contrib;
+          receivers = {
+            hostmetrics = {
+              collection_interval = cfg.collectionInterval;
+              scrapers = {
+                cpu = { };
+                load = { };
+                memory = { };
+                disk = { };
+                filesystem = { };
+                network = { };
+                paging = { };
+                processes = { };
+              };
+            };
 
-      settings = {
-        extensions.file_storage = {
-          directory = stateDir;
-          create_directory = true;
-        };
+            # persists the read cursor, so a restart does not skip the journal it missed
+            journald.storage = "file_storage";
 
-        receivers = {
-          hostmetrics = {
-            collection_interval = cfg.collectionInterval;
-            scrapers = {
-              cpu = { };
-              load = { };
-              memory = { };
-              disk = { };
-              filesystem = { };
-              network = { };
-              paging = { };
-              processes = { };
+            prometheus.config.scrape_configs = lib.mapAttrsToList (job: target: {
+              job_name = job;
+              scrape_interval = cfg.collectionInterval;
+              static_configs = [ { targets = [ target ]; } ];
+            }) cfg.scrape;
+          };
+
+          processors = {
+            resourcedetection = {
+              detectors = [ "system" ];
+              system = {
+                hostname_sources = [ "os" ];
+                resource_attributes = {
+                  "host.name".enabled = true;
+                  "os.type".enabled = false;
+                };
+              };
+            };
+
+            "resource/scrape" = {
+              attributes = [
+                {
+                  pattern = "^(host|service|process|telemetry|os|container)_";
+                  action = "delete";
+                }
+              ];
+            };
+
+            batch = {
+              send_batch_size = 8192;
+              send_batch_max_size = 8192;
+              timeout = "10s";
             };
           };
 
-          # persists the read cursor, so a restart does not skip the journal it missed
-          journald.storage = "file_storage";
+          service = {
+            extensions = [ "file_storage" ];
 
-          prometheus.config.scrape_configs = lib.mapAttrsToList (job: target: {
-            job_name = job;
-            scrape_interval = cfg.collectionInterval;
-            static_configs = [ { targets = [ target ]; } ];
-          }) cfg.scrape;
+            telemetry.resource."service.instance.id" = host;
+
+            telemetry.metrics.readers = [
+              {
+                pull.exporter.prometheus = {
+                  host = "127.0.0.1";
+                  port = telemetryPort;
+                };
+              }
+            ];
+          };
         };
+      };
+    }
 
+    (lib.mkIf cfg.forward {
+      assertions = [
+        {
+          assertion = builtins.pathExists clientCert;
+          message = "${host} has no telemetry client certificate in files/otel. Run tools/gen-otel-pki.sh to issue one.";
+        }
+      ];
+
+      sops.secrets.otel-client-key = {
+        sopsFile = lib.mine.secretFile "${host}/otel-client-key.pem";
+        format = "binary";
+        mode = "0440";
+        group = "otel";
+      };
+
+      services.opentelemetry-collector.settings = {
         processors = {
           memory_limiter = {
             check_interval = "5s";
             limit_percentage = 20;
             spike_limit_percentage = 5;
-          };
-
-          resourcedetection = {
-            detectors = [ "system" ];
-            system = {
-              hostname_sources = [ "os" ];
-              resource_attributes = {
-                "host.name".enabled = true;
-                "os.type".enabled = false;
-              };
-            };
-          };
-
-          "resource/scrape" = {
-            attributes = [
-              {
-                pattern = "^(host|service|process|telemetry|os|container)_";
-                action = "delete";
-              }
-            ];
-          };
-
-          batch = {
-            send_batch_size = 8192;
-            send_batch_max_size = 8192;
-            timeout = "10s";
           };
 
           # journald bodies reach here unparsed at roughly 1 KB each, so 8192 of them
@@ -166,35 +195,20 @@ in
           };
         };
 
-        service = {
-          extensions = [ "file_storage" ];
+        service.pipelines = {
+          logs = {
+            receivers = [ "journald" ];
+            processors = [ "memory_limiter" "resourcedetection" "batch/logs" ];
+            exporters = [ "otlp" ];
+          };
 
-          telemetry.resource."service.instance.id" = host;
-
-          telemetry.metrics.readers = [
-            {
-              pull.exporter.prometheus = {
-                host = "127.0.0.1";
-                port = telemetryPort;
-              };
-            }
-          ];
-
-          pipelines = {
-            logs = {
-              receivers = [ "journald" ];
-              processors = [ "memory_limiter" "resourcedetection" "batch/logs" ];
-              exporters = [ "otlp" ];
-            };
-
-            metrics = {
-              receivers = [ "hostmetrics" "prometheus" ];
-              processors = [ "memory_limiter" "resourcedetection" "resource/scrape" "batch" ];
-              exporters = [ "otlp" ];
-            };
+          metrics = {
+            receivers = [ "hostmetrics" "prometheus" ];
+            processors = [ "memory_limiter" "resourcedetection" "resource/scrape" "batch" ];
+            exporters = [ "otlp" ];
           };
         };
       };
-    };
-  };
+    })
+  ]);
 }

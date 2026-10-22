@@ -1,4 +1,4 @@
-{ config, lib, pkgs, ... }:
+{ config, lib, ... }:
 
 let
   host = config.networking.hostName;
@@ -6,14 +6,8 @@ let
   bind = lib.mine.hostIp host;
   otlpPort = 4317;
 
-  telemetryPort = 8888;
-
   lokiOtlp = "http://127.0.0.1:3100/otlp";
   prometheusWrite = "http://127.0.0.1:9090/api/v1/write";
-
-  collectionInterval = "60s";
-
-  stateDir = "/var/lib/opentelemetry-collector";
 
   queue = {
     enabled = true;
@@ -23,10 +17,6 @@ let
 
   caCert = ../../files/otel/ca.pem;
   serverCert = ../../files/otel/obs-server.pem;
-
-  localScrape = {
-    otelcol = "127.0.0.1:${toString telemetryPort}";
-  } // config.services.fleetTelemetry.scrape;
 
   severityByPriority = {
     "0" = "FATAL"; "1" = "FATAL"; "2" = "FATAL";
@@ -113,12 +103,9 @@ let
   ]) containerSeverityPatterns;
 in
 {
-  # the gateway owns opentelemetry-collector on this host; the agent would collide on the unit
-  services.fleetTelemetry.enable = false;
+  services.fleetTelemetry.forward = false;
 
   networking.firewall.allowedTCPPorts = [ otlpPort ];
-
-  users.groups.otel = { };
 
   sops.secrets.otel-server-key = {
     sopsFile = lib.mine.secretFile "obs/otel-server-key.pem";
@@ -127,21 +114,8 @@ in
     group = "otel";
   };
 
-  systemd.services.opentelemetry-collector = {
-    path = [ pkgs.systemd ];
-    serviceConfig.SupplementaryGroups = [ "otel" ];
-  };
-
   services.opentelemetry-collector = {
-    enable = true;
-    package = pkgs.opentelemetry-collector-contrib;
-
     settings = {
-      extensions.file_storage = {
-        directory = stateDir;
-        create_directory = true;
-      };
-
       receivers = {
         otlp.protocols.grpc = {
           endpoint = "${bind}:${toString otlpPort}";
@@ -154,29 +128,6 @@ in
             min_version = "1.3";
           };
         };
-
-        hostmetrics = {
-          collection_interval = collectionInterval;
-          scrapers = {
-            cpu = { };
-            load = { };
-            memory = { };
-            disk = { };
-            filesystem = { };
-            network = { };
-            paging = { };
-            processes = { };
-          };
-        };
-
-        # persists the read cursor, so a restart does not skip the journal it missed
-        journald.storage = "file_storage";
-
-        prometheus.config.scrape_configs = lib.mapAttrsToList (job: target: {
-          job_name = job;
-          scrape_interval = collectionInterval;
-          static_configs = [ { targets = [ target ]; } ];
-        }) localScrape;
       };
 
       processors = {
@@ -184,32 +135,6 @@ in
           check_interval = "5s";
           limit_percentage = 70;
           spike_limit_percentage = 20;
-        };
-
-        resourcedetection = {
-          detectors = [ "system" ];
-          system = {
-            hostname_sources = [ "os" ];
-            resource_attributes = {
-              "host.name".enabled = true;
-              "os.type".enabled = false;
-            };
-          };
-        };
-
-        "resource/scrape" = {
-          attributes = [
-            {
-              pattern = "^(host|service|process|telemetry|os|container)_";
-              action = "delete";
-            }
-          ];
-        };
-
-        batch = {
-          send_batch_size = 8192;
-          send_batch_max_size = 8192;
-          timeout = "10s";
         };
 
         "transform/journal" = {
@@ -255,19 +180,6 @@ in
       };
 
       service = {
-        extensions = [ "file_storage" ];
-
-        telemetry.resource."service.instance.id" = host;
-
-        telemetry.metrics.readers = [
-          {
-            pull.exporter.prometheus = {
-              host = "127.0.0.1";
-              port = telemetryPort;
-            };
-          }
-        ];
-
         pipelines = {
           logs = {
             receivers = [ "otlp" ];
