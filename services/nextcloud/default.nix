@@ -70,16 +70,6 @@ in {
 
     maxUploadSize = "25G";
 
-    settings = {
-      default_phone_region = "DE";
-
-      log_type = "systemd";
-
-      trusted_domains = [
-        localhost
-      ] ++ extraDomains;
-    };
-
     config = {
       dbtype = "mysql";
       dbuser = "nextcloud";
@@ -93,6 +83,14 @@ in {
     extraApps = { inherit (package.packages.apps) user_oidc; };
 
     settings = {
+      default_phone_region = "DE";
+
+      log_type = "systemd";
+
+      trusted_domains = [
+        localhost
+      ] ++ extraDomains;
+
       "integrity.check.disabled" = true;
 
       allow_multiple_user_backends = if lib.mine.sso.only then 0 else 1;
