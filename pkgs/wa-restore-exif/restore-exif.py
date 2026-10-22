@@ -104,7 +104,7 @@ def main(path, recursive, mod):
                 continue
             except ValueError:
                 logger.warning(f'Invalid exif, overwriting with new exif')
-                make_new_exif(filename)
+                exif_bytes = make_new_exif(filename)
             piexif.insert(exif_bytes, filepath)
             if mod:
                 date = get_datetime(filename)
