@@ -34,7 +34,7 @@ longitude=$(echo "$longitude" | awk '{print ($1 < 0) ? -$1 : $1}')
 
 echo "Changing to $latitude $latitude_ref, $longitude $longitude_ref"
 
-for file in "${filenames[@]}"; do
+for file in "${files[@]}"; do
     exiftool -P -overwrite_original -GPSLatitude="$latitude" -GPSLongitude="$longitude" -GPSLatitudeRef="$latitude_ref" -GPSLongitudeRef="$longitude_ref" "$file"
     find "$file" -print | while read filename; do
         touch -d "$(date -R -r "$filename") + 1 seconds" "$filename"
