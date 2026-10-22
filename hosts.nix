@@ -8,8 +8,6 @@ in
 rec {
   internalDomain = "i.eloque.nz";
 
-  privSubnet = "10.1.0";
-
   # true disables local logins, so only flip it once every account is linked to Kanidm
   ssoOnly = false;
 

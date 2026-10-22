@@ -35,9 +35,6 @@ in rec {
   isIp = host: 4 == lib.length (lib.filter isInt (lib.splitString "." host));
   updateIp = newHost: host: lib.concatStringsSep "." (firstIpOctets host ++ [ (toString newHost) ]);
 
-  toID = host: lib.lists.findFirstIndex (current: current.name == host) null hosts;
-  privIp = host: "${hostsInfo.privSubnet}.${toString (toID host)}";
-
   sites = hostsInfo.sites;
 
   sso = rec {
@@ -49,9 +46,6 @@ in rec {
       format = "binary";
     };
   };
-
-  hosts = lib.mapAttrsToList (name: value: value) hostsInfo.hosts;
-  nixHosts = lib.filter (host: host.sv != "foreign") hosts;
 
   hostIp = host: hostsInfo.hosts.${host}.targetHost;
   hostSubnet = host: updateIp 0 hostsInfo.hosts.${host}.targetHost;
