@@ -7,7 +7,7 @@ let
 
   sniRoutes = lib.concatStringsSep "\n      " (lib.mapAttrsToList
     (domain: site: "${domain} ${lib.mine.hostIp site.host}:443;")
-    lib.mine.sites);
+    (lib.filterAttrs (_: site: !(site ? allowFrom)) lib.mine.sites));
 
   # a port carried in addition to 443 serves one site, so it needs no SNI lookup
   extraPortRoutes = lib.listToAttrs (lib.concatMap

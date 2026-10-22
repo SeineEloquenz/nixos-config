@@ -104,6 +104,9 @@ creation_rules:
   - path_regex: ^secrets/sso/ghostfolio$
     key_groups:
       - age: [ *admin, *auth, *depot ]
+  - path_regex: ^secrets/sso/grafana$
+    key_groups:
+      - age: [ *admin, *auth, *obs ]
   - path_regex: ^secrets/sso/miniflux$
     key_groups:
       - age: [ *admin, *auth, *heap ]

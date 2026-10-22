@@ -30,6 +30,7 @@ rec {
     "justshop.eloque.nz" = { host = "heap"; };
     "matrix.eloque.nz"   = { host = "matrix";    port = 8008; extraPorts = [ 8448 ]; };
     "music.eloque.nz"    = { host = "navidrome"; port = 4533; };
+    "obs.eloque.nz"      = { host = "obs";       port = 3000; allowFrom = [ hosts.dns.targetHost ]; };
     "photos.eloque.nz"   = { host = "cloud";     port = 2283; };
     "quits.eloque.nz"    = { host = "heap";      port = 8080; };
     "recipes.eloque.nz"  = { host = "recipes";   port = 8080; };
@@ -37,8 +38,13 @@ rec {
     "vault.eloque.nz"    = { host = "vault";     port = 8000; };
   };
 
-  routing = lib.mapAttrs' (name: value: { name = value.targetHost; value = [ "${name}.${internalDomain}" ]; })
-    (lib.filterAttrs (name: value: value ? targetHost) hosts);
+  internalSites = lib.filterAttrs (_: site: site ? allowFrom) sites;
+
+  routing = lib.mapAttrs' (name: value: {
+    name = value.targetHost;
+    value = [ "${name}.${internalDomain}" ]
+      ++ lib.attrNames (lib.filterAttrs (_: site: site.host == name) internalSites);
+  }) (lib.filterAttrs (name: value: value ? targetHost) hosts);
 
   hosts = lib.mapAttrs (name: value: (value // {
     inherit name;
@@ -135,6 +141,7 @@ rec {
           domain = internalDomain;
           adBlock = true;
           routing = lib.mapAttrs (name: value: value.targetHost) (lib.filterAttrs (n: v: v ? targetHost) hosts);
+          overrides = lib.mapAttrs (_: site: hosts.${site.host}.targetHost) internalSites;
           allowedSubnets = [ "192.168.100" "10.0.0" "10.100.0" ];
         })
         ./services/dyndns

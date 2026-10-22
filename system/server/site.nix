@@ -2,19 +2,31 @@
 let
   mine = lib.filterAttrs (_: site: site.host == config.networking.hostName) lib.mine.sites;
 
+  isInternal = site: site ? allowFrom;
+
   tlsPorts = site: [ 443 ] ++ (site.extraPorts or []);
 
-  mkListen = site:
-    [ { addr = "0.0.0.0"; port = 80; } { addr = "[::]"; port = 80; } ]
-    ++ lib.concatMap (port: [
-         { addr = "0.0.0.0"; inherit port; ssl = true; proxyProtocol = true; }
-         { addr = "[::]"; inherit port; ssl = true; proxyProtocol = true; }
-       ]) (tlsPorts site)
+  httpListen = [ { addr = "0.0.0.0"; port = 80; } { addr = "[::]"; port = 80; } ];
+
+  proxiedListen = site:
+    lib.concatMap (port: [
+      { addr = "0.0.0.0"; inherit port; ssl = true; proxyProtocol = true; }
+      { addr = "[::]"; inherit port; ssl = true; proxyProtocol = true; }
+    ]) (tlsPorts site)
     # expose a non-proxy tls host on localhost
     ++ [ { addr = "127.0.0.1"; port = 443; ssl = true; } ];
 
+  # rproxy only forwards acme for internal sites, so clients connect without proxy_protocol
+  directListen = [
+    { addr = "0.0.0.0"; port = 443; ssl = true; }
+    { addr = "[::]"; port = 443; ssl = true; }
+  ];
+
+  accessRules = site:
+    lib.concatMapStrings (addr: "allow ${addr};\n") site.allowFrom + "deny all;";
+
   mkVhost = site: {
-    listen = mkListen site;
+    listen = httpListen ++ (if isInternal site then directListen else proxiedListen site);
     forceSSL = true;
     enableACME = true;
     kTLS = true;
@@ -28,6 +40,7 @@ let
     locations."/" = {
       proxyPass = "http://127.0.0.1:${toString site.port}";
       proxyWebsockets = true;
+      extraConfig = lib.optionalString (isInternal site) (accessRules site);
     };
   };
 in
@@ -50,6 +63,11 @@ lib.mkIf (mine != {}) {
   assertions = lib.mapAttrsToList (domain: site: {
     assertion = site ? port || config.services.nginx.virtualHosts.${domain}.locations != { };
     message = "site ${domain} has no port and no module defining locations on its vhost";
+  }) mine
+  # access rules only exist on the generated proxy location
+  ++ lib.mapAttrsToList (domain: site: {
+    assertion = !(isInternal site) || site ? port;
+    message = "internal site ${domain} needs a port, otherwise allowFrom is not enforced";
   }) mine;
 
   # resolve our own names locally so the loopback listener is reached under a

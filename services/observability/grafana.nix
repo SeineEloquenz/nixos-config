@@ -1,13 +1,10 @@
-{ config, lib, hostsInfo, ... }:
+{ config, lib, ... }:
 
 let
-  host = config.networking.hostName;
-  fqdn = "${host}.${hostsInfo.internalDomain}";
+  inherit (lib.mine) sso;
 
-  bind = lib.mine.hostIp host;
+  fqdn = "obs.eloque.nz";
   port = 3000;
-
-  vpnHub = lib.mine.hostIp "dns";
 
   secretDir = "/etc/grafana";
 
@@ -24,15 +21,11 @@ let
 in
 {
   sops.secrets = {
-    grafana-admin-password = mkGrafanaSecret "grafana-admin-password";
     grafana-secret-key = mkGrafanaSecret "grafana-secret-key";
+    oidc-grafana = sso.secret "grafana" // { owner = "grafana"; };
   };
 
   networking.nftables.enable = true;
-
-  networking.firewall.extraInputRules = ''
-    ip saddr ${vpnHub} tcp dport ${toString port} accept
-  '';
 
   services.grafana = {
     enable = true;
@@ -40,17 +33,16 @@ in
     settings = {
       server = {
         protocol = "http";
-        http_addr = bind;
+        http_addr = "127.0.0.1";
         http_port = port;
         domain = fqdn;
-        root_url = "http://${fqdn}:${toString port}/";
+        root_url = "https://${fqdn}/";
       };
 
       security = {
-        admin_user = "alexa";
-        admin_password = "$__file{${secretDir}/grafana-admin-password}";
+        disable_initial_admin_creation = true;
         secret_key = "$__file{${secretDir}/grafana-secret-key}";
-        cookie_secure = false;
+        cookie_secure = true;
         cookie_samesite = "strict";
         content_security_policy = true;
         disable_gravatar = true;
@@ -64,7 +56,29 @@ in
 
       "auth.anonymous".enabled = false;
       "auth.basic".enabled = false;
-      auth.login_maximum_inactive_lifetime_duration = "30d";
+      auth = {
+        login_maximum_inactive_lifetime_duration = "30d";
+        disable_login_form = sso.only;
+      };
+
+      "auth.generic_oauth" = {
+        enabled = true;
+        name = "OpenID";
+        client_id = "grafana";
+        client_secret = "$__file{${config.sops.secrets.oidc-grafana.path}}";
+        scopes = "openid email profile";
+        auth_url = "${sso.url}/ui/oauth2";
+        token_url = "${sso.url}/oauth2/token";
+        api_url = "${sso.issuer "grafana"}/userinfo";
+        use_pkce = true;
+        allow_sign_up = true;
+        auto_login = sso.only;
+        login_attribute_path = "preferred_username";
+        email_attribute_path = "email";
+        name_attribute_path = "name";
+        role_attribute_path = "contains(grafana_role[*], 'GrafanaAdmin') && 'GrafanaAdmin' || 'Viewer'";
+        allow_assign_grafana_admin = true;
+      };
 
       analytics = {
         reporting_enabled = false;

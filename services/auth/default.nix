@@ -72,6 +72,15 @@ let
       originLanding = "https://depot.${domain}";
       allowInsecureClientDisablePkce = true;
     };
+    grafana = {
+      displayName = "Grafana";
+      originUrl = "https://obs.${domain}/login/generic_oauth";
+      originLanding = "https://obs.${domain}";
+      claimMaps.grafana_role = {
+        joinType = "array";
+        valuesByGroup.${admins} = [ "GrafanaAdmin" ];
+      };
+    };
     immich = {
       displayName = "Immich";
       originUrl = [
