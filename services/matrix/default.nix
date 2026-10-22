@@ -1,6 +1,6 @@
 { domain }:
 
-{ config, options, pkgs, lib, ... }:
+{ config, pkgs, lib, ... }:
 let
   mkMatrixSecret = { name, keyPath }: {
     sopsFile = lib.mine.secretFile keyPath;
@@ -105,9 +105,5 @@ in
         LC_COLLATE = "C"
         LC_CTYPE = "C";
     '';
-#    identMap = options.services.postgresql.identMap.default + ''
-#      # Allow users to login as themselves
-#      superuser_map      /^(.*)$   \1
-#    '';
   };
 }

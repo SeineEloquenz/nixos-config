@@ -19,7 +19,6 @@ let
 
 in
 {
-#  boot.loader.systemd-boot.enable = true; #Disabled because of lanzaboote
   boot.loader.systemd-boot.editor = false;
   boot.loader.efi.canTouchEfiVariables = true;
   boot.loader.efi.efiSysMountPoint = "/boot";
@@ -28,7 +27,6 @@ in
     "vm.swappiness" = 10;
   };
 
-  #Lanzaboote
   sops.secrets = {
     sb-guid = guid;
     sb-db-key = sb "db" "key";
