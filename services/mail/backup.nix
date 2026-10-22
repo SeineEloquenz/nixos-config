@@ -36,18 +36,6 @@
 
   systemd.tmpfiles.rules = [ "d /var/rsnapshot 0750 root virtualMail -" ];
 
-  services.rsyncd = {
-    enable = true;
-    socketActivated = true;
-    settings.sections = {
-      mail = {
-        path = "/var/rsnapshot";
-        "max connections" = 1;
-        list = false;
-      };
-    };
-  };
-
   users.users.backup = {
     group = "virtualMail";
     isNormalUser = true;
