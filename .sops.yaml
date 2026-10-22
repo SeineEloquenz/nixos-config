@@ -116,6 +116,9 @@ creation_rules:
   - path_regex: ^secrets/sso/paperless$
     key_groups:
       - age: [ *admin, *auth, *docs ]
+  - path_regex: ^secrets/sso/justshop$
+    key_groups:
+      - age: [ *admin, *auth, *heap ]
   - path_regex: ^secrets/sso/synapse$
     key_groups:
       - age: [ *admin, *auth, *matrix ]

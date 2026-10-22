@@ -32,7 +32,7 @@ let
     kaffee_auf_ex = {
       displayName = "Yasmin Schweiger";
       mail = [ "yasmin.l.schweiger@gmail.com" ];
-      access = [ "nextcloud" "immich" "tandoor" ];
+      access = [ "nextcloud" "immich" "tandoor" "justshop" ];
     };
     miatu = {
       displayName = "Mia Bräuer";
@@ -89,6 +89,14 @@ let
         "https://photos.${domain}/api/oauth/mobile-redirect"
       ];
       originLanding = "https://photos.${domain}";
+    };
+    justshop = {
+      displayName = "justshop";
+      originUrl = [
+        "nz.eloque.justshop://oauth"
+        "nz.eloque.justshop.dev://oauth"
+      ];
+      originLanding = "https://justshop.${domain}";
     };
     miniflux = {
       displayName = "Miniflux";

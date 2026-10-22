@@ -1,15 +1,21 @@
-{ lib
+{ config
+, lib
 , ... }:
-
+let
+  inherit (lib.mine) sso;
+in
 {
-  sops.secrets.justshop = {
-    sopsFile = lib.mine.secretFile "heap/justshop";
-    format = "binary";
-    path = "/etc/justshop";
-    owner = "nginx";
-  };
+  sops.secrets.oidc-justshop = sso.secret "justshop";
 
-  services.justshop.enable = true;
+  services.justshop = {
+    enable = true;
+    oidc = {
+      enable = true;
+      issuer = sso.issuer "justshop";
+      clientId = "justshop";
+      clientSecretFile = config.sops.secrets.oidc-justshop.path;
+    };
+  };
 
   services.nginx = {
     enable = true;
@@ -26,8 +32,6 @@
       locations."/" = {
         proxyPass = "http://127.0.0.1:3030";
         proxyWebsockets = true;
-
-        basicAuthFile = "/etc/justshop";
       };
     };
   };
