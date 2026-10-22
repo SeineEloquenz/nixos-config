@@ -15,12 +15,24 @@
 
       backup	/var/vmail/	localhost/
     '';
+  };
 
-    cronIntervals = {
-      daily  = "30 3 * * *";
-      weekly = "0 4 * * 0";
+  systemd.services = {
+    rsnapshot-daily = {
+      startAt = "03:30";
+      serviceConfig.Type = "oneshot";
+      script = "${pkgs.rsnapshot}/bin/rsnapshot -c /etc/rsnapshot.conf daily";
+    };
+    # catch-up can fire both timers at once, and rsnapshot's lockfile fails the second
+    rsnapshot-weekly = {
+      startAt = "Sun 04:00";
+      after = [ "rsnapshot-daily.service" ];
+      serviceConfig.Type = "oneshot";
+      script = "${pkgs.rsnapshot}/bin/rsnapshot -c /etc/rsnapshot.conf weekly";
     };
   };
+  systemd.timers.rsnapshot-daily.timerConfig.Persistent = true;
+  systemd.timers.rsnapshot-weekly.timerConfig.Persistent = true;
 
   systemd.tmpfiles.rules = [ "d /var/rsnapshot 0750 root virtualMail -" ];
 

@@ -1,8 +1,8 @@
 { mailDomain
 , ... }:
 
-{ pkgs
-, lib
+{ lib
+, pkgs
 , ... }:
 let
   secretName = "mailbackup-client";
@@ -15,23 +15,37 @@ in
     mode = "0600";
   };
 
-  systemd.services.mailbackup = {
-    description = "Mail backup";
+  services.rsnapshot = {
+    enable = true;
 
-    path = with pkgs; [ rsync openssh ]; 
+    extraConfig = ''
+      snapshot_root	/var/rsnapshot/
+      ssh_args	-i /etc/${secretName}
+      rsync_short_args	-az
+      rsync_long_args	--delete --numeric-ids --delete-excluded
 
-    script = ''
-      mkdir -p /var/mailbackup
-      rsync -aHz --stats -e "ssh -i /etc/mailbackup-client" --delete backup@${mailDomain}: /var/mailbackup
+      retain	daily	7
+      retain	weekly	8
+
+      backup	backup@${mailDomain}:/daily.0/	mail/
     '';
   };
 
-  systemd.timers.mailbackup = {
-    description = "Mail backup timer";
-    timerConfig = {
-      OnCalendar = "*-*-* 03:00:00";
-      Persistent = true;
+  systemd.services = {
+    # runs after the mail host's own daily snapshot at 03:30, so daily.0 is fresh
+    rsnapshot-daily = {
+      startAt = "05:00";
+      serviceConfig.Type = "oneshot";
+      script = "${pkgs.rsnapshot}/bin/rsnapshot -c /etc/rsnapshot.conf daily";
     };
-    wantedBy = [ "timers.target" ];
+    # catch-up can fire both timers at once, and rsnapshot's lockfile fails the second
+    rsnapshot-weekly = {
+      startAt = "Sun 05:30";
+      after = [ "rsnapshot-daily.service" ];
+      serviceConfig.Type = "oneshot";
+      script = "${pkgs.rsnapshot}/bin/rsnapshot -c /etc/rsnapshot.conf weekly";
+    };
   };
+  systemd.timers.rsnapshot-daily.timerConfig.Persistent = true;
+  systemd.timers.rsnapshot-weekly.timerConfig.Persistent = true;
 }
