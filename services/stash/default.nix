@@ -1,47 +1,21 @@
-{ config, pkgs, lib, ... }:
+{ lib, ... }:
 
 let
   version = "v0.31.1";
-
-  dockerPkg = pkgs.docker;
-  docker = "${dockerPkg}/bin/docker";
 in
 {
-  virtualisation.docker = {
-    enable = true;
-    package = dockerPkg;
-
-  };
+  imports = [
+    (lib.mine.dockerCompose {
+      name = "stash";
+      inherit version;
+      composeFile = ./docker-compose.yml;
+      env = ''
+        STASH_VERSION=${version}
+      '';
+    })
+  ];
 
   networking.firewall.allowedTCPPorts = [ 80 ];
-
-  environment.etc."stash/compose.yml".source = ./docker-compose.yml;
-
-  environment.etc."stash/public.env".text = ''
-    STASH_VERSION=${version}
-  '';
-
-  systemd.services.stash-compose = {
-    restartTriggers = [
-      config.environment.etc."stash/compose.yml".source
-      config.environment.etc."stash/public.env".source
-    ];
-
-    description = "Stash ${version} docker compose service";
-    after = [ "network.target" "docker.service" ];
-    requires = [ "docker.service" ];
- 
-    serviceConfig = {
-      # compose relays container output; docker's log driver already shipped it
-      StandardOutput = "null";
-      Type = "simple";
-      ExecStartPre = "${pkgs.bash}/bin/bash -c \"echo ${version}\"";
-      ExecStart = "${docker} compose --ansi never --env-file /etc/stash/public.env -f /etc/stash/compose.yml up";
-      ExecStop = "${docker} compose --ansi never --env-file /etc/stash/public.env -f /etc/stash/compose.yml down";
-    };
-
-    wantedBy = [ "multi-user.target" ];
-  };
 
   services.nginx = {
     enable = true;

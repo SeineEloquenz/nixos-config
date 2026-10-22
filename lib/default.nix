@@ -25,6 +25,8 @@ in rec {
 
   proxy = import ./proxy.nix;
 
+  dockerCompose = import ./docker-compose.nix lib;
+
   secretFile = name: builtins.path {
     name = "secret-${builtins.replaceStrings [ "@" "/" ] [ "-at-" "-" ] name}";
     path = ../secrets + "/${name}";
