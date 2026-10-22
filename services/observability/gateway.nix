@@ -50,13 +50,11 @@ let
   ];
 
   # any template instance can be unbounded (sshd@ embeds the peer address,
-  # systemd-coredump@ one per dump, gitlab-runner one container per job); service.name is
-  # a Loki index label, so each distinct value opens its own stream. The full name stays
-  # in systemd.unit and container.name.
+  # systemd-coredump@ one per dump); service.name is a Loki index label, so each distinct
+  # value opens its own stream. The full name stays in systemd.unit and container.name.
   serviceNameNormalise = [
     ''replace_pattern(attributes["service.name"], "^([^@]+)@.+$", "$1@")''
     ''replace_pattern(attributes["service.name"], "^session-[0-9]+\\.scope$", "session.scope")''
-    ''replace_pattern(attributes["service.name"], "^runner-.+$", "gitlab-runner")''
   ];
 
   attributeStatements = lib.mapAttrsToList (
