@@ -16,8 +16,8 @@ then
   cp /etc/nixos/hardware-configuration.nix ./hosts/$hostname
   read -p "Default configuration was copied to hosts folder. Setup your system now in a separate shell and continue afterwards (y/n): " confirm && [[ $confirm == [yY] || $confirm == [yY][eE][sS] ]] || exit 1
 
-  read -p "Now add your host to flake.nix. Understood? (y/n): " confirm && [[ $confirm == [yY] || $confirm == [yY][eE][sS] ]] || exit 1
-  nano ./flake.nix
+  read -p "Now add your host to hosts.nix. Understood? (y/n): " confirm && [[ $confirm == [yY] || $confirm == [yY][eE][sS] ]] || exit 1
+  nano ./hosts.nix
 fi
 popd
 
