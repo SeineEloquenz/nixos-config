@@ -101,6 +101,7 @@ in {
       "integrity.check.disabled" = true;
 
       allow_multiple_user_backends = if lib.mine.sso.only then 0 else 1;
+      token_auth_enforced = lib.mine.sso.only;
       user_oidc.use_pkce = true;
 
       maintenance_window_start = 3;
