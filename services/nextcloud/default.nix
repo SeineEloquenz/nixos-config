@@ -185,6 +185,8 @@ in {
     startAt = "hourly";
   };
 
+  services.mysql.settings.mysqld.innodb_log_file_size = "256M";
+
   services.mysqlBackup = {
     enable = true;
     location = "${datapath}/mysqlbackup";
