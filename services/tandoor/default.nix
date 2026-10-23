@@ -42,6 +42,7 @@ in
 
   sops.secrets.oidc-tandoor = sso.secret "tandoor";
 
+  sops.templates."tandoor-oidc.env".restartUnits = [ "tandoor-recipes.service" ];
   sops.templates."tandoor-oidc.env".content = ''
     SOCIALACCOUNT_PROVIDERS='${builtins.toJSON {
       openid_connect = {

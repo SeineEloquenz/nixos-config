@@ -6,6 +6,7 @@ in
 {
   sops.secrets.oidc-paperless = sso.secret "paperless";
 
+  sops.templates."paperless-oidc.env".restartUnits = map (unit: "paperless-${unit}.service") [ "web" "scheduler" "task-queue" "consumer" ];
   sops.templates."paperless-oidc.env".content = ''
     PAPERLESS_SOCIALACCOUNT_PROVIDERS='${builtins.toJSON {
       openid_connect = {
