@@ -34,6 +34,7 @@ in
       service = {
         ALLOW_ONLY_EXTERNAL_REGISTRATION = true;
         ENABLE_INTERNAL_SIGNIN = !sso.only;
+        ENABLE_BASIC_AUTHENTICATION = false;
       };
 
       oauth2_client = {
