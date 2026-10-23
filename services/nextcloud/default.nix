@@ -11,6 +11,12 @@ let
 
   package = pkgs.nextcloud35;
 
+  # PHP 8.4.27 fixes CVE-2026-109618 and CVE-2026-109619. Remove once nixos-unstable ships it.
+  php = (import (builtins.fetchTarball {
+    url = "https://github.com/NixOS/nixpkgs/archive/c53532a938651ed45ebef072c8da6e74256e7072.tar.gz";
+    sha256 = "06k3zmmcj5d88ia0qaymmrna53snli8l7c1626yv0aydxqshllsi";
+  }) { inherit (pkgs.stdenv.hostPlatform) system; }).php84;
+
   secretDir = "/etc";
 
   mkCloudSecret = { name, keyPath }: {
@@ -55,6 +61,7 @@ in {
   services.nextcloud = {
     enable = true;
     inherit package;
+    phpPackage = php;
 
     appstoreEnable = true;
 
