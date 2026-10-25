@@ -104,6 +104,10 @@ in {
       # the module's DATABASE_URL (socket) takes precedence once parsing succeeds
       dbpassword = "";
 
+      # federated shares stream files through this server; the default 30s cuts off
+      # downloads of large files mid-transfer with a 500
+      "davstorage.request_timeout" = 600;
+
       allow_multiple_user_backends = if lib.mine.sso.only then 0 else 1;
       token_auth_enforced = lib.mine.sso.only;
       user_oidc.use_pkce = true;
