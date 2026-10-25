@@ -1,8 +1,6 @@
 { config, pkgs, ... }:
 
 {
-  xdg.hideDesktop = [ "kvantummanager" "qt5ct" "qt6ct" ];
-
   neotinea = {
     enable = true;
     accent = "pink";
@@ -15,12 +13,6 @@
     enable = true;
 
     wallpaper = ../../files/wallpaper.png;
-
-    qtTheme = {
-      name = "Orchis-Dark-Solid";
-      kvantumName = "Orchis-dark-solid";
-      package = pkgs.orchis-kde;
-    };
 
     cursorTheme = {
       name = "Numix-Cursor";

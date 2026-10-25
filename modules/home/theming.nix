@@ -32,21 +32,6 @@ in {
     };
     cursorTheme = themeOption;
     iconTheme = themeOption;
-    qtTheme = mkOption {
-      type = types.submodule {
-        options = {
-          name = mkOption {
-            type = types.str;
-          };
-          kvantumName = mkOption {
-            type = types.str;
-          };
-          package = mkOption {
-            type = types.package;
-          };
-        };
-      };
-    };
     font = mkOption {
       type = types.submodule {
         options = {
@@ -66,26 +51,12 @@ in {
 
   config = mkIf config.theming.enable {
 
-    qt = {
-      enable = true;
-      style.name = "kvantum";
-      platformTheme.name = "qtct";
-    };
-
     home.file.".face".source = osConfig.users.users.${config.home.username}.icon;
-
-    xdg.configFile."Kvantum/kvantum.kvconfig".text = ''
-      [General]
-      theme=${theming.qtTheme.kvantumName}
-    '';
 
     gtk = with theming; {
       enable = true;
       inherit cursorTheme iconTheme font;
     };
-
-    # kvantum and qt5ct/qt6ct come with the qt module above
-    home.packages = [ theming.qtTheme.package ];
 
     dconf.settings = {
 

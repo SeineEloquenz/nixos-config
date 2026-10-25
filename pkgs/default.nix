@@ -2,7 +2,6 @@
 self: super:
 
 {
-  orchis-kde = super.callPackage ./orchis-kde {};
   orca-slicer = super.callPackage ./orca-slicer { orca-slicer = super.orca-slicer; };
   ubports = super.callPackage ./ubports.nix {};
   photoloc = super.callPackage ./photoloc {};
