@@ -247,11 +247,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1790336242,
-        "narHash": "sha256-Z7jzFYyWBYG7FEMTKFMNXHWgQ8WIgl6OyTIBFrR4wmc=",
+        "lastModified": 1792935988,
+        "narHash": "sha256-QwQbOAzuj+z6HZat8ebwxDFcqancD0434MRhtWNSRwg=",
         "owner": "SeineEloquenz",
         "repo": "navidrome",
-        "rev": "80f5339a93d903ddd78308569670421e9ef4cfc9",
+        "rev": "f68ddd66284c0b7761aa4dbd481f07e8f64b4469",
         "type": "github"
       },
       "original": {
@@ -372,11 +372,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1792523099,
-        "narHash": "sha256-dMLfJt6G0Hr81kZ6WsERLDtwcG0JkDx/1dacBu6yEv8=",
+        "lastModified": 1792931131,
+        "narHash": "sha256-8/hCNhWi61K3wlHbzKY7eDBfUCUabtZeGNrV1zYFoQQ=",
         "owner": "SeineEloquenz",
         "repo": "quits",
-        "rev": "bf37c13a2a76e92b914a1cd62f31bbca5fd208bb",
+        "rev": "fdca8cbcf582e75bfbfe599bbc4a92b0871541d4",
         "type": "github"
       },
       "original": {
@@ -388,11 +388,11 @@
     "quits-web": {
       "flake": false,
       "locked": {
-        "lastModified": 1791025134,
-        "narHash": "sha256-yLzX+Nu5lDC+gVQwjD+wAeffKMqeveYMFqXamR5JXBA=",
+        "lastModified": 1792931380,
+        "narHash": "sha256-Hgr8YHbRCplq08PKO1xZXuJBVTEC72B3T1ffQPhsaG4=",
         "owner": "SeineEloquenz",
         "repo": "quits",
-        "rev": "0962e245222a1aca1378f0b7e9ad581a40e7838b",
+        "rev": "fe33a64db30bae1c45b52b6090be30adabbc0674",
         "type": "github"
       },
       "original": {

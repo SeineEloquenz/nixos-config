@@ -13,6 +13,7 @@ in
     Port = 4533;
     TranscodingCacheSize = "2GB";
     DL.SomedlURL = "http://127.0.0.1:5000";
+    Plugins.Enabled = false;
   };
 
   environment.systemPackages = [
