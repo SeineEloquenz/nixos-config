@@ -47,6 +47,11 @@ ${ipCase}
   echo Restoring vm from backup to storage $4
   ssh $target qmrestore ${vzdump}/$vma $2 --unique true --storage $4
 
+  # proxmox-image.nix always exports the disk as virtio0, but profiles/vm installs grub on /dev/sda
+  echo Remapping disk from virtio0 to scsi0
+  vol=$(ssh $target qm config $2 | sed -n 's/^virtio0: \([^,]*\).*/\1/p')
+  ssh $target "qm set $2 --delete virtio0 && qm set $2 --scsi0 $vol,iothread=1,discard=on,ssd=1 --boot order=scsi0"
+
   echo Starting vm
   ssh $target qm start $2
 
