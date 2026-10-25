@@ -82,6 +82,10 @@ in {
 
     extraApps = { inherit (package.packages.apps) user_oidc; };
 
+    # push notifications for sync clients; the module adds the app and the /push/ location.
+    # The push server reaches Nextcloud through the loopback listener from site.nix.
+    notify_push.enable = true;
+
     settings = {
       default_phone_region = "DE";
 
@@ -92,6 +96,13 @@ in {
       ] ++ extraDomains;
 
       "integrity.check.disabled" = true;
+
+      # notify_push connects from loopback and must be trusted to pass on client addresses
+      trusted_proxies = [ "127.0.0.1" ];
+
+      # notify_push's config.php parser rejects mysql without dbpassword, even with socket auth;
+      # the module's DATABASE_URL (socket) takes precedence once parsing succeeds
+      dbpassword = "";
 
       allow_multiple_user_backends = if lib.mine.sso.only then 0 else 1;
       token_auth_enforced = lib.mine.sso.only;
