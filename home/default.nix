@@ -35,7 +35,6 @@
     gelly
     gnome-network-displays
     orca-slicer
-    ausweisapp
     rquickshare
     typesetter
     tor-browser
