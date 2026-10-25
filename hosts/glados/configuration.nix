@@ -7,11 +7,6 @@
 
   system.graphics.vendor = "amd";
 
-  services.hardware.openrgb = {
-    enable = true;
-    motherboard = "amd";
-  };
-
   boot.kernelParams = [
     "video=DP-1:e"
     "mt7921e.disable_aspm=1"
