@@ -20,6 +20,9 @@
     neotinea.url = "github:SeineEloquenz/neotinea";
     neotinea.inputs.nixpkgs.follows = "nixpkgs";
 
+    nc-sync.url = "github:SeineEloquenz/nc-sync";
+    nc-sync.inputs.nixpkgs.follows = "nixpkgs";
+
     colmena.url = "github:nix-community/colmena";
     colmena.inputs.nixpkgs.follows = "nixpkgs";
     colmena.inputs.stable.follows = "nixpkgs";
@@ -102,6 +105,7 @@
             inputs.sops-nix.homeManagerModules.sops
             inputs.nix-index-db.homeModules.nix-index
             inputs.neotinea.homeModules.default
+            inputs.nc-sync.homeModules.default
             ./modules/home
           ];
         }

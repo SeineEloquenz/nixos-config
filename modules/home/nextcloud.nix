@@ -1,32 +1,24 @@
-{ config, pkgs, lib, ... }:
+{ config, lib, ... }:
 
 let
-  cfg = config.services.nextcloud-client;
+  cfg = config.services.nc-sync;
 
   mkSymlink = name: {
     name = name;
     value = {
       target = name;
-      source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/Nextcloud/${name}";
+      source = config.lib.file.mkOutOfStoreSymlink "${cfg.localDir}/${name}";
     };
   };
-  mkSymlinks = symlinks: lib.listToAttrs (map mkSymlink symlinks);
 in
 {
-  options.services.nextcloud-client = {
-    symlink = lib.mkOption { type = lib.types.str; default = ""; };
-    homeSymlinks = lib.mkOption { type = lib.types.listOf lib.types.str; default = []; };
+  options.services.nc-sync.homeSymlinks = lib.mkOption {
+    type = lib.types.listOf lib.types.str;
+    default = [];
+    description = "Folders in the synced directory to link into the home directory.";
   };
 
   config = lib.mkIf cfg.enable {
-
-    home.file = let
-      nextcloudLink = if (cfg.symlink == "") then {} else {
-        Nextcloud = {
-          target = "Nextcloud";
-          source = config.lib.file.mkOutOfStoreSymlink cfg.symlink;
-        };
-      };
-    in (mkSymlinks cfg.homeSymlinks) // nextcloudLink;
+    home.file = lib.listToAttrs (map mkSymlink cfg.homeSymlinks);
   };
 }

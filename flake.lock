@@ -261,6 +261,26 @@
         "type": "github"
       }
     },
+    "nc-sync": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1792968300,
+        "narHash": "sha256-qdeC7dIAliNcVZX8NpfE3WDpMyghK+nEo6ZITk9+t3M=",
+        "owner": "SeineEloquenz",
+        "repo": "nc-sync",
+        "rev": "91dc636eb7905b3fd52c1321eb86d61718da3804",
+        "type": "github"
+      },
+      "original": {
+        "owner": "SeineEloquenz",
+        "repo": "nc-sync",
+        "type": "github"
+      }
+    },
     "neotinea": {
       "inputs": {
         "nixpkgs": [
@@ -412,6 +432,7 @@
         "justshop": "justshop",
         "lanzaboote": "lanzaboote",
         "navidrome-dl": "navidrome-dl",
+        "nc-sync": "nc-sync",
         "neotinea": "neotinea",
         "nix-index-db": "nix-index-db",
         "nixos-mail": "nixos-mail",
