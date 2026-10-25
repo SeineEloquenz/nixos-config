@@ -38,7 +38,6 @@ in
   };
 
   boot.loader.systemd-boot.enable = false;  
-  boot.initrd.systemd.enable = true;
 
   boot.lanzaboote = {
     enable = true;
