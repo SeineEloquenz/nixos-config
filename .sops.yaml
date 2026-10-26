@@ -98,6 +98,9 @@ creation_rules:
   - path_regex: ^secrets/sso/actual$
     key_groups:
       - age: [ *admin, *auth, *actual ]
+  - path_regex: ^secrets/sso/calibre$
+    key_groups:
+      - age: [ *admin, *auth, *books ]
   - path_regex: ^secrets/sso/forgejo$
     key_groups:
       - age: [ *admin, *auth, *code ]

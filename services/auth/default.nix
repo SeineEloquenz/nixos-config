@@ -61,6 +61,11 @@ let
       ];
       originLanding = "https://audio.${domain}";
     };
+    calibre = {
+      displayName = "Calibre";
+      originUrl = "https://books.${domain}/login/oidc/authorized";
+      originLanding = "https://books.${domain}/link/oidc";
+    };
     forgejo = {
       displayName = "Forgejo";
       originUrl = "https://code.${domain}/user/oauth2/kanidm/callback";

@@ -1,0 +1,252 @@
+diff --git a/cps/oauth_bb.py b/cps/oauth_bb.py
+index 0ac47c3..6a17cbc 100644
+--- a/cps/oauth_bb.py
++++ b/cps/oauth_bb.py
+@@ -376,3 +376,217 @@ def google_login():
+ @user_login_required
+ def google_login_unlink():
+     return unlink_oauth(oauthblueprints[1]['id'])
++
++
++# Generic OpenID Connect provider. It is kept in this one block, with its own imports, so the patch
++# carrying it stays clear of the upstream code. Everything is configured through the environment:
++#   CALIBRE_OIDC_DISCOVERY_URL       issuer or discovery document url, setting it enables the provider
++#   CALIBRE_OIDC_CLIENT_ID           client id
++#   CALIBRE_OIDC_CLIENT_SECRET_FILE  file holding the client secret
++#   CALIBRE_OIDC_ONLY                "1" refuses the username and password form
++# The login type still has to be OAuth. A user logging in for the first time is linked to the local
++# user with the same name or email, or gets a new account. Access control is left to the provider.
++import os
++import secrets
++
++import requests
++from flask_dance.consumer import OAuth2ConsumerBlueprint
++from sqlalchemy.sql.expression import func
++from werkzeug.security import generate_password_hash
++
++from .string_helper import strip_whitespaces
++
++OIDC_DISCOVERY_PATH = "/.well-known/openid-configuration"
++oidc_provider = None
++
++
++class OIDCConsumerBlueprint(OAuth2ConsumerBlueprint):
++    """The endpoints are read from the discovery document on first use, so an unreachable
++    provider only breaks its own login and not the startup of calibre-web."""
++
++    def __init__(self, *args, discovery_url=None, **kwargs):
++        if not discovery_url.rstrip("/").endswith(OIDC_DISCOVERY_PATH):
++            discovery_url = discovery_url.rstrip("/") + OIDC_DISCOVERY_PATH
++        self.discovery_url = discovery_url
++        self._metadata = None
++        super().__init__(*args, **kwargs)
++
++    @property
++    def metadata(self):
++        if self._metadata is None:
++            resp = requests.get(self.discovery_url, timeout=10)
++            resp.raise_for_status()
++            self._metadata = resp.json()
++        return self._metadata
++
++    # flask-dance assigns these in its constructor, the discovery document takes precedence
++    @property
++    def authorization_url(self):
++        return self.metadata["authorization_endpoint"]
++
++    @authorization_url.setter
++    def authorization_url(self, value):
++        pass
++
++    @property
++    def token_url(self):
++        return self.metadata["token_endpoint"]
++
++    @token_url.setter
++    def token_url(self, value):
++        pass
++
++    @property
++    def userinfo_url(self):
++        return self.metadata["userinfo_endpoint"]
++
++
++def generate_oidc_blueprint():
++    # the provider id ends up in the oauth table, so it needs a row next to github and google
++    entry = ub.session.query(ub.OAuthProvider).filter(ub.OAuthProvider.provider_name == "oidc").first()
++    if not entry:
++        entry = ub.OAuthProvider(provider_name="oidc", active=True)
++        ub.session.add(entry)
++        ub.session_commit("oidc Blueprint Created")
++    with open(os.environ["CALIBRE_OIDC_CLIENT_SECRET_FILE"]) as secret_file:
++        client_secret = secret_file.read().strip()
++
++    blueprint = OIDCConsumerBlueprint(
++        "oidc", __name__,
++        client_id=os.environ["CALIBRE_OIDC_CLIENT_ID"],
++        client_secret=client_secret,
++        discovery_url=os.environ["CALIBRE_OIDC_DISCOVERY_URL"],
++        redirect_to="oauth.oidc_login",
++        scope=["openid", "profile", "email"],
++        use_pkce=True,
++        code_challenge_method="S256"
++    )
++    app.register_blueprint(blueprint, url_prefix="/login")
++    register_oauth_blueprint(entry.id, "oidc")
++    return dict(id=entry.id, blueprint=blueprint, only=os.environ.get("CALIBRE_OIDC_ONLY") == "1")
++
++
++if ub.oauth_support and os.environ.get("CALIBRE_OIDC_DISCOVERY_URL"):
++    oidc_provider = generate_oidc_blueprint()
++    app.jinja_env.globals["oidc_only"] = oidc_provider["only"]
++
++    @oauth_authorized.connect_via(oidc_provider['blueprint'])
++    def oidc_logged_in(blueprint, token):
++        if not token:
++            flash(_("Failed to log in with OpenID."), category="error")
++            log.error("Failed to log in with OpenID")
++            return False
++
++        resp = blueprint.session.get(blueprint.userinfo_url)
++        if not resp.ok:
++            flash(_("Failed to fetch user info from OpenID."), category="error")
++            log.error("Failed to fetch user info from OpenID")
++            return False
++
++        oidc_info = resp.json()
++        oidc_user_id = str(oidc_info["sub"])
++        return oauth_update_token(str(oidc_provider['id']), token, oidc_user_id)
++
++    @oauth_error.connect_via(oidc_provider['blueprint'])
++    def oidc_error(blueprint, error, error_description=None, error_uri=None):
++        msg = (
++            "OAuth error from {name}! "
++            "error={error} description={description} uri={uri}"
++        ).format(
++            name=blueprint.name,
++            error=error,
++            description=error_description,
++            uri=error_uri,
++        )  # ToDo: Translate
++        flash(msg, category="error")
++
++    @app.before_request
++    def oidc_refuse_password_login():
++        # the form is hidden as well, this catches requests that post it anyway
++        if oidc_provider["only"] and request.endpoint == "web.login_post" \
++                and config.config_login_type == constants.LOGIN_OAUTH:
++            log.warning("Refused password login, only OpenID is enabled")
++            abort(403)
++
++
++def provision_oidc_user(provider_id, oidc_info):
++    """Attach a not yet linked OpenID identity to the local user with the same name or email,
++    creating that user first if there is none."""
++    if current_user and current_user.is_authenticated:
++        # an explicit link from the profile page, bind_oauth_or_register handles it
++        return
++    oauth_entry = ub.session.query(ub.OAuth).filter_by(
++        provider=provider_id,
++        provider_user_id=str(oidc_info["sub"]),
++    ).first()
++    if not oauth_entry or oauth_entry.user:
++        return
++
++    name = strip_whitespaces(oidc_info.get("preferred_username") or "")
++    email = strip_whitespaces(oidc_info.get("email") or "")
++    if not name or not email:
++        log.error("OpenID user %s has no username or email, cannot create an account", oidc_info["sub"])
++        return
++
++    user = ub.session.query(ub.User).filter(func.lower(ub.User.name) == name.lower()).first()
++    if not user:
++        user = ub.session.query(ub.User).filter(func.lower(ub.User.email) == email.lower()).first()
++    if user and user.role_anonymous():
++        log.error("OpenID user %s matches the anonymous user, refusing to link it", name)
++        return
++    try:
++        if not user:
++            user = ub.User()
++            user.name = name
++            user.email = email
++            # the account is only reachable through OpenID, nobody ever learns this password
++            user.password = generate_password_hash(secrets.token_urlsafe(32))
++            user.role = config.config_default_role
++            user.locale = config.config_default_locale
++            user.sidebar_view = config.config_default_show
++            user.allowed_tags = config.config_allowed_tags
++            user.denied_tags = config.config_denied_tags
++            user.allowed_column_value = config.config_allowed_column_value
++            user.denied_column_value = config.config_denied_column_value
++            ub.session.add(user)
++            log.info("Created user %s for OpenID login", name)
++        oauth_entry.user = user
++        ub.session.commit()
++        log.info("Linked OpenID identity %s to user %s", oidc_info["sub"], user.name)
++    except Exception as ex:
++        log.error_or_exception(ex)
++        ub.session.rollback()
++
++
++@oauth.route('/link/oidc')
++@oauth_required
++def oidc_login():
++    if not oidc_provider:
++        abort(404)
++    blueprint = oidc_provider['blueprint']
++    try:
++        userinfo_url = blueprint.userinfo_url
++        if not blueprint.session.authorized:
++            return redirect(url_for("oidc.login"))
++        resp = blueprint.session.get(userinfo_url)
++        if resp.ok:
++            account_info_json = resp.json()
++            provision_oidc_user(oidc_provider['id'], account_info_json)
++            return bind_oauth_or_register(oidc_provider['id'], account_info_json['sub'], 'oidc.login', 'OpenID')
++        flash(_("OpenID Oauth error, please retry later."), category="error")
++        log.error("OpenID Oauth error, please retry later")
++    except (InvalidGrantError, TokenExpiredError) as e:
++        flash(_("OpenID Oauth error: {}").format(e), category="error")
++        log.error(e)
++    except (requests.RequestException, ValueError, KeyError) as e:
++        flash(_("OpenID provider is not reachable, please retry later."), category="error")
++        log.error("Failed to load OpenID discovery document: %s", e)
++    return redirect(url_for('web.login'))
++
++
++@oauth.route('/unlink/oidc', methods=["GET"])
++@user_login_required
++def oidc_login_unlink():
++    if not oidc_provider:
++        abort(404)
++    return unlink_oauth(oidc_provider['id'])
+diff --git a/cps/templates/login.html b/cps/templates/login.html
+index 9488652..fab775a 100644
+--- a/cps/templates/login.html
++++ b/cps/templates/login.html
+@@ -5,6 +5,7 @@
+   <form method="POST" role="form">
+     <input type="hidden" name="next" value="{{next_url}}">
+     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
++    {% if not (config.config_login_type == 2 and oidc_only) %}
+     <div class="form-group">
+       <label for="username">{{_('Username')}}</label>
+       <input type="text" class="form-control" id="username" name="username" autocapitalize="off" placeholder="{{_('Username')}}" value="{{ username }}">
+@@ -22,6 +23,7 @@
+     {% if config.config_login_type == 0 and mail%}
+     <button type="submit" name="forgot" value="forgot" class="btn btn-default">{{_('Forgot Password?')}}</button>
+     {% endif %}
++    {% endif %}
+     {% if g.current_theme == 1 %}
+       {% if g.allow_registration %}
+       <a class="btn btn-default" id="register" href="{{url_for('web.register')}}"><span class="glyphicon glyphicon-user"></span> {{_('Register')}}</a>
+@@ -49,6 +51,9 @@
+          style="fill:#000000;"><g id="surface1"><path style=" fill:#FFC107;" d="M 43.609375 20.082031 L 42 20.082031 L 42 20 L 24 20 L 24 28 L 35.304688 28 C 33.652344 32.65625 29.222656 36 24 36 C 17.371094 36 12 30.628906 12 24 C 12 17.371094 17.371094 12 24 12 C 27.058594 12 29.84375 13.152344 31.960938 15.039063 L 37.617188 9.382813 C 34.046875 6.054688 29.269531 4 24 4 C 12.953125 4 4 12.953125 4 24 C 4 35.046875 12.953125 44 24 44 C 35.046875 44 44 35.046875 44 24 C 44 22.660156 43.863281 21.351563 43.609375 20.082031 Z "></path><path style=" fill:#FF3D00;" d="M 6.304688 14.691406 L 12.878906 19.511719 C 14.65625 15.109375 18.960938 12 24 12 C 27.058594 12 29.84375 13.152344 31.960938 15.039063 L 37.617188 9.382813 C 34.046875 6.054688 29.269531 4 24 4 C 16.316406 4 9.65625 8.335938 6.304688 14.691406 Z "></path><path style=" fill:#4CAF50;" d="M 24 44 C 29.164063 44 33.859375 42.023438 37.410156 38.808594 L 31.21875 33.570313 C 29.210938 35.089844 26.714844 36 24 36 C 18.796875 36 14.382813 32.683594 12.71875 28.054688 L 6.195313 33.078125 C 9.503906 39.554688 16.226563 44 24 44 Z "></path><path style=" fill:#1976D2;" d="M 43.609375 20.082031 L 42 20.082031 L 42 20 L 24 20 L 24 28 L 35.304688 28 C 34.511719 30.238281 33.070313 32.164063 31.214844 33.570313 C 31.21875 33.570313 31.21875 33.570313 31.21875 33.570313 L 37.410156 38.808594 C 36.972656 39.203125 44 34 44 24 C 44 22.660156 43.863281 21.351563 43.609375 20.082031 Z "></path></g></svg>
+         </a>
+       {% endif %}
++      {% if 'oidc' in oauth_check.values() %}
++        <a href="{{url_for('oauth.oidc_login')}}" id="oidc_login" class="btn btn-default pull-right">{{_('Log in with OpenID')}}</a>
++      {% endif %}
+     {% endif %}
+   </form>
+ </div>
