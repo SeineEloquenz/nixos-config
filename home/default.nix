@@ -33,7 +33,7 @@
     gelly
     gnome-network-displays
     orca-slicer
-    rquickshare
+    packet
     typesetter
     tor-browser
     tuba
