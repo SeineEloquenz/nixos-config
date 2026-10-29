@@ -34,7 +34,6 @@ rec {
     "recipes.eloque.nz"  = { host = "recipes";   port = 8080; };
     "rss.eloque.nz"      = { host = "heap";      port = 9999; };
     "vault.eloque.nz"    = { host = "vault";     port = 8000; };
-    "yt.eloque.nz"       = { host = "heap"; };
   };
 
   internalSites = lib.filterAttrs (_: site: site ? allowFrom) sites;
@@ -176,7 +175,6 @@ rec {
         ./services/miniflux
         ./services/filmpalast
         ./services/restock
-        ./services/ytproxy
       ];
       targetHost = "10.0.0.241";
       tags = [ "stateful" ];
