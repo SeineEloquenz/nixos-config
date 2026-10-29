@@ -25,8 +25,6 @@
     photoloc
     wa-restore-exif
 
-    traderepublic-to-ghostfolio
-
     eyedropper
     file-roller
     flare-signal
