@@ -1,25 +1,30 @@
 { ... }:
+let
+  profile = "5dd07dee6034c19a166d3b9d6ae37459";
+in
 {
-  programs.gnome-terminal.enable = true;
-  programs.gnome-terminal.profile."b1dcc9dd-5262-4d8d-a863-c897e6d979b9" = {
-    default = true;
-    visibleName = "Default";
-    audibleBell = false;
-    backspaceBinding = "auto";
-    deleteBinding = "auto";
-  };
-
   dconf.settings = {
-    "org/gnome/terminal/legacy" = {
-      menu-accelerator-enabled = false;
-      new-terminal-mode = "tab";
+    "org/gnome/Ptyxis" = {
+      audible-bell = false;
+      scrollbar-policy = "always";
+      default-profile-uuid = profile;
+      profile-uuids = [ profile ];
     };
 
-    "org/gnome/terminal/legacy/keybindings" = {
-      move-tab-left = "<Primary><Shift>Left";
-      move-tab-right = "<Primary><Shift>Right";
-      next-tab = "<Shift>Right";
-      prev-tab = "<Shift>Left";
+    "org/gnome/Ptyxis/Profiles/${profile}" = {
+      scroll-on-output = true;
+    };
+
+    "org/gnome/Ptyxis/Shortcuts" = {
+      primary-menu = "";
+      move-tab-left = "<Control><Shift>Left";
+      move-tab-right = "<Control><Shift>Right";
+      move-next-tab = "<Shift>Right";
+      move-previous-tab = "<Shift>Left";
     };
   };
+
+  xdg.configFile."xdg-terminals.list".text = ''
+    org.gnome.Ptyxis.desktop
+  '';
 }

@@ -12,14 +12,12 @@
 
   services.gnome.rygel.enable = false;
 
-  # registers the D-Bus service and user unit, not just the package
-  programs.gnome-terminal.enable = true;
-
   environment.systemPackages = with pkgs; [
     # Gnome Software
     gnome-tweaks
     gnome-sound-recorder
     gnome-firmware
+    ptyxis
     # Third Party software
     resources
   ];
