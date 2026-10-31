@@ -12,9 +12,7 @@
     rsync
     git
     git-lfs
-    unrar
-    zip
-    unzip
+    (ouch.override { enableUnfree = true; })
     nix-tree
     dig
     tcpdump
