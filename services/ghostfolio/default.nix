@@ -4,7 +4,7 @@
 let
   inherit (lib.mine) sso;
 
-  version = "3.94.1";
+  version = "3.94.2";
   dataDir = "/var/lib/ghostfolio";
 in
 {
