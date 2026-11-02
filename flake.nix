@@ -34,9 +34,6 @@
     quits-web.url = "github:SeineEloquenz/quits/web";
     quits-web.flake = false;
 
-    dyndns-nc.url = "github:SeineEloquenz/dyndns-nc-nix";
-    dyndns-nc.inputs.nixpkgs.follows = "nixpkgs";
-
     nixos-mail.url = "gitlab:simple-nixos-mailserver/nixos-mailserver";
     nixos-mail.inputs.nixpkgs.follows = "nixpkgs";
 
@@ -86,7 +83,6 @@
       serverModules = [
         inputs.quits.nixosModules.quits-server
         inputs.quits.nixosModules.quits-web
-        inputs.dyndns-nc.nixosModules.default
         inputs.justshop.nixosModules.default
         inputs.nixos-mail.nixosModules.default
         inputs.idrac-kvm.nixosModules.web

@@ -56,26 +56,6 @@
         "type": "github"
       }
     },
-    "dyndns-nc": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1689030230,
-        "narHash": "sha256-9/3jeKYV9xFH/YbsZlFuSWpoTNdpkj8F/2kEeWINEWE=",
-        "owner": "SeineEloquenz",
-        "repo": "dyndns-nc-nix",
-        "rev": "b402810b675b8a11c1cd1a8b1a4c27dd7311427b",
-        "type": "github"
-      },
-      "original": {
-        "owner": "SeineEloquenz",
-        "repo": "dyndns-nc-nix",
-        "type": "github"
-      }
-    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -425,7 +405,6 @@
     "root": {
       "inputs": {
         "colmena": "colmena",
-        "dyndns-nc": "dyndns-nc",
         "home-manager": "home-manager",
         "homepage": "homepage",
         "idrac-kvm": "idrac-kvm",

@@ -62,9 +62,6 @@ creation_rules:
   - path_regex: ^secrets/mail/
     key_groups:
       - age: [ *admin, *mail ]
-  - path_regex: ^secrets/dyndns/
-    key_groups:
-      - age: [ *admin, *dns, *dyndns-0 ]
   - path_regex: ^secrets/actual/
     key_groups:
       - age: [ *admin, *actual ]

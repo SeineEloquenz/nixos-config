@@ -1,18 +1,33 @@
-{ lib, ... }:
-let
-  configName = "dyndns.php";
-  configDir = "/var/lib/dyndns-nc";
-in
+{ config, lib, ... }:
 {
-  sops.secrets.dyndns-nc = {
-    sopsFile = lib.mine.secretFile "dyndns/dyndns.php";
+  sops.secrets.desec-token = {
+    sopsFile = lib.mine.secretFile "${config.networking.hostName}/desec-token";
     format = "binary";
-    path = "${configDir}/${configName}";
   };
 
-  services.dyndns-nc = {
-    enable = true;
-    configPath = "${configDir}/${configName}";
-    frequency = "*-*-* *:*:00";
+  sops.templates."ddns-updater.json" = {
+    content = builtins.toJSON {
+      settings = [{
+        provider = "desec";
+        domain = "eloque.nz";
+        token = config.sops.placeholder.desec-token;
+        ip_version = "ipv4";
+      }];
+    };
+    restartUnits = [ "ddns-updater.service" ];
   };
+
+  services.ddns-updater = {
+    enable = true;
+    environment = {
+      CONFIG_FILEPATH = "%d/config.json";
+      PERIOD = "1m";
+      # ns2.desec.org, so the comparison sees deSEC's record and not a cached or Netcup answer
+      RESOLVER_ADDRESS = "157.53.224.1:53";
+      SERVER_ENABLED = "no";
+    };
+  };
+
+  systemd.services.ddns-updater.serviceConfig.LoadCredential =
+    "config.json:${config.sops.templates."ddns-updater.json".path}";
 }
