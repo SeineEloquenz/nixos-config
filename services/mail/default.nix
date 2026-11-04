@@ -19,7 +19,7 @@ in
 {
   imports = [ ./backup.nix ];
 
-  services.fleetTelemetry.endpoint = "otlp.eloque.nz:4317";
+  services.fleetTelemetry.endpoint = "${hostsInfo.otlpDomain}:4317";
 
   sops.secrets = lib.mapAttrs (name: value: {
     sopsFile = lib.mine.secretFile "mail/${name}";

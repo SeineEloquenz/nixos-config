@@ -8,12 +8,14 @@ in
 rec {
   internalDomain = "i.eloque.nz";
 
+  otlpDomain = "otlp.eloque.nz";
+
   # true disables local logins, so only flip it once every account is linked to Kanidm
   ssoOnly = false;
 
   subnetCaches = {
-    "10.0.0.0" = "http://10.0.0.129:8501";
-    "192.168.100.0" = "http://10.0.0.129:8501";
+    "10.0.0.0" = "https://cache.${internalDomain}:8501";
+    "192.168.100.0" = "https://cache.${internalDomain}:8501";
   };
 
   sites = {
@@ -267,7 +269,7 @@ rec {
       sv = "23.05";
     };
 
-    stash = {
+    trove = {
       services = [ ./services/stash ];
       targetHost = "10.0.0.251";
       vm = { cores = 6; sockets = 1; memory = 8192; disk = 96; storage = "vmpool"; };

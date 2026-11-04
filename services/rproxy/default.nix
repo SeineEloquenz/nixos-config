@@ -3,7 +3,7 @@
 , inputs
 , ... }:
 let
-  inherit (lib.mine.proxy) mkProxy http;
+  inherit (lib.mine.proxy) mkProxy;
 
   sniRoutes = lib.concatStringsSep "\n      " (lib.mapAttrsToList
     (domain: site: "${domain} ${lib.mine.hostIp site.host}:443;")
@@ -23,19 +23,17 @@ let
     + "        proxy_pass ${ip}:${port};\n"
     + "      }") extraPortRoutes);
 
-  mkForward = site: {
-    listen = [
-      { addr = "0.0.0.0"; port = 80; }
-      { addr = "[::]"; port = 80; }
-    ];
-
-    locations = {
-      "^~ /.well-known/acme-challenge/".proxyPass = http (lib.mine.hostIp site.host);
-      "/".return = "301 https://$host$request_uri";
-    };
-  };
-
   localHosts = {
+    redirect = {
+      default = true;
+      allowPlainHttp = true;
+      listen = [
+        { addr = "0.0.0.0"; port = 80; }
+        { addr = "[::]"; port = 80; }
+      ];
+      locations."/".return = "301 https://$host$request_uri";
+    };
+
     "seine.eloque.nz" = mkProxy {
       "/".root = inputs.homepage.packages.x86_64-linux.default;
     };
@@ -81,7 +79,7 @@ in
       real_ip_header proxy_protocol;
     '';
 
-    virtualHosts = lib.mapAttrs (_: mkForward) lib.mine.sites // localHosts;
+    virtualHosts = localHosts;
 
     streamConfig = ''
       log_format sni_access escape=json

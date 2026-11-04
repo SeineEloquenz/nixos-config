@@ -14,7 +14,6 @@ let
 
   stateDir = "/var/lib/opentelemetry-collector";
 
-  caCert = ../../files/otel/ca.pem;
   clientCert = ../../files/otel + "/${host}.pem";
 
   dockerLogs = config.virtualisation.docker.enable;
@@ -183,7 +182,6 @@ in
         exporters.otlp = {
           endpoint = cfg.endpoint;
           tls = {
-            ca_file = caCert;
             cert_file = clientCert;
             key_file = config.sops.secrets.otel-client-key.path;
             min_version = "1.3";

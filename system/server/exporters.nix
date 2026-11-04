@@ -36,8 +36,7 @@ let
   # a cert quietly ageing out. Also covers the mTLS PKI, which nothing else watches.
   certGlobs =
     [ "/var/lib/acme/*/cert.pem" ]
-    ++ lib.optional (builtins.pathExists (../../files/otel + "/${host}.pem")) "${../../files/otel + "/${host}.pem"}"
-    ++ lib.optional (host == "obs") "${../../files/otel/obs-server.pem}";
+    ++ lib.optional (builtins.pathExists (../../files/otel + "/${host}.pem")) "${../../files/otel + "/${host}.pem"}";
 
   textfileDir = "/var/lib/node-exporter-textfile";
 

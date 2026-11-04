@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Issue the fleet telemetry PKI: a private CA, a server certificate for obs, and a client
-# certificate for every other fleet server. Certificates are public and land in files/otel/;
+# Issue the fleet telemetry PKI: a private CA and a client certificate for every fleet server
+# except obs, the gateway that checks them. Certificates are public and land in files/otel/;
 # private keys are written sops-encrypted, and the CA key is never deployed to any host.
 #
 # Rerunning reissues every leaf from the existing CA, which is how certificates are renewed.
@@ -19,7 +19,6 @@ ca_days=3650
 leaf_days=730
 server_host=obs
 internal_domain=i.eloque.nz
-public_name=otlp.eloque.nz
 
 ca_key=secrets/otel-ca-key.pem
 ca_crt=files/otel/ca.pem
@@ -78,25 +77,6 @@ else
 fi
 
 mapfile -t rows < <(rows)
-
-server_ip=""
-for row in "${rows[@]}"; do
-  [ "${row%% *}" = "$server_host" ] && server_ip="${row#* }"
-done
-[ -n "$server_ip" ] || { echo "no '$server_host' server in hosts.nix" >&2; exit 1; }
-
-printf '%s\n' \
-  "basicConstraints=critical,CA:FALSE" \
-  "keyUsage=critical,digitalSignature,keyEncipherment" \
-  "extendedKeyUsage=serverAuth" \
-  "subjectAltName=DNS:$server_host,DNS:$server_host.$internal_domain,DNS:$public_name,IP:$server_ip" \
-  > "$tmp/server.ext"
-
-if [ "${#only[@]}" = 0 ]; then
-  sign "$server_host" "$tmp/server.ext" "files/otel/$server_host-server.pem"
-  encrypt_to "$tmp/$server_host.key" "secrets/$server_host/otel-server-key.pem"
-  echo "server  $server_host  $public_name / $server_host.$internal_domain / $server_ip"
-fi
 
 for row in "${rows[@]}"; do
   host="${row%% *}"

@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ config, lib, hostsInfo, ... }:
 
 let
   version = "v0.32.0";
@@ -15,15 +15,17 @@ in
     })
   ];
 
-  networking.firewall.allowedTCPPorts = [ 80 ];
+  networking.firewall.allowedTCPPorts = [ 80 443 ];
 
   services.nginx = {
     enable = true;
 
     clientMaxBodySize = "50M";
 
-    virtualHosts.stash = {
+    virtualHosts."${config.networking.hostName}.${hostsInfo.internalDomain}" = {
       default = true;
+      forceSSL = true;
+      enableACME = true;
       locations."/" = {
         proxyPass = "http://127.0.0.1:9999";
         proxyWebsockets = true;

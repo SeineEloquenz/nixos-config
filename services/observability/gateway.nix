@@ -1,7 +1,9 @@
-{ config, lib, ... }:
+{ config, lib, hostsInfo, ... }:
 
 let
   host = config.networking.hostName;
+
+  certDir = config.security.acme.certs.${hostsInfo.otlpDomain}.directory;
 
   bind = lib.mine.hostIp host;
   otlpPort = 4317;
@@ -16,7 +18,6 @@ let
   };
 
   caCert = ../../files/otel/ca.pem;
-  serverCert = ../../files/otel/obs-server.pem;
 
   severityByPriority = {
     "0" = "FATAL"; "1" = "FATAL"; "2" = "FATAL";
@@ -105,11 +106,15 @@ in
 
   networking.firewall.allowedTCPPorts = [ otlpPort ];
 
-  sops.secrets.otel-server-key = {
-    sopsFile = lib.mine.secretFile "obs/otel-server-key.pem";
-    format = "binary";
-    mode = "0440";
+  security.acme.certs.${hostsInfo.otlpDomain} = {
+    extraDomainNames = [ "${host}.${hostsInfo.internalDomain}" ];
     group = "otel";
+    reloadServices = [ "opentelemetry-collector.service" ];
+  };
+
+  systemd.services.opentelemetry-collector = {
+    wants = [ "acme-${hostsInfo.otlpDomain}.service" ];
+    after = [ "acme-${hostsInfo.otlpDomain}.service" ];
   };
 
   services.opentelemetry-collector = {
@@ -120,8 +125,8 @@ in
           # agents ship journald bodies unparsed, which overruns the 4 MiB default
           max_recv_msg_size_mib = 16;
           tls = {
-            cert_file = serverCert;
-            key_file = config.sops.secrets.otel-server-key.path;
+            cert_file = "${certDir}/fullchain.pem";
+            key_file = "${certDir}/key.pem";
             client_ca_file = caCert;
             min_version = "1.3";
           };

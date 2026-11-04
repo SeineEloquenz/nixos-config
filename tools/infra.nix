@@ -1,6 +1,7 @@
 { pkgs
 , terranix
 , hostsInfo
+, acmeDomains
 }:
 
 let
@@ -21,12 +22,12 @@ let
   config = terranix.lib.terranixConfiguration {
     inherit pkgs;
     modules = [ ../infra ];
-    extraArgs = { inherit hostsInfo; };
+    extraArgs = { inherit hostsInfo acmeDomains; };
   };
 
 in pkgs.writeShellApplication {
   name = "infra";
-  runtimeInputs = [ tofu pkgs.sops pkgs.git pkgs.openssh ];
+  runtimeInputs = [ tofu pkgs.sops pkgs.git pkgs.openssh pkgs.jq ];
   excludeShellChecks = [ "SC2029" ];
   text = ''
     start=$PWD
@@ -41,6 +42,23 @@ in pkgs.writeShellApplication {
     # init keeps installed providers of the same version, so rebuilt ones would be ignored
     rm -rf .terraform/providers .terraform.lock.hcl
     tofu init -input=false >/dev/null
+
+    if [ "''${1:-}" = secrets ]; then
+      tokens=$(tofu output -json acme_tokens)
+      cd "$repo"
+      for host in $(jq -r 'keys[]' <<<"$tokens"); do
+        file="secrets/$host/desec-acme-token"
+        want="DESEC_TOKEN=$(jq -r --arg h "$host" '.[$h]' <<<"$tokens")"
+        if [ -f "$file" ] && [ "$(sops decrypt "$file")" = "$want" ]; then
+          continue
+        fi
+        printf '%s\n' "$want" | sops encrypt --input-type binary --output-type json --filename-override "$file" /dev/stdin > "$file.tmp"
+        mv "$file.tmp" "$file"
+        git add --intent-to-add "$file"
+        echo "wrote $file"
+      done
+      exit
+    fi
 
     if [ "''${1:-}" != create ]; then
       tofu "$@"

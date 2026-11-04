@@ -1,4 +1,4 @@
-{ ... }:
+{ config, hostsInfo, ... }:
 
 let
   port = 8501;
@@ -20,8 +20,10 @@ in
       useTempPath = false;
     };
 
-    virtualHosts."nix-cache" = {
-      listen = [ { addr = "0.0.0.0"; inherit port; } ];
+    virtualHosts."${config.networking.hostName}.${hostsInfo.internalDomain}" = {
+      listen = [ { addr = "0.0.0.0"; inherit port; ssl = true; } ];
+      onlySSL = true;
+      enableACME = true;
 
       locations."/".extraConfig = ''
         proxy_pass https://cache.nixos.org;

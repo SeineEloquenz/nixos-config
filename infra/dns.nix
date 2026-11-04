@@ -1,6 +1,20 @@
-{ lib, hostsInfo, ... }:
+{ lib, hostsInfo, acmeDomains, ... }:
 let
   mailIp = hostsInfo.hosts.mail.targetHost;
+
+  publicNames = lib.filter (name: !lib.hasSuffix ".${hostsInfo.internalDomain}" name && !hostsInfo.internalSites ? ${name})
+    (lib.unique (lib.concatLists (lib.attrValues acmeDomains)));
+
+  sites = domain: rrsets:
+    let
+      taken = map (r: r.subname) (lib.attrValues rrsets);
+      subnames = map (lib.removeSuffix ".${domain}") (lib.filter (lib.hasSuffix ".${domain}") publicNames);
+    in
+    lib.listToAttrs (map (subname: lib.nameValuePair "site_${builtins.replaceStrings [ "." ] [ "_" ] subname}" {
+      inherit subname;
+      type = "CNAME";
+      records = [ "${domain}." ];
+    }) (lib.subtractLists taken subnames));
 
   mailRecords = domain: {
     spf = { subname = ""; type = "TXT"; records = [ ''"v=spf1 mx a:mail.eloque.nz ~all"'' ]; };
@@ -20,13 +34,10 @@ let
     "eloque.nz" = {
       onDesec = true;
       rrsets = mailRecords "eloque.nz" // {
-        wildcard = { subname = "*"; type = "CNAME"; records = [ "eloque.nz." ]; };
         caa = { subname = ""; type = "CAA"; records = [ ''128 issue "letsencrypt.org"'' ]; };
         mx = { subname = ""; type = "MX"; records = [ "10 mail.eloque.nz." ]; };
         dkim = dkim "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDLrUdtAOEbLmfBVz6pgpwlRDZajoSHEen2KnnXGbVR/cBmndkJNgM36OoYG+qblPwxCZZw6/BrHOGqa2zU3QlcmyrnE1196vzzu2xvvvzOVxnLC6elEnzWdqxzlEXCCZUZW+S1RlifPX1a6Zop57t1fO/jG2gSF1HvxpIBohx5MwIDAQAB";
         mollysocket = { subname = "mollysocket"; type = "A"; records = [ mailIp ]; };
-        # an existing node at i stops the wildcard from answering for names under the internal domain
-        internal = { subname = lib.removeSuffix ".eloque.nz" hostsInfo.internalDomain; type = "TXT"; records = [ ''"internal"'' ]; };
       };
     };
 
@@ -44,7 +55,11 @@ let
   resourceName = domain: name: "${builtins.replaceStrings [ "." ] [ "_" ] domain}_${name}";
 in
 {
+  # deSEC throttles record writes, and an apply touching many records hits that within seconds
+  provider.desec.retry_max = 30;
+
   resource.desec_rrset = lib.concatMapAttrs (domain: zone:
-    lib.mapAttrs' (name: r: lib.nameValuePair (resourceName domain name) (r // { inherit domain; ttl = 3600; })) zone.rrsets
+    lib.mapAttrs' (name: r: lib.nameValuePair (resourceName domain name) (r // { inherit domain; ttl = 3600; }))
+      (zone.rrsets // sites domain zone.rrsets)
   ) (lib.filterAttrs (_: z: z.onDesec) zones);
 }

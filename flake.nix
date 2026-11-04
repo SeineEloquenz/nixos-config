@@ -129,6 +129,11 @@
 
       serverSpecs = lib.mapAttrs (name: value: lib.mine.serverSpec value)
         (lib.filterAttrs (name: value: value.class == "server") hostsInfo.hosts);
+
+      acmeDomains = lib.filterAttrs (_: domains: domains != [ ]) (lib.mapAttrs
+        (_: host: lib.concatMap (cert: [ cert.domain ] ++ cert.extraDomainNames)
+          (lib.attrValues host.config.security.acme.certs))
+        (lib.filterAttrs (name: _: serverSpecs ? ${name}) nixosConfigurations));
     in
     {
       inherit nixosConfigurations;
@@ -148,7 +153,7 @@
       packages.${system} =
         {
           inherit (pkgs) colmena;
-          infra = pkgs.callPackage ./tools/infra.nix { inherit (inputs) terranix; inherit hostsInfo; };
+          infra = pkgs.callPackage ./tools/infra.nix { inherit (inputs) terranix; inherit hostsInfo acmeDomains; };
         }
         // lib.filterAttrs (_: lib.isDerivation) (pkgsOverlay pkgs pkgs);
 

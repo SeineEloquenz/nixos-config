@@ -16,7 +16,7 @@ let
     # expose a non-proxy tls host on localhost
     ++ [ { addr = "127.0.0.1"; port = 443; ssl = true; } ];
 
-  # rproxy only forwards acme for internal sites, so clients connect without proxy_protocol
+  # rproxy does not route internal sites, so clients connect without proxy_protocol
   directListen = [
     { addr = "0.0.0.0"; port = 443; ssl = true; }
     { addr = "[::]"; port = 443; ssl = true; }

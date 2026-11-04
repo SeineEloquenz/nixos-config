@@ -18,7 +18,7 @@ keys:
   - &navidrome age102h52yf4t3hzvcczvjsj0l6ddf0jqx0kvtfxv0pfgeerwlmj8vuqymw480
   - &recipes age1j7hsks83nfftf4hww03xv2ea29vz87fdmff5lprx3jzje070gfpsl0q475
   - &rproxy age1m26ty82t34e5jah7zlasl4dk8dqg2mmsg4d9cw4krd0mgdsxzaxswaxuyp
-  - &stash age1lwr5y2dgnjgmmh2tdu5hwvc4y2ng668qex3unuu4j09s8ashyu5su0lxmz
+  - &trove age1lwr5y2dgnjgmmh2tdu5hwvc4y2ng668qex3unuu4j09s8ashyu5su0lxmz
   - &vault age1vkzyk0pzqdse0amfgmpre7g5wr2lfr6ppk5ez0r4vlevnhyg3ass8w6228
   - &videos age1sqjvp3uwjhpdvrk8a28d6hgw46kccdtev8adfyxqp28nx0d88e9swjka95
   - &obs age1pkhms78nc8uzhunk4zfxjfssymzw7ll3cuuu90p7fdj607a3syfsk4jkqr
@@ -92,9 +92,9 @@ creation_rules:
   - path_regex: ^secrets/navidrome/
     key_groups:
       - age: [ *admin, *navidrome ]
-  - path_regex: ^secrets/stash/
+  - path_regex: ^secrets/trove/
     key_groups:
-      - age: [ *admin, *stash ]
+      - age: [ *admin, *trove ]
   - path_regex: ^secrets/videos/
     key_groups:
       - age: [ *admin, *videos ]
