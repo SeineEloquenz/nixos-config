@@ -21,8 +21,13 @@ let
   };
 in
 {
+  imports = [ ./dns.nix ];
+
   terraform = {
-    required_providers.proxmox.source = "bpg/proxmox";
+    required_providers = {
+      proxmox.source = "bpg/proxmox";
+      desec.source = "Valodim/desec";
+    };
 
     encryption = {
       key_provider.pbkdf2.state.passphrase = "\${var.state_passphrase}";

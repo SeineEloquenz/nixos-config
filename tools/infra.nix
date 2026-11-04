@@ -5,7 +5,16 @@
 
 let
 
-  tofu = pkgs.opentofu.withPlugins (p: [ p.bpg_proxmox ]);
+  desec = pkgs.terraform-providers.mkProvider {
+    owner = "Valodim";
+    repo = "terraform-provider-desec";
+    rev = "v0.6.1";
+    hash = "sha256-+uOXwta9/Fq9SnW66HfgpIEGtc2qelfLYSIUdyAnmfY=";
+    vendorHash = "sha256-z6J9ivGBk60y/ICGV2D4tQpBOz0y2O9lHDaqXy5zf1I=";
+    homepage = "https://registry.terraform.io/providers/Valodim/desec";
+  };
+
+  tofu = pkgs.opentofu.withPlugins (p: [ p.bpg_proxmox desec ]);
 
   config = terranix.lib.terranixConfiguration {
     inherit pkgs;
