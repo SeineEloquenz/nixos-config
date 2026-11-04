@@ -7,7 +7,9 @@
 # --new-ca replaces the CA itself and invalidates every certificate already deployed.
 # Run inside `nix develop` (needs openssl + sops).
 #
-# Usage: tools/gen-otel-pki.sh [--new-ca]
+# Naming hosts issues client certificates for only those hosts and leaves everything else as is.
+#
+# Usage: tools/gen-otel-pki.sh [--new-ca | <host>...]
 set -euo pipefail
 
 repo="$(cd "$(dirname "$0")/.." && pwd)"
@@ -27,7 +29,9 @@ for b in openssl sops nix-instantiate; do
 done
 
 new_ca=0
-[ "${1:-}" = "--new-ca" ] && new_ca=1
+[ "${1:-}" = "--new-ca" ] && new_ca=1 && shift
+only=("$@")
+[ "$new_ca" = 1 ] && [ "${#only[@]}" != 0 ] && { echo "--new-ca reissues every host, it takes no host names" >&2; exit 1; }
 
 umask 077
 tmp="$(mktemp -d)"
@@ -88,13 +92,16 @@ printf '%s\n' \
   "subjectAltName=DNS:$server_host,DNS:$server_host.$internal_domain,DNS:$public_name,IP:$server_ip" \
   > "$tmp/server.ext"
 
-sign "$server_host" "$tmp/server.ext" "files/otel/$server_host-server.pem"
-encrypt_to "$tmp/$server_host.key" "secrets/$server_host/otel-server-key.pem"
-echo "server  $server_host  $public_name / $server_host.$internal_domain / $server_ip"
+if [ "${#only[@]}" = 0 ]; then
+  sign "$server_host" "$tmp/server.ext" "files/otel/$server_host-server.pem"
+  encrypt_to "$tmp/$server_host.key" "secrets/$server_host/otel-server-key.pem"
+  echo "server  $server_host  $public_name / $server_host.$internal_domain / $server_ip"
+fi
 
 for row in "${rows[@]}"; do
   host="${row%% *}"
   [ "$host" = "$server_host" ] && continue
+  [ "${#only[@]}" = 0 ] || [[ " ${only[*]} " == *" $host "* ]] || continue
   printf '%s\n' \
     "basicConstraints=critical,CA:FALSE" \
     "keyUsage=critical,digitalSignature,keyEncipherment" \

@@ -4,6 +4,8 @@ let
 
   vms = lib.filterAttrs (_: h: h ? vm) hostsInfo.hosts;
 
+  containers = lib.filterAttrs (_: h: h ? lxc) hostsInfo.hosts;
+
   vmId = h: lib.toInt (lib.last (lib.splitString "." h.targetHost));
 in
 {
@@ -26,7 +28,7 @@ in
   };
 
   variable.images = {
-    description = "Host name to local disk image path, set only while creating a VM";
+    description = "Host name to local qcow2 disk image or LXC tarball path, set only while creating a guest";
     type = "map(string)";
     default = { };
   };
@@ -37,12 +39,51 @@ in
     for_each = "\${var.images}";
     node_name = node;
     datastore_id = "local";
-    content_type = "import";
+    content_type = "\${endswith(each.value, \".qcow2\") ? \"import\" : \"vztmpl\"}";
     source_file = {
       path = "\${each.value}";
-      file_name = "\${each.key}.qcow2";
+      file_name = "\${each.key}.\${endswith(each.value, \".qcow2\") ? \"qcow2\" : \"tar.xz\"}";
     };
   };
+
+  resource.proxmox_virtual_environment_container = lib.mapAttrs (name: h: {
+    node_name = node;
+    vm_id = vmId h;
+    unprivileged = true;
+    start_on_boot = true;
+    features.nesting = true;
+
+    initialization.hostname = name;
+
+    operating_system = {
+      template_file_id = "\${try(proxmox_virtual_environment_file.image[\"${name}\"].id, \"\")}";
+      type = "nixos";
+    };
+
+    cpu.cores = h.lxc.cores;
+
+    memory = {
+      dedicated = h.lxc.memory;
+      inherit (h.lxc) swap;
+    };
+
+    disk = {
+      datastore_id = h.lxc.storage;
+      size = h.lxc.disk;
+    };
+
+    network_interface = {
+      name = "eth0";
+      bridge = "vmbr0";
+      firewall = true;
+    };
+
+    lifecycle = {
+      # Proxmox only lets a root@pam password login pass devices through, so infra create sets them with pct
+      ignore_changes = [ "operating_system[0].template_file_id" "device_passthrough" ];
+      prevent_destroy = lib.elem "stateful" (h.tags or [ ]);
+    };
+  }) containers;
 
   resource.proxmox_virtual_environment_vm = lib.mapAttrs (name: h: {
     inherit name;

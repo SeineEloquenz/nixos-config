@@ -57,7 +57,6 @@ rec {
     core-0 = mkForeign "192.168.100.1";
     core-1 = mkForeign "192.168.101.1";
     ha = mkForeign "192.168.101.129";
-    fancontrol-0 = mkForeign "10.0.0.103";
     pbs = mkForeign "10.100.0.8";
     idrac-0 = mkForeign "192.168.100.130";
     "luks.rack-0.pve" = mkForeign "192.168.100.128";
@@ -169,6 +168,15 @@ rec {
       targetHost = "10.0.0.250";
       vm = { cores = 8; sockets = 1; memory = 8192; disk = 19; storage = "local-zfs"; };
       sv = "23.11";
+    };
+
+    fancontrol-0 = {
+      services = [ ./services/fancontrol ];
+      targetHost = "10.0.0.103";
+      lxc = { cores = 1; memory = 512; swap = 512; disk = 5; storage = "local-zfs"; devices = [ "/dev/ipmi0" ]; };
+      hwProfile = ./profiles/lxc;
+      tags = [ "infra" ];
+      sv = "26.11";
     };
 
     heap = {

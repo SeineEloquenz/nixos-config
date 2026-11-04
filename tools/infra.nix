@@ -16,7 +16,9 @@ let
 in pkgs.writeShellApplication {
   name = "infra";
   runtimeInputs = [ tofu pkgs.sops pkgs.git pkgs.openssh ];
+  excludeShellChecks = [ "SC2029" ];
   text = ''
+    start=$PWD
     repo=$(git rev-parse --show-toplevel)
     cd "$repo/infra"
     install -m644 ${config} config.tf.json
@@ -41,7 +43,7 @@ in pkgs.writeShellApplication {
     fi
 
     node="$2"
-    keyfile="$3"
+    keyfile=$(cd "$start" && realpath -m -- "$3")
 
     if [ ! -f "$keyfile" ] || [ ! -f "$keyfile.pub" ]; then
       echo "host key pair not found: ''${keyfile}[.pub]" >&2
@@ -50,13 +52,32 @@ in pkgs.writeShellApplication {
 
     node_ip=$(nix eval --raw "$repo#hosts.hosts.$node.targetHost")
 
-    echo "Building disk image for $node..."
-    image=$(nix build --no-link --print-out-paths "$repo#nixosConfigurations.$node.config.system.build.qcow2")
+    echo "Building image for $node..."
+    build="$repo#nixosConfigurations.$node.config.system.build"
+    lxc=$(nix eval "$repo#hosts.hosts.$node" --apply 'h: h ? lxc')
+    if [ "$lxc" = true ]; then
+      image=$(nix build --no-link --print-out-paths "$build.tarball")
+      image=$(echo "$image"/tarball/*.tar.xz)
+    else
+      image=$(nix build --no-link --print-out-paths "$build.qcow2")/nixos.qcow2
+    fi
 
-    tofu apply -var "images={\"$node\"=\"$image/nixos.qcow2\"}"
+    tofu apply -var "images={\"$node\"=\"$image\"}"
 
     echo "Removing uploaded image..."
     tofu apply -auto-approve -target "proxmox_virtual_environment_file.image[\"$node\"]" >/dev/null
+
+    if [ "$lxc" = true ]; then
+      pve=root@rack-0.pve.${hostsInfo.internalDomain}
+      vmid=''${node_ip##*.}
+      i=0
+      for dev in $(nix eval --raw "$repo#hosts.hosts.$node.lxc.devices" --apply 'builtins.concatStringsSep " "'); do
+        echo "Passing $dev through to $node..."
+        ssh "$pve" pct set "$vmid" "-dev$i" "$dev,mode=0600"
+        i=$((i + 1))
+      done
+      [ "$i" = 0 ] || ssh "$pve" pct reboot "$vmid"
+    fi
 
     sshopts=(-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5)
 

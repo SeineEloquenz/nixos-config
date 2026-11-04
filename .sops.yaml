@@ -23,7 +23,13 @@ keys:
   - &videos age1sqjvp3uwjhpdvrk8a28d6hgw46kccdtev8adfyxqp28nx0d88e9swjka95
   - &obs age1pkhms78nc8uzhunk4zfxjfssymzw7ll3cuuu90p7fdj607a3syfsk4jkqr
   - &auth age1t72uq8r2stnpse3yf422yujnqpfdj4xg54xedsgnqay575p8xfvs7302na
+  - &fancontrol-0 age1pydauw958ws3f57ws6rxckczf9jdpx9qhnz6h09n2pjave7ht50s4wwf35
 creation_rules:
+  - path_regex: ^secrets/fancontrol-0/
+    key_groups:
+      - age:
+          - *admin
+          - *fancontrol-0
   - path_regex: ^secrets/auth/
     key_groups:
       - age:
