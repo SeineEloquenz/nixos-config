@@ -5,13 +5,15 @@
 
 let
 
-  desec = pkgs.terraform-providers.mkProvider {
+  desec = (pkgs.terraform-providers.mkProvider {
     owner = "Valodim";
     repo = "terraform-provider-desec";
     rev = "v0.6.1";
     hash = "sha256-+uOXwta9/Fq9SnW66HfgpIEGtc2qelfLYSIUdyAnmfY=";
     vendorHash = "sha256-z6J9ivGBk60y/ICGV2D4tQpBOz0y2O9lHDaqXy5zf1I=";
     homepage = "https://registry.terraform.io/providers/Valodim/desec";
+  }).overrideAttrs {
+    patches = [ ./desec-token-value.patch ];
   };
 
   tofu = pkgs.opentofu.withPlugins (p: [ p.bpg_proxmox desec ]);
@@ -36,6 +38,8 @@ in pkgs.writeShellApplication {
       sops exec-env "$repo/secrets/infra/tofu.env" "$(printf '%q ' tofu "$@")"
     }
 
+    # init keeps installed providers of the same version, so rebuilt ones would be ignored
+    rm -rf .terraform/providers .terraform.lock.hcl
     tofu init -input=false >/dev/null
 
     if [ "''${1:-}" != create ]; then

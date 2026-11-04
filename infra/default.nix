@@ -21,7 +21,7 @@ let
   };
 in
 {
-  imports = [ ./dns.nix ];
+  imports = [ ./dns.nix ./acme.nix ];
 
   terraform = {
     required_providers = {
