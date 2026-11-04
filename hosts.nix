@@ -67,7 +67,7 @@ rec {
       services = [ ./services/actual ];
       targetHost = "10.0.0.248";
       vm = { cores = 1; sockets = 1; memory = 1024; disk = 8; storage = "vmpool"; };
-      tags = [ "stateful" ];
+      tags = [ "public" "stateful" ];
       sv = "26.05";
     };
 
@@ -167,6 +167,7 @@ rec {
       services = [ (import ./services/paperless { domain = "eloque.nz"; }) ];
       targetHost = "10.0.0.250";
       vm = { cores = 8; sockets = 1; memory = 8192; disk = 19; storage = "local-zfs"; };
+      tags = [ "public" "stateful" ];
       sv = "23.11";
     };
 
@@ -190,7 +191,7 @@ rec {
       ];
       targetHost = "10.0.0.241";
       vm = { cores = 6; sockets = 2; memory = 8192; disk = 26; storage = "vmpool"; };
-      tags = [ "stateful" ];
+      tags = [ "public" "stateful" ];
       sv = "24.11";
     };
 
@@ -259,7 +260,7 @@ rec {
       services = [ ./services/tandoor ];
       targetHost = "10.0.0.244";
       vm = { cores = 1; sockets = 1; memory = 1024; disk = 12; storage = "local-zfs"; };
-      tags = [ "infra" "public" ];
+      tags = [ "infra" "public" "stateful" ];
       sv = "24.05";
     };
 
@@ -291,7 +292,7 @@ rec {
       services = [ ];
       targetHost = "10.0.0.242";
       vm = { cores = 4; sockets = 1; memory = 4096; disk = 201; storage = "vmpool"; };
-      tags = [ "public" "stateful" ];
+      tags = [ "stateful" ];
       sv = "24.05";
     };
   };

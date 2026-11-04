@@ -7,6 +7,18 @@ let
   containers = lib.filterAttrs (_: h: h ? lxc) hostsInfo.hosts;
 
   vmId = h: lib.toInt (lib.last (lib.splitString "." h.targetHost));
+
+  backedUp = map toString (lib.sort lib.lessThan (map vmId (lib.attrValues (lib.filterAttrs
+    (_: h: lib.elem "stateful" (h.tags or [ ])) (vms // containers)))));
+
+  backupJob = {
+    vmid = backedUp;
+    enabled = true;
+    compress = "zstd";
+    mode = "snapshot";
+    mailnotification = "always";
+    notification_mode = "notification-system";
+  };
 in
 {
   terraform = {
@@ -126,4 +138,26 @@ in
       prevent_destroy = lib.elem "stateful" (h.tags or [ ]);
     };
   }) vms;
+
+  resource.proxmox_backup_job = {
+    weekly-local = backupJob // {
+      id = "weekly-local";
+      schedule = "sat 04:00";
+      storage = "backups";
+      prune_backups = {
+        keep-last = "1";
+        keep-weekly = "1";
+        keep-monthly = "1";
+      };
+    };
+
+    weekly-pbs = backupJob // {
+      id = "weekly-pbs";
+      schedule = "sun 01:00";
+      storage = "pbs";
+      repeat_missed = true;
+      notes_template = "{{guestname}}";
+      prune_backups.keep-all = "1";
+    };
+  };
 }
