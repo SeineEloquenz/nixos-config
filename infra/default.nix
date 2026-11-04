@@ -2,6 +2,8 @@
 let
   node = "rack-0";
 
+  nodeFqdn = "${node}.pve.${hostsInfo.internalDomain}";
+
   vms = lib.filterAttrs (_: h: h ? vm) hostsInfo.hosts;
 
   containers = lib.filterAttrs (_: h: h ? lxc) hostsInfo.hosts;
@@ -21,7 +23,9 @@ let
   };
 in
 {
-  imports = [ ./dns.nix ./acme.nix ];
+  imports = [ ./dns.nix ./tokens.nix ./acme.nix ];
+
+  _module.args.node = { name = node; fqdn = nodeFqdn; };
 
   terraform = {
     required_providers = {
@@ -60,7 +64,7 @@ in
     default = { };
   };
 
-  provider.proxmox.endpoint = "https://${node}.pve.${hostsInfo.internalDomain}:8006/";
+  provider.proxmox.endpoint = "https://${nodeFqdn}:8006/";
 
   resource.proxmox_virtual_environment_file.image = {
     for_each = "\${var.images}";

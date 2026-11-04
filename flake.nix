@@ -134,6 +134,14 @@
         (_: host: lib.concatMap (cert: [ cert.domain ] ++ cert.extraDomainNames)
           (lib.attrValues host.config.security.acme.certs))
         (lib.filterAttrs (name: _: serverSpecs ? ${name}) nixosConfigurations));
+
+      dyndnsRecords = lib.mapAttrs
+        (_: host: map (s: {
+          inherit (s) domain;
+          subname = if (s.host or "@") == "@" then "" else s.host;
+          type = { ipv4 = "A"; ipv6 = "AAAA"; }.${s.ip_version};
+        }) (builtins.fromJSON host.config.sops.templates."ddns-updater.json".content).settings)
+        (lib.filterAttrs (name: host: serverSpecs ? ${name} && host.config.services.ddns-updater.enable) nixosConfigurations);
     in
     {
       inherit nixosConfigurations;
@@ -153,7 +161,7 @@
       packages.${system} =
         {
           inherit (pkgs) colmena;
-          infra = pkgs.callPackage ./tools/infra.nix { inherit (inputs) terranix; inherit hostsInfo acmeDomains; };
+          infra = pkgs.callPackage ./tools/infra.nix { inherit (inputs) terranix; inherit hostsInfo acmeDomains dyndnsRecords; };
         }
         // lib.filterAttrs (_: lib.isDerivation) (pkgsOverlay pkgs pkgs);
 

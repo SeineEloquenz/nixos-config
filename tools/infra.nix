@@ -2,6 +2,7 @@
 , terranix
 , hostsInfo
 , acmeDomains
+, dyndnsRecords
 }:
 
 let
@@ -22,7 +23,7 @@ let
   config = terranix.lib.terranixConfiguration {
     inherit pkgs;
     modules = [ ../infra ];
-    extraArgs = { inherit hostsInfo acmeDomains; };
+    extraArgs = { inherit hostsInfo acmeDomains dyndnsRecords; };
   };
 
 in pkgs.writeShellApplication {
@@ -44,15 +45,14 @@ in pkgs.writeShellApplication {
     tofu init -input=false >/dev/null
 
     if [ "''${1:-}" = secrets ]; then
-      tokens=$(tofu output -json acme_tokens)
+      secrets=$(tofu output -json desec_secrets)
       cd "$repo"
-      for host in $(jq -r 'keys[]' <<<"$tokens"); do
-        file="secrets/$host/desec-acme-token"
-        want="DESEC_TOKEN=$(jq -r --arg h "$host" '.[$h]' <<<"$tokens")"
-        if [ -f "$file" ] && [ "$(sops decrypt "$file")" = "$want" ]; then
+      for name in $(jq -r 'keys[]' <<<"$secrets"); do
+        file="secrets/$name"
+        if [ -f "$file" ] && [ "$(sops decrypt "$file")" = "$(jq -j --arg n "$name" '.[$n]' <<<"$secrets")" ]; then
           continue
         fi
-        printf '%s\n' "$want" | sops encrypt --input-type binary --output-type json --filename-override "$file" /dev/stdin > "$file.tmp"
+        jq -j --arg n "$name" '.[$n]' <<<"$secrets" | sops encrypt --input-type binary --output-type json --filename-override "$file" /dev/stdin > "$file.tmp"
         mv "$file.tmp" "$file"
         git add --intent-to-add "$file"
         echo "wrote $file"
