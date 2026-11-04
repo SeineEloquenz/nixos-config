@@ -4,10 +4,13 @@
 , ... }:
 
 {
+  networking.firewall.allowedTCPPorts = [ 443 ];
 
-  services.nginx.virtualHosts."mollysocket.eloque.nz" = lib.mine.proxy.mkProxy {
-    "/" = {
-      proxyPass = lib.mine.proxy.http "localhost:8080";
+  services.nginx.enable = true;
+  services.nginx.virtualHosts."mollysocket.eloque.nz" = {
+    extraConfig = "proxy_buffering off;";
+    locations."/" = {
+      proxyPass = "http://localhost:8080";
       proxyWebsockets = true;
     };
   };

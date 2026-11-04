@@ -128,6 +128,8 @@ in
       # services.nginx.statusPage would claim 127.0.0.1 and localhost on port 80
       services.nginx.virtualHosts."nginx-status" = {
         listen = [ { addr = bind; port = ports.nginxStatus; } ];
+        onlySSL = false;
+        enableACME = false;
         locations."/nginx_status".extraConfig = ''
           stub_status on;
           access_log off;

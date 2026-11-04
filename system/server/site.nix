@@ -6,8 +6,6 @@ let
 
   tlsPorts = site: [ 443 ] ++ (site.extraPorts or []);
 
-  httpListen = [ { addr = "0.0.0.0"; port = 80; } { addr = "[::]"; port = 80; } ];
-
   proxiedListen = site:
     lib.concatMap (port: [
       { addr = "0.0.0.0"; inherit port; ssl = true; proxyProtocol = true; }
@@ -26,15 +24,11 @@ let
     lib.concatMapStrings (addr: "allow ${addr};\n") site.allowFrom + "deny all;";
 
   mkVhost = site: {
-    listen = httpListen ++ (if isInternal site then directListen else proxiedListen site);
-    forceSSL = true;
-    enableACME = true;
-    kTLS = true;
+    listen = if isInternal site then directListen else proxiedListen site;
   } // lib.optionalAttrs (site ? port) {
     extraConfig = ''
       client_max_body_size 25G;
       proxy_buffering off;
-      add_header Strict-Transport-Security "max-age=31536000; includeSubdomains";
     '';
 
     locations."/" = {
@@ -74,6 +68,5 @@ lib.mkIf (mine != {}) {
   # name the certificate actually covers
   networking.hosts."127.0.0.1" = lib.attrNames mine;
 
-  networking.firewall.allowedTCPPorts =
-    [ 80 ] ++ lib.concatMap tlsPorts (lib.attrValues mine);
+  networking.firewall.allowedTCPPorts = lib.concatMap tlsPorts (lib.attrValues mine);
 }

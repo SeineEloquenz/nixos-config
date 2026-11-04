@@ -22,8 +22,6 @@ in
 
     virtualHosts."${config.networking.hostName}.${hostsInfo.internalDomain}" = {
       listen = [ { addr = "0.0.0.0"; inherit port; ssl = true; } ];
-      onlySSL = true;
-      enableACME = true;
 
       locations."/".extraConfig = ''
         proxy_pass https://cache.nixos.org;

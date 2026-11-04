@@ -48,18 +48,6 @@ in
     x509.useACMEHost = fqdn;
   };
 
-  services.nginx.enable = true;
-  # Issues the ACME certificate used by mailserver.x509.useACMEHost.
-  services.nginx.virtualHosts.${fqdn} = {
-    forceSSL = true;
-    enableACME = true;
-    locations."/".return = "404";
-  };
-  networking.firewall.allowedTCPPorts = [
-    80
-    443
-  ];
-
   services.rspamd.locals."whitelist.conf".text = ''
     rules {
         WHITELIST_OWN = {

@@ -3,8 +3,6 @@
 , inputs
 , ... }:
 let
-  inherit (lib.mine.proxy) mkProxy;
-
   sniRoutes = lib.concatStringsSep "\n      " (lib.mapAttrsToList
     (domain: site: "${domain} ${lib.mine.hostIp site.host}:443;")
     (lib.filterAttrs (_: site: !(site ? allowFrom)) lib.mine.sites));
@@ -22,28 +20,6 @@ let
     + "        proxy_protocol on;\n"
     + "        proxy_pass ${ip}:${port};\n"
     + "      }") extraPortRoutes);
-
-  localHosts = {
-    redirect = {
-      default = true;
-      allowPlainHttp = true;
-      listen = [
-        { addr = "0.0.0.0"; port = 80; }
-        { addr = "[::]"; port = 80; }
-      ];
-      locations."/".return = "301 https://$host$request_uri";
-    };
-
-    "seine.eloque.nz" = mkProxy {
-      "/".root = inputs.homepage.packages.x86_64-linux.default;
-    };
-
-    "eloque.nz" = mkProxy {
-      "/.well-known/matrix/server".return = "200 '{\"m.server\": \"matrix.eloque.nz\"}'";
-      "/.well-known/matrix/client".return = "200 '{\"m.homeserver\": {\"base_url\": \"https://matrix.eloque.nz\"}}'";
-      "/".return = "301 $scheme://seine.eloque.nz$request_uri";
-    };
-  };
 in
 {
   sops.secrets.claim-auth = {
@@ -56,22 +32,21 @@ in
   # 8443 stays off this list, it is the stream block's private handoff to the
   # http block and must not be reachable from outside
   networking.firewall.allowedTCPPorts =
-    [ 80 443 ] ++ map lib.toInt (lib.attrNames extraPortRoutes);
+    [ 443 ] ++ map lib.toInt (lib.attrNames extraPortRoutes);
 
   services.quits-web = {
     enable = true;
     package = inputs.quits-web;
     serverName = "app.quits.eloque.nz";
-    enableACME = true;
   };
 
   services.nginx = {
     enable = true;
 
+    # proxyProtocol = true would trip the nixpkgs check that enableACME has an
+    # HTTP-01 listener, which does not apply to DNS-01
     defaultListen = [
-      { addr = "0.0.0.0"; port = 80; ssl = false; }
-      { addr = "[::]"; port = 80; ssl = false; }
-      { addr = "127.0.0.1"; port = 8443; ssl = true; proxyProtocol = true; }
+      { addr = "127.0.0.1"; port = 8443; ssl = true; extraParameters = [ "proxy_protocol" ]; }
     ];
 
     commonHttpConfig = ''
@@ -79,7 +54,15 @@ in
       real_ip_header proxy_protocol;
     '';
 
-    virtualHosts = localHosts;
+    virtualHosts = {
+      "seine.eloque.nz".locations."/".root = inputs.homepage.packages.x86_64-linux.default;
+
+      "eloque.nz".locations = {
+        "/.well-known/matrix/server".return = "200 '{\"m.server\": \"matrix.eloque.nz\"}'";
+        "/.well-known/matrix/client".return = "200 '{\"m.homeserver\": {\"base_url\": \"https://matrix.eloque.nz\"}}'";
+        "/".return = "301 https://seine.eloque.nz$request_uri";
+      };
+    };
 
     streamConfig = ''
       log_format sni_access escape=json

@@ -23,7 +23,6 @@ in rec {
         (file: file != "default.nix" && hasSuffix ".nix" file)
         (files dir));
 
-  proxy = import ./proxy.nix;
 
   dockerCompose = import ./docker-compose.nix lib;
 

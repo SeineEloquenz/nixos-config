@@ -5,17 +5,19 @@ in
 {
   options.services.nginx.virtualHosts = lib.mkOption {
     type = lib.types.attrsOf (lib.types.submodule {
-      options.allowPlainHttp = lib.mkEnableOption "serving this virtual host without TLS beyond loopback";
-      config.acmeRoot = lib.mkDefault null;
+      config = {
+        onlySSL = lib.mkDefault true;
+        enableACME = lib.mkDefault true;
+        acmeRoot = lib.mkDefault null;
+        kTLS = lib.mkDefault true;
+      };
     });
   };
 
   config = {
-    assertions = lib.mapAttrsToList (name: vhost: {
-      assertion = vhost.forceSSL || vhost.onlySSL || vhost.allowPlainHttp
-        || (vhost.listen != [ ] && lib.all (l: lib.elem l.addr [ "127.0.0.1" "[::1]" ]) vhost.listen);
-      message = "nginx virtual host ${name} serves plain HTTP beyond loopback. Enable TLS or set allowPlainHttp.";
-    }) (lib.optionalAttrs config.services.nginx.enable config.services.nginx.virtualHosts);
+    services.nginx.commonHttpConfig = ''
+      add_header Strict-Transport-Security "max-age=31536000; includeSubdomains";
+    '';
 
     security.acme = {
       acceptTerms = true;
