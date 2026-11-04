@@ -46,6 +46,9 @@
     navidrome-dl.url = "github:SeineEloquenz/navidrome/dl";
     navidrome-dl.inputs.nixpkgs.follows = "nixpkgs";
 
+    terranix.url = "github:terranix/terranix";
+    terranix.inputs.nixpkgs.follows = "nixpkgs";
+
     idrac-kvm.url = "github:SeineEloquenz/idrac-6-rs";
     idrac-kvm.inputs.nixpkgs.follows = "nixpkgs";
   };
@@ -145,7 +148,7 @@
       packages.${system} =
         {
           inherit (pkgs) colmena;
-          deploy-proxmox = pkgs.callPackage ./tools/deploy-proxmox.nix { inherit hostsInfo; };
+          infra = pkgs.callPackage ./tools/infra.nix { inherit (inputs) terranix; inherit hostsInfo; };
         }
         // lib.filterAttrs (_: lib.isDerivation) (pkgsOverlay pkgs pkgs);
 

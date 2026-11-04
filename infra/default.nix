@@ -1,0 +1,88 @@
+{ lib, hostsInfo, ... }:
+let
+  node = "rack-0";
+
+  vms = lib.filterAttrs (_: h: h ? vm) hostsInfo.hosts;
+
+  vmId = h: lib.toInt (lib.last (lib.splitString "." h.targetHost));
+in
+{
+  terraform = {
+    required_providers.proxmox.source = "bpg/proxmox";
+
+    encryption = {
+      key_provider.pbkdf2.state.passphrase = "\${var.state_passphrase}";
+      method.aes_gcm.state.keys = "key_provider.pbkdf2.state";
+      state = {
+        method = "method.aes_gcm.state";
+        enforced = true;
+      };
+    };
+  };
+
+  variable.state_passphrase = {
+    type = "string";
+    sensitive = true;
+  };
+
+  variable.images = {
+    description = "Host name to local disk image path, set only while creating a VM";
+    type = "map(string)";
+    default = { };
+  };
+
+  provider.proxmox.endpoint = "https://${node}.pve.${hostsInfo.internalDomain}:8006/";
+
+  resource.proxmox_virtual_environment_file.image = {
+    for_each = "\${var.images}";
+    node_name = node;
+    datastore_id = "local";
+    content_type = "import";
+    source_file = {
+      path = "\${each.value}";
+      file_name = "\${each.key}.qcow2";
+    };
+  };
+
+  resource.proxmox_virtual_environment_vm = lib.mapAttrs (name: h: {
+    inherit name;
+    node_name = node;
+    vm_id = vmId h;
+    on_boot = true;
+    bios = "seabios";
+    scsi_hardware = "virtio-scsi-single";
+    agent.enabled = true;
+    operating_system.type = "l26";
+
+    cpu = {
+      cores = h.vm.cores;
+      sockets = h.vm.sockets;
+      type = "x86-64-v2-AES";
+    };
+
+    memory.dedicated = h.vm.memory;
+
+    # terranix strips nulls, but the provider requires every key of this object
+    network_device = "\${[{ ${lib.concatStringsSep ", " [
+      ''bridge = "vmbr0"'' ''model = "virtio"'' "firewall = true" "disconnected = false"
+      "enabled = null" "mac_address = null" "mtu = null" "queues = null" "rate_limit = null" "trunks = null" "vlan_id = null"
+    ]} }]}";
+
+    serial_device = [{ device = "socket"; }];
+
+    disk = [{
+      interface = "scsi0";
+      datastore_id = h.vm.storage;
+      import_from = "\${try(proxmox_virtual_environment_file.image[\"${name}\"].id, null)}";
+      size = h.vm.disk;
+      iothread = true;
+      discard = "on";
+      ssd = true;
+    }];
+
+    lifecycle = {
+      ignore_changes = [ "disk[0].iothread" "disk[0].discard" "disk[0].ssd" "network_device" "serial_device" "description" "boot_order" ];
+      prevent_destroy = lib.elem "stateful" (h.tags or [ ]);
+    };
+  }) vms;
+}

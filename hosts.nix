@@ -65,17 +65,17 @@ rec {
 
     ## Nix hosts
     actual = {
-      diskSize = 8192;
       services = [ ./services/actual ];
       targetHost = "10.0.0.248";
+      vm = { cores = 1; sockets = 1; memory = 1024; disk = 8; storage = "vmpool"; };
       tags = [ "stateful" ];
       sv = "26.05";
     };
 
     audio = {
-      diskSize = 32768;
       services = [ ./services/audiobookshelf ];
       targetHost = "10.0.0.243";
+      vm = { cores = 1; sockets = 1; memory = 1024; disk = 37; storage = "vmpool"; };
       tags = [ "public" "stateful"];
       sv = "24.05";
     };
@@ -83,22 +83,23 @@ rec {
     auth = {
       services = [ (import ./services/auth { domain = "eloque.nz"; }) ];
       targetHost = "10.0.0.238";
+      vm = { cores = 1; sockets = 1; memory = 1024; disk = 8; storage = "vmpool"; };
       tags = [ "infra" "public" "stateful" ];
       sv = "26.11";
     };
 
     books = {
-      diskSize = 16384;
       services = [ ./services/calibre ];
       targetHost = "10.0.0.239";
+      vm = { cores = 2; sockets = 1; memory = 2048; disk = 22; storage = "vmpool"; };
       tags = [ "public" "stateful" ];
       sv = "24.11";
     };
 
     cache = {
-      diskSize = 65536;
       services = [ ./services/cache ];
       targetHost = "10.0.0.129";
+      vm = { cores = 6; sockets = 1; memory = 16384; disk = 69; storage = "vmpool"; };
       cache = false;
       tags = [ "infra" ];
       sv = "24.05";
@@ -113,14 +114,15 @@ rec {
         })
       ];
       targetHost = "10.0.0.253";
+      vm = { cores = 12; sockets = 1; memory = 32768; disk = 750; storage = "vmpool"; };
       tags = [ "public" "stateful" ];
       sv = "23.05";
     };
 
     code = {
-      diskSize = 16384;
       services = [ (import ./services/forgejo { domain = "eloque.nz"; }) ];
       targetHost = "10.0.0.245";
+      vm = { cores = 2; sockets = 1; memory = 4096; disk = 50; storage = "vmpool"; };
       tags = [ "public" "stateful" ];
       sv = "26.05";
     };
@@ -128,6 +130,7 @@ rec {
     depot = {
       services = [ ./services/ghostfolio ];
       targetHost = "10.0.0.240";
+      vm = { cores = 2; sockets = 1; memory = 4096; disk = 9; storage = "local-zfs"; };
       tags = [ "public" "stateful" ];
       sv = "24.11";
     };
@@ -156,14 +159,15 @@ rec {
     dyndns-0 = {
       services = [ ./services/dyndns ];
       targetHost = "10.0.0.130";
+      vm = { cores = 1; sockets = 1; memory = 1024; disk = 10; storage = "local-zfs"; };
       tags = [ "infra" ];
       sv = "24.05";
     };
 
     docs = {
-      diskSize = 8192;
       services = [ (import ./services/paperless { domain = "eloque.nz"; }) ];
       targetHost = "10.0.0.250";
+      vm = { cores = 8; sockets = 1; memory = 8192; disk = 19; storage = "local-zfs"; };
       sv = "23.11";
     };
 
@@ -177,6 +181,7 @@ rec {
         ./services/restock
       ];
       targetHost = "10.0.0.241";
+      vm = { cores = 6; sockets = 2; memory = 8192; disk = 26; storage = "vmpool"; };
       tags = [ "stateful" ];
       sv = "24.11";
     };
@@ -211,9 +216,9 @@ rec {
     };
 
     mail-backup = {
-      diskSize = 8192;
       services = [ (import ./services/mailBackup { mailDomain = "mail.eloque.nz"; }) ];
       targetHost = "10.0.0.247";
+      vm = { cores = 2; sockets = 1; memory = 1024; disk = 11; storage = "vmpool"; };
       tags = [ "infra" "stateful" ];
       sv = "23.11";
     };
@@ -221,6 +226,7 @@ rec {
     matrix = {
       services = [ (import ./services/matrix { domain = "eloque.nz"; }) ];
       targetHost = "10.0.0.249";
+      vm = { cores = 4; sockets = 1; memory = 8192; disk = 16; storage = "local-zfs"; };
       tags = [ "public" "stateful" ];
       sv = "23.05";
     };
@@ -228,14 +234,15 @@ rec {
     navidrome = {
       services = [ ./services/navidrome ];
       targetHost = "10.0.0.254";
+      vm = { cores = 6; sockets = 2; memory = 8192; disk = 200; storage = "vmpool"; };
       tags = [ "public" "stateful" ];
       sv = "23.05";
     };
 
     obs = {
-      diskSize = 32768;
       services = [ ./services/observability ];
       targetHost = "10.0.0.246";
+      vm = { cores = 2; sockets = 1; memory = 8192; disk = 32; storage = "vmpool"; };
       tags = [ "infra" "stateful" ];
       sv = "26.11";
     };
@@ -243,6 +250,7 @@ rec {
     recipes = {
       services = [ ./services/tandoor ];
       targetHost = "10.0.0.244";
+      vm = { cores = 1; sockets = 1; memory = 1024; disk = 12; storage = "local-zfs"; };
       tags = [ "infra" "public" ];
       sv = "24.05";
     };
@@ -250,14 +258,15 @@ rec {
     rproxy = {
       services = [ ./services/rproxy ];
       targetHost = "10.0.0.128";
+      vm = { cores = 4; sockets = 1; memory = 4096; disk = 10; storage = "local-zfs"; };
       tags = [ "infra" "public" ];
       sv = "23.05";
     };
 
     stash = {
-      diskSize = 32768;
       services = [ ./services/stash ];
       targetHost = "10.0.0.251";
+      vm = { cores = 6; sockets = 1; memory = 8192; disk = 96; storage = "vmpool"; };
       tags = [ "stateful" ];
       sv = "26.05";
     };
@@ -265,6 +274,7 @@ rec {
     vault = {
       services = [ (import ./services/vaultwarden { domain = "eloque.nz"; mailHost = "eloque.nz"; }) ];
       targetHost = "10.0.0.252";
+      vm = { cores = 2; sockets = 1; memory = 4096; disk = 10; storage = "local-zfs"; };
       tags = [ "public" "stateful" ];
       sv = "23.05";
     };
@@ -272,6 +282,7 @@ rec {
     videos = {
       services = [ ];
       targetHost = "10.0.0.242";
+      vm = { cores = 4; sockets = 1; memory = 4096; disk = 201; storage = "vmpool"; };
       tags = [ "public" "stateful" ];
       sv = "24.05";
     };

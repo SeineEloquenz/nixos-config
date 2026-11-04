@@ -4,7 +4,7 @@
 # The host's block (services, targetHost, ...) must already exist in hosts.nix. Its
 # own secrets then live under secrets/<host>/ and need no further .sops.yaml edits.
 # Run inside `nix develop` (needs sops + ssh-to-age). Then hand the key to
-# deploy-proxmox.
+# `nix run .#infra -- create`.
 #
 # Usage: tools/add-host.sh <host> [keyfile]   (keyfile defaults to ./keys/<host>)
 set -euo pipefail
@@ -51,4 +51,4 @@ mv "$tmp" .sops.yaml
 echo "added $host to .sops.yaml (anchor, ^secrets/$host/ rule)"
 
 echo "next: put $host's secrets under secrets/$host/, then"
-echo "      deploy-proxmox $host <vm-id> <rack> <storage> $keyfile"
+echo "      nix run .#infra -- create $host $keyfile"

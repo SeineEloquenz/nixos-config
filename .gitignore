@@ -1,2 +1,6 @@
 result
 keys/
+infra/.terraform/
+infra/.terraform.lock.hcl
+infra/config.tf.json
+infra/terraform.tfstate.backup

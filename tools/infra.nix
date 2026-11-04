@@ -1,0 +1,77 @@
+{ pkgs
+, terranix
+, hostsInfo
+}:
+
+let
+
+  tofu = pkgs.opentofu.withPlugins (p: [ p.bpg_proxmox ]);
+
+  config = terranix.lib.terranixConfiguration {
+    inherit pkgs;
+    modules = [ ../infra ];
+    extraArgs = { inherit hostsInfo; };
+  };
+
+in pkgs.writeShellApplication {
+  name = "infra";
+  runtimeInputs = [ tofu pkgs.sops pkgs.git pkgs.openssh ];
+  text = ''
+    repo=$(git rev-parse --show-toplevel)
+    cd "$repo/infra"
+    install -m644 ${config} config.tf.json
+
+    tofu() {
+      sops exec-env "$repo/secrets/infra/tofu.env" "$(printf '%q ' tofu "$@")"
+    }
+
+    tofu init -input=false >/dev/null
+
+    if [ "''${1:-}" != create ]; then
+      tofu "$@"
+      exit
+    fi
+
+    if [ "$#" -ne 3 ]; then
+      echo "Usage: infra create <node-name> <host-key-file>"
+      echo "  <host-key-file> is the pre-generated ed25519 private host key. Run"
+      echo "  tools/add-host.sh first so its age recipient is in .sops.yaml and the"
+      echo "  shared secret is re-encrypted, so the node can decrypt on first boot."
+      exit 1
+    fi
+
+    node="$2"
+    keyfile="$3"
+
+    if [ ! -f "$keyfile" ] || [ ! -f "$keyfile.pub" ]; then
+      echo "host key pair not found: ''${keyfile}[.pub]" >&2
+      exit 1
+    fi
+
+    node_ip=$(nix eval --raw "$repo#hosts.hosts.$node.targetHost")
+
+    echo "Building disk image for $node..."
+    image=$(nix build --no-link --print-out-paths "$repo#nixosConfigurations.$node.config.system.build.qcow2")
+
+    tofu apply -var "images={\"$node\"=\"$image/nixos.qcow2\"}"
+
+    echo "Removing uploaded image..."
+    tofu apply -auto-approve -target "proxmox_virtual_environment_file.image[\"$node\"]" >/dev/null
+
+    sshopts=(-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5)
+
+    echo "Waiting for $node ($node_ip) to boot..."
+    until ssh "''${sshopts[@]}" "alexa@$node_ip" true 2>/dev/null; do sleep 3; done
+
+    echo "Seeding host key and rebooting $node..."
+    scp "''${sshopts[@]}" "$keyfile" "alexa@$node_ip:/tmp/hostkey"
+    scp "''${sshopts[@]}" "$keyfile.pub" "alexa@$node_ip:/tmp/hostkey.pub"
+    ssh "''${sshopts[@]}" "alexa@$node_ip" "\
+      sudo install -m600 /tmp/hostkey /etc/ssh/ssh_host_ed25519_key && \
+      sudo install -m644 /tmp/hostkey.pub /etc/ssh/ssh_host_ed25519_key.pub && \
+      sudo rm -f /tmp/hostkey /tmp/hostkey.pub && \
+      sudo reboot" || true
+
+    echo "$node is rebooting with its real host key, sops decrypts on boot."
+  '';
+}

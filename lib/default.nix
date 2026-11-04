@@ -83,7 +83,6 @@ in rec {
 
   serverSpec =
   { name
-  , diskSize ? 8192
   , cache ? true
   , services ? []
   , targetUser ? "alexa"
@@ -102,12 +101,6 @@ in rec {
           targetUser = targetUser;
           targetHost = targetHost;
           tags = tags;
-        };
-      }
-
-      {
-        virtualisation = {
-          inherit diskSize;
         };
       }
 
