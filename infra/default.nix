@@ -39,6 +39,16 @@ in
     sensitive = true;
   };
 
+  variable.pbs_password = {
+    type = "string";
+    sensitive = true;
+  };
+
+  variable.pbs_encryption_key = {
+    type = "string";
+    sensitive = true;
+  };
+
   variable.images = {
     description = "Host name to local qcow2 disk image or LXC tarball path, set only while creating a guest";
     type = "map(string)";
@@ -138,6 +148,59 @@ in
       prevent_destroy = lib.elem "stateful" (h.tags or [ ]);
     };
   }) vms;
+
+  resource.proxmox_storage_directory = {
+    local = {
+      id = "local";
+      path = "/var/lib/vz";
+      content = [ "vztmpl" "iso" "backup" "import" ];
+      shared = false;
+    };
+
+    backups = {
+      id = "backups";
+      path = "/tank/backups";
+      content = [ "images" "backup" ];
+      shared = false;
+    };
+  };
+
+  resource.proxmox_storage_zfspool = {
+    local-zfs = {
+      id = "local-zfs";
+      zfs_pool = "rpool/data";
+      content = [ "images" "rootdir" ];
+      thin_provision = true;
+    };
+
+    tank = {
+      id = "tank";
+      zfs_pool = "tank";
+      content = [ "images" "rootdir" ];
+      thin_provision = false;
+    };
+
+    vmpool = {
+      id = "vmpool";
+      zfs_pool = "vmpool";
+      content = [ "images" "rootdir" ];
+      thin_provision = false;
+    };
+  };
+
+  resource.proxmox_storage_pbs.pbs = {
+    id = "pbs";
+    server = hostsInfo.hosts.pbs.targetHost;
+    datastore = "backups";
+    username = "backup@pbs";
+    password = "\${var.pbs_password}";
+    encryption_key = "\${var.pbs_encryption_key}";
+    fingerprint = "15:c7:b0:53:15:f7:ce:78:3c:c8:6b:7a:d5:48:0c:70:47:25:07:c1:5c:b4:66:3d:e5:96:79:4c:f9:75:d3:cd";
+    content = [ "backup" ];
+
+    # Proxmox never returns these, and a changed encryption_key forces a replacement
+    lifecycle.ignore_changes = [ "password" "encryption_key" ];
+  };
 
   resource.proxmox_backup_job = {
     weekly-local = backupJob // {
