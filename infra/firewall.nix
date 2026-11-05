@@ -1,4 +1,4 @@
-{ lib, hostsInfo, node, guests, ... }:
+{ lib, hostsInfo, hypervisor, guests, tf, ... }:
 let
   target = g: if g ? lxc then { container_id = g.guestId; } else { vm_id = g.guestId; };
 
@@ -6,11 +6,11 @@ let
 in
 {
   resource.proxmox_virtual_environment_firewall_rules = lib.mapAttrs (_: g: target g // {
-    node_name = node.name;
-    rule = [{ security_group = "\${proxmox_virtual_environment_cluster_firewall_security_group.egress.name}"; }];
+    node_name = hypervisor.name;
+    rule = [{ security_group = tf "proxmox_virtual_environment_cluster_firewall_security_group.egress.name"; }];
   }) guests // {
-    ${node.name} = {
-      node_name = node.name;
+    ${hypervisor.name} = {
+      node_name = hypervisor.name;
       rule = [
         { type = "in"; action = "ACCEPT"; macro = "SSH"; }
         { type = "in"; action = "ACCEPT"; proto = "tcp"; dport = "8006"; comment = "Web UI and API"; }
@@ -20,10 +20,10 @@ in
     };
   };
 
-  resource.proxmox_node_firewall.${node.name} = {
-    node_name = node.name;
+  resource.proxmox_node_firewall.${hypervisor.name} = {
+    node_name = hypervisor.name;
     enabled = true;
-    depends_on = [ "proxmox_virtual_environment_firewall_rules.${node.name}" ];
+    depends_on = [ "proxmox_virtual_environment_firewall_rules.${hypervisor.name}" ];
   };
 
   # the input policy applies to rack-0 itself, guests set their own
@@ -31,7 +31,7 @@ in
     enabled = true;
     input_policy = "DROP";
     output_policy = "ACCEPT";
-    depends_on = [ "proxmox_node_firewall.${node.name}" ];
+    depends_on = [ "proxmox_node_firewall.${hypervisor.name}" ];
   };
 
   resource.proxmox_virtual_environment_cluster_firewall_security_group.egress = {
@@ -47,13 +47,13 @@ in
   };
 
   resource.proxmox_virtual_environment_firewall_ipset = lib.mapAttrs (_: g: target g // {
-    node_name = node.name;
+    node_name = hypervisor.name;
     name = "ipfilter-net0";
     cidr = [{ name = g.targetHost; }];
   }) guests;
 
   resource.proxmox_virtual_environment_firewall_options = lib.mapAttrs (name: g: target g // {
-    node_name = node.name;
+    node_name = hypervisor.name;
     enabled = true;
     input_policy = "ACCEPT";
     output_policy = "ACCEPT";

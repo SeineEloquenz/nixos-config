@@ -9,14 +9,9 @@ cd "$repo"
 
 command -v ssh-to-age >/dev/null || { echo "missing: ssh-to-age (nix develop)" >&2; exit 1; }
 
-mapfile -t rows < <(nix-instantiate --eval --strict --raw -E '
-  let
-    lib.mapAttrs = f: s:
-      builtins.listToAttrs (map (n: { name = n; value = f n s.${n}; }) (builtins.attrNames s));
-    f = import ./hosts.nix { inherit lib; };
-    hosts = f.hosts;
-    nix = builtins.filter (n: (hosts.${n}.class or "foreign") == "server") (builtins.attrNames hosts);
-  in builtins.concatStringsSep "\n" (map (n: n + " " + hosts.${n}.targetHost) nix)')
+mapfile -t rows < <(nix eval --raw .#hosts --apply '
+  info: builtins.concatStringsSep "\n" (map (n: "${n} ${info.hosts.${n}.targetHost}")
+    (builtins.filter (n: info.hosts.${n}.class == "server") (builtins.attrNames info.hosts)))')
 
 for row in "${rows[@]}"; do
   name="${row%% *}"; ip="${row#* }"

@@ -60,16 +60,13 @@ rec {
         };
       }
 
-      (let
-        subnetCache = hostsInfo.subnetCaches."${lib.mine.hostSubnet name}";
-        subnetCachePriority = 30;
-      in {
-        nix.settings.substituters = if cache then [ "${subnetCache}?priority=${toString subnetCachePriority}" ] else [];
+      {
+        nix.settings.substituters = lib.optional cache "${hostsInfo.cacheUrl}?priority=30";
         nix.settings.fallback = true;
         networking.hostName = name;
         system.stateVersion = sv;
         deviceClass = "server";
-      })
+      }
     ];
   };
 

@@ -23,7 +23,7 @@ internal_domain=i.eloque.nz
 ca_key=secrets/otel-ca-key.pem
 ca_crt=files/otel/ca.pem
 
-for b in openssl sops nix-instantiate; do
+for b in openssl sops nix; do
   command -v "$b" >/dev/null || { echo "missing: $b (run inside 'nix develop')" >&2; exit 1; }
 done
 
@@ -37,13 +37,9 @@ tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 
 rows() {
-  nix-instantiate --eval --strict --raw -E '
-    let
-      lib.mapAttrs = f: s:
-        builtins.listToAttrs (map (n: { name = n; value = f n s.${n}; }) (builtins.attrNames s));
-      hosts = (import ./hosts.nix { inherit lib; }).hosts;
-      srv = builtins.filter (n: (hosts.${n}.class or "foreign") == "server") (builtins.attrNames hosts);
-    in builtins.concatStringsSep "\n" (map (n: n + " " + hosts.${n}.targetHost) srv)'
+  nix eval --raw .#hosts --apply '
+    info: builtins.concatStringsSep "\n" (map (n: "${n} ${info.hosts.${n}.targetHost}")
+      (builtins.filter (n: info.hosts.${n}.class == "server") (builtins.attrNames info.hosts)))'
 }
 
 encrypt_to() {

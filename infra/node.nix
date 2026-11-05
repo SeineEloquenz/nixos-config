@@ -1,21 +1,21 @@
-{ lib, hostsInfo, node, ... }:
+{ lib, hostsInfo, hypervisor, ... }:
 {
   resource.proxmox_apt_standard_repository.no_subscription = {
-    node = node.name;
+    node = hypervisor.name;
     handle = "no-subscription";
   };
 
-  resource.proxmox_virtual_environment_dns.${node.name} = {
-    node_name = node.name;
-    domain = lib.removePrefix "${node.name}." node.fqdn;
+  resource.proxmox_virtual_environment_dns.${hypervisor.name} = {
+    node_name = hypervisor.name;
+    domain = lib.removePrefix "${hypervisor.name}." hypervisor.fqdn;
     servers = hostsInfo.nameservers;
   };
 
-  resource.proxmox_virtual_environment_hosts.${node.name} = {
-    node_name = node.name;
+  resource.proxmox_virtual_environment_hosts.${hypervisor.name} = {
+    node_name = hypervisor.name;
     entry = [
       { address = "127.0.0.1"; hostnames = [ "localhost.localdomain" "localhost" ]; }
-      { address = hostsInfo.hosts."${node.name}.pve".targetHost; hostnames = [ node.fqdn node.name ]; }
+      { address = hostsInfo.hosts."${hypervisor.name}.pve".targetHost; hostnames = [ hypervisor.fqdn hypervisor.name ]; }
       { address = "::1"; hostnames = [ "ip6-localhost" "ip6-loopback" ]; }
       { address = "fe00::0"; hostnames = [ "ip6-localnet" ]; }
       { address = "ff00::0"; hostnames = [ "ip6-mcastprefix" ]; }
@@ -25,8 +25,8 @@
     ];
   };
 
-  resource.proxmox_virtual_environment_time.${node.name} = {
-    node_name = node.name;
+  resource.proxmox_virtual_environment_time.${hypervisor.name} = {
+    node_name = hypervisor.name;
     time_zone = "Etc/UTC";
   };
 

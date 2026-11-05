@@ -1,11 +1,11 @@
-{ lib, hostsInfo, acmeDomains, id, ... }:
+{ lib, hostsInfo, acmeDomains, tfName, tf, ... }:
 let
   mailIp = hostsInfo.hosts.mail.targetHost;
 
   publicNames = lib.filter (name: !lib.hasSuffix ".${hostsInfo.internalDomain}" name && !hostsInfo.internalSites ? ${name})
     (lib.unique (lib.concatLists (lib.attrValues acmeDomains)));
 
-  sites = domain: rrsets:
+  siteCnames = domain: rrsets:
     let
       taken = map (r: r.subname) (lib.attrValues rrsets);
       subnames = map (lib.removeSuffix ".${domain}") (lib.filter (lib.hasSuffix ".${domain}") publicNames);
@@ -57,13 +57,13 @@ in
 {
   _module.args.desecZones = lib.attrNames desecZones;
 
-  resource.desec_domain = lib.mapAttrs' (domain: _: lib.nameValuePair (id domain) {
+  resource.desec_domain = lib.mapAttrs' (domain: _: lib.nameValuePair (tfName domain) {
     name = domain;
     lifecycle.prevent_destroy = true;
   }) desecZones;
 
-  resource.desec_records = lib.mapAttrs' (domain: zone: lib.nameValuePair (id domain) {
-    domain = "\${desec_domain.${id domain}.name}";
-    rrsets = map (r: r // { ttl = 3600; }) (lib.attrValues (zone.rrsets // sites domain zone.rrsets));
+  resource.desec_records = lib.mapAttrs' (domain: zone: lib.nameValuePair (tfName domain) {
+    domain = tf "desec_domain.${tfName domain}.name";
+    rrsets = map (r: r // { ttl = 3600; }) (lib.attrValues (zone.rrsets // siteCnames domain zone.rrsets));
   }) desecZones;
 }

@@ -1,0 +1,106 @@
+# Runs OpenTofu on the infra config, with `secrets` and `create` subcommands.
+# Expects INFRA_CONFIG, INFRA_GUESTS and HYPERVISOR from tools/infra.nix.
+
+tofu() {
+  sops exec-env "$repo/secrets/infra/tofu.env" "$(printf '%q ' tofu "$@")"
+}
+
+# Writes each deSEC token from the tofu outputs to its sops file under secrets/.
+write_secrets() {
+  local secrets name file
+  secrets=$(tofu output -json desec_secrets)
+  cd "$repo"
+  for name in $(jq -r 'keys[]' <<<"$secrets"); do
+    file="secrets/$name"
+    if [ -f "$file" ] && [ "$(sops decrypt "$file")" = "$(jq -j --arg n "$name" '.[$n]' <<<"$secrets")" ]; then
+      continue
+    fi
+    mkdir -p "$(dirname "$file")"
+    jq -j --arg n "$name" '.[$n]' <<<"$secrets" | sops encrypt --input-type binary --output-type json --filename-override "$file" /dev/stdin > "$file.tmp"
+    mv "$file.tmp" "$file"
+    git add --intent-to-add "$file"
+    echo "wrote $file"
+  done
+}
+
+# Builds a guest's image, creates the guest from it and seeds its pre-generated host key.
+create() {
+  if [ "$#" -ne 2 ]; then
+    echo "Usage: infra create <guest> <host-key-file>"
+    echo "  <host-key-file> is the pre-generated ed25519 private host key. Run"
+    echo "  tools/add-host.sh first so its age recipient is in .sops.yaml and the"
+    echo "  shared secret is re-encrypted, so the guest can decrypt on first boot."
+    exit 1
+  fi
+
+  local name="$1" keyfile guest ip lxc vmid image build
+  keyfile=$(cd "$start" && realpath -m -- "$2")
+
+  if [ ! -f "$keyfile" ] || [ ! -f "$keyfile.pub" ]; then
+    echo "host key pair not found: ${keyfile}[.pub]" >&2
+    exit 1
+  fi
+
+  if ! guest=$(jq -ce --arg n "$name" '.[$n]' "$INFRA_GUESTS"); then
+    echo "$name is not a vm or lxc guest in hosts.nix" >&2
+    exit 1
+  fi
+  ip=$(jq -r .ip <<<"$guest")
+  lxc=$(jq -r .lxc <<<"$guest")
+  vmid=$(jq -r .vmid <<<"$guest")
+
+  echo "Building image for $name..."
+  build="$repo#nixosConfigurations.$name.config.system.build"
+  if [ "$lxc" = true ]; then
+    image=$(nix build --no-link --print-out-paths "$build.tarball")
+    image=$(echo "$image"/tarball/*.tar.xz)
+  else
+    image=$(nix build --no-link --print-out-paths "$build.qcow2")/nixos.qcow2
+  fi
+
+  tofu apply -var "images={\"$name\"=\"$image\"}"
+
+  echo "Removing uploaded image..."
+  tofu apply -auto-approve -target "proxmox_virtual_environment_file.image[\"$name\"]" >/dev/null
+
+  if [ "$lxc" = true ]; then
+    local i=0 dev
+    for dev in $(jq -r '.devices[]' <<<"$guest"); do
+      echo "Passing $dev through to $name..."
+      ssh "root@$HYPERVISOR" pct set "$vmid" "-dev$i" "$dev,mode=0600"
+      i=$((i + 1))
+    done
+    [ "$i" = 0 ] || ssh "root@$HYPERVISOR" pct reboot "$vmid"
+  fi
+
+  local sshopts=(-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5)
+
+  echo "Waiting for $name ($ip) to boot..."
+  until ssh "${sshopts[@]}" "alexa@$ip" true 2>/dev/null; do sleep 3; done
+
+  echo "Seeding host key and rebooting $name..."
+  scp "${sshopts[@]}" "$keyfile" "alexa@$ip:/tmp/hostkey"
+  scp "${sshopts[@]}" "$keyfile.pub" "alexa@$ip:/tmp/hostkey.pub"
+  ssh "${sshopts[@]}" "alexa@$ip" "\
+    sudo install -m600 /tmp/hostkey /etc/ssh/ssh_host_ed25519_key && \
+    sudo install -m644 /tmp/hostkey.pub /etc/ssh/ssh_host_ed25519_key.pub && \
+    sudo rm -f /tmp/hostkey /tmp/hostkey.pub"
+  ssh "${sshopts[@]}" "alexa@$ip" sudo reboot || true
+
+  echo "$name is rebooting with its real host key, sops decrypts on boot."
+}
+
+start=$PWD
+repo=$(git rev-parse --show-toplevel)
+cd "$repo/infra"
+install -m644 "$INFRA_CONFIG" config.tf.json
+
+# init keeps installed providers of the same version, so rebuilt ones would be ignored
+rm -rf .terraform/providers .terraform.lock.hcl
+tofu init -input=false >/dev/null
+
+case "${1:-}" in
+  secrets) write_secrets ;;
+  create) shift; create "$@" ;;
+  *) tofu "$@" ;;
+esac

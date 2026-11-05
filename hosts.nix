@@ -34,10 +34,7 @@ rec {
   # true disables local logins, so only flip it once every account is linked to Kanidm
   ssoOnly = false;
 
-  subnetCaches = {
-    "10.0.0.0" = "https://cache.${internalDomain}:8501";
-    "192.168.100.0" = "https://cache.${internalDomain}:8501";
-  };
+  cacheUrl = "https://cache.${internalDomain}:8501";
 
   sites = {
     "actual.eloque.nz"   = { host = "actual";    port = 3000; };
@@ -164,7 +161,7 @@ rec {
           inherit ip;
           domain = internalDomain;
           adBlock = true;
-          routing = lib.mapAttrs (name: value: value.targetHost) (lib.filterAttrs (n: v: v ? targetHost) hosts);
+          hostIps = lib.mapAttrs (name: value: value.targetHost) (lib.filterAttrs (n: v: v ? targetHost) hosts);
           overrides = lib.mapAttrs (_: site: hosts.${site.host}.targetHost) internalSites;
           allowedSubnets = [ "192.168.100" "10.100.0" ];
         })

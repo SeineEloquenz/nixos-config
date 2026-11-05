@@ -1,6 +1,8 @@
 { lib, hostsInfo, servers, ... }:
 let
-  node = hostsInfo.hypervisor;
+  hypervisor = hostsInfo.hypervisor;
+
+  tf = expr: "\${${expr}}";
 
   guests = lib.filterAttrs (_: h: h ? guestId) hostsInfo.hosts;
 
@@ -8,16 +10,25 @@ let
 
   containers = lib.filterAttrs (_: h: h ? lxc) guests;
 
+  isStateful = h: lib.elem "stateful" (h.tags or [ ]);
+
+  image = name: fallback: tf ''try(proxmox_virtual_environment_file.image["${name}"].id, ${fallback})'';
+
+  isQcow2 = ''endswith(each.value, ".qcow2")'';
+
+  existingGuestIds = "concat(data.proxmox_virtual_environment_vms.existing.vms[*].vm_id, data.proxmox_virtual_environment_containers.existing.containers[*].vm_id)";
+
   exists = name: h: {
-    condition = "\${contains(keys(var.images), \"${name}\") || contains(concat(data.proxmox_virtual_environment_vms.existing.vms[*].vm_id, data.proxmox_virtual_environment_containers.existing.containers[*].vm_id), ${toString h.guestId})}";
+    condition = tf ''contains(keys(var.images), "${name}") || contains(${existingGuestIds}, ${toString h.guestId})'';
     error_message = "${name} does not exist yet, create it with infra create";
   };
 
-  backedUp = map toString (lib.sort lib.lessThan (lib.mapAttrsToList (_: h: h.guestId)
-    (lib.filterAttrs (_: h: lib.elem "stateful" (h.tags or [ ])) guests)));
+  certNames = host: lib.concatMap (cert: [ cert.domain ] ++ cert.extraDomainNames)
+    (lib.attrValues host.config.security.acme.certs);
 
   backupJob = {
-    vmid = backedUp;
+    vmid = map toString (lib.sort lib.lessThan
+      (lib.mapAttrsToList (_: h: h.guestId) (lib.filterAttrs (_: isStateful) guests)));
     enabled = true;
     compress = "zstd";
     mode = "snapshot";
@@ -29,13 +40,10 @@ in
   imports = [ ./dns.nix ./tokens.nix ./acme.nix ./node.nix ./firewall.nix ];
 
   _module.args = {
-    inherit node guests;
-    id = builtins.replaceStrings [ "-" "." ] [ "_" "_" ];
+    inherit hypervisor guests tf;
+    tfName = builtins.replaceStrings [ "-" "." ] [ "_" "_" ];
 
-    acmeDomains = lib.filterAttrs (_: domains: domains != [ ]) (lib.mapAttrs
-      (_: host: lib.concatMap (cert: [ cert.domain ] ++ cert.extraDomainNames)
-        (lib.attrValues host.config.security.acme.certs))
-      servers);
+    acmeDomains = lib.filterAttrs (_: names: names != [ ]) (lib.mapAttrs (_: certNames) servers);
 
     dyndnsRecords = lib.mapAttrs (_: host: host.config.services.dyndns.records)
       (lib.filterAttrs (_: host: host.config.services.ddns-updater.enable) servers);
@@ -48,7 +56,7 @@ in
     };
 
     encryption = {
-      key_provider.pbkdf2.state.passphrase = "\${var.state_passphrase}";
+      key_provider.pbkdf2.state.passphrase = tf "var.state_passphrase";
       method.aes_gcm.state.keys = "key_provider.pbkdf2.state";
       state = {
         method = "method.aes_gcm.state";
@@ -82,25 +90,25 @@ in
     default = { };
   };
 
-  provider.proxmox.endpoint = "https://${node.fqdn}:8006/";
+  provider.proxmox.endpoint = "https://${hypervisor.fqdn}:8006/";
 
-  data.proxmox_virtual_environment_vms.existing.node_name = node.name;
+  data.proxmox_virtual_environment_vms.existing.node_name = hypervisor.name;
 
-  data.proxmox_virtual_environment_containers.existing.node_name = node.name;
+  data.proxmox_virtual_environment_containers.existing.node_name = hypervisor.name;
 
   resource.proxmox_virtual_environment_file.image = {
-    for_each = "\${var.images}";
-    node_name = node.name;
+    for_each = tf "var.images";
+    node_name = hypervisor.name;
     datastore_id = "local";
-    content_type = "\${endswith(each.value, \".qcow2\") ? \"import\" : \"vztmpl\"}";
+    content_type = tf ''${isQcow2} ? "import" : "vztmpl"'';
     source_file = {
-      path = "\${each.value}";
-      file_name = "\${each.key}.\${endswith(each.value, \".qcow2\") ? \"qcow2\" : \"tar.xz\"}";
+      path = tf "each.value";
+      file_name = "${tf "each.key"}.${tf ''${isQcow2} ? "qcow2" : "tar.xz"''}";
     };
   };
 
   resource.proxmox_virtual_environment_container = lib.mapAttrs (name: h: {
-    node_name = node.name;
+    node_name = hypervisor.name;
     vm_id = h.guestId;
     unprivileged = true;
     start_on_boot = true;
@@ -109,7 +117,7 @@ in
     initialization.hostname = name;
 
     operating_system = {
-      template_file_id = "\${try(proxmox_virtual_environment_file.image[\"${name}\"].id, \"\")}";
+      template_file_id = image name ''""'';
       type = "nixos";
     };
 
@@ -134,14 +142,14 @@ in
     lifecycle = {
       # Proxmox only lets a root@pam password login pass devices through, so infra create sets them with pct
       ignore_changes = [ "operating_system[0].template_file_id" "device_passthrough" ];
-      prevent_destroy = lib.elem "stateful" (h.tags or [ ]);
+      prevent_destroy = isStateful h;
       precondition = exists name h;
     };
   }) containers;
 
   resource.proxmox_virtual_environment_vm = lib.mapAttrs (name: h: {
     inherit name;
-    node_name = node.name;
+    node_name = hypervisor.name;
     vm_id = h.guestId;
     on_boot = true;
     bios = "seabios";
@@ -158,17 +166,15 @@ in
     memory.dedicated = h.vm.memory;
 
     # terranix strips nulls, but the provider requires every key of this object
-    network_device = "\${[{ ${lib.concatStringsSep ", " [
-      ''bridge = "vmbr0"'' ''model = "virtio"'' "firewall = true" "disconnected = false"
-      "enabled = null" "mac_address = null" "mtu = null" "queues = null" "rate_limit = null" "trunks = null" "vlan_id = null"
-    ]} }]}";
+    network_device = tf (''[{ bridge = "vmbr0", model = "virtio", firewall = true, disconnected = false, ''
+      + "enabled = null, mac_address = null, mtu = null, queues = null, rate_limit = null, trunks = null, vlan_id = null }]");
 
     serial_device = [{ device = "socket"; }];
 
     disk = [{
       interface = "scsi0";
       datastore_id = h.vm.storage;
-      import_from = "\${try(proxmox_virtual_environment_file.image[\"${name}\"].id, null)}";
+      import_from = image name "null";
       size = h.vm.disk;
       iothread = true;
       discard = "on";
@@ -177,7 +183,7 @@ in
 
     lifecycle = {
       ignore_changes = [ "disk[0].iothread" "disk[0].discard" "disk[0].ssd" "network_device" "serial_device" "description" "boot_order" ];
-      prevent_destroy = lib.elem "stateful" (h.tags or [ ]);
+      prevent_destroy = isStateful h;
       precondition = exists name h;
     };
   }) vms;
@@ -226,8 +232,8 @@ in
     server = hostsInfo.hosts.pbs.targetHost;
     datastore = "backups";
     username = "backup@pbs";
-    password = "\${var.pbs_password}";
-    encryption_key = "\${var.pbs_encryption_key}";
+    password = tf "var.pbs_password";
+    encryption_key = tf "var.pbs_encryption_key";
     fingerprint = "15:c7:b0:53:15:f7:ce:78:3c:c8:6b:7a:d5:48:0c:70:47:25:07:c1:5c:b4:66:3d:e5:96:79:4c:f9:75:d3:cd";
     content = [ "backup" ];
 

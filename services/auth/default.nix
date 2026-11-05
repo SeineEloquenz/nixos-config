@@ -189,13 +189,17 @@ in
   };
   security.acme.certs.${host}.reloadServices = [ "kanidm.service" ];
 
-  services.nginx.virtualHosts.${host}.locations."/" = {
-    proxyPass = "https://127.0.0.1:${toString port}";
-    extraConfig = ''
-      proxy_set_header Host $host;
-      proxy_set_header X-Forwarded-For $remote_addr;
-      proxy_ssl_name ${host};
-      proxy_ssl_server_name on;
-    '';
+  services.nginx.virtualHosts.${host}.locations = {
+    "/" = {
+      proxyPass = "https://127.0.0.1:${toString port}";
+      extraConfig = ''
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_ssl_name ${host};
+        proxy_ssl_server_name on;
+      '';
+    };
+    "= /pkg/override.css".alias = pkgs.writeText "kanidm-override.css" (builtins.readFile ./override.css);
+    "= /pkg/fonts/InterVariable.ttf".alias = "${pkgs.inter}/share/fonts/truetype/InterVariable.ttf";
   };
 }

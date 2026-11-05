@@ -1,6 +1,6 @@
 { ip
 , domain
-, routing
+, hostIps
 , overrides ? {}
 , adBlock ? false
 , allowedSubnets ? [] }:
@@ -24,12 +24,12 @@ let
   };
 
   hosts = [
-    "\"${routingConf}\""
+    "\"${localRecords}\""
   ] ++ (if adBlock then [ "\"${adblockLocalZones}\"" ] else []);
 
-  routingConf = let
+  localRecords = let
     mkEntry = subdomain: host: "local-data: \"${subdomain}.${domain} A ${toString host}\"";
-    entries = lib.mapAttrsToList mkEntry (lib.filterAttrs (name: value: lib.mine.isIp value) routing)
+    entries = lib.mapAttrsToList mkEntry hostIps
       ++ lib.mapAttrsToList (name: ip: "local-data: \"${name} A ${ip}\"") overrides;
   in pkgs.writeText "routing" (lib.concatStringsSep "\n" entries);
 

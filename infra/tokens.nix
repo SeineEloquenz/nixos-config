@@ -1,34 +1,42 @@
-{ lib, acmeDomains, dyndnsRecords, node, id, desecZones, ... }:
+{ lib, acmeDomains, dyndnsRecords, hypervisor, tfName, tf, desecZones, ... }:
 let
-  challenge = domain:
-    let zone = lib.findFirst (z: domain == z || lib.hasSuffix ".${z}" domain) (throw "${domain} is in no zone on deSEC") desecZones;
+  zoneOf = domain: lib.findFirst (zone: domain == zone || lib.hasSuffix ".${zone}" domain)
+    (throw "${domain} is in no zone on deSEC") desecZones;
+
+  challenge = name:
+    let zone = zoneOf name;
     in {
-      key = id domain;
+      key = tfName name;
       domain = zone;
-      subname = "_acme-challenge" + lib.optionalString (domain != zone) ".${lib.removeSuffix ".${zone}" domain}";
+      subname = lib.removeSuffix ".${zone}" "_acme-challenge.${name}";
       type = "TXT";
     };
 
-  acme = holder: domains: secret: {
+  hostAcmeTokens = lib.mapAttrs' (holder: domains: lib.nameValuePair "acme_${tfName holder}" {
     name = "acme ${holder}";
     rrsets = map challenge domains;
-    inherit secret;
+    secret = { file = "${holder}/desec-acme-token"; format = "env"; };
+  }) acmeDomains;
+
+  hypervisorAcmeToken."acme_${tfName hypervisor.name}" = {
+    name = "acme ${hypervisor.name}";
+    rrsets = [ (challenge hypervisor.fqdn) ];
+    secret = null;
   };
 
-  tokens =
-    lib.mapAttrs' (holder: domains: lib.nameValuePair "acme_${id holder}" (acme holder domains {
-      file = "${holder}/desec-acme-token";
-      content = token: "DESEC_TOKEN=${token}\n";
-    })) acmeDomains
-    // { "acme_${id node.name}" = acme node.name [ node.fqdn ] null; }
-    // lib.mapAttrs' (holder: records: lib.nameValuePair "dyndns_${id holder}" {
-      name = "dyndns ${holder}";
-      rrsets = map (r: r // { key = id (lib.optionalString (r.subname != "") "${r.subname}." + r.domain) + "_${r.type}"; }) records;
-      secret = {
-        file = "${holder}/desec-token";
-        content = token: token;
-      };
-    }) dyndnsRecords;
+  recordName = r: if r.subname == "" then r.domain else "${r.subname}.${r.domain}";
+
+  dyndnsTokens = lib.mapAttrs' (holder: records: lib.nameValuePair "dyndns_${tfName holder}" {
+    name = "dyndns ${holder}";
+    rrsets = map (r: r // { key = "${tfName (recordName r)}_${r.type}"; }) records;
+    secret = { file = "${holder}/desec-token"; format = "raw"; };
+  }) dyndnsRecords;
+
+  tokens = hostAcmeTokens // hypervisorAcmeToken // dyndnsTokens;
+
+  secretValue = key: format:
+    let token = tf "desec_token.${key}.token";
+    in if format == "env" then "DESEC_TOKEN=${token}\n" else token;
 in
 {
   resource.desec_token = lib.mapAttrs (_: t: {
@@ -42,11 +50,11 @@ in
     {
       # deSEC requires the default policy to exist before any specific one
       "${key}_default" = {
-        token_id = "\${desec_token.${key}.id}";
+        token_id = tf "desec_token.${key}.id";
         perm_write = false;
       };
     } // lib.listToAttrs (map (r: lib.nameValuePair "${key}_${r.key}" {
-      token_id = "\${desec_token.${key}.id}";
+      token_id = tf "desec_token.${key}.id";
       inherit (r) domain subname type;
       perm_write = true;
       depends_on = [ "desec_token_policy.${key}_default" ];
@@ -54,8 +62,8 @@ in
   ) tokens;
 
   output.desec_secrets = {
-    value = lib.listToAttrs (lib.mapAttrsToList (key: t: lib.nameValuePair t.secret.file (t.secret.content "\${desec_token.${key}.token}"))
-      (lib.filterAttrs (_: t: t.secret != null) tokens));
+    value = lib.mapAttrs' (key: t: lib.nameValuePair t.secret.file (secretValue key t.secret.format))
+      (lib.filterAttrs (_: t: t.secret != null) tokens);
     sensitive = true;
   };
 }
