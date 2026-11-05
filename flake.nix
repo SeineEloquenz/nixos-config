@@ -144,7 +144,8 @@
       packages.${system} =
         {
           inherit (pkgs) colmena;
-          infra = pkgs.callPackage ./tools/infra.nix {
+          infra = pkgs.callPackage ./tools/infra.nix { };
+          infra-config = pkgs.callPackage ./tools/infra-config.nix {
             inherit (inputs) terranix;
             inherit hostsInfo;
             servers = lib.getAttrs (lib.attrNames serverSpecs) nixosConfigurations;

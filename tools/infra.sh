@@ -1,5 +1,5 @@
 # Runs OpenTofu on the infra config, with `secrets` and `create` subcommands.
-# Expects INFRA_CONFIG, INFRA_GUESTS and HYPERVISOR from tools/infra.nix.
+# Builds the config from the checkout it runs in, so it never applies a stale one.
 
 tofu() {
   sops exec-env "$repo/secrets/infra/tofu.env" "$(printf '%q ' tofu "$@")"
@@ -41,7 +41,7 @@ create() {
     exit 1
   fi
 
-  if ! guest=$(jq -ce --arg n "$name" '.[$n]' "$INFRA_GUESTS"); then
+  if ! guest=$(jq -ce --arg n "$name" '.[$n]' "$config/guests.json"); then
     echo "$name is not a vm or lxc guest in hosts.nix" >&2
     exit 1
   fi
@@ -67,10 +67,10 @@ create() {
     local i=0 dev
     for dev in $(jq -r '.devices[]' <<<"$guest"); do
       echo "Passing $dev through to $name..."
-      ssh "root@$HYPERVISOR" pct set "$vmid" "-dev$i" "$dev,mode=0600"
+      ssh "root@$hypervisor" pct set "$vmid" "-dev$i" "$dev,mode=0600"
       i=$((i + 1))
     done
-    [ "$i" = 0 ] || ssh "root@$HYPERVISOR" pct reboot "$vmid"
+    [ "$i" = 0 ] || ssh "root@$hypervisor" pct reboot "$vmid"
   fi
 
   local sshopts=(-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5)
@@ -93,7 +93,9 @@ create() {
 start=$PWD
 repo=$(git rev-parse --show-toplevel)
 cd "$repo/infra"
-install -m644 "$INFRA_CONFIG" config.tf.json
+config=$(nix build --no-link --print-out-paths "$repo#infra-config")
+hypervisor=$(<"$config/hypervisor")
+install -m644 "$config/config.tf.json" config.tf.json
 
 # init keeps installed providers of the same version, so rebuilt ones would be ignored
 rm -rf .terraform/providers .terraform.lock.hcl
