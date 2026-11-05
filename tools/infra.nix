@@ -8,14 +8,15 @@
 let
 
   desec = (pkgs.terraform-providers.mkProvider {
-    owner = "Valodim";
+    owner = "timofurrer";
     repo = "terraform-provider-desec";
-    rev = "v0.6.1";
-    hash = "sha256-+uOXwta9/Fq9SnW66HfgpIEGtc2qelfLYSIUdyAnmfY=";
-    vendorHash = "sha256-z6J9ivGBk60y/ICGV2D4tQpBOz0y2O9lHDaqXy5zf1I=";
-    homepage = "https://registry.terraform.io/providers/Valodim/desec";
+    rev = "v0.6.3";
+    hash = "sha256-+3Dh3GHSgGFLw0sGlex1Y7kxMfvR3K2bxcboXjWnDOs=";
+    vendorHash = "sha256-peMRKmrFKClyWHTEYJlu05ho1VjF+B7hK1Sr7r+gqDc=";
+    homepage = "https://registry.terraform.io/providers/timofurrer/desec";
+    mkProviderGoModule = pkgs.buildGo127Module;
   }).overrideAttrs {
-    patches = [ ./desec-token-value.patch ];
+    patches = [ ./desec-cache.patch ];
   };
 
   tofu = pkgs.opentofu.withPlugins (p: [ p.bpg_proxmox desec ]);

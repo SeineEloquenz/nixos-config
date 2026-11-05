@@ -23,14 +23,14 @@ let
   };
 in
 {
-  imports = [ ./dns.nix ./tokens.nix ./acme.nix ];
+  imports = [ ./dns.nix ./tokens.nix ./acme.nix ./node.nix ];
 
   _module.args.node = { name = node; fqdn = nodeFqdn; };
 
   terraform = {
     required_providers = {
       proxmox.source = "bpg/proxmox";
-      desec.source = "Valodim/desec";
+      desec.source = "timofurrer/desec";
     };
 
     encryption = {

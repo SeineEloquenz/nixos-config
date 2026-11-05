@@ -1,0 +1,198 @@
+diff -ruN a/internal/api/cache.go b/internal/api/cache.go
+--- a/internal/api/cache.go
++++ b/internal/api/cache.go
+@@ -0,0 +1,76 @@
++// Copyright Timo Furrer 2026
++// SPDX-License-Identifier: MPL-2.0
++
++package api
++
++import (
++	"context"
++	"fmt"
++	"net/http"
++	"sync"
++)
++
++// cache lists tokens and policies once per run, since fetching each one on its own
++// exhausts deSEC rate limits.
++type cache struct {
++	mu       sync.Mutex
++	tokens   map[string]Token
++	policies map[string]map[string]TokenPolicy
++}
++
++func (k *cache) clear() {
++	k.mu.Lock()
++	defer k.mu.Unlock()
++	k.tokens = nil
++	k.policies = nil
++}
++
++// GetToken retrieves a token by its ID.
++// Note: the response does not include the token's secret value.
++func (c *Client) GetToken(ctx context.Context, id string) (*Token, error) {
++	c.cache.mu.Lock()
++	defer c.cache.mu.Unlock()
++
++	if c.cache.tokens == nil {
++		tokens, err := c.ListTokens(ctx)
++		if err != nil {
++			return nil, err
++		}
++		c.cache.tokens = make(map[string]Token, len(tokens))
++		for _, t := range tokens {
++			c.cache.tokens[t.ID] = t
++		}
++	}
++
++	t, ok := c.cache.tokens[id]
++	if !ok {
++		return nil, fmt.Errorf("getting token %q: %w", id, &APIError{StatusCode: http.StatusNotFound})
++	}
++	return &t, nil
++}
++
++// GetTokenPolicy retrieves a specific policy for the given token.
++func (c *Client) GetTokenPolicy(ctx context.Context, tokenID, policyID string) (*TokenPolicy, error) {
++	c.cache.mu.Lock()
++	defer c.cache.mu.Unlock()
++
++	if c.cache.policies == nil {
++		c.cache.policies = make(map[string]map[string]TokenPolicy)
++	}
++	if c.cache.policies[tokenID] == nil {
++		policies, err := c.ListTokenPolicies(ctx, tokenID)
++		if err != nil {
++			return nil, err
++		}
++		c.cache.policies[tokenID] = make(map[string]TokenPolicy, len(policies))
++		for _, p := range policies {
++			c.cache.policies[tokenID][p.ID] = p
++		}
++	}
++
++	p, ok := c.cache.policies[tokenID][policyID]
++	if !ok {
++		return nil, fmt.Errorf("getting token policy %q for token %q: %w", policyID, tokenID, &APIError{StatusCode: http.StatusNotFound})
++	}
++	return &p, nil
++}
+diff -ruN a/internal/api/client.go b/internal/api/client.go
+--- a/internal/api/client.go
++++ b/internal/api/client.go
+@@ -51,6 +51,7 @@
+ 	maxRetries        int
+ 	serializeRequests bool
+ 	mu                sync.Map // key -> *sync.Mutex
++	cache             cache
+ }
+ 
+ // NewClient creates a new deSEC API client.
+diff -ruN a/internal/api/token.go b/internal/api/token.go
+--- a/internal/api/token.go
++++ b/internal/api/token.go
+@@ -65,6 +65,7 @@
+ // The returned Token includes the secret value in the Secret field,
+ // which is only available at creation time.
+ func (c *Client) CreateToken(ctx context.Context, opts CreateTokenOptions) (*Token, error) {
++	c.cache.clear()
+ 	resp, err := c.do(ctx, http.MethodPost, "/auth/tokens/", opts)
+ 	if err != nil {
+ 		return nil, fmt.Errorf("creating token: %w", err)
+@@ -82,26 +83,6 @@
+ 	return &token, nil
+ }
+ 
+-// GetToken retrieves a token by its ID.
+-// Note: the response does not include the token's secret value.
+-func (c *Client) GetToken(ctx context.Context, id string) (*Token, error) {
+-	resp, err := c.do(ctx, http.MethodGet, "/auth/tokens/"+url.PathEscape(id)+"/", nil)
+-	if err != nil {
+-		return nil, fmt.Errorf("getting token %q: %w", id, err)
+-	}
+-	defer resp.Body.Close() //nolint:errcheck
+-
+-	if err := checkResponse(resp, http.StatusOK); err != nil {
+-		return nil, fmt.Errorf("getting token %q: %w", id, err)
+-	}
+-
+-	var token Token
+-	if err := json.NewDecoder(resp.Body).Decode(&token); err != nil {
+-		return nil, fmt.Errorf("decoding get token response: %w", err)
+-	}
+-	return &token, nil
+-}
+-
+ // ListTokens retrieves all tokens for the authenticated account.
+ func (c *Client) ListTokens(ctx context.Context) ([]Token, error) {
+ 	var allTokens []Token
+@@ -141,6 +122,7 @@
+ // UpdateToken modifies an existing token by its ID.
+ // Note: the response does not include the token's secret value.
+ func (c *Client) UpdateToken(ctx context.Context, id string, opts UpdateTokenOptions) (*Token, error) {
++	c.cache.clear()
+ 	resp, err := c.do(ctx, http.MethodPatch, "/auth/tokens/"+url.PathEscape(id)+"/", opts)
+ 	if err != nil {
+ 		return nil, fmt.Errorf("updating token %q: %w", id, err)
+@@ -161,6 +143,7 @@
+ // DeleteToken deletes a token by its ID.
+ // Returns nil even if the token was not found (the API returns 204 in both cases).
+ func (c *Client) DeleteToken(ctx context.Context, id string) error {
++	c.cache.clear()
+ 	resp, err := c.do(ctx, http.MethodDelete, "/auth/tokens/"+url.PathEscape(id)+"/", nil)
+ 	if err != nil {
+ 		return fmt.Errorf("deleting token %q: %w", id, err)
+diff -ruN a/internal/api/token_policy.go b/internal/api/token_policy.go
+--- a/internal/api/token_policy.go
++++ b/internal/api/token_policy.go
+@@ -51,6 +51,7 @@
+ // CreateTokenPolicy creates a new scoping policy for the given token.
+ // Pass nil for Domain, Subname, and/or Type to create the default policy.
+ func (c *Client) CreateTokenPolicy(ctx context.Context, tokenID string, opts CreateTokenPolicyOptions) (*TokenPolicy, error) {
++	c.cache.clear()
+ 	resp, err := c.do(ctx, http.MethodPost, tokenPoliciesPath(tokenID), opts)
+ 	if err != nil {
+ 		return nil, fmt.Errorf("creating token policy for token %q: %w", tokenID, err)
+@@ -68,25 +69,6 @@
+ 	return &policy, nil
+ }
+ 
+-// GetTokenPolicy retrieves a specific policy for the given token.
+-func (c *Client) GetTokenPolicy(ctx context.Context, tokenID, policyID string) (*TokenPolicy, error) {
+-	resp, err := c.do(ctx, http.MethodGet, tokenPolicyPath(tokenID, policyID), nil)
+-	if err != nil {
+-		return nil, fmt.Errorf("getting token policy %q for token %q: %w", policyID, tokenID, err)
+-	}
+-	defer resp.Body.Close() //nolint:errcheck
+-
+-	if err := checkResponse(resp, http.StatusOK); err != nil {
+-		return nil, fmt.Errorf("getting token policy %q for token %q: %w", policyID, tokenID, err)
+-	}
+-
+-	var policy TokenPolicy
+-	if err := json.NewDecoder(resp.Body).Decode(&policy); err != nil {
+-		return nil, fmt.Errorf("decoding get token policy response: %w", err)
+-	}
+-	return &policy, nil
+-}
+-
+ // ListTokenPolicies retrieves all scoping policies for the given token.
+ func (c *Client) ListTokenPolicies(ctx context.Context, tokenID string) ([]TokenPolicy, error) {
+ 	var allPolicies []TokenPolicy
+@@ -126,6 +108,7 @@
+ // UpdateTokenPolicy modifies the perm_write flag of an existing token policy.
+ // The domain, subname, and type fields are immutable after creation.
+ func (c *Client) UpdateTokenPolicy(ctx context.Context, tokenID, policyID string, opts UpdateTokenPolicyOptions) (*TokenPolicy, error) {
++	c.cache.clear()
+ 	resp, err := c.do(ctx, http.MethodPatch, tokenPolicyPath(tokenID, policyID), opts)
+ 	if err != nil {
+ 		return nil, fmt.Errorf("updating token policy %q for token %q: %w", policyID, tokenID, err)
+@@ -145,6 +128,7 @@
+ 
+ // DeleteTokenPolicy deletes a token policy by its ID.
+ func (c *Client) DeleteTokenPolicy(ctx context.Context, tokenID, policyID string) error {
++	c.cache.clear()
+ 	resp, err := c.do(ctx, http.MethodDelete, tokenPolicyPath(tokenID, policyID), nil)
+ 	if err != nil {
+ 		return fmt.Errorf("deleting token policy %q for token %q: %w", policyID, tokenID, err)
