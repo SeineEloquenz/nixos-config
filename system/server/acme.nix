@@ -1,6 +1,11 @@
 { config, lib, ... }:
 let
   hasCerts = config.security.acme.certs != { };
+
+  tokenFile = "${config.networking.hostName}/desec-acme-token";
+
+  domains = lib.concatMap (cert: [ cert.domain ] ++ cert.extraDomainNames)
+    (lib.attrValues config.security.acme.certs);
 in
 {
   options.services.nginx.virtualHosts = lib.mkOption {
@@ -32,8 +37,15 @@ in
 
     sops.secrets = lib.mkIf hasCerts {
       desec-acme-token = {
-        sopsFile = lib.mine.secretFile "${config.networking.hostName}/desec-acme-token";
+        sopsFile = lib.mine.secretFile tokenFile;
         format = "binary";
+      };
+    };
+
+    infra.desecTokens = lib.mkIf hasCerts {
+      acme = {
+        records = lib.genAttrs domains (domain: { name = "_acme-challenge.${domain}"; type = "TXT"; });
+        secret = { file = tokenFile; format = "env"; };
       };
     };
   };

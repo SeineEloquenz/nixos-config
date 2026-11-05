@@ -1,9 +1,9 @@
-{ lib, hostsInfo, acmeDomains, tfName, tf, ... }:
+{ lib, hostsInfo, certDomains, tfName, tf, ... }:
 let
   mailIp = hostsInfo.hosts.mail.targetHost;
 
   publicNames = lib.filter (name: !lib.hasSuffix ".${hostsInfo.internalDomain}" name && !hostsInfo.internalSites ? ${name})
-    (lib.unique (lib.concatLists (lib.attrValues acmeDomains)));
+    certDomains;
 
   siteCnames = domain: rrsets:
     let

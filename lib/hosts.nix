@@ -45,7 +45,8 @@ rec {
   , targetHost
   , tags ? []
   , system ? "x86_64-linux"
-  , hwProfile ? ../profiles/vm
+  , lxc ? null
+  , hwProfile ? if lxc != null then ../profiles/lxc else ../profiles/vm
   , sv
   , ... }: {
     pkgs = pkgsFor.${system};

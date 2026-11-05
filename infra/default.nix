@@ -23,9 +23,6 @@ let
     error_message = "${name} does not exist yet, create it with infra create";
   };
 
-  certNames = host: lib.concatMap (cert: [ cert.domain ] ++ cert.extraDomainNames)
-    (lib.attrValues host.config.security.acme.certs);
-
   backupJob = {
     vmid = map toString (lib.sort lib.lessThan
       (lib.mapAttrsToList (_: h: h.guestId) (lib.filterAttrs (_: isStateful) guests)));
@@ -43,10 +40,8 @@ in
     inherit hypervisor guests tf;
     tfName = builtins.replaceStrings [ "-" "." ] [ "_" "_" ];
 
-    acmeDomains = lib.filterAttrs (_: names: names != [ ]) (lib.mapAttrs (_: certNames) servers);
-
-    dyndnsRecords = lib.mapAttrs (_: host: host.config.services.dyndns.records)
-      (lib.filterAttrs (_: host: host.config.services.ddns-updater.enable) servers);
+    certDomains = lib.unique (lib.concatMap (host: lib.concatMap (cert: [ cert.domain ] ++ cert.extraDomainNames)
+      (lib.attrValues host.config.security.acme.certs)) (lib.attrValues servers));
   };
 
   terraform = {

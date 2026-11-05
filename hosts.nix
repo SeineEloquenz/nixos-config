@@ -194,7 +194,6 @@ rec {
       services = [ ./services/fancontrol ];
       targetHost = "10.0.0.103";
       lxc = { cores = 1; memory = 512; swap = 512; disk = 5; storage = "local-zfs"; devices = [ "/dev/ipmi0" ]; };
-      hwProfile = ./profiles/lxc;
       sv = "26.11";
     };
 
