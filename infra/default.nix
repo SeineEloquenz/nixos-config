@@ -8,7 +8,16 @@ let
 
   containers = lib.filterAttrs (_: h: h ? lxc) hostsInfo.hosts;
 
-  vmId = h: lib.toInt (lib.last (lib.splitString "." h.targetHost));
+  vmId = h:
+    let octets = lib.splitString "." h.targetHost;
+    in if lib.init octets == [ "10" "0" "0" ] && lib.toInt (lib.last octets) >= 100
+      then lib.toInt (lib.last octets)
+      else throw "${h.name} needs an address in 10.0.0.100-254, since its last octet is its guest ID";
+
+  exists = name: h: {
+    condition = "\${contains(keys(var.images), \"${name}\") || contains(concat(data.proxmox_virtual_environment_vms.existing.vms[*].vm_id, data.proxmox_virtual_environment_containers.existing.containers[*].vm_id), ${toString (vmId h)})}";
+    error_message = "${name} does not exist yet, create it with infra create";
+  };
 
   backedUp = map toString (lib.sort lib.lessThan (map vmId (lib.attrValues (lib.filterAttrs
     (_: h: lib.elem "stateful" (h.tags or [ ])) (vms // containers)))));
@@ -44,6 +53,10 @@ in
         method = "method.aes_gcm.state";
         enforced = true;
       };
+      plan = {
+        method = "method.aes_gcm.state";
+        enforced = true;
+      };
     };
   };
 
@@ -69,6 +82,10 @@ in
   };
 
   provider.proxmox.endpoint = "https://${nodeFqdn}:8006/";
+
+  data.proxmox_virtual_environment_vms.existing.node_name = node;
+
+  data.proxmox_virtual_environment_containers.existing.node_name = node;
 
   resource.proxmox_virtual_environment_file.image = {
     for_each = "\${var.images}";
@@ -117,6 +134,7 @@ in
       # Proxmox only lets a root@pam password login pass devices through, so infra create sets them with pct
       ignore_changes = [ "operating_system[0].template_file_id" "device_passthrough" ];
       prevent_destroy = lib.elem "stateful" (h.tags or [ ]);
+      precondition = exists name h;
     };
   }) containers;
 
@@ -159,6 +177,7 @@ in
     lifecycle = {
       ignore_changes = [ "disk[0].iothread" "disk[0].discard" "disk[0].ssd" "network_device" "serial_device" "description" "boot_order" ];
       prevent_destroy = lib.elem "stateful" (h.tags or [ ]);
+      precondition = exists name h;
     };
   }) vms;
 

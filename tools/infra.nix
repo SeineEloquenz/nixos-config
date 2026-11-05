@@ -41,6 +41,7 @@ in pkgs.writeShellApplication {
         if [ -f "$file" ] && [ "$(sops decrypt "$file")" = "$(jq -j --arg n "$name" '.[$n]' <<<"$secrets")" ]; then
           continue
         fi
+        mkdir -p "$(dirname "$file")"
         jq -j --arg n "$name" '.[$n]' <<<"$secrets" | sops encrypt --input-type binary --output-type json --filename-override "$file" /dev/stdin > "$file.tmp"
         mv "$file.tmp" "$file"
         git add --intent-to-add "$file"
@@ -88,8 +89,9 @@ in pkgs.writeShellApplication {
     tofu apply -auto-approve -target "proxmox_virtual_environment_file.image[\"$node\"]" >/dev/null
 
     if [ "$lxc" = true ]; then
-      pve=root@rack-0.pve.${hostsInfo.internalDomain}
-      vmid=''${node_ip##*.}
+      guest=$(jq -c --arg n "$node" '.resource.proxmox_virtual_environment_container[$n]' config.tf.json)
+      pve=root@$(jq -r .node_name <<<"$guest").pve.${hostsInfo.internalDomain}
+      vmid=$(jq -r .vm_id <<<"$guest")
       i=0
       for dev in $(nix eval --raw "$repo#hosts.hosts.$node.lxc.devices" --apply 'builtins.concatStringsSep " "'); do
         echo "Passing $dev through to $node..."
@@ -110,8 +112,8 @@ in pkgs.writeShellApplication {
     ssh "''${sshopts[@]}" "alexa@$node_ip" "\
       sudo install -m600 /tmp/hostkey /etc/ssh/ssh_host_ed25519_key && \
       sudo install -m644 /tmp/hostkey.pub /etc/ssh/ssh_host_ed25519_key.pub && \
-      sudo rm -f /tmp/hostkey /tmp/hostkey.pub && \
-      sudo reboot" || true
+      sudo rm -f /tmp/hostkey /tmp/hostkey.pub"
+    ssh "''${sshopts[@]}" "alexa@$node_ip" sudo reboot || true
 
     echo "$node is rebooting with its real host key, sops decrypts on boot."
   '';
