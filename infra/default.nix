@@ -1,26 +1,20 @@
-{ lib, hostsInfo, ... }:
+{ lib, hostsInfo, servers, ... }:
 let
-  node = "rack-0";
+  node = hostsInfo.hypervisor;
 
-  nodeFqdn = "${node}.pve.${hostsInfo.internalDomain}";
+  guests = lib.filterAttrs (_: h: h ? guestId) hostsInfo.hosts;
 
-  vms = lib.filterAttrs (_: h: h ? vm) hostsInfo.hosts;
+  vms = lib.filterAttrs (_: h: h ? vm) guests;
 
-  containers = lib.filterAttrs (_: h: h ? lxc) hostsInfo.hosts;
-
-  vmId = h:
-    let octets = lib.splitString "." h.targetHost;
-    in if lib.init octets == [ "10" "0" "0" ] && lib.toInt (lib.last octets) >= 100
-      then lib.toInt (lib.last octets)
-      else throw "${h.name} needs an address in 10.0.0.100-254, since its last octet is its guest ID";
+  containers = lib.filterAttrs (_: h: h ? lxc) guests;
 
   exists = name: h: {
-    condition = "\${contains(keys(var.images), \"${name}\") || contains(concat(data.proxmox_virtual_environment_vms.existing.vms[*].vm_id, data.proxmox_virtual_environment_containers.existing.containers[*].vm_id), ${toString (vmId h)})}";
+    condition = "\${contains(keys(var.images), \"${name}\") || contains(concat(data.proxmox_virtual_environment_vms.existing.vms[*].vm_id, data.proxmox_virtual_environment_containers.existing.containers[*].vm_id), ${toString h.guestId})}";
     error_message = "${name} does not exist yet, create it with infra create";
   };
 
-  backedUp = map toString (lib.sort lib.lessThan (map vmId (lib.attrValues (lib.filterAttrs
-    (_: h: lib.elem "stateful" (h.tags or [ ])) (vms // containers)))));
+  backedUp = map toString (lib.sort lib.lessThan (lib.mapAttrsToList (_: h: h.guestId)
+    (lib.filterAttrs (_: h: lib.elem "stateful" (h.tags or [ ])) guests)));
 
   backupJob = {
     vmid = backedUp;
@@ -35,9 +29,16 @@ in
   imports = [ ./dns.nix ./tokens.nix ./acme.nix ./node.nix ./firewall.nix ];
 
   _module.args = {
-    node = { name = node; fqdn = nodeFqdn; };
+    inherit node guests;
     id = builtins.replaceStrings [ "-" "." ] [ "_" "_" ];
-    guests = lib.mapAttrs (_: h: { id = vmId h; ip = h.targetHost; lxc = h ? lxc; }) (vms // containers);
+
+    acmeDomains = lib.filterAttrs (_: domains: domains != [ ]) (lib.mapAttrs
+      (_: host: lib.concatMap (cert: [ cert.domain ] ++ cert.extraDomainNames)
+        (lib.attrValues host.config.security.acme.certs))
+      servers);
+
+    dyndnsRecords = lib.mapAttrs (_: host: host.config.services.dyndns.records)
+      (lib.filterAttrs (_: host: host.config.services.ddns-updater.enable) servers);
   };
 
   terraform = {
@@ -81,15 +82,15 @@ in
     default = { };
   };
 
-  provider.proxmox.endpoint = "https://${nodeFqdn}:8006/";
+  provider.proxmox.endpoint = "https://${node.fqdn}:8006/";
 
-  data.proxmox_virtual_environment_vms.existing.node_name = node;
+  data.proxmox_virtual_environment_vms.existing.node_name = node.name;
 
-  data.proxmox_virtual_environment_containers.existing.node_name = node;
+  data.proxmox_virtual_environment_containers.existing.node_name = node.name;
 
   resource.proxmox_virtual_environment_file.image = {
     for_each = "\${var.images}";
-    node_name = node;
+    node_name = node.name;
     datastore_id = "local";
     content_type = "\${endswith(each.value, \".qcow2\") ? \"import\" : \"vztmpl\"}";
     source_file = {
@@ -99,8 +100,8 @@ in
   };
 
   resource.proxmox_virtual_environment_container = lib.mapAttrs (name: h: {
-    node_name = node;
-    vm_id = vmId h;
+    node_name = node.name;
+    vm_id = h.guestId;
     unprivileged = true;
     start_on_boot = true;
     features.nesting = true;
@@ -140,8 +141,8 @@ in
 
   resource.proxmox_virtual_environment_vm = lib.mapAttrs (name: h: {
     inherit name;
-    node_name = node;
-    vm_id = vmId h;
+    node_name = node.name;
+    vm_id = h.guestId;
     on_boot = true;
     bios = "seabios";
     scsi_hardware = "virtio-scsi-single";

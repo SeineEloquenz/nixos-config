@@ -4,9 +4,30 @@ let
     targetHost = ip;
     sv = "foreign";
   };
+
+  guestId = name: ip:
+    let octet = lib.removePrefix "${guestNet.prefix}." ip;
+    in if lib.hasPrefix "${guestNet.prefix}." ip && lib.toInt octet >= 100
+      then lib.toInt octet
+      else throw "${name} needs an address in ${guestNet.prefix}.100-254, since its last octet is its guest ID";
+
+  guestNet = rec {
+    prefix = "10.0.0";
+    cidr = "${prefix}.0/24";
+    gateway = "${prefix}.1";
+  };
 in
 rec {
+  inherit guestNet;
+
   internalDomain = "i.eloque.nz";
+
+  hypervisor = rec {
+    name = "rack-0";
+    fqdn = "${name}.pve.${internalDomain}";
+  };
+
+  nameservers = [ "1.1.1.1" "9.9.9.9" ];
 
   otlpDomain = "otlp.eloque.nz";
 
@@ -49,6 +70,8 @@ rec {
   hosts = lib.mapAttrs (name: value: (value // {
     inherit name;
     class = value.class or (if value.sv == "foreign" then "foreign" else "server");
+  } // lib.optionalAttrs (value ? vm || value ? lxc) {
+    guestId = guestId name value.targetHost;
   })) {
 
     ## Personal machines

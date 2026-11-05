@@ -1,17 +1,18 @@
 { pkgs
 , lib
 , inputs
+, hostsInfo
 , ... }:
 let
   sniRoutes = lib.concatStringsSep "\n      " (lib.mapAttrsToList
     (domain: site: "${domain} ${lib.mine.hostIp site.host}:443;")
-    (lib.filterAttrs (_: site: !(site ? allowFrom)) lib.mine.sites));
+    (lib.filterAttrs (_: site: !(site ? allowFrom)) hostsInfo.sites));
 
   # a port carried in addition to 443 serves one site, so it needs no SNI lookup
   extraPortRoutes = lib.listToAttrs (lib.concatMap
     (site: map (port: lib.nameValuePair (toString port) (lib.mine.hostIp site.host))
       (site.extraPorts or []))
-    (lib.attrValues lib.mine.sites));
+    (lib.attrValues hostsInfo.sites));
 
   extraPortServers = lib.concatStringsSep "\n" (lib.mapAttrsToList (port: ip:
     "server {\n"

@@ -1,5 +1,5 @@
-{ inputs, ... }:
+{ hostsInfo, ... }:
 
 {
-  networking.hosts = inputs.self.hosts.routing;
+  networking.hosts = hostsInfo.routing;
 }

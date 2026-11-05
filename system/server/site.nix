@@ -1,6 +1,6 @@
-{ config, lib, ... }:
+{ config, lib, hostsInfo, ... }:
 let
-  mine = lib.filterAttrs (_: site: site.host == config.networking.hostName) lib.mine.sites;
+  mine = lib.filterAttrs (_: site: site.host == config.networking.hostName) hostsInfo.sites;
 
   isInternal = site: site ? allowFrom;
 

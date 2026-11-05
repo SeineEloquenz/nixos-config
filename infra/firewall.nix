@@ -1,8 +1,6 @@
-{ lib, node, guests, ... }:
+{ lib, hostsInfo, node, guests, ... }:
 let
-  guestNet = "10.0.0.0/24";
-
-  target = g: if g.lxc then { container_id = g.id; } else { vm_id = g.id; };
+  target = g: if g ? lxc then { container_id = g.guestId; } else { vm_id = g.guestId; };
 
   drop = dest: { type = "out"; action = "DROP"; inherit dest; };
 in
@@ -40,8 +38,8 @@ in
     name = "egress";
     comment = "No new connections from guests to private networks besides the guest network";
     rule = [
-      (drop "10.0.0.1")
-      { type = "out"; action = "ACCEPT"; dest = guestNet; }
+      (drop hostsInfo.guestNet.gateway)
+      { type = "out"; action = "ACCEPT"; dest = hostsInfo.guestNet.cidr; }
       (drop "10.0.0.0/8")
       (drop "172.16.0.0/12")
       (drop "192.168.0.0/16")
@@ -51,7 +49,7 @@ in
   resource.proxmox_virtual_environment_firewall_ipset = lib.mapAttrs (_: g: target g // {
     node_name = node.name;
     name = "ipfilter-net0";
-    cidr = [{ name = g.ip; }];
+    cidr = [{ name = g.targetHost; }];
   }) guests;
 
   resource.proxmox_virtual_environment_firewall_options = lib.mapAttrs (name: g: target g // {

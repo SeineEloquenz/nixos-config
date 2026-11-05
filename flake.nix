@@ -58,7 +58,6 @@
     let
       system = "x86_64-linux";
 
-      pkgsOverlay = import ./pkgs { inherit lib inputs; };
 
       nixpkgsConfig = {
         allowUnfree = true;
@@ -113,35 +112,20 @@
 
       lib = nixpkgs.lib.extend (
         self: super:
-        let
-          mine = import ./lib {
-            lib = self;
-            inherit inputs hostsInfo commonModules serverModules clientModules pkgsFor;
-          };
-        in
-        { inherit mine; }
+        { mine = import ./lib { lib = self; inherit hostsInfo; }; }
         // home-manager.lib
       );
 
-      buildableHosts = lib.filterAttrs (name: value: (value.class or "foreign") != "foreign") hostsInfo.hosts;
+      hostBuilders = import ./lib/hosts.nix {
+        inherit lib inputs hostsInfo commonModules serverModules clientModules pkgsFor;
+      };
 
-      nixosConfigurations = lib.mapAttrs (name: value: lib.mine.mkHost value) buildableHosts;
+      buildableHosts = lib.filterAttrs (name: value: value.class != "foreign") hostsInfo.hosts;
 
-      serverSpecs = lib.mapAttrs (name: value: lib.mine.serverSpec value)
+      nixosConfigurations = lib.mapAttrs (name: value: hostBuilders.mkHost value) buildableHosts;
+
+      serverSpecs = lib.mapAttrs (name: value: hostBuilders.serverSpec value)
         (lib.filterAttrs (name: value: value.class == "server") hostsInfo.hosts);
-
-      acmeDomains = lib.filterAttrs (_: domains: domains != [ ]) (lib.mapAttrs
-        (_: host: lib.concatMap (cert: [ cert.domain ] ++ cert.extraDomainNames)
-          (lib.attrValues host.config.security.acme.certs))
-        (lib.filterAttrs (name: _: serverSpecs ? ${name}) nixosConfigurations));
-
-      dyndnsRecords = lib.mapAttrs
-        (_: host: map (s: {
-          inherit (s) domain;
-          subname = if (s.host or "@") == "@" then "" else s.host;
-          type = { ipv4 = "A"; ipv6 = "AAAA"; }.${s.ip_version};
-        }) (builtins.fromJSON host.config.sops.templates."ddns-updater.json".content).settings)
-        (lib.filterAttrs (name: host: serverSpecs ? ${name} && host.config.services.ddns-updater.enable) nixosConfigurations);
     in
     {
       inherit nixosConfigurations;
@@ -150,8 +134,7 @@
         meta = {
           description = "Fleet";
           nixpkgs = pkgs;
-          nodeNixpkgs = lib.mapAttrs (name: value: pkgsFor.${value.system})
-            (lib.filterAttrs (name: value: value.system != system) serverSpecs);
+          nodeNixpkgs = lib.mapAttrs (name: value: value.pkgs) serverSpecs;
           nodeSpecialArgs = lib.mapAttrs (name: value: value.specialArgs) serverSpecs;
         };
       } // lib.mapAttrs (name: value: { imports = value.modules; }) serverSpecs);
@@ -161,9 +144,13 @@
       packages.${system} =
         {
           inherit (pkgs) colmena;
-          infra = pkgs.callPackage ./tools/infra.nix { inherit (inputs) terranix; inherit hostsInfo acmeDomains dyndnsRecords; };
+          infra = pkgs.callPackage ./tools/infra.nix {
+            inherit (inputs) terranix;
+            inherit hostsInfo;
+            servers = lib.getAttrs (lib.attrNames serverSpecs) nixosConfigurations;
+          };
         }
-        // lib.filterAttrs (_: lib.isDerivation) (pkgsOverlay pkgs pkgs);
+        // lib.getAttrs (lib.attrNames (import ./pkgs { inherit lib inputs; } pkgs pkgs)) pkgs;
 
       checks.${system}.restock-watch = pkgs.runCommand "restock-watch-test" { } ''
         ${pkgs.python3}/bin/python3 ${./services/restock}/test_restock_watch.py && touch $out

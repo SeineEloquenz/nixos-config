@@ -8,7 +8,7 @@
   resource.proxmox_virtual_environment_dns.${node.name} = {
     node_name = node.name;
     domain = lib.removePrefix "${node.name}." node.fqdn;
-    servers = [ "1.1.1.1" "9.9.9.9" ];
+    servers = hostsInfo.nameservers;
   };
 
   resource.proxmox_virtual_environment_hosts.${node.name} = {

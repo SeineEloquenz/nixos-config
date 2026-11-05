@@ -1,8 +1,8 @@
 { pkgs
+, lib
 , terranix
 , hostsInfo
-, acmeDomains
-, dyndnsRecords
+, servers
 }:
 
 let
@@ -12,8 +12,15 @@ let
   config = terranix.lib.terranixConfiguration {
     inherit pkgs;
     modules = [ ../infra ];
-    extraArgs = { inherit hostsInfo acmeDomains dyndnsRecords; };
+    extraArgs = { inherit hostsInfo servers; };
   };
+
+  guests = pkgs.writeText "guests.json" (builtins.toJSON (lib.mapAttrs (_: h: {
+    ip = h.targetHost;
+    id = h.guestId;
+    lxc = h ? lxc;
+    devices = h.lxc.devices or [ ];
+  }) (lib.filterAttrs (_: h: h ? guestId) hostsInfo.hosts)));
 
 in pkgs.writeShellApplication {
   name = "infra";
@@ -71,11 +78,15 @@ in pkgs.writeShellApplication {
       exit 1
     fi
 
-    node_ip=$(nix eval --raw "$repo#hosts.hosts.$node.targetHost")
+    if ! guest=$(jq -ce --arg n "$node" '.[$n]' ${guests}); then
+      echo "$node is not a vm or lxc guest in hosts.nix" >&2
+      exit 1
+    fi
+    node_ip=$(jq -r .ip <<<"$guest")
+    lxc=$(jq -r .lxc <<<"$guest")
 
     echo "Building image for $node..."
     build="$repo#nixosConfigurations.$node.config.system.build"
-    lxc=$(nix eval "$repo#hosts.hosts.$node" --apply 'h: h ? lxc')
     if [ "$lxc" = true ]; then
       image=$(nix build --no-link --print-out-paths "$build.tarball")
       image=$(echo "$image"/tarball/*.tar.xz)
@@ -89,11 +100,10 @@ in pkgs.writeShellApplication {
     tofu apply -auto-approve -target "proxmox_virtual_environment_file.image[\"$node\"]" >/dev/null
 
     if [ "$lxc" = true ]; then
-      guest=$(jq -c --arg n "$node" '.resource.proxmox_virtual_environment_container[$n]' config.tf.json)
-      pve=root@$(jq -r .node_name <<<"$guest").pve.${hostsInfo.internalDomain}
-      vmid=$(jq -r .vm_id <<<"$guest")
+      pve=root@${hostsInfo.hypervisor.fqdn}
+      vmid=$(jq -r .id <<<"$guest")
       i=0
-      for dev in $(nix eval --raw "$repo#hosts.hosts.$node.lxc.devices" --apply 'builtins.concatStringsSep " "'); do
+      for dev in $(jq -r '.devices[]' <<<"$guest"); do
         echo "Passing $dev through to $node..."
         ssh "$pve" pct set "$vmid" "-dev$i" "$dev,mode=0600"
         i=$((i + 1))

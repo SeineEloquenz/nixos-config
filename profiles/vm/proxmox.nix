@@ -11,18 +11,7 @@
     "${modulesPath}/virtualisation/proxmox-image.nix"
   ];
 
-  proxmox = {
-    cloudInit.enable = false;
-
-    qemuConf = {
-      name = config.networking.hostName;
-    };
-
-    qemuExtraConf = {
-      cpu = "x86-64-v2-AES";
-      onboot = 1;
-    };
-  };
+  proxmox.cloudInit.enable = false;
 
   system.build.qcow2 = import "${modulesPath}/../lib/make-disk-image.nix" {
     inherit config lib pkgs;
