@@ -51,10 +51,18 @@ let
       };
     };
   };
+
+  onDesec = lib.mapAttrs' (domain: zone: lib.nameValuePair (builtins.replaceStrings [ "." ] [ "_" ] domain) (zone // { inherit domain; }))
+    (lib.filterAttrs (_: z: z.onDesec) zones);
 in
 {
-  resource.desec_records = lib.mapAttrs' (domain: zone: lib.nameValuePair (builtins.replaceStrings [ "." ] [ "_" ] domain) {
-    inherit domain;
-    rrsets = map (r: r // { ttl = 3600; }) (lib.attrValues (zone.rrsets // sites domain zone.rrsets));
-  }) (lib.filterAttrs (_: z: z.onDesec) zones);
+  resource.desec_domain = lib.mapAttrs (_: zone: {
+    name = zone.domain;
+    lifecycle.prevent_destroy = true;
+  }) onDesec;
+
+  resource.desec_records = lib.mapAttrs (key: zone: {
+    domain = "\${desec_domain.${key}.name}";
+    rrsets = map (r: r // { ttl = 3600; }) (lib.attrValues (zone.rrsets // sites zone.domain zone.rrsets));
+  }) onDesec;
 }

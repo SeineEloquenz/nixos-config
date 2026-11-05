@@ -23,9 +23,12 @@ let
   };
 in
 {
-  imports = [ ./dns.nix ./tokens.nix ./acme.nix ./node.nix ];
+  imports = [ ./dns.nix ./tokens.nix ./acme.nix ./node.nix ./firewall.nix ];
 
-  _module.args.node = { name = node; fqdn = nodeFqdn; };
+  _module.args = {
+    node = { name = node; fqdn = nodeFqdn; };
+    guests = lib.mapAttrs (_: h: { id = vmId h; ip = h.targetHost; lxc = h ? lxc; }) (vms // containers);
+  };
 
   terraform = {
     required_providers = {
