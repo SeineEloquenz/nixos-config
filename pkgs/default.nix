@@ -8,4 +8,5 @@ self: super:
   vscode-update-helper = super.callPackage ./vscode-update-helper {};
   wa-restore-exif = super.callPackage ./wa-restore-exif {};
   somedl = super.callPackage ./somedl {};
+  terraform-provider-desec = super.callPackage ./terraform-provider-desec {};
 }

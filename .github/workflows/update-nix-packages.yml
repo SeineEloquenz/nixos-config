@@ -10,11 +10,15 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        package:
-          - somedl
+        include:
+          - package: somedl
+          - package: terraform-provider-desec
+            # meta.position points into nixpkgs' mkProvider
+            package-file: pkgs/terraform-provider-desec/default.nix
     permissions:
       contents: write
       pull-requests: write
     uses: SeineEloquenz/ci/.github/workflows/update-nix-package.yml@main
     with:
       package: ${{ matrix.package }}
+      package-file: ${{ matrix.package-file || '' }}
