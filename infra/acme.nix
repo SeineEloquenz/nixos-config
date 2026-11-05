@@ -1,7 +1,5 @@
-{ node, ... }:
+{ node, id, ... }:
 let
-  id = builtins.replaceStrings [ "-" "." ] [ "_" "_" ];
-
   token = "acme_${id node.name}";
 in
 {

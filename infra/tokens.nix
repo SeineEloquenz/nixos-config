@@ -1,15 +1,11 @@
-{ lib, hostsInfo, acmeDomains, dyndnsRecords, node, ... }:
+{ lib, acmeDomains, dyndnsRecords, node, id, desecZones, ... }:
 let
-  zones = [ "eloque.nz" "a-linder.de" ];
-
-  id = builtins.replaceStrings [ "-" "." ] [ "_" "_" ];
-
   challenge = domain:
-    let zone = lib.findFirst (z: domain == z || lib.hasSuffix ".${z}" domain) (throw "${domain} is in no known zone") zones;
+    let zone = lib.findFirst (z: domain == z || lib.hasSuffix ".${z}" domain) (throw "${domain} is in no zone on deSEC") desecZones;
     in {
       key = id domain;
       domain = zone;
-      subname = lib.concatStringsSep "." ([ "_acme-challenge" ] ++ lib.optional (domain != zone) (lib.removeSuffix ".${zone}" domain));
+      subname = "_acme-challenge" + lib.optionalString (domain != zone) ".${lib.removeSuffix ".${zone}" domain}";
       type = "TXT";
     };
 
@@ -27,7 +23,7 @@ let
     // { "acme_${id node.name}" = acme node.name [ node.fqdn ] null; }
     // lib.mapAttrs' (holder: records: lib.nameValuePair "dyndns_${id holder}" {
       name = "dyndns ${holder}";
-      rrsets = map (r: r // { key = id (lib.concatStringsSep "." (lib.filter (s: s != "") [ r.subname r.domain ])) + "_${r.type}"; }) records;
+      rrsets = map (r: r // { key = id (lib.optionalString (r.subname != "") "${r.subname}." + r.domain) + "_${r.type}"; }) records;
       secret = {
         file = "${holder}/desec-token";
         content = token: token;

@@ -1,4 +1,4 @@
-{ lib, hostsInfo, acmeDomains, ... }:
+{ lib, hostsInfo, acmeDomains, id, ... }:
 let
   mailIp = hostsInfo.hosts.mail.targetHost;
 
@@ -10,7 +10,7 @@ let
       taken = map (r: r.subname) (lib.attrValues rrsets);
       subnames = map (lib.removeSuffix ".${domain}") (lib.filter (lib.hasSuffix ".${domain}") publicNames);
     in
-    lib.listToAttrs (map (subname: lib.nameValuePair "site_${builtins.replaceStrings [ "." ] [ "_" ] subname}" {
+    lib.listToAttrs (map (subname: lib.nameValuePair "site ${subname}" {
       inherit subname;
       type = "CNAME";
       rdata = [ "${domain}." ];
@@ -52,17 +52,18 @@ let
     };
   };
 
-  onDesec = lib.mapAttrs' (domain: zone: lib.nameValuePair (builtins.replaceStrings [ "." ] [ "_" ] domain) (zone // { inherit domain; }))
-    (lib.filterAttrs (_: z: z.onDesec) zones);
+  desecZones = lib.filterAttrs (_: z: z.onDesec) zones;
 in
 {
-  resource.desec_domain = lib.mapAttrs (_: zone: {
-    name = zone.domain;
-    lifecycle.prevent_destroy = true;
-  }) onDesec;
+  _module.args.desecZones = lib.attrNames desecZones;
 
-  resource.desec_records = lib.mapAttrs (key: zone: {
-    domain = "\${desec_domain.${key}.name}";
-    rrsets = map (r: r // { ttl = 3600; }) (lib.attrValues (zone.rrsets // sites zone.domain zone.rrsets));
-  }) onDesec;
+  resource.desec_domain = lib.mapAttrs' (domain: _: lib.nameValuePair (id domain) {
+    name = domain;
+    lifecycle.prevent_destroy = true;
+  }) desecZones;
+
+  resource.desec_records = lib.mapAttrs' (domain: zone: lib.nameValuePair (id domain) {
+    domain = "\${desec_domain.${id domain}.name}";
+    rrsets = map (r: r // { ttl = 3600; }) (lib.attrValues (zone.rrsets // sites domain zone.rrsets));
+  }) desecZones;
 }

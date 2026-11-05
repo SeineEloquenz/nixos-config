@@ -27,6 +27,7 @@ in
 
   _module.args = {
     node = { name = node; fqdn = nodeFqdn; };
+    id = builtins.replaceStrings [ "-" "." ] [ "_" "_" ];
     guests = lib.mapAttrs (_: h: { id = vmId h; ip = h.targetHost; lxc = h ? lxc; }) (vms // containers);
   };
 
