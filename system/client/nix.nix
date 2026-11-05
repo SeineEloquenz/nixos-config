@@ -1,4 +1,4 @@
-{ inputs, ... }:
+{ inputs, hostsInfo, ... }:
 {
   environment.etc."nix/inputs/nixpkgs".source = inputs.nixpkgs.outPath;
 
@@ -15,7 +15,7 @@
 
     settings = {
       trusted-substituters = [
-        "https://cache.i.eloque.nz:8501"
+        hostsInfo.cacheUrl
       ];
     };
   };

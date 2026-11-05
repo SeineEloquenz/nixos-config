@@ -98,7 +98,7 @@
           home-manager.backupFileExtension = "hm-backup";
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
-          home-manager.extraSpecialArgs = { inherit inputs lib; };
+          home-manager.extraSpecialArgs = { inherit inputs lib hostsInfo; };
           home-manager.sharedModules = [
             inputs.sops-nix.homeManagerModules.sops
             inputs.nix-index-db.homeModules.nix-index

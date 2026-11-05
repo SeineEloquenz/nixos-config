@@ -1,13 +1,13 @@
 { domain }:
 
-{ config, lib, pkgs, ... }:
+{ config, lib, pkgs, hostsInfo, ... }:
 
 let
   inherit (lib.mine) sso;
 
   httpPort = 3000;
   hostName = config.networking.hostName;      # "code"
-  sshDomain = "${hostName}.i.eloque.nz";       # internal DNS -> LAN/VPN SSH
+  sshDomain = "${hostName}.${hostsInfo.internalDomain}"; # internal DNS -> LAN/VPN SSH
 
   exe = lib.getExe config.services.forgejo.package;
 in

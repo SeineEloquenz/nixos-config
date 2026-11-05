@@ -1,7 +1,7 @@
-{ config, pkgs, lib, ... }:
+{ config, pkgs, lib, hostsInfo, ... }:
 let
 
-  internalDomain = "i.eloque.nz";
+  inherit (hostsInfo) internalDomain hypervisor;
 
   beforeInternalWildcard = lib.hm.dag.entryBefore [ "*.${internalDomain}" ];
 
@@ -41,12 +41,12 @@ in {
 
       "mail.eloque.nz" = guest;
 
-      "luks.rack-0.pve.${internalDomain}" = beforeInternalWildcard {
+      "luks.${hypervisor.fqdn}" = beforeInternalWildcard {
         user = "root";
         identityFile = "~/.ssh/rack-0";
       };
 
-      "rack-0.pve.${internalDomain}" = beforeInternalWildcard {
+      ${hypervisor.fqdn} = beforeInternalWildcard {
         user = "root";
         identityFile = "~/.ssh/rack-0";
       };
@@ -61,7 +61,7 @@ in {
         identityFile = "~/.ssh/id_ed25519";
       };
 
-      "10.0.0.*" = guest;
+      "${hostsInfo.guestNet.prefix}.*" = guest;
 
       "*.${internalDomain}" = guest;
 

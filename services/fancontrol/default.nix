@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, hostsInfo, ... }:
 
 let
 
@@ -17,7 +17,7 @@ let
       interval = 15;
     };
     hosts = [{
-      name = "rack-0";
+      name = hostsInfo.hypervisor.name;
       hysteresis = 3;
       temperatures = [ 30 37 55 ];
       speeds = [ 5 10 15 ];
