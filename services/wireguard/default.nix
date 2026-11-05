@@ -1,14 +1,13 @@
-{ interface
-, port
-, subnet }:
+{ interface }:
 
 { lib
+, hostsInfo
 , ... }:
 let
 
   wg = "wg0";
 
-  mkPeer = name: host: pubKey: { publicKey = pubKey; allowedIPs = [ "${subnet}.${toString host}/32" ]; };
+  inherit (hostsInfo) vpn;
 
 in
 {
@@ -21,20 +20,16 @@ in
   networking.nat.enable = true;
   networking.nat.externalInterface = interface;
   networking.nat.internalInterfaces = [ wg ];
-  networking.firewall.allowedUDPPorts = [ port ];
+  networking.firewall.allowedUDPPorts = [ vpn.port ];
 
   networking.wireguard.interfaces.${wg} = {
-    ips = [ "${subnet}.1/24" ];
+    ips = [ "${vpn.prefix}.1/24" ];
 
-    listenPort = port;
+    listenPort = vpn.port;
 
     privateKeyFile = "/etc/wireguard/private";
 
-    peers = [
-      (mkPeer "pres" 2 "dcibHPcaQeICuZPVzCSAdSMWFfhMu0Bm4l5jpfx6iGM=")
-      (mkPeer "op8t" 5 "qjLD3aZKtlPOIHFMIhOI2bdqqeawoFpqJHVnBvPiHjc=")
-      (mkPeer "y7" 7 "j9DoTZm9VBxNtzUMhCW/h/428ADJcPa8Z+sZ7V0XeHg=")
-      (mkPeer "pbs" 8 "mYFxrfw6OjL3imczKtbEAqjmZ8dqH5KT1y+45PYXdz8=")
-    ];
+    peers = map (name: { inherit (vpn.peers.${name}) publicKey; allowedIPs = [ "${vpn.ip name}/32" ]; })
+      (lib.sort (a: b: vpn.peers.${a}.id < vpn.peers.${b}.id) (lib.attrNames vpn.peers));
   };
 }

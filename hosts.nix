@@ -29,6 +29,27 @@ rec {
 
   nameservers = [ "1.1.1.1" "9.9.9.9" ];
 
+  lan = rec {
+    prefix = "192.168.100";
+    cidr = "${prefix}.0/24";
+  };
+
+  vpn = rec {
+    prefix = "10.100.0";
+    cidr = "${prefix}.0/24";
+    port = 51820;
+    endpoint = "eloque.nz:${toString port}";
+    serverKey = "bPmzguRkP08IsdOY36CQVVnSAoZ9I3E7rr9TRs/oDzU=";
+    ip = name: "${prefix}.${toString peers.${name}.id}";
+
+    peers = {
+      glados = { id = 2; publicKey = "dcibHPcaQeICuZPVzCSAdSMWFfhMu0Bm4l5jpfx6iGM="; };
+      op8t   = { id = 5; publicKey = "qjLD3aZKtlPOIHFMIhOI2bdqqeawoFpqJHVnBvPiHjc="; };
+      y7     = { id = 7; publicKey = "j9DoTZm9VBxNtzUMhCW/h/428ADJcPa8Z+sZ7V0XeHg="; };
+      pbs    = { id = 8; publicKey = "mYFxrfw6OjL3imczKtbEAqjmZ8dqH5KT1y+45PYXdz8="; };
+    };
+  };
+
   otlpDomain = "otlp.eloque.nz";
 
   # true disables local logins, so only flip it once every account is linked to Kanidm
@@ -79,7 +100,7 @@ rec {
     core-0 = mkForeign "192.168.100.1";
     core-1 = mkForeign "192.168.101.1";
     ha = mkForeign "192.168.101.129";
-    pbs = mkForeign "10.100.0.8";
+    pbs = mkForeign (vpn.ip "pbs");
     idrac-0 = mkForeign "192.168.100.130";
     "luks.rack-0.pve" = mkForeign "192.168.100.128";
     "rack-0.pve" = mkForeign "192.168.100.131";
@@ -163,10 +184,10 @@ rec {
           adBlock = true;
           hostIps = lib.mapAttrs (name: value: value.targetHost) (lib.filterAttrs (n: v: v ? targetHost) hosts);
           overrides = lib.mapAttrs (_: site: hosts.${site.host}.targetHost) internalSites;
-          allowedSubnets = [ "192.168.100" "10.100.0" ];
+          allowedSubnets = [ lan.prefix vpn.prefix ];
         })
         ./services/dyndns
-        (import ./services/wireguard { interface = "enu1u1u1"; port = 51820; subnet = "10.100.0"; })
+        (import ./services/wireguard { interface = "enu1u1u1"; })
         ./services/idrac6-kvm
       ];
       targetHost = ip;
