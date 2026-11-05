@@ -7,15 +7,31 @@ let
   drop = dest: { type = "out"; action = "DROP"; inherit dest; };
 in
 {
-  # with the node firewall on, the cluster input policy would also apply to rack-0 itself
-  resource.proxmox_node_firewall.${node.name} = {
+  resource.proxmox_virtual_environment_firewall_rules = lib.mapAttrs (_: g: target g // {
     node_name = node.name;
-    enabled = false;
+    rule = [{ security_group = "\${proxmox_virtual_environment_cluster_firewall_security_group.egress.name}"; }];
+  }) guests // {
+    ${node.name} = {
+      node_name = node.name;
+      rule = [
+        { type = "in"; action = "ACCEPT"; macro = "SSH"; }
+        { type = "in"; action = "ACCEPT"; proto = "tcp"; dport = "8006"; comment = "Web UI and API"; }
+        { type = "in"; action = "ACCEPT"; proto = "tcp"; dport = "3128"; comment = "SPICE proxy"; }
+        { type = "in"; action = "ACCEPT"; macro = "Ping"; }
+      ];
+    };
   };
 
+  resource.proxmox_node_firewall.${node.name} = {
+    node_name = node.name;
+    enabled = true;
+    depends_on = [ "proxmox_virtual_environment_firewall_rules.${node.name}" ];
+  };
+
+  # the input policy applies to rack-0 itself, guests set their own
   resource.proxmox_virtual_environment_cluster_firewall.cluster = {
     enabled = true;
-    input_policy = "ACCEPT";
+    input_policy = "DROP";
     output_policy = "ACCEPT";
     depends_on = [ "proxmox_node_firewall.${node.name}" ];
   };
@@ -36,11 +52,6 @@ in
     node_name = node.name;
     name = "ipfilter-net0";
     cidr = [{ name = g.ip; }];
-  }) guests;
-
-  resource.proxmox_virtual_environment_firewall_rules = lib.mapAttrs (_: g: target g // {
-    node_name = node.name;
-    rule = [{ security_group = "\${proxmox_virtual_environment_cluster_firewall_security_group.egress.name}"; }];
   }) guests;
 
   resource.proxmox_virtual_environment_firewall_options = lib.mapAttrs (name: g: target g // {
