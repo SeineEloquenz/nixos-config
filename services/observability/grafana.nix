@@ -31,6 +31,8 @@ in
     enable = true;
 
     settings = {
+      database.wal = true;
+
       server = {
         protocol = "http";
         http_addr = "127.0.0.1";

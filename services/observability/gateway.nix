@@ -192,7 +192,7 @@ in
 
           "logs/local" = {
             receivers = [ "journald" ];
-            processors = [ "memory_limiter" "resourcedetection" "transform/journal" "groupbyattrs/journal" "batch" ];
+            processors = [ "memory_limiter" "resource/host" "transform/journal" "groupbyattrs/journal" "batch" ];
             exporters = [ "otlphttp/loki" ];
           };
 
@@ -204,7 +204,7 @@ in
 
           "metrics/local" = {
             receivers = [ "hostmetrics" "prometheus" ];
-            processors = [ "memory_limiter" "resourcedetection" "resource/scrape" "batch" ];
+            processors = [ "memory_limiter" "resource/host" "resource/scrape" "batch" ];
             exporters = [ "prometheusremotewrite" ];
           };
         };

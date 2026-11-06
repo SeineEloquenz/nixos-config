@@ -102,16 +102,13 @@ in
           };
 
           processors = {
-            resourcedetection = {
-              detectors = [ "system" ];
-              system = {
-                hostname_sources = [ "os" ];
-                resource_attributes = {
-                  "host.name".enabled = true;
-                  "os.type".enabled = false;
-                };
-              };
-            };
+            "resource/host".attributes = [
+              {
+                key = "host.name";
+                value = host;
+                action = "upsert";
+              }
+            ];
 
             "resource/scrape" = {
               attributes = [
@@ -196,13 +193,13 @@ in
         service.pipelines = {
           logs = {
             receivers = [ "journald" ];
-            processors = [ "memory_limiter" "resourcedetection" "batch/logs" ];
+            processors = [ "memory_limiter" "resource/host" "batch/logs" ];
             exporters = [ "otlp" ];
           };
 
           metrics = {
             receivers = [ "hostmetrics" "prometheus" ];
-            processors = [ "memory_limiter" "resourcedetection" "resource/scrape" "batch" ];
+            processors = [ "memory_limiter" "resource/host" "resource/scrape" "batch" ];
             exporters = [ "otlp" ];
           };
         };
