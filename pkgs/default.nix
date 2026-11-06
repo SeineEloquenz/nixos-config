@@ -9,4 +9,5 @@ self: super:
   wa-restore-exif = super.callPackage ./wa-restore-exif {};
   somedl = super.callPackage ./somedl {};
   terraform-provider-desec = super.callPackage ./terraform-provider-desec {};
+  gtk-office-suite = super.callPackage ./gtk-office-suite {};
 }
