@@ -8,8 +8,8 @@ let
     logs
     prom
     loki
-    fsFilter
-    fsTotal
+    fsUsedPct
+    memUsedPct
     ;
 
   withoutLoginNoise = ''service_name!~"sshd@|user@"'';
@@ -72,8 +72,8 @@ in
           (tableTarget "A" "max by (host_name) (node_systemd_system_running)")
           (tableTarget "B" ''sum by (host_name) (node_systemd_unit_state{state="failed"})'')
           (tableTarget "C" "sum by (host_name) (system_cpu_load_average_1m)")
-          (tableTarget "D" ''100 * sum by (host_name) (system_memory_usage_bytes{state="used"}) / sum by (host_name) (system_memory_usage_bytes)'')
-          (tableTarget "E" "max by (host_name) (100 * sum by (host_name, mountpoint) (system_filesystem_usage_bytes${fsFilter}) / sum by (host_name, mountpoint) (system_filesystem_usage_bytes${fsTotal}))")
+          (tableTarget "D" (memUsedPct null))
+          (tableTarget "E" "max by (host_name) (${fsUsedPct null})")
           (tableTarget "F" "max by (host_name) (otelcol_process_uptime_total)")
         ];
         transformations = [

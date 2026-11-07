@@ -1,4 +1,4 @@
-{ config, lib, hostsInfo, ... }:
+{ config, lib, hostsInfo, dashboardLib, ... }:
 
 let
   secretDir = "/etc/grafana";
@@ -185,7 +185,7 @@ in
               title = "Filesystem above 85%";
               summary = "{{ $labels.mountpoint }} on {{ $labels.host_name }} is {{ humanize $values.A.Value }}% full.";
               datasourceUid = "prometheus";
-              expr = ''100 * sum by (host_name, mountpoint) (system_filesystem_usage_bytes{state="used", type=~"ext4|vfat"}) / sum by (host_name, mountpoint) (system_filesystem_usage_bytes{type=~"ext4|vfat"})'';
+              expr = dashboardLib.fsUsedPct null;
               over = 85;
               pending = "15m";
             })

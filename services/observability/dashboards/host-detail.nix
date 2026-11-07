@@ -5,6 +5,8 @@ let
     stat
     timeseries
     alertList
+    fsUsedPct
+    memUsedPct
     prom
     loki
     ;
@@ -52,14 +54,14 @@ in
       })
       (stat {
         title = "Memory used";
-        expr = ''100 * sum(system_memory_usage_bytes{host_name="$host", state="used"}) / sum(system_memory_usage_bytes{host_name="$host"})'';
+        expr = memUsedPct "$host";
         unit = "percent";
         thresholds = { mode = "absolute"; steps = [ { color = "green"; value = null; } { color = "yellow"; value = 80; } { color = "red"; value = 90; } ]; };
         x = 12; y = 0;
       })
       (stat {
         title = "Worst filesystem";
-        expr = ''max(100 * sum by (mountpoint) (system_filesystem_usage_bytes{host_name="$host", state="used", type=~"ext4|vfat"}) / sum by (mountpoint) (system_filesystem_usage_bytes{host_name="$host", type=~"ext4|vfat"}))'';
+        expr = "max(${fsUsedPct "$host"})";
         unit = "percent";
         thresholds = { mode = "absolute"; steps = [ { color = "green"; value = null; } { color = "yellow"; value = 75; } { color = "red"; value = 85; } ]; };
         x = 18; y = 0;
@@ -92,7 +94,7 @@ in
         title = "Filesystem used";
         targets = [ {
           refId = "A";
-          expr = ''100 * sum by (mountpoint) (system_filesystem_usage_bytes{host_name="$host", state="used", type=~"ext4|vfat"}) / sum by (mountpoint) (system_filesystem_usage_bytes{host_name="$host", type=~"ext4|vfat"})'';
+          expr = fsUsedPct "$host";
           legendFormat = "{{mountpoint}}";
           datasource = prom;
         } ];

@@ -6,8 +6,11 @@ let
   prom = { type = "prometheus"; uid = "prometheus"; };
   loki = { type = "loki"; uid = "loki"; };
 
-  fsFilter = ''{state="used", type=~"ext4|vfat"}'';
-  fsTotal = ''{type=~"ext4|vfat"}'';
+  select = host: matchers: "{${lib.concatStringsSep ", " (lib.optional (host != null) ''host_name="${host}"'' ++ matchers)}}";
+  fsTypes = ''type=~"ext4|vfat"'';
+
+  fsUsedPct = host: "100 * sum by (host_name, mountpoint) (system_filesystem_usage_bytes${select host [ ''state="used"'' fsTypes ]}) / sum by (host_name, mountpoint) (system_filesystem_usage_bytes${select host [ fsTypes ]})";
+  memUsedPct = host: "100 * sum by (host_name) (system_memory_usage_bytes${select host [ ''state="used"'' ]}) / sum by (host_name) (system_memory_usage_bytes${select host [ ]})";
 
   target = expr: {
     refId = "A";
@@ -203,8 +206,8 @@ in
       inherit
         prom
         loki
-        fsFilter
-        fsTotal
+        fsUsedPct
+        memUsedPct
         stat
         timeseries
         alertList

@@ -9,8 +9,8 @@ let
     tableTarget
     prom
     loki
-    fsFilter
-    fsTotal
+    fsUsedPct
+    memUsedPct
     ;
 in
 {
@@ -42,14 +42,14 @@ in
       })
       (stat {
         title = "Worst filesystem";
-        expr = "max(100 * sum by (host_name, mountpoint) (system_filesystem_usage_bytes${fsFilter}) / sum by (host_name, mountpoint) (system_filesystem_usage_bytes${fsTotal}))";
+        expr = "max(${fsUsedPct null})";
         unit = "percent";
         thresholds = { mode = "absolute"; steps = [ { color = "green"; value = null; } { color = "yellow"; value = 75; } { color = "red"; value = 85; } ]; };
         x = 12; y = 0; w = 4;
       })
       (stat {
         title = "Highest memory use";
-        expr = ''max(100 * sum by (host_name) (system_memory_usage_bytes{state="used"}) / sum by (host_name) (system_memory_usage_bytes))'';
+        expr = "max(${memUsedPct null})";
         unit = "percent";
         thresholds = { mode = "absolute"; steps = [ { color = "green"; value = null; } { color = "yellow"; value = 80; } { color = "red"; value = 90; } ]; };
         x = 16; y = 0; w = 4;
@@ -114,7 +114,7 @@ in
         title = "Memory used";
         targets = [ {
           refId = "A";
-          expr = ''100 * sum by (host_name) (system_memory_usage_bytes{state="used"}) / sum by (host_name) (system_memory_usage_bytes)'';
+          expr = memUsedPct null;
           legendFormat = "{{host_name}}";
           datasource = prom;
         } ];
@@ -126,7 +126,7 @@ in
         title = "Filesystem used";
         targets = [ {
           refId = "A";
-          expr = "100 * sum by (host_name, mountpoint) (system_filesystem_usage_bytes${fsFilter}) / sum by (host_name, mountpoint) (system_filesystem_usage_bytes${fsTotal})";
+          expr = fsUsedPct null;
           legendFormat = "{{host_name}} {{mountpoint}}";
           datasource = prom;
         } ];

@@ -5,6 +5,7 @@ let
     stat
     timeseries
     prom
+    memUsedPct
     ;
 in
 {
@@ -34,7 +35,7 @@ in
       })
       (stat {
         title = "obs memory used";
-        expr = ''100 * sum(system_memory_usage_bytes{host_name="obs", state="used"}) / sum(system_memory_usage_bytes{host_name="obs"})'';
+        expr = memUsedPct "obs";
         unit = "percent";
         x = 18; y = 0;
       })
