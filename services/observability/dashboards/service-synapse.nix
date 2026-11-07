@@ -30,7 +30,7 @@ in
       })
       (stat {
         title = "Cache hit ratio";
-        expr = "sum(synapse_util_caches_cache_hits) / sum(synapse_util_caches_cache)";
+        expr = "sum(rate(synapse_util_caches_cache_hits[5m])) / sum(rate(synapse_util_caches_cache[5m]))";
         unit = "percentunit";
         decimals = 3;
         x = 12; y = 0; w = 6;
