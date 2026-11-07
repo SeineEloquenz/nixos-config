@@ -134,10 +134,11 @@ in
       };
 
       processors = {
+        # shares the host with Loki, Prometheus and Grafana
         memory_limiter = {
           check_interval = "5s";
-          limit_percentage = 70;
-          spike_limit_percentage = 20;
+          limit_percentage = 25;
+          spike_limit_percentage = 10;
         };
 
         "transform/journal" = {
