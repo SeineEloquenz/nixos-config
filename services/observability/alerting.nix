@@ -130,10 +130,6 @@ in
 
     rules.settings = {
       apiVersion = 1;
-      deleteRules = map (h: {
-        orgId = 1;
-        uid = "fleet-host-down-${h}";
-      }) (reportingHosts ++ [ "stash" ]);
       groups = [
         {
           orgId = 1;
