@@ -66,6 +66,7 @@ rec {
     "code.eloque.nz"     = { host = "code";      port = 3000; };
     "depot.eloque.nz"    = { host = "depot";     port = 3333; };
     "docs.eloque.nz"     = { host = "docs";      port = 8000; };
+    "idrac.eloque.nz"    = { host = "dns";       port = 8080; allowFrom = [ lan.cidr ] ++ map vpn.ip (lib.remove "pbs" (lib.attrNames vpn.peers)); };
     "justshop.eloque.nz" = { host = "heap"; };
     "matrix.eloque.nz"   = { host = "matrix";    port = 8008; extraPorts = [ 8448 ]; };
     "music.eloque.nz"    = { host = "navidrome"; port = 4533; };
