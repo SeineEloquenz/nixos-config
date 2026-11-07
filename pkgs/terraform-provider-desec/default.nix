@@ -3,10 +3,10 @@
 (terraform-providers.mkProvider rec {
   owner = "timofurrer";
   repo = "terraform-provider-desec";
-  version = "0.6.3";
+  version = "0.6.4";
   rev = "v${version}";
-  hash = "sha256-+3Dh3GHSgGFLw0sGlex1Y7kxMfvR3K2bxcboXjWnDOs=";
-  vendorHash = "sha256-peMRKmrFKClyWHTEYJlu05ho1VjF+B7hK1Sr7r+gqDc=";
+  hash = "sha256-ko04UMXGzholQhTQ4y/kKp0m+Y94TKPRxDSCZUcmllY=";
+  vendorHash = "sha256-Qgm97rmsDVz7nxHSoJtUeUkKLBsuJtO8Bz1eNfDgpPw=";
   homepage = "https://registry.terraform.io/providers/timofurrer/desec";
   mkProviderGoModule = buildGo127Module;
 }).overrideAttrs {
