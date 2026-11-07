@@ -72,17 +72,9 @@ let
       isPaused = false;
     };
 
-  # a host that stops pushing disappears from Prometheus entirely, so absence has to be
-  # asserted per known host rather than derived from the data
-  # 25m rides through the nightly ISP reconnect that cuts mail off for ~17 min
-  hostDownRules = map (h: rule {
-    uid = "fleet-host-down-${h}";
-    title = "Host ${h} stopped reporting";
-    summary = "${h} has sent no telemetry for 25 minutes.";
-    datasourceUid = "prometheus";
-    expr = ''absent(otelcol_process_uptime_total{host_name="${h}"})'';
-    pending = "25m";
-  }) reportingHosts;
+  knownHosts = lib.concatMapStringsSep " or " (
+    h: ''label_replace(vector(1), "host_name", "${h}", "", "")''
+  ) reportingHosts;
 in
 {
   sops.secrets.grafana-smtp-password = {
@@ -138,13 +130,29 @@ in
 
     rules.settings = {
       apiVersion = 1;
+      deleteRules = map (h: {
+        orgId = 1;
+        uid = "fleet-host-down-${h}";
+      }) (reportingHosts ++ [ "stash" ]);
       groups = [
         {
           orgId = 1;
           name = "fleet";
           folder = "Fleet";
           interval = "1m";
-          rules = hostDownRules ++ [
+          rules = [
+
+            # a host that stops pushing disappears from Prometheus entirely, so absence is
+            # asserted against the known host list rather than derived from the data
+            # 25m rides through the nightly ISP reconnect that cuts mail off for ~17 min
+            (rule {
+              uid = "fleet-host-down";
+              title = "Host stopped reporting";
+              summary = "{{ $labels.host_name }} has sent no telemetry for 25 minutes.";
+              datasourceUid = "prometheus";
+              expr = "(${knownHosts}) unless on (host_name) group by (host_name) (otelcol_process_uptime_total)";
+              pending = "25m";
+            })
 
             (rule {
               uid = "fleet-unit-failed";
