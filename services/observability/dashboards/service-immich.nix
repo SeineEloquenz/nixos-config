@@ -94,7 +94,7 @@ in
         title = "Container log volume";
         targets = [ {
           refId = "A";
-          expr = ''sum(rate({host_name="cloud", service_name="immich-compose.service"}[5m]))'';
+          expr = ''sum(rate({host_name="cloud", service_name=~"immich_.+"}[5m]))'';
           legendFormat = "lines/s";
           datasource = loki;
         } ];
@@ -103,7 +103,7 @@ in
       })
 
       (logs {
-        expr = ''{host_name="cloud", service_name="immich-compose.service"}'';
+        expr = ''{host_name="cloud", service_name=~"immich_.+"}'';
         y = 33;
       })
     ];
