@@ -4,7 +4,6 @@ let
   inherit (dashboardLib)
     stat
     timeseries
-    alertList
     table
     tableTarget
     prom
@@ -26,50 +25,19 @@ in
       (stat {
         title = "Hosts reporting";
         expr = "count(count by (host_name) (otelcol_process_uptime_total))";
-        x = 0; y = 0; w = 4;
-      })
-      (stat {
-        title = "Degraded hosts";
-        expr = "count(node_systemd_system_running == 0) or vector(0)";
-        thresholds = { mode = "absolute"; steps = [ { color = "green"; value = null; } { color = "red"; value = 1; } ]; };
-        x = 4; y = 0; w = 4;
-      })
-      (stat {
-        title = "Failed units";
-        expr = ''count(node_systemd_unit_state{state="failed"} == 1) or vector(0)'';
-        thresholds = { mode = "absolute"; steps = [ { color = "green"; value = null; } { color = "red"; value = 1; } ]; };
-        x = 8; y = 0; w = 4;
-      })
-      (stat {
-        title = "Worst filesystem";
-        expr = "max(${fsUsedPct null})";
-        unit = "percent";
-        thresholds = { mode = "absolute"; steps = [ { color = "green"; value = null; } { color = "yellow"; value = 75; } { color = "red"; value = 85; } ]; };
-        x = 12; y = 0; w = 4;
-      })
-      (stat {
-        title = "Highest memory use";
-        expr = "max(${memUsedPct null})";
-        unit = "percent";
-        thresholds = { mode = "absolute"; steps = [ { color = "green"; value = null; } { color = "yellow"; value = 80; } { color = "red"; value = 90; } ]; };
-        x = 16; y = 0; w = 4;
+        x = 0; y = 0; w = 12;
       })
       (stat {
         title = "Log lines/sec";
         expr = ''sum(rate({host_name=~".+"}[5m]))'';
         ds = loki;
         decimals = 1;
-        x = 20; y = 0; w = 4;
-      })
-
-      (alertList {
-        title = "Firing alerts";
-        x = 0; y = 4;
+        x = 12; y = 0; w = 12;
       })
 
       (table {
         title = "Failed units";
-        x = 0; y = 10; w = 12; h = 7;
+        x = 0; y = 4; w = 12; h = 7;
         targets = [
           (tableTarget "A" ''node_systemd_unit_state{state="failed"} == 1'')
         ];
@@ -102,13 +70,13 @@ in
           datasource = loki;
         } ];
         ds = loki;
-        x = 12; y = 10; h = 7;
+        x = 12; y = 4; h = 7;
       })
 
       (timeseries {
         title = "Load average (1m)";
         targets = [ { refId = "A"; expr = "system_cpu_load_average_1m"; legendFormat = "{{host_name}}"; datasource = prom; } ];
-        x = 0; y = 17;
+        x = 0; y = 11;
       })
       (timeseries {
         title = "Memory used";
@@ -119,7 +87,7 @@ in
           datasource = prom;
         } ];
         unit = "percent";
-        x = 12; y = 17;
+        x = 12; y = 11;
       })
 
       (timeseries {
@@ -131,14 +99,14 @@ in
           datasource = prom;
         } ];
         unit = "percent";
-        x = 0; y = 25;
+        x = 0; y = 19;
       })
       (timeseries {
         title = "Log volume by host";
         targets = [ { refId = "A"; expr = ''sum by (host_name) (rate({host_name=~".+"}[5m]))''; legendFormat = "{{host_name}}"; datasource = loki; } ];
         ds = loki;
         stack = true;
-        x = 12; y = 25;
+        x = 12; y = 19;
       })
     ];
   };
