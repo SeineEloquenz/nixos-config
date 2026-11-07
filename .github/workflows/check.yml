@@ -1,0 +1,29 @@
+name: Check
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: cachix/install-nix-action@v31
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+            access-tokens = github.com=${{ secrets.GITHUB_TOKEN }}
+
+      - uses: DeterminateSystems/magic-nix-cache-action@v14
+
+      - name: Check flake
+        run: nix flake check --no-build
+
+      # flake check skips colmenaHive, which is what colmena deploys
+      - name: Evaluate fleet
+        run: nix eval --json .#colmenaHive.toplevel --apply 'builtins.mapAttrs (_: t: t.drvPath)'
