@@ -31,6 +31,8 @@ in
         # server = "https://acme-staging-v02.api.letsencrypt.org/directory";
       } // lib.optionalAttrs hasCerts {
         dnsProvider = "desec";
+        # ns2.desec.org, so the propagation check sees the fresh challenge and not a cached one
+        dnsResolver = "157.53.224.1:53";
         environmentFile = config.sops.secrets.desec-acme-token.path;
       };
     };
