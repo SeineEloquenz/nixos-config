@@ -15,7 +15,12 @@ in
 
     inherit port retentionTime;
 
-    scrapeConfigs = [ ];
+    # agents replay their disk queues in parallel after an outage, so samples arrive out of order
+    configText = ''
+      storage:
+        tsdb:
+          out_of_order_time_window: 1h
+    '';
 
     extraFlags = [
       "--web.enable-remote-write-receiver"

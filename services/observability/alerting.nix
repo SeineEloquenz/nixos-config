@@ -172,6 +172,15 @@ in
             })
 
             (rule {
+              uid = "fleet-metrics-dropped";
+              title = "Metrics export failing";
+              summary = "{{ $labels.host_name }} is failing to deliver metrics downstream.";
+              datasourceUid = "prometheus";
+              expr = ''sum by (host_name) (rate(otelcol_exporter_send_failed_metric_points_total[10m]))'';
+              pending = "25m";
+            })
+
+            (rule {
               uid = "fleet-filesystem-full";
               title = "Filesystem above 85%";
               summary = "{{ $labels.mountpoint }} on {{ $labels.host_name }} is {{ humanize $values.A.Value }}% full.";
