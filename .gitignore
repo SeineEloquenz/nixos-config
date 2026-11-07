@@ -5,3 +5,4 @@ infra/.terraform.lock.hcl
 infra/.terraform.tfstate.lock.info
 infra/config.tf.json
 infra/terraform.tfstate.*backup
+__pycache__/
