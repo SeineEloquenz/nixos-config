@@ -44,7 +44,7 @@ in {
     settings = {
 
       server = {
-        interface = [ "127.0.0.1" ip ];
+        interface = [ "127.0.0.1" "::1" ip ];
         access-control = (map (net: "${net}.0/24 allow") allowedSubnets) ++ [
           "127.0.0.0/24 allow"
         ];
