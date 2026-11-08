@@ -35,6 +35,7 @@
 
   environment.systemPackages = with pkgs; [
     piper
+    fate-of-the-galaxy
   ];
 
   environment.etc = let
