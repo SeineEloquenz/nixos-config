@@ -52,8 +52,7 @@ rec {
 
   otlpDomain = "otlp.eloque.nz";
 
-  # true disables local logins, so only flip it once every account is linked to Kanidm
-  ssoOnly = false;
+  ssoOnly = true;
 
   cacheUrl = "https://cache.${internalDomain}:8501";
 
