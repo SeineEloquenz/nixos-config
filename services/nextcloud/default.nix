@@ -108,7 +108,6 @@ in {
       # downloads of large files mid-transfer with a 500
       "davstorage.request_timeout" = 600;
 
-      allow_multiple_user_backends = if lib.mine.sso.only then 0 else 1;
       token_auth_enforced = lib.mine.sso.only;
       user_oidc.use_pkce = true;
 
@@ -183,6 +182,8 @@ in {
         --mapping-uid=preferred_username \
         --mapping-display-name=name \
         --mapping-email=email
+      ${config.services.nextcloud.occ}/bin/nextcloud-occ config:app:set user_oidc allow_multiple_user_backends \
+        --type=string --lazy --value=${if lib.mine.sso.only then "0" else "1"}
     '';
   };
 
