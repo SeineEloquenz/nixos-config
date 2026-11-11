@@ -3,7 +3,7 @@
 { lib
 , ... }:
 let
-  version = "v3.4.0";
+  version = "v3.4.1";
 in
 {
   imports = [
