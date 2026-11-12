@@ -284,11 +284,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1793035380,
-        "narHash": "sha256-OsVGkPkPCibNvNpguCWWRyeyFdb94eC9gK3jEQG1w8E=",
+        "lastModified": 1794501516,
+        "narHash": "sha256-hLec8GQylz2KKSsDe7gbvlZ4GhIrYyUfv5tItq4iOrQ=",
         "owner": "SeineEloquenz",
         "repo": "nc-sync",
-        "rev": "b70b1375bfcbaca6a68030982f2ad1250698bd8e",
+        "rev": "1ab2b02068a0176f0ea88a765779528a64956ef9",
         "type": "github"
       },
       "original": {
