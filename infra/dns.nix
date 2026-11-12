@@ -32,7 +32,6 @@ let
 
   zones = {
     "eloque.nz" = {
-      onDesec = true;
       rrsets = mailRecords "eloque.nz" // {
         caa = { subname = ""; type = "CAA"; rdata = [ ''128 issue "letsencrypt.org"'' ]; };
         mx = { subname = ""; type = "MX"; rdata = [ "10 mail.eloque.nz." ]; };
@@ -42,7 +41,6 @@ let
     };
 
     "a-linder.de" = {
-      onDesec = false;
       rrsets = mailRecords "a-linder.de" // {
         apex = { subname = ""; type = "A"; rdata = [ "46.38.243.234" ]; };
         www = { subname = "www"; type = "CNAME"; rdata = [ "a-linder.de." ]; };
@@ -51,19 +49,17 @@ let
       };
     };
   };
-
-  desecZones = lib.filterAttrs (_: z: z.onDesec) zones;
 in
 {
-  _module.args.desecZones = lib.attrNames desecZones;
+  _module.args.desecZones = lib.attrNames zones;
 
   resource.desec_domain = lib.mapAttrs' (domain: _: lib.nameValuePair (tfName domain) {
     name = domain;
     lifecycle.prevent_destroy = true;
-  }) desecZones;
+  }) zones;
 
   resource.desec_records = lib.mapAttrs' (domain: zone: lib.nameValuePair (tfName domain) {
     domain = tf "desec_domain.${tfName domain}.name";
     rrsets = map (r: r // { ttl = 3600; }) (lib.attrValues (zone.rrsets // siteCnames domain zone.rrsets));
-  }) desecZones;
+  }) zones;
 }
