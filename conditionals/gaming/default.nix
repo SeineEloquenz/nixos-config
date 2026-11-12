@@ -39,13 +39,17 @@
   ];
 
   environment.etc = let
-    hashed = "${pkgs.cacert.hashed}/etc/ssl/certs";
-  in lib.mapAttrs' (name: _: {
-    name = "ssl/certs/${name}";
-    value = {
-      source = "${hashed}/${name}";
-    };
-  }) (builtins.readDir hashed);
+    etc = config.environment.etc;
+  in {
+    "ssl/certs".source = pkgs.runCommand "etc-ssl-certs" {} ''
+      mkdir $out
+      ln -s ${pkgs.cacert.hashed}/etc/ssl/certs/* $out/
+      ln -s ${etc."ssl/certs/ca-bundle.crt".source} $out/ca-bundle.crt
+      ln -s ${etc."ssl/certs/ca-certificates.crt".source} $out/ca-certificates.crt
+    '';
+    "ssl/certs/ca-bundle.crt".enable = false;
+    "ssl/certs/ca-certificates.crt".enable = false;
+  };
 
   networking.hosts = {
     "127.0.0.1" = [
