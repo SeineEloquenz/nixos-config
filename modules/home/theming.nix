@@ -53,9 +53,17 @@ in {
 
     home.file.".face".source = osConfig.users.users.${config.home.username}.icon;
 
+    home.pointerCursor = {
+      enable = true;
+      name = theming.cursorTheme.name;
+      package = theming.cursorTheme.package;
+      size = 24;
+      gtk.enable = true;
+    };
+
     gtk = with theming; {
       enable = true;
-      inherit cursorTheme iconTheme font;
+      inherit iconTheme font;
     };
 
     dconf.settings = {
