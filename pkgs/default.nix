@@ -2,6 +2,7 @@
 self: super:
 
 {
+  gta-fix = super.callPackage ./gta-fix {};
   orca-slicer = super.callPackage ./orca-slicer { orca-slicer = super.orca-slicer; };
   ubports = super.callPackage ./ubports.nix {};
   photoloc = super.callPackage ./photoloc {};
