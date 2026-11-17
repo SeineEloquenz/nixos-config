@@ -11,7 +11,7 @@ let
   maxSampleAge = "168h";
   maxLabelsPerSeries = 15;
   ingestRateMb = 4;
-  ingestBurstMb = 8;
+  ingestBurstMb = 16;
   perStreamRateLimit = "1MB";
   perStreamBurst = "4MB";
   maxStreams = 5000;

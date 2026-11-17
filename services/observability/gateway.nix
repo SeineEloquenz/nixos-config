@@ -169,6 +169,13 @@ in
         };
 
         "groupbyattrs/journal".keys = [ "service.name" ];
+
+        # a full 8192-line batch is about 4 MB, so a few concurrent sends exhaust Loki's ingestion burst
+        "batch/loki" = {
+          send_batch_size = 2048;
+          send_batch_max_size = 2048;
+          timeout = "10s";
+        };
       };
 
       exporters = {
@@ -187,13 +194,13 @@ in
         pipelines = {
           logs = {
             receivers = [ "otlp" ];
-            processors = [ "memory_limiter" "transform/journal" "groupbyattrs/journal" "batch" ];
+            processors = [ "memory_limiter" "transform/journal" "groupbyattrs/journal" "batch/loki" ];
             exporters = [ "otlphttp/loki" ];
           };
 
           "logs/local" = {
             receivers = [ "journald" ];
-            processors = [ "memory_limiter" "resource/host" "transform/journal" "groupbyattrs/journal" "batch" ];
+            processors = [ "memory_limiter" "resource/host" "transform/journal" "groupbyattrs/journal" "batch/loki" ];
             exporters = [ "otlphttp/loki" ];
           };
 
