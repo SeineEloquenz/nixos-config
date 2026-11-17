@@ -69,6 +69,7 @@ rec {
     "matrix.eloque.nz"   = { host = "matrix";    port = 8008; extraPorts = [ 8448 ]; };
     "music.eloque.nz"    = { host = "navidrome"; port = 4533; };
     "obs.eloque.nz"      = { host = "obs";       port = 3000; allowFrom = [ hosts.dns.targetHost ]; };
+    "ori.eloque.nz"      = { host = "ori"; };
     "photos.eloque.nz"   = { host = "cloud";     port = 2283; };
     "quits.eloque.nz"    = { host = "heap";      port = 8080; };
     "recipes.eloque.nz"  = { host = "recipes";   port = 8080; };
@@ -290,6 +291,13 @@ rec {
       targetHost = "10.0.0.246";
       vm = { cores = 2; sockets = 1; memory = 8192; disk = 32; storage = "vmpool"; };
       tags = [ "stateful" ];
+      sv = "26.11";
+    };
+
+    ori = {
+      services = [ ./services/open-road-incidents ./services/open-fuel-prices ];
+      targetHost = "10.0.0.237";
+      vm = { cores = 4; sockets = 1; memory = 16384; disk = 150; storage = "vmpool"; };
       sv = "26.11";
     };
 

@@ -43,6 +43,12 @@
     justshop.url = "github:SeineEloquenz/justshop";
     justshop.inputs.nixpkgs.follows = "nixpkgs";
 
+    open-road-incidents.url = "github:SeineEloquenz/open-road-incidents";
+    open-road-incidents.inputs.nixpkgs.follows = "nixpkgs";
+
+    open-fuel-prices.url = "github:SeineEloquenz/open-fuel-prices";
+    open-fuel-prices.inputs.nixpkgs.follows = "nixpkgs";
+
     navidrome-dl.url = "github:SeineEloquenz/navidrome/dl";
     navidrome-dl.inputs.nixpkgs.follows = "nixpkgs";
 
@@ -86,6 +92,8 @@
         inputs.quits.nixosModules.quits-server
         inputs.quits.nixosModules.quits-web
         inputs.justshop.nixosModules.default
+        inputs.open-road-incidents.nixosModules.default
+        inputs.open-fuel-prices.nixosModules.default
         inputs.nixos-mail.nixosModules.default
         inputs.idrac-kvm.nixosModules.web
         ./system/server

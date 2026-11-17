@@ -24,7 +24,13 @@ keys:
   - &obs age1pkhms78nc8uzhunk4zfxjfssymzw7ll3cuuu90p7fdj607a3syfsk4jkqr
   - &auth age1t72uq8r2stnpse3yf422yujnqpfdj4xg54xedsgnqay575p8xfvs7302na
   - &fancontrol-0 age1pydauw958ws3f57ws6rxckczf9jdpx9qhnz6h09n2pjave7ht50s4wwf35
+  - &ori age180zcvqpc0crkatx248pjd56n4pu3ckznz4zqk0ax8typ8fn3hehquws474
 creation_rules:
+  - path_regex: ^secrets/ori/
+    key_groups:
+      - age:
+          - *admin
+          - *ori
   - path_regex: ^secrets/fancontrol-0/
     key_groups:
       - age:

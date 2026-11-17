@@ -397,6 +397,46 @@
         "type": "github"
       }
     },
+    "open-fuel-prices": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1794866957,
+        "narHash": "sha256-BeFNSvrOxb7mBnuUJg6BZUcWRiisThVyLYkJnsrpDUw=",
+        "owner": "SeineEloquenz",
+        "repo": "open-fuel-prices",
+        "rev": "40e47a15097056c37b0cee395edfbe103d7a8676",
+        "type": "github"
+      },
+      "original": {
+        "owner": "SeineEloquenz",
+        "repo": "open-fuel-prices",
+        "type": "github"
+      }
+    },
+    "open-road-incidents": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1794883043,
+        "narHash": "sha256-HnTqXVnGe6NQXQbIaZ6VvIpO7eTyLEPtR1oImf+55mc=",
+        "owner": "SeineEloquenz",
+        "repo": "open-road-incidents",
+        "rev": "700c44cbfadd2b659df318808155e7bf25027fa2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "SeineEloquenz",
+        "repo": "open-road-incidents",
+        "type": "github"
+      }
+    },
     "quits": {
       "inputs": {
         "nixpkgs": [
@@ -452,6 +492,8 @@
         "nix-index-db": "nix-index-db",
         "nixos-mail": "nixos-mail",
         "nixpkgs": "nixpkgs",
+        "open-fuel-prices": "open-fuel-prices",
+        "open-road-incidents": "open-road-incidents",
         "quits": "quits",
         "quits-web": "quits-web",
         "sops-nix": "sops-nix",
