@@ -107,8 +107,6 @@ in {
         localhost
       ] ++ extraDomains;
 
-      "integrity.check.disabled" = true;
-
       # notify_push connects from loopback and must be trusted to pass on client addresses
       trusted_proxies = [ "127.0.0.1" ];
 
