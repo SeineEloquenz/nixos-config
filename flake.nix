@@ -57,6 +57,9 @@
 
     idrac-kvm.url = "github:SeineEloquenz/idrac-6-rs";
     idrac-kvm.inputs.nixpkgs.follows = "nixpkgs";
+
+    trackinsight-proxy.url = "github:SeineEloquenz/trackinsight-proxy";
+    trackinsight-proxy.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =

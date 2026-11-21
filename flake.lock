@@ -497,7 +497,8 @@
         "quits": "quits",
         "quits-web": "quits-web",
         "sops-nix": "sops-nix",
-        "terranix": "terranix"
+        "terranix": "terranix",
+        "trackinsight-proxy": "trackinsight-proxy"
       }
     },
     "rust-overlay": {
@@ -591,6 +592,26 @@
       "original": {
         "owner": "terranix",
         "repo": "terranix",
+        "type": "github"
+      }
+    },
+    "trackinsight-proxy": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795300745,
+        "narHash": "sha256-SxhXeTg+Qr/UeRsPHzBnY7VGkFpCmS6793sh1i4P0A4=",
+        "owner": "SeineEloquenz",
+        "repo": "trackinsight-proxy",
+        "rev": "c7fc0548858bfa518a499b31aec4f3a43ceb5d62",
+        "type": "github"
+      },
+      "original": {
+        "owner": "SeineEloquenz",
+        "repo": "trackinsight-proxy",
         "type": "github"
       }
     }
