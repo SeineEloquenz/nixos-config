@@ -271,7 +271,7 @@ rec {
     };
 
     matrix = {
-      services = [ (import ./services/matrix { domain = "eloque.nz"; }) ];
+      services = [ (import ./services/tuwunel { domain = "eloque.nz"; }) ];
       targetHost = "10.0.0.249";
       vm = { cores = 4; sockets = 1; memory = 8192; disk = 16; storage = "local-zfs"; };
       tags = [ "stateful" ];

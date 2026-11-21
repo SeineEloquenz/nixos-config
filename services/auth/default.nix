@@ -118,9 +118,9 @@ let
       originUrl = "https://docs.${domain}/accounts/oidc/kanidm/login/callback/";
       originLanding = "https://docs.${domain}";
     };
-    synapse = {
+    matrix = {
       displayName = "Matrix";
-      originUrl = "https://matrix.${domain}/_synapse/client/oidc/callback";
+      originUrl = "https://matrix.${domain}/_matrix/client/unstable/login/sso/callback/matrix";
       originLanding = "https://matrix.${domain}";
     };
     tandoor = {
