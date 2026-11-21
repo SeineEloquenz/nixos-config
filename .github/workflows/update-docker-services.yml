@@ -14,11 +14,6 @@ jobs:
         include:
           - service: immich
             upstream_repo: immich-app/immich
-          - service: ghostfolio
-            upstream_repo: SeineEloquenz/ghostfolio
-            version_source: tags
-            strip_v_prefix: true
-            release_notes_repo: ghostfolio/ghostfolio
 
     steps:
       - name: Checkout repository

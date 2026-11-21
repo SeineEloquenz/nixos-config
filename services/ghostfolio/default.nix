@@ -1,61 +1,51 @@
 { config
 , lib
+, inputs
 , ... }:
 let
   inherit (lib.mine) sso;
 
-  version = "3.98.0";
-  dataDir = "/var/lib/ghostfolio";
+  rootUrl = "https://depot.eloque.nz";
 in
 {
   imports = [
-    (lib.mine.dockerCompose {
-      name = "ghostfolio";
-      inherit version;
-      composeFile = ./docker-compose.yml;
-      secretEnvFiles = [ "/etc/ghostfolio/secrets.env" ];
-      restartTriggers = [ config.sops.templates."ghostfolio-oidc.env".content ];
-      env = ''
-        DATA_DIR=${dataDir}
-        VERSION=${version}
-
-        COMPOSE_PROJECT_NAME=ghostfolio
-
-        NO_COLOR=1
-
-        # CACHE
-        REDIS_HOST=redis
-        REDIS_PORT=6379
-
-        # POSTGRES
-        POSTGRES_DB=ghostfolio-db
-        POSTGRES_USER=user
-
-        # VARIOUS
-        ROOT_URL=https://depot.eloque.nz
-        DATABASE_URL=postgresql://''${POSTGRES_USER}:''${POSTGRES_PASSWORD}@postgres:5432/''${POSTGRES_DB}?connect_timeout=300
-
-        # AUTH
-        ENABLE_FEATURE_AUTH_OIDC=true
-        ENABLE_FEATURE_AUTH_TOKEN=${lib.boolToString (!sso.only)}
-        OIDC_ISSUER=${sso.issuer "ghostfolio"}
-        OIDC_CLIENT_ID=ghostfolio
-        OIDC_CALLBACK_URL=https://depot.eloque.nz/api/auth/oidc/callback
-      '';
-    })
+    ./module.nix
+    inputs.trackinsight-proxy.nixosModules.default
   ];
 
   sops.secrets.oidc-ghostfolio = sso.secret "ghostfolio";
-  sops.templates."ghostfolio-oidc.env" = {
-    path = "/etc/ghostfolio/oidc.env";
-    content = ''
-      OIDC_CLIENT_SECRET=${config.sops.placeholder.oidc-ghostfolio}
-    '';
-  };
+  sops.templates."ghostfolio-oidc.env".content = ''
+    OIDC_CLIENT_SECRET=${config.sops.placeholder.oidc-ghostfolio}
+  '';
 
   sops.secrets.ghostfolio-env = {
     sopsFile = lib.mine.secretFile "depot/ghostfolio-env";
     format = "binary";
-    path = "/etc/ghostfolio/secrets.env";
   };
+
+  services.ghostfolio = {
+    enable = true;
+
+    settings = {
+      ROOT_URL = rootUrl;
+      NO_COLOR = true;
+
+      ENABLE_FEATURE_AUTH_OIDC = true;
+      ENABLE_FEATURE_AUTH_TOKEN = !sso.only;
+      OIDC_ISSUER = sso.issuer "ghostfolio";
+      OIDC_CLIENT_ID = "ghostfolio";
+      OIDC_CALLBACK_URL = "${rootUrl}/api/auth/oidc/callback";
+    };
+
+    environmentFiles = [
+      config.sops.secrets.ghostfolio-env.path
+      config.sops.templates."ghostfolio-oidc.env".path
+    ];
+  };
+
+  systemd.services.ghostfolio.restartTriggers = [
+    config.sops.templates."ghostfolio-oidc.env".content
+  ];
+
+  services.trackinsight-proxy.enable = true;
 }
