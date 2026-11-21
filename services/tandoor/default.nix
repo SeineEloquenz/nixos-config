@@ -70,16 +70,17 @@ in
   };
 
   systemd.services.tandoor-recipes.serviceConfig = {
-    WorkingDirectory = lib.mkForce "/var/lib/tandoor-recipes";
     EnvironmentFile = [
       "/etc/tandoor-secrets.env"
       config.sops.templates."tandoor-oidc.env".path
     ];
-    DynamicUser = lib.mkForce false;
+    # nginx serves uploaded media through the tandoor group
+    UMask = lib.mkForce "0027";
   };
 
+  users.users.nginx.extraGroups = [ group ];
+
   services.nginx = {
-    inherit user;
     enable = true;
 
     virtualHosts."recipes.${domain}".locations."/media/".alias = "/var/lib/tandoor-recipes/media/";
