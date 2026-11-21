@@ -80,28 +80,18 @@ in {
 
     extraApps = {
       inherit (package.packages.apps)
+        calendar
         checksum
         contacts
         dav_push
         files_automatedtagging
+        forms
         gpoddersync
         groupfolders
         impersonate
         previewgenerator
         quota_warning
         user_oidc;
-
-      # nixpkgs lags behind the installed version, and Nextcloud does not support app downgrades
-      calendar = pkgs.fetchNextcloudApp {
-        url = "https://github.com/nextcloud-releases/calendar/releases/download/v6.7.0/calendar-v6.7.0.tar.gz";
-        hash = "sha256-PY4kcWMg7OeiTClmeB85xLI2F+5EI4aK0vETqsrICs4=";
-        license = "agpl3Plus";
-      };
-      forms = pkgs.fetchNextcloudApp {
-        url = "https://github.com/nextcloud-releases/forms/releases/download/v5.4.3/forms-v5.4.3.tar.gz";
-        hash = "sha256-fB48oZDFJpSOVKI1+++NNQgh0kt80QMfzplQhjxBq0g=";
-        license = "agpl3Plus";
-      };
     };
 
     # push notifications for sync clients; the module adds the app and the /push/ location.
