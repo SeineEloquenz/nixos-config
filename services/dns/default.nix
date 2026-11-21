@@ -11,21 +11,13 @@ let
 
   ignores = [ "click.discord.com" ];
 
-  adblockLocalZones = pkgs.stdenv.mkDerivation {
-    name = "unbound-zones-adblock";
-
-    src = pkgs.stevenblack-blocklist + "/hosts";
-
-    phases = [ "installPhase" ];
-
-    installPhase = ''
-      ${pkgs.gawk}/bin/awk '{sub(/\r$/,"")} {sub(/^127\.0\.0\.1/,"0.0.0.0")} BEGIN { OFS = "" } NF == 2 && $1 == "0.0.0.0" { print "local-zone: \"", $2, "\" static"}' $src | tr '[:upper:]' '[:lower:]' | sort -u | grep -v ${lib.concatStringsSep "|" ignores } >  $out
-    '';
-  };
+  adblockLocalZones = pkgs.runCommand "unbound-zones-adblock" { } ''
+    ${lib.getExe pkgs.gawk} '{sub(/\r$/,"")} {sub(/^127\.0\.0\.1/,"0.0.0.0")} BEGIN { OFS = "" } NF == 2 && $1 == "0.0.0.0" { print "local-zone: \"", $2, "\" static"}' ${pkgs.stevenblack-blocklist}/hosts | tr '[:upper:]' '[:lower:]' | sort -u | grep -v ${lib.concatStringsSep "|" ignores } >  $out
+  '';
 
   hosts = [
     "\"${localRecords}\""
-  ] ++ (if adBlock then [ "\"${adblockLocalZones}\"" ] else []);
+  ] ++ lib.optional adBlock "\"${adblockLocalZones}\"";
 
   localRecords = let
     mkEntry = subdomain: host: "local-data: \"${subdomain}.${domain} A ${toString host}\"";
@@ -45,9 +37,7 @@ in {
 
       server = {
         interface = [ "127.0.0.1" "::1" ip ];
-        access-control = (map (net: "${net}.0/24 allow") allowedSubnets) ++ [
-          "127.0.0.0/24 allow"
-        ];
+        access-control = map (net: "${net} allow") ([ "127.0.0.0/8" "::1/128" ] ++ allowedSubnets);
         include = hosts; 
 
         prefetch = "yes";

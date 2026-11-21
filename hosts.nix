@@ -184,7 +184,7 @@ rec {
           adBlock = true;
           hostIps = lib.mapAttrs (name: value: value.targetHost) (lib.filterAttrs (n: v: v ? targetHost) hosts);
           overrides = lib.mapAttrs (_: site: hosts.${site.host}.targetHost) internalSites;
-          allowedSubnets = [ lan.prefix vpn.prefix ];
+          allowedSubnets = [ lan.cidr vpn.cidr ];
         })
         ./services/dyndns
         (import ./services/wireguard { interface = "enu1u1u1"; })
