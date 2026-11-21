@@ -171,7 +171,7 @@ rec {
     depot = {
       services = [ ./services/ghostfolio ];
       targetHost = "10.0.0.240";
-      vm = { cores = 2; sockets = 1; memory = 4096; disk = 9; storage = "local-zfs"; };
+      vm = { cores = 2; sockets = 1; memory = 4096; disk = 10; storage = "local-zfs"; };
       tags = [ "stateful" ];
       sv = "26.11";
     };
