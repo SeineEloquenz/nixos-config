@@ -2,14 +2,14 @@
 self: super:
 
 {
-  gta-fix = super.callPackage ./gta-fix {};
-  orca-slicer = super.callPackage ./orca-slicer { orca-slicer = super.orca-slicer; };
-  ubports = super.callPackage ./ubports.nix {};
-  photoloc = super.callPackage ./photoloc {};
-  vscode-update-helper = super.callPackage ./vscode-update-helper {};
-  wa-restore-exif = super.callPackage ./wa-restore-exif {};
-  somedl = super.callPackage ./somedl {};
-  terraform-provider-desec = super.callPackage ./terraform-provider-desec {};
-  gtk-office-suite = super.callPackage ./gtk-office-suite {};
-  fate-of-the-galaxy = super.callPackage ./fate-of-the-galaxy {};
+  gta-fix = self.callPackage ./gta-fix {};
+  orca-slicer = self.callPackage ./orca-slicer { orca-slicer = super.orca-slicer; };
+  ubports = self.callPackage ./ubports.nix {};
+  photoloc = self.callPackage ./photoloc {};
+  vscode-update-helper = self.callPackage ./vscode-update-helper {};
+  wa-restore-exif = self.callPackage ./wa-restore-exif {};
+  somedl = self.callPackage ./somedl {};
+  terraform-provider-desec = self.callPackage ./terraform-provider-desec {};
+  gtk-office-suite = self.callPackage ./gtk-office-suite {};
+  fate-of-the-galaxy = self.callPackage ./fate-of-the-galaxy {};
 }
