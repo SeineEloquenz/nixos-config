@@ -56,7 +56,7 @@ in
     '';
 
     virtualHosts = {
-      "seine.eloque.nz".locations."/".root = inputs.homepage.packages.x86_64-linux.default;
+      "seine.eloque.nz".locations."/".root = inputs.homepage.packages.${pkgs.stdenv.hostPlatform.system}.default;
 
       "eloque.nz".locations = {
         "/.well-known/matrix/server".return = "200 '{\"m.server\": \"matrix.eloque.nz\"}'";

@@ -2,6 +2,8 @@
 let
   port = 8080;
 
+  buildSystem = "x86_64-linux";
+
   inherit (hostsInfo) lan vpn;
 
   allowFrom = [ lan.cidr ] ++ map vpn.ip (lib.remove "pbs" (lib.attrNames vpn.peers));
@@ -12,8 +14,8 @@ in
     host = hostsInfo.hosts.idrac-0.targetHost;
     listen = "127.0.0.1:${toString port}";
 
-    package = lib.mkIf pkgs.stdenv.hostPlatform.isAarch64 (
-      inputs.nixpkgs.legacyPackages.x86_64-linux.pkgsCross.aarch64-multiplatform.callPackage
+    package = lib.mkIf (pkgs.stdenv.hostPlatform.system != buildSystem) (
+      (import inputs.nixpkgs { localSystem = buildSystem; crossSystem = pkgs.stdenv.hostPlatform; }).callPackage
         "${inputs.idrac-kvm}/nix/package.nix"
         {
           pname = "idrac6-kvm-web";
