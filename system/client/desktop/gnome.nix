@@ -7,9 +7,6 @@
   services.displayManager.gdm.enable = true;
   services.desktopManager.gnome.enable = true;
 
-  # Enable gnome keyring in pam
-  security.pam.services.gdm.enableGnomeKeyring = true;
-
   services.gnome.rygel.enable = false;
 
   environment.systemPackages = with pkgs; [
