@@ -5,8 +5,8 @@
 , ... }:
 
 {
-  options.system.graphics = with lib; {
-    vendor = mkOption {
+  options.system.graphics = {
+    vendor = lib.mkOption {
       type = with lib.types; nullOr (enum [ "amd" "nvidia" ]);
       default = null;
       description = ''
@@ -14,8 +14,8 @@
       '';
     };
 
-    multilib = mkOption {
-      type = types.bool;
+    multilib = lib.mkOption {
+      type = lib.types.bool;
       default = true;
       description = ''
         Whether to enable 32bit support.

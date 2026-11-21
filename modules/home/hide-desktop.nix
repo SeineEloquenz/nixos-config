@@ -5,8 +5,8 @@ let
 
 in
 {
-  options.xdg.hideDesktop = with lib; mkOption {
-    type = types.listOf types.str;
+  options.xdg.hideDesktop = lib.mkOption {
+    type = lib.types.listOf lib.types.str;
     default = [];
   };
 

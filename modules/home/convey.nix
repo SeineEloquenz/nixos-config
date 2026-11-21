@@ -1,7 +1,5 @@
 { config, lib, pkgs, ... }:
 
-with lib;
-
 let
 
   cfg = config.programs.convey;
@@ -15,20 +13,20 @@ let
     };
   };
 
-  confs = listToAttrs (map mkConveyConf cfg.keys);
+  confs = lib.listToAttrs (map mkConveyConf cfg.keys);
 
 in {
 
   options.programs.convey = {
-    enable = mkEnableOption "Convey, a GNOME mail client";
-    package = mkPackageOption pkgs "convey" { };
-    keys = mkOption {
-      type = types.listOf types.str;
+    enable = lib.mkEnableOption "Convey, a GNOME mail client";
+    package = lib.mkPackageOption pkgs "convey" { };
+    keys = lib.mkOption {
+      type = lib.types.listOf lib.types.str;
       default = [];
     };
   };
 
-  config = mkIf cfg.enable {
+  config = lib.mkIf cfg.enable {
     home.packages = [ cfg.package ];
     sops.secrets = confs;
   };

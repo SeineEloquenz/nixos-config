@@ -1,19 +1,17 @@
 { config, osConfig, lib, pkgs, ... }:
 
-with lib;
-
 let
 
   theming = config.theming;
 
-  themeOption = mkOption {
-    type = types.submodule {
+  themeOption = lib.mkOption {
+    type = lib.types.submodule {
       options = {
-        name = mkOption {
-          type = types.str;
+        name = lib.mkOption {
+          type = lib.types.str;
         };
-        package = mkOption {
-          type = types.package;
+        package = lib.mkOption {
+          type = lib.types.package;
         };
       };
     };
@@ -23,33 +21,33 @@ let
 
 in {
 
-  options.theming = with types; {
-    enable = mkOption {
-      type = bool;
+  options.theming = {
+    enable = lib.mkOption {
+      type = lib.types.bool;
     };
-    wallpaper = mkOption {
-      type = path;
+    wallpaper = lib.mkOption {
+      type = lib.types.path;
     };
     cursorTheme = themeOption;
     iconTheme = themeOption;
-    font = mkOption {
-      type = types.submodule {
+    font = lib.mkOption {
+      type = lib.types.submodule {
         options = {
-          name = mkOption {
-            type = types.str;
+          name = lib.mkOption {
+            type = lib.types.str;
           };
-          package = mkOption {
-            type = types.package;
+          package = lib.mkOption {
+            type = lib.types.package;
           };
-          size = mkOption {
-            type = types.int;
+          size = lib.mkOption {
+            type = lib.types.int;
           };
         };
       };
     };
   };
 
-  config = mkIf config.theming.enable {
+  config = lib.mkIf config.theming.enable {
 
     home.file.".face".source = osConfig.users.users.${config.home.username}.icon;
 

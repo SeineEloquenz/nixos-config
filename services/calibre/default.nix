@@ -15,7 +15,7 @@ in
 
     calibrePackage = pkgs.calibre-no-speech;
 
-    package = pkgs.calibre-web.overridePythonAttrs (old: rec {
+    package = pkgs.calibre-web.overridePythonAttrs (old: {
       # adds a generic OpenID Connect provider that creates accounts on first login and can
       # turn off the password form (OPDS basic auth is untouched)
       patches = (old.patches or []) ++ [ ./oidc.patch ];

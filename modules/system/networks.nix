@@ -1,7 +1,5 @@
 { config, lib, pkgs, ... }:
 
-with lib;
-
 let
   cfg = config.networking.networkmanager;
 
@@ -22,22 +20,22 @@ let
   createSpecific = name: createSecret ("${config.networking.hostName}/" + name) name;
 
 
-  sopsGenerics = listToAttrs (map createGeneric config.networking.networkmanager.generic-networks);
-  sopsSpecifics = listToAttrs (map createSpecific config.networking.networkmanager.specific-networks);
+  sopsGenerics = lib.listToAttrs (map createGeneric config.networking.networkmanager.generic-networks);
+  sopsSpecifics = lib.listToAttrs (map createSpecific config.networking.networkmanager.specific-networks);
 in {
 
   options.networking.networkmanager = {
-    generic-networks = mkOption {
-      type = with types; listOf str;
+    generic-networks = lib.mkOption {
+      type = lib.types.listOf lib.types.str;
       default = [];
     };
-    specific-networks = mkOption {
-      type = with types; listOf str;
+    specific-networks = lib.mkOption {
+      type = lib.types.listOf lib.types.str;
       default = [];
     };
   };
 
-  config = mkIf cfg.enable {
-    sops.secrets = recursiveUpdate sopsGenerics sopsSpecifics;
+  config = lib.mkIf cfg.enable {
+    sops.secrets = lib.recursiveUpdate sopsGenerics sopsSpecifics;
   };
 }

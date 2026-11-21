@@ -1,7 +1,5 @@
 { config, lib, pkgs, ... }:
 
-with lib;
-
 let
 
   createKey = name: {
@@ -13,19 +11,19 @@ let
     };
   };
 
-  privateKeys = listToAttrs (map createKey config.ssh.keys);
-  publicKeys = listToAttrs (map (name: createKey "${name}.pub") config.ssh.keys);
+  privateKeys = lib.listToAttrs (map createKey config.ssh.keys);
+  publicKeys = lib.listToAttrs (map (name: createKey "${name}.pub") config.ssh.keys);
 
 in {
 
   options.ssh = {
-    keys = mkOption {
-      type = types.listOf types.str;
+    keys = lib.mkOption {
+      type = lib.types.listOf lib.types.str;
       default = [];
     };
   };
 
   config = {
-    sops.secrets = recursiveUpdate privateKeys publicKeys;
+    sops.secrets = lib.recursiveUpdate privateKeys publicKeys;
   };
 }
