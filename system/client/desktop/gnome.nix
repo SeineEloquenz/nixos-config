@@ -40,9 +40,5 @@
     orca
     yelp
     gnome-system-monitor
-    tali # poker game
-    iagno # go game
-    hitori # sudoku game
-    atomix # puzzle game
   ]);
 }
