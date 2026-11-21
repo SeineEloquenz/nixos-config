@@ -3,11 +3,8 @@
 {
   programs.steam.enable = true;
 
-  environment.sessionVariables = {
-    GDK_SCALE = "1";
-  };
-
   programs.steam = {
+    package = pkgs.steam.override { extraEnv.GDK_SCALE = "1"; };
     remotePlay.openFirewall = true;
     localNetworkGameTransfers.openFirewall = true;
     extraCompatPackages = with pkgs; [ proton-ge-bin ];
