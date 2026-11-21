@@ -2,6 +2,7 @@
 self: super:
 
 {
+  ghostfolio = self.callPackage ./ghostfolio { ghostfolio = super.ghostfolio; };
   gta-fix = self.callPackage ./gta-fix {};
   orca-slicer = self.callPackage ./orca-slicer { orca-slicer = super.orca-slicer; };
   ubports = self.callPackage ./ubports.nix {};

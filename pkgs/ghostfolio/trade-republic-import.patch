@@ -1,0 +1,661 @@
+diff --git a/apps/api/src/services/import/import-data.dto.spec.ts b/apps/api/src/services/import/import-data.dto.spec.ts
+index fa06e23..e6ea58d 100644
+--- a/apps/api/src/services/import/import-data.dto.spec.ts
++++ b/apps/api/src/services/import/import-data.dto.spec.ts
+@@ -34,6 +34,35 @@ describe('ImportDataDto', () => {
+     ).resolves.toBeInstanceOf(ImportDataDto);
+   });
+ 
++  it('accepts an asset profile with a scraper configuration', async () => {
++    const importData = loadImportData('ok', 'sample.json');
++
++    const dto = await validationPipe.transform(
++      {
++        ...importData,
++        assetProfiles: [
++          {
++            currency: 'EUR',
++            dataSource: DataSource.MANUAL,
++            marketData: [],
++            scraperConfiguration: {
++              mode: 'lazy',
++              selector: '$.lastPrice',
++              url: 'https://api.boerse-frankfurt.de/v1/data/quote_box/single?isin=IE00B4L5Y983&mic=XETR'
++            },
++            symbol: 'GF_IE00B4L5Y983'
++          }
++        ]
++      },
++      { metatype: ImportDataDto, type: 'body' }
++    );
++
++    expect(dto.assetProfiles[0].scraperConfiguration).toMatchObject({
++      selector: '$.lastPrice'
++    });
++  });
++
++
+   it('refuses a comment of an account balance which exceeds the maximum length', async () => {
+     const importData = loadImportData('ok', 'sample.json');
+ 
+diff --git a/apps/client/src/app/services/import-activities.service.ts b/apps/client/src/app/services/import-activities.service.ts
+index 06ca922..7e2d551 100644
+--- a/apps/client/src/app/services/import-activities.service.ts
++++ b/apps/client/src/app/services/import-activities.service.ts
+@@ -21,6 +21,12 @@ import { parse as csvToJson } from 'papaparse';
+ import { firstValueFrom } from 'rxjs';
+ import { v4 as uuidv4 } from 'uuid';
+ 
++import {
++  convertTradeRepublicCsv,
++  isTradeRepublicCsv,
++  reconcileTradeRepublicActivities
++} from './trade-republic';
++
+ @Service()
+ export class ImportActivitiesService {
+   private static ACCOUNT_KEYS = ['account', 'accountid'];
+@@ -65,6 +71,14 @@ export class ImportActivitiesService {
+     activities: Activity[];
+     assetProfiles: CreateAssetProfileWithMarketDataDto[];
+   }> {
++    if (isTradeRepublicCsv(fileContent)) {
++      return this.importTradeRepublicCsv({
++        fileContent,
++        isDryRun,
++        userAccounts
++      });
++    }
++
+     const content = csvToJson<Record<string, unknown>>(fileContent, {
+       dynamicTyping: true,
+       header: true,
+@@ -496,6 +510,41 @@ export class ImportActivitiesService {
+     };
+   }
+ 
++  private async importTradeRepublicCsv({
++    fileContent,
++    isDryRun,
++    userAccounts
++  }: {
++    fileContent: string;
++    isDryRun: boolean;
++    userAccounts: Account[];
++  }) {
++    const { activities, assetProfiles } = convertTradeRepublicCsv({
++      fileContent,
++      userAccounts
++    });
++
++    const [result, existingActivities] = await Promise.all([
++      this.importJson({ activities, assetProfiles, isDryRun }),
++      isDryRun
++        ? firstValueFrom(
++            this.http.get<{ activities: Activity[] }>('/api/v1/activities')
++          ).then((response) => {
++            return response.activities;
++          })
++        : []
++    ]);
++
++    return {
++      assetProfiles,
++      activities: reconcileTradeRepublicActivities({
++        existingActivities,
++        activities: result.activities,
++        convertedActivities: activities
++      })
++    };
++  }
++
+   private postImport(
+     aImportData: {
+       accounts?: CreateAccountWithBalancesDto[];
+diff --git a/apps/client/src/app/services/trade-republic.spec.ts b/apps/client/src/app/services/trade-republic.spec.ts
+new file mode 100644
+index 0000000..3cfecc4
+--- /dev/null
++++ b/apps/client/src/app/services/trade-republic.spec.ts
+@@ -0,0 +1,198 @@
++import { CreateOrderDto } from '@ghostfolio/common/dtos';
++import { Activity } from '@ghostfolio/common/interfaces';
++import type { Account } from '@ghostfolio/prisma/browser';
++
++import {
++  convertTradeRepublicCsv,
++  isTradeRepublicCsv,
++  reconcileTradeRepublicActivities
++} from './trade-republic';
++
++const CSV = `"datetime","date","account_type","category","type","asset_class","name","symbol","shares","price","amount","fee","tax","currency","original_amount","original_currency","fx_rate","description","transaction_id","counterparty_name","counterparty_iban","payment_reference","mcc_code"
++"2021-01-26T09:37:12.971Z","2021-01-26","DEFAULT","TRADING","BUY","STOCK","Apple","US0378331005","125.0000000000","1.345000","-168.13","-1.00","","EUR","","","","","a1","","","",""
++"2021-01-27T22:49:34.578Z","2021-01-27","DEFAULT","TRADING","SELL","STOCK","Apple","US0378331005","-2.0000000000","248.200000","496.40","-1.00","","EUR","","","","","a2","","","",""
++"2024-02-01T13:26:26.799818Z","2024-02-01","DEFAULT","CASH","DIVIDEND","STOCK","Apple","US0378331005","25.0000000000","","6.410000","","-0.96","EUR","5.92","USD","1.083000","","a3","","","",""
++"2026-04-02T07:18:13.532Z","2026-04-02","DEFAULT","TRADING","BUY","FUND","MSCI World","IE00B4L5Y983","71.3165020000","7.0110000000","-500.00","","","EUR","","","","","a4","","","",""
++"2024-04-02T14:29:55.555110Z","2024-04-02","DEFAULT","CASH","BENEFITS_SAVEBACK","FUND","MSCI World","IE00B4L5Y983","","","0.370000","","","EUR","","","","","a5","","","",""
++"2024-04-03T10:00:00.000Z","2024-04-03","DEFAULT","CASH","CARD_TRANSACTION","","","","","","-12.00","","","EUR","","","","","a6","Shop","","",""`;
++
++describe('TradeRepublic', () => {
++  const activity = (
++    date: Date | string,
++    type: Activity['type'],
++    quantity: number,
++    unitPrice: number,
++    symbol = 'GF_US0378331005',
++    comment?: string
++  ) => {
++    return {
++      comment,
++      date,
++      quantity,
++      type,
++      unitPrice,
++      assetProfile: { symbol }
++    } as unknown as Activity;
++  };
++
++  it('detects the export', () => {
++    expect(isTradeRepublicCsv(CSV)).toBe(true);
++    expect(isTradeRepublicCsv('Date,Code,Action\n2021-01-26,GF_X,Buy')).toBe(
++      false
++    );
++  });
++
++  it('converts trades and dividends', () => {
++    const { activities, assetProfiles } = convertTradeRepublicCsv({
++      fileContent: CSV,
++      userAccounts: [{ id: 'tr', name: 'Trade Republic' } as Account]
++    });
++
++    expect(activities).toMatchObject([
++      {
++        accountId: 'tr',
++        fee: 1,
++        quantity: 125,
++        symbol: 'GF_US0378331005',
++        type: 'BUY',
++        unitPrice: 1.345
++      },
++      { fee: 1, quantity: 2, type: 'SELL', unitPrice: 248.2 },
++      { fee: 0, quantity: 25, type: 'DIVIDEND', unitPrice: 6.41 / 25 },
++      { symbol: 'GF_IE00B4L5Y983', type: 'BUY', unitPrice: 7.011 }
++    ]);
++
++    expect(assetProfiles).toMatchObject([
++      {
++        assetClass: 'EQUITY',
++        assetSubClass: 'STOCK',
++        dataSource: 'MANUAL',
++        isin: 'US0378331005',
++        name: 'Apple',
++        symbol: 'GF_US0378331005'
++      },
++      {
++        assetSubClass: 'ETF',
++        scraperConfiguration: {
++          url: 'https://api.boerse-frankfurt.de/v1/data/quote_box/single?isin=IE00B4L5Y983&mic=XETR'
++        },
++        symbol: 'GF_IE00B4L5Y983'
++      }
++    ]);
++  });
++
++  it('marks activities of earlier imports as duplicates', () => {
++    const activities = [
++      activity('2021-01-26T09:37:12.971Z', 'BUY', 125, 1.345),
++      activity('2024-02-01T13:26:26.799Z', 'DIVIDEND', 25, 6.41 / 25),
++      activity('2024-03-01T13:26:26.799Z', 'DIVIDEND', 25, 6.5 / 25),
++      activity('2026-04-02T07:18:13.532Z', 'BUY', 71.316502, 7.011),
++      activity('2026-04-02T15:18:13.532Z', 'BUY', 71.316502, 7.02),
++      activity('2026-05-04T07:18:13.532Z', 'BUY', 71.316502, 7.011),
++      activity('2026-06-02T07:18:13.532Z', 'BUY', 10, 7.011),
++      activity('2026-07-02T07:18:13.532Z', 'BUY', 3, 7, 'uuid', 't1')
++    ];
++
++    const existingActivities = [
++      activity(new Date(2021, 0, 26), 'BUY', 125, 1.35),
++      activity(new Date(2024, 1, 1), 'DIVIDEND', 25, 6.41),
++      activity(new Date(2024, 2, 1), 'DIVIDEND', 25, 0.26),
++      activity('2026-04-02T07:18:13.532Z', 'BUY', 71.316502, 7.011),
++      activity(new Date(2026, 4, 5), 'BUY', 71.316502, 7.011),
++      activity('2026-06-02T07:18:13.532Z', 'BUY', 10, 7.011, 'GF_OTHER'),
++      activity('2026-07-02T07:18:13.532Z', 'BUY', 3, 7, 'GF_X')
++    ];
++
++    expect(
++      reconcileTradeRepublicActivities({
++        activities,
++        existingActivities,
++        convertedActivities: [
++          { comment: 't1', symbol: 'GF_X' } as CreateOrderDto
++        ]
++      }).map(({ error }) => {
++        return error?.code;
++      })
++    ).toEqual([
++      'IS_DUPLICATE',
++      'IS_DUPLICATE',
++      'IS_DUPLICATE',
++      'IS_DUPLICATE',
++      undefined,
++      undefined,
++      undefined,
++      'IS_DUPLICATE'
++    ]);
++  });
++
++  it('skips activities of untracked instruments before the latest duplicate', () => {
++    const activities = [
++      activity('2025-01-02T10:00:00.000Z', 'BUY', 1, 10, 'GF_OLD'),
++      activity('2026-08-30T10:00:00.000Z', 'BUY', 2, 10),
++      activity('2026-09-02T10:00:00.000Z', 'BUY', 1, 10, 'GF_NEW')
++    ];
++
++    const existingActivities = [
++      activity('2026-08-30T10:00:00.000Z', 'BUY', 2, 10),
++      activity('2026-09-10T10:00:00.000Z', 'BUY', 5, 10)
++    ];
++
++    expect(
++      reconcileTradeRepublicActivities({
++        activities,
++        existingActivities,
++        convertedActivities: []
++      }).map(({ assetProfile }) => {
++        return assetProfile.symbol;
++      })
++    ).toEqual(['GF_US0378331005', 'GF_NEW']);
++
++    expect(
++      reconcileTradeRepublicActivities({
++        activities,
++        convertedActivities: [],
++        existingActivities: []
++      })
++    ).toHaveLength(3);
++  });
++
++  it('converts bonds to units of 100 and coupons to interest', () => {
++    const header = CSV.split('\n')[0];
++
++    const { activities, assetProfiles } = convertTradeRepublicCsv({
++      fileContent: [
++        header,
++        '"2024-09-30T11:39:42.000Z","2024-09-30","DEFAULT","TRADING","BUY","BOND","Aug. 2029","XS2800678224","430.3600000000","1.142500","-500.00","-1.00","","EUR","","","","","b1","","","",""',
++        '"2026-05-14T08:37:50.000Z","2026-05-14","DEFAULT","CASH","INTEREST_PAYMENT","BOND","Aug. 2029","XS2800678224","","","15.600000","","-4.11","EUR","","","","","b2","","","",""',
++        '"2026-08-14T10:10:10.000Z","2026-08-14","DEFAULT","CASH","INTEREST_PAYMENT","BOND","Aug. 2029","XS2800678224","","","15.600000","","-4.11","EUR","","","","","b3","","","",""',
++        '"2026-08-18T20:38:21.000Z","2026-08-18","DEFAULT","CASH","INTEREST_PAYMENT","BOND","Aug. 2029","XS2800678224","","","-15.600000","","4.11","EUR","","","","","b4","","","",""',
++        '"2026-08-20T10:00:00.000Z","2026-08-20","DEFAULT","CASH","INTEREST_PAYMENT","","","","","","2.50","","","EUR","","","","","b5","","","",""'
++      ].join('\n'),
++      userAccounts: []
++    });
++
++    expect(activities).toMatchObject([
++      {
++        comment: 'b1',
++        fee: 1,
++        quantity: 4.3036,
++        type: 'BUY',
++        unitPrice: 114.25
++      },
++      { comment: 'b2', quantity: 1, type: 'INTEREST', unitPrice: 15.6 }
++    ]);
++    expect(activities).toHaveLength(2);
++
++    expect(assetProfiles).toMatchObject([
++      {
++        assetClass: 'FIXED_INCOME',
++        assetSubClass: 'BOND',
++        scraperConfiguration: {
++          selector: '$.lastPrice',
++          url: 'https://api.boerse-frankfurt.de/v1/data/quote_box/single?isin=XS2800678224&mic=XFRA'
++        },
++        symbol: 'GF_XS2800678224'
++      }
++    ]);
++  });
++});
+diff --git a/apps/client/src/app/services/trade-republic.ts b/apps/client/src/app/services/trade-republic.ts
+new file mode 100644
+index 0000000..4b1bc46
+--- /dev/null
++++ b/apps/client/src/app/services/trade-republic.ts
+@@ -0,0 +1,304 @@
++import { ghostfolioPrefix } from '@ghostfolio/common/config';
++import {
++  CreateAssetProfileWithMarketDataDto,
++  CreateOrderDto
++} from '@ghostfolio/common/dtos';
++import { Activity } from '@ghostfolio/common/interfaces';
++import type { Account } from '@ghostfolio/prisma/browser';
++import {
++  AssetClass,
++  AssetSubClass,
++  DataSource,
++  Type as ActivityType
++} from '@ghostfolio/prisma/enums';
++
++import { Big } from 'big.js';
++import { findLastIndex, isDate, isFinite, isNumber, isString } from 'lodash-es';
++import ms from 'ms';
++import { parse as csvToJson } from 'papaparse';
++
++const ACCOUNT_NAME = 'Trade Republic';
++
++const ACTIVITY_TYPES: Record<string, ActivityType> = {
++  BUY: 'BUY',
++  DISTRIBUTION: 'DIVIDEND',
++  DIVIDEND: 'DIVIDEND',
++  INTEREST_PAYMENT: 'INTEREST',
++  SELL: 'SELL'
++};
++
++// Bonds are quoted in percent of the nominal value, so they are held in units of 100
++const NOMINAL_UNIT = 100;
++
++const ASSET_CLASSES: Record<
++  string,
++  { assetClass: AssetClass; assetSubClass: AssetSubClass }
++> = {
++  BOND: {
++    assetClass: AssetClass.FIXED_INCOME,
++    assetSubClass: AssetSubClass.BOND
++  },
++  FUND: { assetClass: AssetClass.EQUITY, assetSubClass: AssetSubClass.ETF },
++  STOCK: { assetClass: AssetClass.EQUITY, assetSubClass: AssetSubClass.STOCK }
++};
++
++const REQUIRED_FIELDS = [
++  'account_type',
++  'amount',
++  'asset_class',
++  'datetime',
++  'shares',
++  'symbol',
++  'transaction_id',
++  'type'
++];
++
++export function isTradeRepublicCsv(fileContent: string) {
++  const { fields = [] } = csvToJson(fileContent, {
++    header: true,
++    preview: 1
++  }).meta;
++
++  return REQUIRED_FIELDS.every((field) => {
++    return fields.includes(field);
++  });
++}
++
++/**
++ * Converts a Trade Republic transaction export into activities and custom
++ * asset profiles. Rows other than trades and dividends are skipped.
++ */
++export function convertTradeRepublicCsv({
++  fileContent,
++  userAccounts
++}: {
++  fileContent: string;
++  userAccounts: Account[];
++}) {
++  const rows = csvToJson<Record<string, unknown>>(fileContent, {
++    dynamicTyping: true,
++    header: true,
++    skipEmptyLines: true
++  }).data;
++
++  const accountId = userAccounts.find(({ name }) => {
++    return name?.toLowerCase() === ACCOUNT_NAME.toLowerCase();
++  })?.id;
++
++  const activities: CreateOrderDto[] = [];
++  const assetProfiles = new Map<string, CreateAssetProfileWithMarketDataDto>();
++
++  for (const row of rows) {
++    const type = ACTIVITY_TYPES[toString(row.type)];
++    const isin = toString(row.symbol);
++    const amount = toNumber(row.amount);
++    const symbol = `${ghostfolioPrefix}_${isin}`;
++
++    if (type === 'INTEREST' && amount < 0) {
++      const reversedIndex = findLastIndex(activities, (activity) => {
++        return (
++          activity.symbol === symbol &&
++          activity.type === 'INTEREST' &&
++          Math.abs(activity.unitPrice + amount) < 0.005
++        );
++      });
++
++      if (reversedIndex >= 0) {
++        activities.splice(reversedIndex, 1);
++      }
++
++      continue;
++    }
++
++    const unit =
++      toString(row.asset_class) === 'BOND' && type !== 'INTEREST'
++        ? NOMINAL_UNIT
++        : 1;
++    const quantity =
++      type === 'INTEREST'
++        ? 1
++        : new Big(Math.abs(toNumber(row.shares))).div(unit).toNumber();
++
++    if (!type || !isin || !quantity) {
++      continue;
++    }
++
++    const currency = toString(row.currency) || 'EUR';
++
++    // Dividend and interest rows only contain the total amount
++    const unitPrice =
++      type === 'DIVIDEND' || type === 'INTEREST' || !toNumber(row.price)
++        ? Math.abs(amount) / quantity
++        : new Big(toNumber(row.price)).times(unit).toNumber();
++
++    activities.push({
++      accountId,
++      currency,
++      quantity,
++      symbol,
++      type,
++      unitPrice,
++      comment: toString(row.transaction_id),
++      dataSource: DataSource.MANUAL,
++      date: toDate(row.datetime).toISOString(),
++      fee: Math.abs(toNumber(row.fee)),
++      updateAccountBalance: false
++    });
++
++    if (!assetProfiles.has(symbol)) {
++      assetProfiles.set(symbol, {
++        currency,
++        isin,
++        symbol,
++        assetClass: ASSET_CLASSES[toString(row.asset_class)]?.assetClass,
++        assetSubClass: ASSET_CLASSES[toString(row.asset_class)]?.assetSubClass,
++        countries: [],
++        dataSource: DataSource.MANUAL,
++        holdings: [],
++        isActive: true,
++        marketData: [],
++        name: toString(row.name) || isin,
++        scraperConfiguration: getScraperConfiguration({
++          isin,
++          assetClass: toString(row.asset_class)
++        }),
++        sectors: []
++      });
++    }
++  }
++
++  return { activities, assetProfiles: [...assetProfiles.values()] };
++}
++
++/**
++ * Marks activities as duplicates if they match an existing activity, including
++ * those imported with day-only dates, rounded prices and dividends with the
++ * total amount as unit price. Activities of instruments without existing
++ * activities are skipped if they predate the latest duplicate.
++ */
++export function reconcileTradeRepublicActivities({
++  activities,
++  convertedActivities,
++  existingActivities
++}: {
++  activities: Activity[];
++  convertedActivities: CreateOrderDto[];
++  existingActivities: Activity[];
++}): Activity[] {
++  // The dry run can replace the symbol of an asset profile owned by another user
++  const convertedSymbols = new Map(
++    convertedActivities.map(({ comment, symbol }) => {
++      return [comment, symbol];
++    })
++  );
++
++  const trackedSymbols = new Set(
++    existingActivities.map(({ assetProfile }) => {
++      return assetProfile?.symbol;
++    })
++  );
++
++  const getSymbols = ({ assetProfile, comment }: Activity) => {
++    return [assetProfile?.symbol, convertedSymbols.get(comment ?? undefined)];
++  };
++
++  let latestDuplicateDate = -Infinity;
++
++  return activities
++    .map((activity) => {
++      const symbols = getSymbols(activity);
++
++      const duplicate = existingActivities.find((existingActivity) => {
++        return (
++          symbols.includes(existingActivity.assetProfile?.symbol) &&
++          isSameTradeRepublicActivity(existingActivity, activity)
++        );
++      });
++
++      if (!duplicate) {
++        return activity;
++      }
++
++      latestDuplicateDate = Math.max(
++        latestDuplicateDate,
++        toDate(duplicate.date).getTime()
++      );
++
++      return { ...activity, error: { code: 'IS_DUPLICATE' as const } };
++    })
++    .filter((activity) => {
++      return (
++        Boolean(activity.error) ||
++        getSymbols(activity).some((symbol) => {
++          return symbol && trackedSymbols.has(symbol);
++        }) ||
++        toDate(activity.date).getTime() > latestDuplicateDate
++      );
++    });
++}
++
++// Bonds are not traded on Xetra, their price per 100 nominal matches NOMINAL_UNIT
++function getScraperConfiguration({
++  assetClass,
++  isin
++}: {
++  assetClass: string;
++  isin: string;
++}) {
++  const mic = assetClass === 'BOND' ? 'XFRA' : 'XETR';
++
++  return {
++    mode: 'lazy',
++    selector: '$.lastPrice',
++    url: `https://api.boerse-frankfurt.de/v1/data/quote_box/single?isin=${isin}&mic=${mic}`
++  };
++}
++
++function isSameTradeRepublicActivity(existing: Activity, activity: Activity) {
++  if (
++    existing.type !== activity.type ||
++    Math.abs(existing.quantity - activity.quantity) >
++      1e-6 * Math.max(1, activity.quantity)
++  ) {
++    return false;
++  }
++
++  const date = toDate(activity.date);
++  const existingDate = toDate(existing.date);
++
++  const startOfDay = Date.UTC(
++    date.getUTCFullYear(),
++    date.getUTCMonth(),
++    date.getUTCDate()
++  );
++
++  // Day-only dates were stored as midnight in the timezone of the browser
++  const isDayOnly =
++    existingDate.getTime() % ms('15 minutes') === 0 &&
++    Math.abs(existingDate.getTime() - startOfDay) <= ms('14 hours');
++
++  if (Math.abs(existingDate.getTime() - date.getTime()) >= 1000 && !isDayOnly) {
++    return false;
++  }
++
++  const value = activity.quantity * activity.unitPrice;
++  const existingValue = existing.quantity * existing.unitPrice;
++
++  return (
++    Math.abs(existingValue - value) <= Math.max(0.01, 0.01 * value) ||
++    (activity.type === 'DIVIDEND' &&
++      Math.abs(existing.unitPrice - value) < 0.01)
++  );
++}
++
++function toDate(value: unknown) {
++  return isDate(value) ? value : new Date(toString(value));
++}
++
++function toNumber(value: unknown) {
++  return isNumber(value) && isFinite(value) ? value : 0;
++}
++
++function toString(value: unknown) {
++  return isString(value) ? value.trim() : '';
++}
+diff --git a/libs/common/src/lib/dtos/create-asset-profile.dto.ts b/libs/common/src/lib/dtos/create-asset-profile.dto.ts
+index 5d75b39..cb6b84f 100644
+--- a/libs/common/src/lib/dtos/create-asset-profile.dto.ts
++++ b/libs/common/src/lib/dtos/create-asset-profile.dto.ts
+@@ -16,6 +16,7 @@ import {
+   IsBoolean,
+   IsEnum,
+   IsNotEmpty,
++  IsObject,
+   IsOptional,
+   IsString,
+   IsUrl,
+@@ -26,6 +27,7 @@ import { isString } from 'lodash-es';
+ 
+ import { CountryDto } from './country.dto';
+ import { HoldingDto } from './holding.dto';
++import { ScraperConfigurationDto } from './scraper-configuration.dto';
+ import { SectorDto } from './sector.dto';
+ 
+ export class CreateAssetProfileDto {
+@@ -88,6 +90,12 @@ export class CreateAssetProfileDto {
+   @IsString()
+   name?: string;
+ 
++  @IsObject()
++  @IsOptional()
++  @Type(() => ScraperConfigurationDto)
++  @ValidateNested()
++  scraperConfiguration?: Prisma.InputJsonObject;
++
+   @IsArray()
+   @IsOptional()
+   @Type(() => SectorDto)
