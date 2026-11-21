@@ -93,8 +93,8 @@ rec {
   })) {
 
     ## Personal machines
-    glados = { class = "desktop"; users = [ "alexa" ]; sv = "22.11"; };
-    y7     = { class = "mobile";  users = [ "alexa" ]; sv = "23.05"; };
+    glados = { class = "desktop"; users = [ "alexa" ]; sv = "26.11"; };
+    y7     = { class = "mobile";  users = [ "alexa" ]; sv = "26.11"; };
 
     ## Foreign hosts
     core-0 = mkForeign "192.168.100.1";
@@ -111,7 +111,7 @@ rec {
       targetHost = "10.0.0.248";
       vm = { cores = 1; sockets = 1; memory = 1024; disk = 8; storage = "vmpool"; };
       tags = [ "stateful" ];
-      sv = "26.05";
+      sv = "26.11";
     };
 
     audio = {
@@ -119,7 +119,7 @@ rec {
       targetHost = "10.0.0.243";
       vm = { cores = 1; sockets = 1; memory = 1024; disk = 37; storage = "vmpool"; };
       tags = [ "stateful" ];
-      sv = "24.05";
+      sv = "26.11";
     };
 
     auth = {
@@ -135,7 +135,7 @@ rec {
       targetHost = "10.0.0.239";
       vm = { cores = 2; sockets = 1; memory = 2048; disk = 22; storage = "vmpool"; };
       tags = [ "stateful" ];
-      sv = "24.11";
+      sv = "26.11";
     };
 
     cache = {
@@ -143,7 +143,7 @@ rec {
       targetHost = "10.0.0.129";
       vm = { cores = 6; sockets = 1; memory = 16384; disk = 69; storage = "vmpool"; };
       cache = false;
-      sv = "24.05";
+      sv = "26.11";
     };
 
     cloud = {
@@ -157,7 +157,7 @@ rec {
       targetHost = "10.0.0.253";
       vm = { cores = 12; sockets = 1; memory = 32768; disk = 750; storage = "vmpool"; };
       tags = [ "stateful" ];
-      sv = "23.05";
+      sv = "26.11";
     };
 
     code = {
@@ -165,7 +165,7 @@ rec {
       targetHost = "10.0.0.245";
       vm = { cores = 2; sockets = 1; memory = 4096; disk = 50; storage = "vmpool"; };
       tags = [ "stateful" ];
-      sv = "26.05";
+      sv = "26.11";
     };
 
     depot = {
@@ -173,7 +173,7 @@ rec {
       targetHost = "10.0.0.240";
       vm = { cores = 2; sockets = 1; memory = 4096; disk = 9; storage = "local-zfs"; };
       tags = [ "stateful" ];
-      sv = "24.11";
+      sv = "26.11";
     };
 
     dns = let ip = "192.168.100.132"; in {
@@ -193,14 +193,14 @@ rec {
       targetHost = ip;
       system = "aarch64-linux";
       hwProfile = ./profiles/raspi3b;
-      sv = "23.05";
+      sv = "26.11";
     };
 
     dyndns-0 = {
       services = [ ./services/dyndns ];
       targetHost = "10.0.0.130";
       vm = { cores = 1; sockets = 1; memory = 1024; disk = 10; storage = "local-zfs"; };
-      sv = "24.05";
+      sv = "26.11";
     };
 
     docs = {
@@ -208,7 +208,7 @@ rec {
       targetHost = "10.0.0.250";
       vm = { cores = 8; sockets = 1; memory = 8192; disk = 19; storage = "local-zfs"; };
       tags = [ "stateful" ];
-      sv = "23.11";
+      sv = "26.11";
     };
 
     fancontrol-0 = {
@@ -230,7 +230,7 @@ rec {
       targetHost = "10.0.0.241";
       vm = { cores = 6; sockets = 2; memory = 8192; disk = 26; storage = "vmpool"; };
       tags = [ "stateful" ];
-      sv = "24.11";
+      sv = "26.11";
     };
 
     mail = {
@@ -259,7 +259,7 @@ rec {
       cache = false;
       tags = [ "stateful" ];
       hwProfile = ./profiles/netcup-11;
-      sv = "25.05";
+      sv = "26.11";
     };
 
     mail-backup = {
@@ -267,7 +267,7 @@ rec {
       targetHost = "10.0.0.247";
       vm = { cores = 2; sockets = 1; memory = 1024; disk = 11; storage = "vmpool"; };
       tags = [ "stateful" ];
-      sv = "23.11";
+      sv = "26.11";
     };
 
     matrix = {
@@ -275,7 +275,7 @@ rec {
       targetHost = "10.0.0.249";
       vm = { cores = 4; sockets = 1; memory = 8192; disk = 16; storage = "local-zfs"; };
       tags = [ "stateful" ];
-      sv = "23.05";
+      sv = "26.11";
     };
 
     navidrome = {
@@ -283,7 +283,7 @@ rec {
       targetHost = "10.0.0.254";
       vm = { cores = 6; sockets = 2; memory = 8192; disk = 200; storage = "vmpool"; };
       tags = [ "stateful" ];
-      sv = "23.05";
+      sv = "26.11";
     };
 
     obs = {
@@ -306,14 +306,14 @@ rec {
       targetHost = "10.0.0.244";
       vm = { cores = 1; sockets = 1; memory = 1024; disk = 12; storage = "local-zfs"; };
       tags = [ "stateful" ];
-      sv = "24.05";
+      sv = "26.11";
     };
 
     rproxy = {
       services = [ ./services/rproxy ];
       targetHost = "10.0.0.128";
       vm = { cores = 4; sockets = 1; memory = 4096; disk = 10; storage = "local-zfs"; };
-      sv = "23.05";
+      sv = "26.11";
     };
 
     trove = {
@@ -321,7 +321,7 @@ rec {
       targetHost = "10.0.0.251";
       vm = { cores = 6; sockets = 1; memory = 8192; disk = 96; storage = "vmpool"; };
       tags = [ "stateful" ];
-      sv = "26.05";
+      sv = "26.11";
     };
 
     vault = {
@@ -329,7 +329,7 @@ rec {
       targetHost = "10.0.0.252";
       vm = { cores = 2; sockets = 1; memory = 4096; disk = 10; storage = "local-zfs"; };
       tags = [ "stateful" ];
-      sv = "23.05";
+      sv = "26.11";
     };
 
     videos = {
@@ -337,7 +337,7 @@ rec {
       targetHost = "10.0.0.242";
       vm = { cores = 4; sockets = 1; memory = 4096; disk = 201; storage = "vmpool"; };
       tags = [ "stateful" ];
-      sv = "24.05";
+      sv = "26.11";
     };
   };
 }

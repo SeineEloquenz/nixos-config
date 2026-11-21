@@ -27,6 +27,6 @@
     };
     environmentFile = "/etc/vaultwarden.env";
 
-    backupDir = "/var/lib/vaultwardenbackup";
+    backupDir = "/var/backup/vaultwarden";
   };
 }
