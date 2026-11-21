@@ -13,9 +13,6 @@
     { allowUnfree = true; }
   '';
 
-  # Let Home Manager install and manage itself.
-  programs.home-manager.enable = true;
-
   sops = {
     age.keyFile = "${config.home.homeDirectory}/.config/sops/age/keys.txt";
     defaultSopsFile = ./../secrets/secrets.yaml;
