@@ -6,7 +6,7 @@
     "amdgpu.dcdebugmask=0x10"
   ];
 
-  swapDevices = [ { device = "/var/lib/swapfile"; size = 14 * 1024; } ];
+  swapDevices = [ { device = "/var/lib/swapfile"; size = 16 * 1024; } ];
 
   system.graphics.vendor = "amd";
   system.graphics.multilib = false;

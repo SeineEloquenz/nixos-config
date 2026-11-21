@@ -5,7 +5,7 @@
     ./../../conditionals/gaming
   ];
 
-  swapDevices = [ { device = "/var/lib/swapfile"; size = 31 * 1024; } ];
+  swapDevices = [ { device = "/var/lib/swapfile"; size = 32 * 1024; } ];
 
   system.graphics.vendor = "amd";
 
