@@ -1,27 +1,23 @@
 { lib
-, pkgs
+, stdenvNoCC
+, python3
 }:
 
-pkgs.stdenvNoCC.mkDerivation {
+stdenvNoCC.mkDerivation {
   pname = "gta-fix";
   version = "1.0.0";
 
-  src = ./.;
+  dontUnpack = true;
 
-  nativeBuildInputs = [ pkgs.makeWrapper ];
+  buildInputs = [ python3 ];
 
   installPhase = ''
-    mkdir -p $out/bin
-    cp $src/fix.py $out/fix.py
-
-    makeWrapper ${pkgs.python3}/bin/python3 \
-      $out/bin/gta-fix \
-      --add-flags "$out/fix.py"
+    install -Dm755 ${./fix.py} $out/bin/gta-fix
   '';
 
   meta = {
     description = "GTA5 Fix";
     mainProgram = "gta-fix";
-    platforms = pkgs.lib.platforms.linux;
+    platforms = lib.platforms.linux;
   };
 }

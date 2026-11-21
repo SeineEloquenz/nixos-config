@@ -39,8 +39,8 @@ appimageTools.wrapType2 rec {
     done
   '';
 
-  meta = with lib; {
+  meta = {
     description = "Ubuntu Touch installer";
-    license = licenses.free;
+    license = lib.licenses.free;
   };
 }

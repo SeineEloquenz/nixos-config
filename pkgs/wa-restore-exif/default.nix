@@ -1,17 +1,18 @@
-{ stdenv
+{ stdenvNoCC
 , python3
-, ... }:
+}:
 
-stdenv.mkDerivation {
-  name = "wa-restore-exif";
-
-  propagatedBuildInputs = [
-    (python3.withPackages (ppkgs: with ppkgs; [
-      piexif
-    ]))
-  ];
+stdenvNoCC.mkDerivation {
+  pname = "wa-restore-exif";
+  version = "1.0.0";
 
   dontUnpack = true;
 
-  installPhase = "install -Dm755 ${./restore-exif.py} $out/bin/wa-restore-exif";
+  buildInputs = [ (python3.withPackages (p: [ p.piexif ])) ];
+
+  installPhase = ''
+    install -Dm755 ${./restore-exif.py} $out/bin/wa-restore-exif
+  '';
+
+  meta.mainProgram = "wa-restore-exif";
 }

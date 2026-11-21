@@ -57,11 +57,11 @@ rustPlatform.buildRustPackage {
     install -Dm644 flatpak/icons/org.tunaos.*.svg -t $out/share/icons/hicolor/scalable/apps
   '';
 
-  meta = with lib; {
+  meta = {
     description = "GNOME office suite with Letters, Tables and Decks";
     homepage = "https://github.com/tuna-os/gtk-office-suite";
-    license = licenses.gpl3Plus;
-    platforms = platforms.linux;
+    license = lib.licenses.gpl3Plus;
+    platforms = lib.platforms.linux;
     mainProgram = "letters";
   };
 }
