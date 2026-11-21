@@ -24,7 +24,7 @@
 
   home.activation = {
     configureTide = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-      $DRY_RUN_CMD ${pkgs.fish}/bin/fish -c "tide configure --auto \
+      run --quiet ${lib.getExe pkgs.fish} -c "tide configure --auto \
         --style=Classic \
         --prompt_colors='True color' \
         --classic_prompt_color=Dark \
@@ -38,7 +38,7 @@
         --prompt_connection_andor_frame_color=Darkest \
         --prompt_spacing=Sparse \
         --icons='Many icons' \
-        --transient=Yes" &> /dev/null
+        --transient=Yes"
     '';
   };
 }
