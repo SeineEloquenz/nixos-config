@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 let
   musicFolder = "/var/lib/navidrome/music";
 in
@@ -7,7 +7,7 @@ in
   services.navidrome.package = pkgs.navidrome-dl;
 
   services.navidrome.settings = {
-    MusicFolder = "${musicFolder}";
+    MusicFolder = musicFolder;
     ScanSchedule = "@every 5m";
     Address = "127.0.0.1";
     Port = 4533;
@@ -31,10 +31,8 @@ in
     environment.HOME = "/var/lib/somedl-web";
 
     serviceConfig = {
-      ExecStart = "${pkgs.somedl}/bin/somedl web --host \"127.0.0.1\"";
+      ExecStart = "${lib.getExe pkgs.somedl} web --host 127.0.0.1";
       User = "navidrome";
-      Type = "simple";
-      KillMode = "process";
       Restart = "on-failure";
 
       StateDirectory = "somedl-web";

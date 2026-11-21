@@ -31,11 +31,10 @@ python3.pkgs.buildPythonApplication rec {
     waitress
   ];
 
-  meta = with lib; {
+  meta = {
     description = "CLI tool to download songs from YouTube with metadata";
     homepage = "https://github.com/ChemistryGull/SomeDL";
-    license = licenses.mit; # adjust if different
-    maintainers = [];
+    license = lib.licenses.gpl3Only;
     mainProgram = "somedl";
   };
 }
