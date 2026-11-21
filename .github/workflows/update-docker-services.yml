@@ -19,8 +19,6 @@ jobs:
             version_source: tags
             strip_v_prefix: true
             release_notes_repo: ghostfolio/ghostfolio
-          - service: stash
-            upstream_repo: stashapp/stash
 
     steps:
       - name: Checkout repository
