@@ -177,7 +177,7 @@ in
     }];
 
     lifecycle = {
-      ignore_changes = [ "disk[0].iothread" "disk[0].discard" "disk[0].ssd" "network_device" "serial_device" "description" "boot_order" ];
+      ignore_changes = [ "disk[0].iothread" "disk[0].discard" "disk[0].ssd" "disk[0].import_from" "network_device" "serial_device" "description" "boot_order" ];
       prevent_destroy = isStateful h;
       precondition = exists name h;
     };
