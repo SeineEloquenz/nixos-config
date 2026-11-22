@@ -1,0 +1,22 @@
+--- a/apps/api/src/services/data-provider/data-enhancer/yahoo-finance/yahoo-finance.service.ts
++++ b/apps/api/src/services/data-provider/data-enhancer/yahoo-finance/yahoo-finance.service.ts
+@@ -124,11 +124,17 @@
+       const { countries, sectors, url } =
+         await this.getAssetProfile(yahooSymbol);
+ 
+-      if ((countries as unknown as Prisma.JsonArray)?.length > 0) {
++      if (
++        !((response.countries as unknown as Prisma.JsonArray)?.length > 0) &&
++        (countries as unknown as Prisma.JsonArray)?.length > 0
++      ) {
+         response.countries = countries;
+       }
+ 
+-      if ((sectors as unknown as Prisma.JsonArray)?.length > 0) {
++      if (
++        !((response.sectors as unknown as Prisma.JsonArray)?.length > 0) &&
++        (sectors as unknown as Prisma.JsonArray)?.length > 0
++      ) {
+         response.sectors = sectors;
+       }
+ 
