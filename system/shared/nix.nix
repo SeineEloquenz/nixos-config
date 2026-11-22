@@ -5,6 +5,8 @@
 
     channel.enable = false;
 
+    buildLogRetention = "7d";
+
     settings = {
       experimental-features = [ "nix-command" "flakes" ];
 
