@@ -62,7 +62,8 @@ rec {
       }
 
       {
-        nix.settings.substituters = lib.optional cache "${hostsInfo.cacheUrl}?priority=30";
+        nix.settings.substituters = lib.optional cache "${hostsInfo.cache.url}?priority=30";
+        networking.mesh.needs = lib.optionalAttrs cache { ${hostsInfo.cache.host} = [ hostsInfo.cache.port ]; };
         nix.settings.fallback = true;
         networking.hostName = name;
         system.stateVersion = sv;

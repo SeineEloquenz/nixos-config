@@ -54,7 +54,11 @@ rec {
 
   ssoOnly = true;
 
-  cacheUrl = "https://cache.${internalDomain}:8501";
+  cache = rec {
+    host = "cache";
+    port = 8501;
+    url = "https://${host}.${internalDomain}:${toString port}";
+  };
 
   sites = {
     "actual.eloque.nz"   = { host = "actual";    port = 3000; };

@@ -1,7 +1,7 @@
 { config, hostsInfo, ... }:
 
 let
-  port = 8501;
+  port = hostsInfo.cache.port;
 in
 {
   networking.firewall.allowedTCPPorts = [ port ];

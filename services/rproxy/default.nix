@@ -30,6 +30,10 @@ in
     owner = "nginx";
   };
 
+  networking.mesh.needs = lib.mkMerge (lib.mapAttrsToList (_: site: {
+    ${site.host} = lib.optional (!(site ? allowFrom)) 443 ++ (site.extraPorts or [ ]);
+  }) hostsInfo.sites);
+
   # 8443 stays off this list, it is the stream block's private handoff to the
   # http block and must not be reachable from outside
   networking.firewall.allowedTCPPorts =

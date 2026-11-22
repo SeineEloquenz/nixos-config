@@ -8,6 +8,8 @@ let
   gatewayHost = "obs";
   otlpPort = 4317;
 
+  defaultEndpoint = "${gatewayHost}.${hostsInfo.internalDomain}:${toString otlpPort}";
+
   telemetryPort = 8888;
 
   queueSize = 5000;
@@ -42,7 +44,7 @@ in
 
     endpoint = lib.mkOption {
       type = lib.types.str;
-      default = "${gatewayHost}.${hostsInfo.internalDomain}:${toString otlpPort}";
+      default = defaultEndpoint;
       description = "OTLP gateway this host pushes its telemetry to.";
     };
   };
@@ -145,6 +147,8 @@ in
     }
 
     (lib.mkIf cfg.forward {
+      networking.mesh.needs.${gatewayHost} = lib.mkIf (cfg.endpoint == defaultEndpoint) [ otlpPort ];
+
       assertions = [
         {
           assertion = builtins.pathExists clientCert;

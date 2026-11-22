@@ -1,13 +1,36 @@
-{ lib, hostsInfo, hypervisor, guests, tf, ... }:
+{ lib, hostsInfo, hypervisor, guests, servers, tf, ... }:
 let
   target = g: if g ? lxc then { container_id = g.guestId; } else { vm_id = g.guestId; };
 
   drop = dest: { type = "out"; action = "DROP"; inherit dest; };
+
+  needs = lib.mapAttrs (name: _: servers.${name}.config.networking.mesh.needs)
+    (lib.filterAttrs (name: _: servers ? ${name}) guests);
+
+  consumers = target: port: lib.attrNames (lib.filterAttrs
+    (_: n: lib.elem port (n.${target} or [ ])) needs);
+
+  accept = target: port: {
+    type = "in"; action = "ACCEPT"; proto = "tcp"; dport = toString port;
+    source = lib.concatMapStringsSep "," (c: guests.${c}.targetHost) (consumers target port);
+    comment = "From ${lib.concatStringsSep ", " (consumers target port)}";
+  };
+
+  neededPorts = target: lib.unique (lib.concatMap (n: n.${target} or [ ]) (lib.attrValues needs));
+
+  # the gateway is exempt because routed LAN, VPN and hairpinned traffic can arrive from it
+  ingress = name:
+    map (accept name) (neededPorts name)
+    ++ [
+      { type = "in"; action = "ACCEPT"; source = hostsInfo.guestNet.gateway; }
+      { type = "in"; action = "DROP"; source = hostsInfo.guestNet.cidr; comment = "Guests reach only what they need"; }
+    ];
 in
 {
-  resource.proxmox_virtual_environment_firewall_rules = lib.mapAttrs (_: g: target g // {
+  resource.proxmox_virtual_environment_firewall_rules = lib.mapAttrs (name: g: target g // {
     node_name = hypervisor.name;
-    rule = [{ security_group = tf "proxmox_virtual_environment_cluster_firewall_security_group.egress.name"; }];
+    rule = [{ security_group = tf "proxmox_virtual_environment_cluster_firewall_security_group.egress.name"; }]
+      ++ ingress name;
   }) guests // {
     ${hypervisor.name} = {
       node_name = hypervisor.name;

@@ -15,7 +15,7 @@
 
     settings = {
       trusted-substituters = [
-        hostsInfo.cacheUrl
+        hostsInfo.cache.url
       ];
     };
   };
