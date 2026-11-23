@@ -32,7 +32,7 @@ let
     kaffee_auf_ex = {
       displayName = "Yasmin Schweiger";
       mail = [ "yasmin.l.schweiger@gmail.com" ];
-      access = [ "nextcloud" "immich" "tandoor" "justshop" ];
+      access = [ "nextcloud" "immich" "tandoor" "justshop" "grist" ];
     };
     miatu = {
       displayName = "Mia Bräuer";
@@ -122,6 +122,11 @@ let
       displayName = "Matrix";
       originUrl = "https://matrix.${domain}/_matrix/client/unstable/login/sso/callback/matrix";
       originLanding = "https://matrix.${domain}";
+    };
+    grist = {
+      displayName = "Grist";
+      originUrl = "https://forms.${domain}/oauth2/callback";
+      originLanding = "https://forms.${domain}";
     };
     rpodder = {
       displayName = "rpodder";

@@ -69,6 +69,7 @@ rec {
     "code.eloque.nz"     = { host = "code";      port = 3000; };
     "depot.eloque.nz"    = { host = "depot";     port = 3333; };
     "docs.eloque.nz"     = { host = "docs";      port = 8000; };
+    "forms.eloque.nz"    = { host = "heap";      port = 8484; };
     "justshop.eloque.nz" = { host = "heap"; };
     "matrix.eloque.nz"   = { host = "matrix";    port = 8008; extraPorts = [ 8448 ]; };
     "music.eloque.nz"    = { host = "navidrome"; port = 4533; };
@@ -232,6 +233,7 @@ rec {
         ./services/filmpalast
         ./services/restock
         ./services/rpodder
+        ./services/grist
       ];
       targetHost = "10.0.0.241";
       vm = { cores = 6; sockets = 2; memory = 8192; disk = 26; storage = "vmpool"; };

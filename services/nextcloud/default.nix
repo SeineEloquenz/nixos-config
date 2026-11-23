@@ -85,7 +85,6 @@ in {
         contacts
         dav_push
         files_automatedtagging
-        forms
         groupfolders
         impersonate
         previewgenerator
