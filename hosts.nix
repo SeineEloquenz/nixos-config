@@ -75,6 +75,7 @@ rec {
     "obs.eloque.nz"      = { host = "obs";       port = 3000; allowFrom = [ hosts.dns.targetHost ]; };
     "ori.eloque.nz"      = { host = "ori"; };
     "photos.eloque.nz"   = { host = "cloud";     port = 2283; };
+    "podcasts.eloque.nz" = { host = "heap";      port = 3005; };
     "quits.eloque.nz"    = { host = "heap";      port = 8080; };
     "recipes.eloque.nz"  = { host = "recipes";   port = 8080; };
     "rss.eloque.nz"      = { host = "heap";      port = 9999; };
@@ -230,6 +231,7 @@ rec {
         ./services/miniflux
         ./services/filmpalast
         ./services/restock
+        ./services/rpodder
       ];
       targetHost = "10.0.0.241";
       vm = { cores = 6; sockets = 2; memory = 8192; disk = 26; storage = "vmpool"; };

@@ -134,6 +134,9 @@ creation_rules:
   - path_regex: ^secrets/sso/matrix$
     key_groups:
       - age: [ *admin, *auth, *matrix ]
+  - path_regex: ^secrets/sso/rpodder$
+    key_groups:
+      - age: [ *admin, *auth, *heap ]
   - path_regex: ^secrets/sso/tandoor$
     key_groups:
       - age: [ *admin, *auth, *recipes ]

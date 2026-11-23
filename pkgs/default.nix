@@ -13,4 +13,5 @@ self: super:
   terraform-provider-desec = self.callPackage ./terraform-provider-desec {};
   gtk-office-suite = self.callPackage ./gtk-office-suite {};
   fate-of-the-galaxy = self.callPackage ./fate-of-the-galaxy {};
+  rpodder = self.callPackage ./rpodder {};
 }

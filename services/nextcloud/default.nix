@@ -86,7 +86,6 @@ in {
         dav_push
         files_automatedtagging
         forms
-        gpoddersync
         groupfolders
         impersonate
         previewgenerator

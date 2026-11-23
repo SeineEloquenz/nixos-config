@@ -123,6 +123,12 @@ let
       originUrl = "https://matrix.${domain}/_matrix/client/unstable/login/sso/callback/matrix";
       originLanding = "https://matrix.${domain}";
     };
+    rpodder = {
+      displayName = "rpodder";
+      originUrl = "https://podcasts.${domain}/auth/sso/callback";
+      originLanding = "https://podcasts.${domain}";
+      allowInsecureClientDisablePkce = true;
+    };
     tandoor = {
       displayName = "Tandoor";
       originUrl = "https://recipes.${domain}/accounts/oidc/kanidm/login/callback/";

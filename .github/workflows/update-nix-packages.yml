@@ -12,6 +12,10 @@ jobs:
       matrix:
         include:
           - package: somedl
+          - package: rpodder
+            # follows the fork's main, which has no release tags
+            version: branch
+            subpackages: node_modules
           - package: terraform-provider-desec
             # meta.position points into nixpkgs' mkProvider
             package-file: pkgs/terraform-provider-desec/default.nix
@@ -22,3 +26,5 @@ jobs:
     with:
       package: ${{ matrix.package }}
       package-file: ${{ matrix.package-file || '' }}
+      version: ${{ matrix.version || 'stable' }}
+      subpackages: ${{ matrix.subpackages || '' }}
