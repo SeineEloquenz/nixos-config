@@ -602,11 +602,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795349146,
-        "narHash": "sha256-ZfiT1g934qdlTR6w6VbaL/Qyr3xx2kL0MHkQrU0stGg=",
+        "lastModified": 1795630711,
+        "narHash": "sha256-2bg2TvN/xgOL7jiWSJh185aPVJQo1axbO/BmZvH+6kA=",
         "owner": "SeineEloquenz",
         "repo": "trackinsight-proxy",
-        "rev": "592a6371080b0958a98b174fabaf2c6469c75f78",
+        "rev": "adce1c8c635e9ef1b29365329d8863c158c42cf1",
         "type": "github"
       },
       "original": {
