@@ -304,11 +304,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1788275634,
-        "narHash": "sha256-cQWLd9QXm15LlwH3A4KKWeueygeYpvgwBHwyqcAsloU=",
+        "lastModified": 1795711558,
+        "narHash": "sha256-9iEf1hK56OFXzxI6BsvVWvHHT0Cw++cE9Y7i2QMjvac=",
         "owner": "SeineEloquenz",
         "repo": "neotinea",
-        "rev": "251b8c21b99105464f0b07f0aeed9a957bb067f8",
+        "rev": "c6cd67a3aafd478fa60c36ccf669d0e4111ab09c",
         "type": "github"
       },
       "original": {

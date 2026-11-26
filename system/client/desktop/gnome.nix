@@ -7,6 +7,12 @@
   services.displayManager.gdm.enable = true;
   services.desktopManager.gnome.enable = true;
 
+  neotinea.gdm = {
+    enable = true;
+    wallpaper = ../../../files/wallpaper.png;
+    accent = "pink";
+  };
+
   services.gnome.rygel.enable = false;
 
   environment.systemPackages = with pkgs; [

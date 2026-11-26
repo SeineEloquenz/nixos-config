@@ -104,6 +104,7 @@
 
       clientModules = [
         inputs.lanzaboote.nixosModules.lanzaboote
+        inputs.neotinea.nixosModules.default
         home-manager.nixosModules.home-manager
         {
           home-manager.backupFileExtension = "hm-backup";

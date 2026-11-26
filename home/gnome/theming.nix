@@ -7,6 +7,7 @@
     # extensions.nix already enables user-theme
     shell.enableExtension = false;
     shell.activitiesIcon = "nixos";
+    firefox.profiles = [ "personal" ];
   };
 
   theming = {
