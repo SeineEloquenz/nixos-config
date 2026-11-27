@@ -424,11 +424,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794940003,
-        "narHash": "sha256-pKCvheA3albqg9mUIIKv0EkSDQzu4Zt3lNlfJzppVI4=",
+        "lastModified": 1795797840,
+        "narHash": "sha256-8Xmwg0KqsVW/LJ5+oXLa9ax748wgsLccuPylmefXjxw=",
         "owner": "SeineEloquenz",
         "repo": "open-road-incidents",
-        "rev": "f3155c716ef1a4ad1e57ab3c0ab3f8b64b6b0dbc",
+        "rev": "19310998eddc12782c75897fa17bcd56a98264ae",
         "type": "github"
       },
       "original": {
