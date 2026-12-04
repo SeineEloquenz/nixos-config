@@ -14,4 +14,5 @@ self: super:
   gtk-office-suite = self.callPackage ./gtk-office-suite {};
   fate-of-the-galaxy = self.callPackage ./fate-of-the-galaxy {};
   rpodder = self.callPackage ./rpodder {};
+  victory = self.callPackage ./victory {};
 }
