@@ -21,6 +21,8 @@ in
 
   services.fleetTelemetry.endpoint = "${hostsInfo.otlpDomain}:4317";
 
+  services.knot-resolver.enable = true;
+
   sops.secrets = lib.mapAttrs (name: value: {
     sopsFile = lib.mine.secretFile "mail/${name}";
     format = "binary";
@@ -37,7 +39,7 @@ in
 
     messageSizeLimit = 52428800;
 
-    enableManageSieve = true;
+    listeners.manageSieve.enable = true;
 
     fullTextSearch = {
       enable = true;

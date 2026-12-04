@@ -9,7 +9,6 @@ let
 in
 {
   imports = [
-    ./module.nix
     inputs.trackinsight-proxy.nixosModules.default
   ];
 
