@@ -15,4 +15,5 @@ self: super:
   rpodder = self.callPackage ./rpodder {};
   localorcacloud = self.callPackage ./localorcacloud {};
   victory = self.callPackage ./victory {};
+  tribler = self.callPackage ./tribler {};
 }
