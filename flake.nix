@@ -155,7 +155,6 @@
 
       packages.${system} =
         {
-          inherit (pkgs) colmena;
           infra = pkgs.callPackage ./tools/infra.nix { };
           infra-config = pkgs.callPackage ./tools/infra-config.nix {
             inherit (inputs) terranix;

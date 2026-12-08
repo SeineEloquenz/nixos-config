@@ -18,7 +18,6 @@
     },
     "colmena": {
       "inputs": {
-        "nix-github-actions": "nix-github-actions",
         "nixpkgs": [
           "nixpkgs"
         ],
@@ -28,11 +27,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1796391520,
-        "narHash": "sha256-k6g0lrFf8Imioruz3uYzjueAMKR+aNyKZncv9+NXWsY=",
+        "lastModified": 1796500256,
+        "narHash": "sha256-4FDgrq875Qt+qZ6q/yA2CwT2cG+02f3G1KtG8KFa/BQ=",
         "owner": "nix-community",
         "repo": "colmena",
-        "rev": "6ac77d1489641361b26edafd5a6022f4e275a048",
+        "rev": "75afae47e7effb1724f27cb4b71553be162536de",
         "type": "github"
       },
       "original": {
@@ -125,11 +124,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796401240,
-        "narHash": "sha256-glxniXYcE4w6t5i0SSfl2iRT1iNcT6n4J52KEZayFDA=",
+        "lastModified": 1796710576,
+        "narHash": "sha256-CtXp+8J+20o1ujJIWB8DDrRlKYeEKhdS8BHajrOI93E=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "d1cf0f656eb69a0d2806b8ca8c58eeaabb71de7c",
+        "rev": "8eb1f6c4d3ab977a0d154dd4f057cdebefaacc1e",
         "type": "github"
       },
       "original": {
@@ -284,11 +283,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796013698,
-        "narHash": "sha256-lg7NjuBK3hbNUeFiSuBglvEMWwpjrwRKOs8ZP4ATULw=",
+        "lastModified": 1796618543,
+        "narHash": "sha256-5DbUzKxKBD5Q+oNujgZZ9Tlqt0MULn+6vfLaxwRKUQE=",
         "owner": "SeineEloquenz",
         "repo": "nc-sync",
-        "rev": "48c5e88bbb333a3c03580a9e3d9623d0992a4a8e",
+        "rev": "1aed245e7646c3ae83d44114408c4ee9f5e70c73",
         "type": "github"
       },
       "original": {
@@ -317,27 +316,6 @@
         "type": "github"
       }
     },
-    "nix-github-actions": {
-      "inputs": {
-        "nixpkgs": [
-          "colmena",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1737420293,
-        "narHash": "sha256-F1G5ifvqTpJq7fdkT34e/Jy9VCyzd5XfJ9TO8fHhJWE=",
-        "owner": "nix-community",
-        "repo": "nix-github-actions",
-        "rev": "f4158fa080ef4503c8f4c820967d946c2af31ec9",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-community",
-        "repo": "nix-github-actions",
-        "type": "github"
-      }
-    },
     "nix-index-db": {
       "inputs": {
         "nixpkgs": [
@@ -345,11 +323,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796022594,
-        "narHash": "sha256-Qe8pt4CGwko+PM9q69RPUXo2SzxUH7IRA0hUMj6rzn4=",
+        "lastModified": 1796554698,
+        "narHash": "sha256-HD+gzu9E9NDrh3T5CaZiCwP5JRKhu3PpNLgGcw9EtDk=",
         "owner": "Mic92",
         "repo": "nix-index-database",
-        "rev": "dc814325a5da6712f1eaa5f99cfa5f9ce4aa3cb5",
+        "rev": "8b44a868d76dad6f757029e918541b3803a3539d",
         "type": "github"
       },
       "original": {
@@ -448,11 +426,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796144129,
-        "narHash": "sha256-jHzhOyW09x9sCCnh1tfMujHZguVS/x5lwUY45OoTH0M=",
+        "lastModified": 1796744373,
+        "narHash": "sha256-lIUeNbyjT1er3m4mrGSFIZ5xGsmSHMswYplX79iqrCs=",
         "owner": "SeineEloquenz",
         "repo": "quits",
-        "rev": "a4e93fa01071c2e0ce37df7deee80bd4dd741940",
+        "rev": "fceb4713910ec8f93c3f631bc51d0e9bb4140c2c",
         "type": "github"
       },
       "original": {
@@ -529,11 +507,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796303628,
-        "narHash": "sha256-iTiR9jR4eQz71CPCpaVSbSRzKqRfwcEDDriQ+GNHLio=",
+        "lastModified": 1796436265,
+        "narHash": "sha256-FvrkC+tXHYwaAMUzBfKDwbQIvxBHfwhRmUEOt8Tr8gc=",
         "owner": "Mic92",
         "repo": "sops-nix",
-        "rev": "d797e27c9d03344ffafabb8552549441517b04df",
+        "rev": "c60841d57ffe90c58b845298e873b63cca15afdd",
         "type": "github"
       },
       "original": {
@@ -602,11 +580,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795842999,
-        "narHash": "sha256-imi9A6JwuXrtJuLH/tu89UQm0hZYVG352+Ffklr6IYo=",
+        "lastModified": 1796447766,
+        "narHash": "sha256-9Zm1ULvDmIKjypUz5Ob/m+9VEofg6iVIxEl6A8GCnz8=",
         "owner": "SeineEloquenz",
         "repo": "trackinsight-proxy",
-        "rev": "92ab6daad8aa2cfa8ef14ee2cc3b7441c0504551",
+        "rev": "fb507a10e4314510a44bf6515ef8990935c2820d",
         "type": "github"
       },
       "original": {

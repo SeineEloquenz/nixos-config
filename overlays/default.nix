@@ -1,5 +1,4 @@
 {
-  colmena = import ./colmena;
   gelly = import ./gelly.nix;
   gvisor = import ./gvisor.nix;
   lix = import ./lix.nix;
