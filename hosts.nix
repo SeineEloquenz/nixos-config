@@ -74,6 +74,7 @@ rec {
     "matrix.eloque.nz"   = { host = "matrix";    port = 8008; extraPorts = [ 8448 ]; };
     "music.eloque.nz"    = { host = "navidrome"; port = 4533; };
     "obs.eloque.nz"      = { host = "obs";       port = 3000; allowFrom = [ hosts.dns.targetHost ]; };
+    "orca.eloque.nz"     = { host = "heap";      port = 8686; };
     "ori.eloque.nz"      = { host = "ori"; };
     "photos.eloque.nz"   = { host = "cloud";     port = 2283; };
     "podcasts.eloque.nz" = { host = "heap";      port = 3005; };
@@ -234,6 +235,7 @@ rec {
         ./services/restock
         ./services/rpodder
         ./services/grist
+        ./services/orcacloud
       ];
       targetHost = "10.0.0.241";
       vm = { cores = 6; sockets = 2; memory = 8192; disk = 26; storage = "vmpool"; };

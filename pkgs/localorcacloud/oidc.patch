@@ -1,0 +1,960 @@
+diff --git a/Cargo.lock b/Cargo.lock
+index 889bccd..9da6df6 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -1187,6 +1187,7 @@ dependencies = [
+  "tower-http 0.7.1",
+  "tracing",
+  "tracing-subscriber",
++ "url",
+  "uuid",
+  "x509-parser",
+ ]
+diff --git a/Cargo.toml b/Cargo.toml
+index f44395b..558a15a 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -46,9 +46,10 @@ subtle = "2"
+ data-encoding = "2"
+ chacha20poly1305 = "0.10"
+ qrcode = { version = "0.14", default-features = false, features = ["svg"] }
++reqwest = { version = "0.13.5", default-features = false, features = ["json", "rustls-no-provider"] }
++url = "2"
+ 
+ [dev-dependencies]
+ http-body-util = "0.1"
+ tower = { version = "0.5", features = ["util"] }
+ tempfile = "3"
+-reqwest = { version = "0.13.5", default-features = false, features = ["json", "rustls-no-provider"] }
+diff --git a/src/accounts.rs b/src/accounts.rs
+index 76a6bfc..fd77f22 100644
+--- a/src/accounts.rs
++++ b/src/accounts.rs
+@@ -153,6 +153,38 @@ pub fn create_user(
+     }
+ }
+ 
++/// The account named `username` for a sign-in vouched for by an identity
++/// provider, created with a random password nobody knows when missing.
++pub fn find_or_create_external(
++    db: &Db,
++    now_ms: i64,
++    username: &str,
++    display_name: &str,
++) -> Result<User, AccountError> {
++    let username = username.to_ascii_lowercase();
++    let find = || {
++        lock(db)
++            .query_row(
++                "SELECT id, username, display_name, role FROM users WHERE username=?",
++                [&username],
++                User::from_row,
++            )
++            .optional()
++    };
++    if let Some(user) = find()? {
++        return Ok(user);
++    }
++    let password: String = OsRng
++        .sample_iter(&Alphanumeric)
++        .take(40)
++        .map(char::from)
++        .collect();
++    match create_user(db, now_ms, &username, display_name, &password) {
++        Err(AccountError::UsernameTaken) => find()?.ok_or(AccountError::NotFound),
++        r => r,
++    }
++}
++
+ /// An account whose password `verify_login` has just checked. It keeps the
+ /// stored hash the check was made against, so that what the sign-in does next
+ /// can depend on that hash still being the account's (see
+diff --git a/src/app.rs b/src/app.rs
+index 0e44c0b..122d36c 100644
+--- a/src/app.rs
++++ b/src/app.rs
+@@ -1,6 +1,6 @@
+ //! Shared HTTP state, router assembly and the bearer-token extractor.
+ 
+-use crate::{clock::Clock, db::Db, routes, tokens, totp};
++use crate::{clock::Clock, db::Db, oidc::Oidc, routes, tokens, totp};
+ use axum::{
+     Json, Router,
+     extract::FromRequestParts,
+@@ -21,6 +21,8 @@ pub struct AppState {
+     pub login_limiter: Arc<routes::login::Limiter>,
+     /// Seals the two-step secrets stored in the database.
+     pub mfa_key: Arc<totp::MfaKey>,
++    /// Set when sign-in goes through an OpenID Connect provider.
++    pub oidc: Option<Arc<Oidc>>,
+ }
+ 
+ pub fn build_router(state: AppState) -> Router {
+@@ -28,6 +30,7 @@ pub fn build_router(state: AppState) -> Router {
+         .merge(routes::auth::router())
+         .merge(routes::sync::router())
+         .merge(routes::login::router())
++        .merge(routes::oidc::router())
+         .merge(routes::web::router())
+         .merge(routes::admin::router())
+         .merge(routes::stubs::router())
+diff --git a/src/assets/login.html b/src/assets/login.html
+index 21550d9..63b29e0 100644
+--- a/src/assets/login.html
++++ b/src/assets/login.html
+@@ -61,6 +61,10 @@
+       <div id="error" role="alert"></div>
+       <button class="submit" id="submit" type="submit">Sign in</button>
+     </form>
++    <div id="sso" hidden>
++      <p id="sso-note" hidden>Continue signing in in your browser.</p>
++      <button class="submit" id="sso-go" type="button">Sign in</button>
++    </div>
+   </div>
+ </main>
+ <script>
+@@ -68,6 +72,7 @@
+   var cfg = null;
+   var mode = "signin";
+   var registrationOpen = true;
++  var sso = null;
+   var $ = function (id) { return document.getElementById(id); };
+   var MESSAGES = {
+     bad_credentials: "Wrong username or password.",
+@@ -108,16 +113,35 @@
+ 
+   $("username").addEventListener("input", hideTotp);
+ 
++  function startSso() {
++    if (!sso || !cfg) { return; }
++    var url = location.origin + "/orcaslicer-login/oidc/start?code_challenge=" + encodeURIComponent(cfg.code_challenge) +
++      "&state=" + encodeURIComponent(cfg.state) + "&redirect_uri=" + encodeURIComponent(cfg.redirect_uri || "");
++    window.wx.postMessage(JSON.stringify({ command: "thirdparty_login", data: { url: url } }));
++    $("sso-go").textContent = "Open the browser again";
++    $("sso-note").hidden = false;
++  }
++  $("sso-go").onclick = startSso;
++
+   fetch("/orcaslicer-login/api/config").then(function (r) { return r.json(); }).then(function (c) {
+     registrationOpen = !!c.registration_open;
+     $("tab-signup").hidden = !registrationOpen;
++    if (c.oidc) {
++      sso = c.oidc;
++      document.querySelector(".tabs").hidden = true;
++      $("form").hidden = true;
++      $("sso").hidden = false;
++      $("sso-go").textContent = "Sign in with " + sso;
++      startSso();
++    }
+   }).catch(function () {});
+ 
+   window.addEventListener("message", function (e) {
+     var d = e.data;
+     if (typeof d === "string") { try { d = JSON.parse(d); } catch (x) { return; } }
+     if (d && d.action === "login_config" && d.pkce) {
+-      cfg = { code_challenge: d.pkce.code_challenge, state: d.pkce.state };
++      cfg = { code_challenge: d.pkce.code_challenge, state: d.pkce.state, redirect_uri: d.pkce.redirect_uri };
++      startSso();
+     }
+   });
+ 
+diff --git a/src/config.rs b/src/config.rs
+index a45f62e..5e1b31b 100644
+--- a/src/config.rs
++++ b/src/config.rs
+@@ -22,6 +22,18 @@ pub struct Config {
+     pub registration_open: bool,
+     /// Proxies whose `X-Forwarded-For` header is believed.
+     pub trusted_proxies: Vec<IpNet>,
++    pub oidc: Option<OidcConfig>,
++}
++
++/// Sign-in through an OpenID Connect provider. Turns off password sign-in and sign-up.
++#[derive(Debug, Clone)]
++pub struct OidcConfig {
++    pub issuer: String,
++    pub client_id: String,
++    pub client_secret_file: PathBuf,
++    /// The URL OrcaSlicer reaches this server at, without a trailing slash.
++    pub public_url: String,
++    pub name: String,
+ }
+ 
+ impl Config {
+@@ -76,6 +88,24 @@ impl Config {
+             Some(s) => crate::proxy::parse_list(s).context("invalid LOC_TRUSTED_PROXIES")?,
+             None => Vec::new(),
+         };
++        let oidc = match m.get("LOC_OIDC_ISSUER").map(|s| s.trim()) {
++            None | Some("") => None,
++            Some(issuer) => {
++                let need = |key: &str| {
++                    m.get(key)
++                        .map(|s| s.trim().to_string())
++                        .filter(|s| !s.is_empty())
++                        .with_context(|| format!("{key} is required with LOC_OIDC_ISSUER"))
++                };
++                Some(OidcConfig {
++                    issuer: issuer.trim_end_matches('/').to_string(),
++                    client_id: need("LOC_OIDC_CLIENT_ID")?,
++                    client_secret_file: PathBuf::from(need("LOC_OIDC_CLIENT_SECRET_FILE")?),
++                    public_url: need("LOC_PUBLIC_URL")?.trim_end_matches('/').to_string(),
++                    name: need("LOC_OIDC_NAME").unwrap_or_else(|_| "SSO".to_string()),
++                })
++            }
++        };
+         Ok(Config {
+             data_dir,
+             tls,
+@@ -83,8 +113,9 @@ impl Config {
+             ca_port,
+             hostnames,
+             hostnames_defaulted,
+-            registration_open,
++            registration_open: registration_open && oidc.is_none(),
+             trusted_proxies,
++            oidc,
+         })
+     }
+ }
+@@ -148,6 +179,23 @@ mod tests {
+         }
+     }
+     #[test]
++    fn oidc_needs_its_settings_and_closes_registration() {
++        assert!(Config::from_map(&m(&[("LOC_OIDC_ISSUER", "https://idp/x")])).is_err());
++        let c = Config::from_map(&m(&[
++            ("LOC_OIDC_ISSUER", "https://idp/x/"),
++            ("LOC_OIDC_CLIENT_ID", "orca"),
++            ("LOC_OIDC_CLIENT_SECRET_FILE", "/run/secret"),
++            ("LOC_PUBLIC_URL", "https://orca.lan/"),
++        ]))
++        .unwrap();
++        let o = c.oidc.unwrap();
++        assert_eq!(
++            (o.issuer.as_str(), o.public_url.as_str()),
++            ("https://idp/x", "https://orca.lan")
++        );
++        assert!(!c.registration_open);
++    }
++    #[test]
+     fn bad_values_rejected() {
+         for (k, v) in [
+             ("LOC_TLS", "maybe"),
+diff --git a/src/lib.rs b/src/lib.rs
+index 2c648c9..0c3a72d 100644
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -4,6 +4,7 @@ pub mod app;
+ pub mod clock;
+ pub mod config;
+ pub mod db;
++pub mod oidc;
+ pub mod proxy;
+ pub mod routes;
+ pub mod server;
+diff --git a/src/oidc.rs b/src/oidc.rs
+new file mode 100644
+index 0000000..c54bd37
+--- /dev/null
++++ b/src/oidc.rs
+@@ -0,0 +1,293 @@
++//! Sign-in through an OpenID Connect provider, using the authorization code flow with PKCE.
++
++use crate::config::OidcConfig;
++use crate::tokens::random_token;
++use anyhow::{Context, bail};
++use base64::{Engine, engine::general_purpose::URL_SAFE_NO_PAD};
++use serde::Deserialize;
++use sha2::{Digest, Sha256};
++use std::{
++    collections::HashMap,
++    sync::{Mutex, MutexGuard, PoisonError},
++    time::Duration,
++};
++use tokio::sync::OnceCell;
++
++const PENDING_TTL_MS: i64 = 10 * 60_000;
++const MAX_PENDING: usize = 1024;
++
++#[derive(Deserialize)]
++struct Discovery {
++    issuer: String,
++    authorization_endpoint: String,
++    token_endpoint: String,
++}
++
++/// A sign-in sent to the provider, waiting for its callback.
++pub struct Pending {
++    pub orca_challenge: String,
++    pub orca_state: String,
++    /// OrcaSlicer's loopback listener that receives the code.
++    pub loopback: url::Url,
++    nonce: String,
++    verifier: String,
++    expires_at: i64,
++}
++
++pub struct Identity {
++    pub username: String,
++    pub display_name: String,
++}
++
++#[derive(Deserialize)]
++struct TokenResponse {
++    id_token: String,
++}
++
++#[derive(Deserialize)]
++#[serde(untagged)]
++enum Audience {
++    One(String),
++    Many(Vec<String>),
++}
++
++#[derive(Deserialize)]
++struct Claims {
++    iss: String,
++    aud: Audience,
++    exp: i64,
++    nonce: Option<String>,
++    preferred_username: Option<String>,
++    name: Option<String>,
++}
++
++pub struct Oidc {
++    cfg: OidcConfig,
++    client_secret: String,
++    http: reqwest::Client,
++    discovery: OnceCell<Discovery>,
++    pending: Mutex<HashMap<String, Pending>>,
++}
++
++impl Oidc {
++    pub fn new(cfg: OidcConfig) -> anyhow::Result<Oidc> {
++        let client_secret = std::fs::read_to_string(&cfg.client_secret_file)
++            .with_context(|| format!("reading {}", cfg.client_secret_file.display()))?
++            .trim()
++            .to_string();
++        crate::tls::install_crypto_provider();
++        let http = reqwest::Client::builder()
++            .timeout(Duration::from_secs(10))
++            .redirect(reqwest::redirect::Policy::none())
++            .build()?;
++        Ok(Oidc {
++            cfg,
++            client_secret,
++            http,
++            discovery: OnceCell::new(),
++            pending: Mutex::default(),
++        })
++    }
++
++    pub fn name(&self) -> &str {
++        &self.cfg.name
++    }
++
++    fn redirect_uri(&self) -> String {
++        format!("{}/orcaslicer-login/oidc/callback", self.cfg.public_url)
++    }
++
++    fn pending(&self) -> MutexGuard<'_, HashMap<String, Pending>> {
++        self.pending.lock().unwrap_or_else(PoisonError::into_inner)
++    }
++
++    async fn discovery(&self) -> anyhow::Result<&Discovery> {
++        self.discovery
++            .get_or_try_init(|| async {
++                let url = format!("{}/.well-known/openid-configuration", self.cfg.issuer);
++                let d: Discovery = self
++                    .http
++                    .get(url)
++                    .send()
++                    .await?
++                    .error_for_status()?
++                    .json()
++                    .await?;
++                if d.issuer.trim_end_matches('/') != self.cfg.issuer {
++                    bail!(
++                        "provider reports issuer {}, expected {}",
++                        d.issuer,
++                        self.cfg.issuer
++                    );
++                }
++                Ok(d)
++            })
++            .await
++    }
++
++    /// Records the sign-in and returns the provider URL to send the browser to.
++    pub async fn begin(
++        &self,
++        now_ms: i64,
++        orca_challenge: String,
++        orca_state: String,
++        loopback: url::Url,
++    ) -> anyhow::Result<String> {
++        let d = self.discovery().await?;
++        let (state, nonce, verifier) = (random_token(), random_token(), random_token());
++        let challenge = URL_SAFE_NO_PAD.encode(Sha256::digest(verifier.as_bytes()));
++        {
++            let mut pending = self.pending();
++            pending.retain(|_, p| p.expires_at > now_ms);
++            if pending.len() >= MAX_PENDING {
++                bail!("too many sign-ins in progress");
++            }
++            pending.insert(
++                state.clone(),
++                Pending {
++                    orca_challenge,
++                    orca_state,
++                    loopback,
++                    nonce: nonce.clone(),
++                    verifier,
++                    expires_at: now_ms + PENDING_TTL_MS,
++                },
++            );
++        }
++        let mut url = url::Url::parse(&d.authorization_endpoint)?;
++        url.query_pairs_mut()
++            .append_pair("response_type", "code")
++            .append_pair("client_id", &self.cfg.client_id)
++            .append_pair("redirect_uri", &self.redirect_uri())
++            .append_pair("scope", "openid profile")
++            .append_pair("state", &state)
++            .append_pair("nonce", &nonce)
++            .append_pair("code_challenge", &challenge)
++            .append_pair("code_challenge_method", "S256");
++        Ok(url.into())
++    }
++
++    /// Single use: removes the sign-in whatever happens next.
++    pub fn take(&self, now_ms: i64, state: &str) -> Option<Pending> {
++        self.pending()
++            .remove(state)
++            .filter(|p| p.expires_at > now_ms)
++    }
++
++    /// Redeems the provider's code and returns who signed in.
++    pub async fn finish(&self, now_ms: i64, p: &Pending, code: &str) -> anyhow::Result<Identity> {
++        let d = self.discovery().await?;
++        let body = url::form_urlencoded::Serializer::new(String::new())
++            .append_pair("grant_type", "authorization_code")
++            .append_pair("code", code)
++            .append_pair("redirect_uri", &self.redirect_uri())
++            .append_pair("code_verifier", &p.verifier)
++            .finish();
++        let resp = self
++            .http
++            .post(&d.token_endpoint)
++            .basic_auth(&self.cfg.client_id, Some(&self.client_secret))
++            .header(
++                reqwest::header::CONTENT_TYPE,
++                "application/x-www-form-urlencoded",
++            )
++            .body(body)
++            .send()
++            .await?;
++        if !resp.status().is_success() {
++            bail!("token endpoint answered {}", resp.status());
++        }
++        let token: TokenResponse = resp.json().await?;
++        let claims = id_token_claims(&token.id_token)?;
++        check_claims(&claims, &d.issuer, &self.cfg.client_id, &p.nonce, now_ms)?;
++        let username = claims
++            .preferred_username
++            .context("ID token has no preferred_username")?;
++        let display_name = claims.name.unwrap_or_else(|| username.clone());
++        Ok(Identity {
++            username,
++            display_name,
++        })
++    }
++}
++
++/// The payload of an ID token, without checking its signature. Only valid for a
++/// token received straight from the token endpoint over TLS (OpenID Connect Core 3.1.3.7).
++fn id_token_claims(jwt: &str) -> anyhow::Result<Claims> {
++    let payload = jwt.split('.').nth(1).context("malformed ID token")?;
++    let bytes = URL_SAFE_NO_PAD
++        .decode(payload.trim_end_matches('='))
++        .context("malformed ID token")?;
++    serde_json::from_slice(&bytes).context("malformed ID token claims")
++}
++
++fn check_claims(
++    c: &Claims,
++    issuer: &str,
++    client_id: &str,
++    nonce: &str,
++    now_ms: i64,
++) -> anyhow::Result<()> {
++    if c.iss != issuer {
++        bail!("ID token issuer {} is not {issuer}", c.iss);
++    }
++    let audience_ok = match &c.aud {
++        Audience::One(a) => a == client_id,
++        Audience::Many(v) => v.iter().any(|a| a == client_id),
++    };
++    if !audience_ok {
++        bail!("ID token is not for {client_id}");
++    }
++    if c.exp * 1000 <= now_ms {
++        bail!("ID token expired");
++    }
++    if c.nonce.as_deref() != Some(nonce) {
++        bail!("ID token nonce does not match");
++    }
++    Ok(())
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    fn claims(aud: Audience, exp: i64, nonce: Option<&str>) -> Claims {
++        Claims {
++            iss: "https://idp/x".into(),
++            aud,
++            exp,
++            nonce: nonce.map(String::from),
++            preferred_username: Some("duck".into()),
++            name: None,
++        }
++    }
++
++    #[test]
++    fn claims_checked() {
++        let now = 1_000_000;
++        let ok = claims(Audience::One("orca".into()), 2_000, Some("n"));
++        assert!(check_claims(&ok, "https://idp/x", "orca", "n", now).is_ok());
++        assert!(check_claims(&ok, "https://idp/y", "orca", "n", now).is_err());
++        assert!(check_claims(&ok, "https://idp/x", "other", "n", now).is_err());
++        assert!(check_claims(&ok, "https://idp/x", "orca", "m", now).is_err());
++        let many = claims(
++            Audience::Many(vec!["a".into(), "orca".into()]),
++            2_000,
++            Some("n"),
++        );
++        assert!(check_claims(&many, "https://idp/x", "orca", "n", now).is_ok());
++        let expired = claims(Audience::One("orca".into()), 1_000, Some("n"));
++        assert!(check_claims(&expired, "https://idp/x", "orca", "n", now).is_err());
++        let no_nonce = claims(Audience::One("orca".into()), 2_000, None);
++        assert!(check_claims(&no_nonce, "https://idp/x", "orca", "n", now).is_err());
++    }
++
++    #[test]
++    fn payload_decoded() {
++        let payload = URL_SAFE_NO_PAD
++            .encode(br#"{"iss":"i","aud":["a"],"exp":1,"nonce":"n","preferred_username":"duck"}"#);
++        let c = id_token_claims(&format!("h.{payload}.s")).unwrap();
++        assert_eq!(c.preferred_username.as_deref(), Some("duck"));
++        assert!(id_token_claims("nodots").is_err());
++    }
++}
+diff --git a/src/routes/login.rs b/src/routes/login.rs
+index 1a755b5..b4cfc5b 100644
+--- a/src/routes/login.rs
++++ b/src/routes/login.rs
+@@ -247,6 +247,9 @@ async fn registration_open(state: &AppState) -> Result<bool, Response> {
+ }
+ 
+ async fn config(State(state): State<AppState>) -> Response {
++    if let Some(o) = &state.oidc {
++        return Json(json!({"registration_open": false, "oidc": o.name()})).into_response();
++    }
+     match registration_open(&state).await {
+         Ok(open) => Json(json!({"registration_open": open})).into_response(),
+         Err(r) => r,
+@@ -323,6 +326,10 @@ fn client_ip(req: &Request) -> String {
+         .unwrap_or_default()
+ }
+ 
++fn password_login_off() -> Response {
++    error(StatusCode::FORBIDDEN, "password_login_disabled")
++}
++
+ async fn read_json<T: serde::de::DeserializeOwned>(req: Request) -> Result<T, Response> {
+     let bytes = axum::body::to_bytes(req.into_body(), BODY_LIMIT)
+         .await
+@@ -331,6 +338,9 @@ async fn read_json<T: serde::de::DeserializeOwned>(req: Request) -> Result<T, Re
+ }
+ 
+ async fn signin(State(state): State<AppState>, req: Request) -> Response {
++    if state.oidc.is_some() {
++        return password_login_off();
++    }
+     let ip = client_ip(&req);
+     let body: SigninBody = match read_json(req).await {
+         Ok(b) => b,
+@@ -397,6 +407,9 @@ async fn signin(State(state): State<AppState>, req: Request) -> Response {
+ }
+ 
+ async fn signup(State(state): State<AppState>, req: Request) -> Response {
++    if state.oidc.is_some() {
++        return password_login_off();
++    }
+     let ip = client_ip(&req);
+     let body: SignupBody = match read_json(req).await {
+         Ok(b) => b,
+diff --git a/src/routes/mod.rs b/src/routes/mod.rs
+index d63bdbd..39804ac 100644
+--- a/src/routes/mod.rs
++++ b/src/routes/mod.rs
+@@ -1,6 +1,7 @@
+ pub mod admin;
+ pub mod auth;
+ pub mod login;
++pub mod oidc;
+ pub mod stubs;
+ pub mod sync;
+ pub mod web;
+diff --git a/src/routes/oidc.rs b/src/routes/oidc.rs
+new file mode 100644
+index 0000000..38d1740
+--- /dev/null
++++ b/src/routes/oidc.rs
+@@ -0,0 +1,197 @@
++//! The OpenID Connect sign-in, run in the system browser: `start` sends the
++//! browser to the provider, `callback` hands the code to OrcaSlicer's loopback
++//! listener.
++
++use crate::{
++    accounts,
++    app::{AppState, blocking},
++    routes::login::{HASH_PERMITS, hash_blocking},
++    tokens,
++};
++use axum::{
++    Router,
++    extract::{Query, State},
++    http::{StatusCode, header},
++    response::{IntoResponse, Redirect, Response},
++    routing::get,
++};
++use serde::Deserialize;
++
++const CSP: &str = "default-src 'none'; style-src 'unsafe-inline'";
++
++pub fn router() -> Router<AppState> {
++    Router::new()
++        .route("/orcaslicer-login/oidc/start", get(start))
++        .route("/orcaslicer-login/oidc/callback", get(callback))
++}
++
++#[derive(Deserialize)]
++struct StartQuery {
++    #[serde(default)]
++    code_challenge: String,
++    #[serde(default)]
++    state: String,
++    #[serde(default)]
++    redirect_uri: String,
++}
++
++#[derive(Deserialize)]
++struct CallbackQuery {
++    code: Option<String>,
++    state: Option<String>,
++    error: Option<String>,
++}
++
++fn valid_challenge(c: &str) -> bool {
++    c.len() == 43
++        && c.bytes()
++            .all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'_')
++}
++
++/// OrcaSlicer's `http://localhost:<port>/callback` listener, and nothing else.
++fn loopback(uri: &str) -> Option<url::Url> {
++    let u = url::Url::parse(uri).ok()?;
++    let local = matches!(u.host_str(), Some("localhost" | "127.0.0.1" | "[::1]"));
++    (u.scheme() == "http"
++        && local
++        && u.port().is_some()
++        && u.path() == "/callback"
++        && u.query().is_none())
++    .then_some(u)
++}
++
++fn page(status: StatusCode, message: &'static str) -> Response {
++    let html = format!(
++        "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">\
++         <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\
++         <title>LocalOrcaCloud</title><style>body{{margin:0;min-height:100vh;display:flex;\
++         align-items:center;justify-content:center;font:15px/1.4 system-ui,sans-serif;\
++         text-align:center;padding:16px}}@media (prefers-color-scheme:dark){{body{{\
++         background:#15181c;color:#e7ebef}}}}</style></head><body><p>{message}</p></body></html>"
++    );
++    (
++        status,
++        [
++            (header::CONTENT_TYPE, "text/html; charset=utf-8"),
++            (header::CONTENT_SECURITY_POLICY, CSP),
++            (header::CACHE_CONTROL, "no-store"),
++            (header::REFERRER_POLICY, "no-referrer"),
++        ],
++        html,
++    )
++        .into_response()
++}
++
++fn failed() -> Response {
++    page(
++        StatusCode::INTERNAL_SERVER_ERROR,
++        "Signing in failed. Return to OrcaSlicer and try again.",
++    )
++}
++
++async fn start(State(st): State<AppState>, Query(q): Query<StartQuery>) -> Response {
++    let Some(oidc) = st.oidc.clone() else {
++        return StatusCode::NOT_FOUND.into_response();
++    };
++    let target = loopback(&q.redirect_uri);
++    let Some(target) = target.filter(|_| {
++        valid_challenge(&q.code_challenge) && !q.state.is_empty() && q.state.len() <= 512
++    }) else {
++        return page(
++            StatusCode::BAD_REQUEST,
++            "OrcaSlicer sent an invalid sign-in request. Return to OrcaSlicer and try again.",
++        );
++    };
++    match oidc
++        .begin((st.clock)(), q.code_challenge, q.state, target)
++        .await
++    {
++        Ok(url) => Redirect::to(&url).into_response(),
++        Err(e) => {
++            tracing::error!("starting the sign-in failed: {e:#}");
++            failed()
++        }
++    }
++}
++
++async fn callback(State(st): State<AppState>, Query(q): Query<CallbackQuery>) -> Response {
++    let Some(oidc) = st.oidc.clone() else {
++        return StatusCode::NOT_FOUND.into_response();
++    };
++    let now = (st.clock)();
++    let Some(pending) = q.state.as_deref().and_then(|s| oidc.take(now, s)) else {
++        return page(
++            StatusCode::BAD_REQUEST,
++            "This sign-in has expired. Return to OrcaSlicer and try again.",
++        );
++    };
++    let code = match (q.code, q.error) {
++        (Some(code), None) => code,
++        _ => {
++            return page(
++                StatusCode::FORBIDDEN,
++                "Signing in was cancelled or refused.",
++            );
++        }
++    };
++    let identity = match oidc.finish(now, &pending, &code).await {
++        Ok(i) => i,
++        Err(e) => {
++            tracing::error!("finishing the sign-in failed: {e:#}");
++            return failed();
++        }
++    };
++    let db = st.db.clone();
++    let user = hash_blocking(&HASH_PERMITS, move || {
++        accounts::find_or_create_external(&db, now, &identity.username, &identity.display_name)
++    })
++    .await;
++    let user = match user {
++        Ok(Ok(u)) => u,
++        Ok(Err(e)) => {
++            tracing::error!("no account for the signed-in user: {e}");
++            return failed();
++        }
++        Err(r) => return r,
++    };
++    let (db, challenge) = (st.db.clone(), pending.orca_challenge.clone());
++    match blocking(move || tokens::issue_auth_code(&db, now, &user.id, &challenge)).await {
++        Ok(Ok(code)) => {
++            let mut target = pending.loopback;
++            target
++                .query_pairs_mut()
++                .append_pair("code", &code)
++                .append_pair("state", &pending.orca_state);
++            Redirect::to(target.as_str()).into_response()
++        }
++        Ok(Err(_)) => failed(),
++        Err(r) => r,
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn only_loopback_callbacks() {
++        for ok in [
++            "http://localhost:13619/callback",
++            "http://127.0.0.1:41172/callback",
++            "http://[::1]:41172/callback",
++        ] {
++            assert!(loopback(ok).is_some(), "{ok}");
++        }
++        for bad in [
++            "",
++            "https://localhost:13619/callback",
++            "http://evil.example:13619/callback",
++            "http://localhost/callback",
++            "http://localhost:13619/other",
++            "http://localhost:13619/callback?x=1",
++            "http://localhost.evil.example:13619/callback",
++        ] {
++            assert!(loopback(bad).is_none(), "{bad}");
++        }
++    }
++}
+diff --git a/src/server.rs b/src/server.rs
+index 6afcc7d..6c3a827 100644
+--- a/src/server.rs
++++ b/src/server.rs
+@@ -168,6 +168,16 @@ pub async fn serve(cfg: Config, ready: Option<oneshot::Sender<(u16, u16)>>) -> a
+         );
+     }
+     let mfa_key = Arc::new(mfa_key);
++    let oidc = match &cfg.oidc {
++        Some(o) => {
++            info!(
++                "sign-in through {} ({}), password sign-in is off",
++                o.name, o.issuer
++            );
++            Some(Arc::new(crate::oidc::Oidc::new(o.clone())?))
++        }
++        None => None,
++    };
+     let state = AppState {
+         db,
+         secret,
+@@ -176,6 +186,7 @@ pub async fn serve(cfg: Config, ready: Option<oneshot::Sender<(u16, u16)>>) -> a
+         https: cfg.tls == TlsMode::Internal,
+         login_limiter: Default::default(),
+         mfa_key,
++        oidc,
+     };
+     let app = build_router(state).layer(
+         TraceLayer::new_for_http()
+diff --git a/tests/common/mod.rs b/tests/common/mod.rs
+index 6846bdf..8fc376e 100644
+--- a/tests/common/mod.rs
++++ b/tests/common/mod.rs
+@@ -33,6 +33,7 @@ pub fn test_app() -> (Router, AppState, Arc<AtomicI64>) {
+         https: false,
+         login_limiter: Default::default(),
+         mfa_key: Arc::new(TEST_KEY),
++        oidc: None,
+     };
+     (build_router(state.clone()), state, t)
+ }
+diff --git a/tests/oidc.rs b/tests/oidc.rs
+new file mode 100644
+index 0000000..43e4169
+--- /dev/null
++++ b/tests/oidc.rs
+@@ -0,0 +1,87 @@
++mod common;
++
++use axum::{body::Body, http::Request};
++use common::*;
++use localorcacloud::{
++    app::{AppState, build_router},
++    config::OidcConfig,
++    oidc::Oidc,
++};
++use serde_json::json;
++use std::sync::Arc;
++
++fn oidc_app(dir: &std::path::Path) -> axum::Router {
++    let secret = dir.join("secret");
++    std::fs::write(&secret, "s3cret\n").unwrap();
++    let (_, state, _) = test_app();
++    let oidc = Oidc::new(OidcConfig {
++        issuer: "https://idp.invalid/x".into(),
++        client_id: "orca".into(),
++        client_secret_file: secret,
++        public_url: "https://orca.invalid".into(),
++        name: "Kanidm".into(),
++    })
++    .unwrap();
++    build_router(AppState {
++        oidc: Some(Arc::new(oidc)),
++        ..state
++    })
++}
++
++#[tokio::test]
++async fn password_sign_in_and_sign_up_are_off() {
++    let dir = tempfile::tempdir().unwrap();
++    let app = oidc_app(dir.path());
++    for api in ["signin", "signup"] {
++        let body = json!({"username": "duck", "password": "correct horse battery",
++                          "code_challenge": CHALLENGE, "code_challenge_method": "S256"});
++        let (s, _, v) = call(
++            &app,
++            json_post(&format!("/orcaslicer-login/api/{api}"), body),
++        )
++        .await;
++        assert_eq!(
++            (s.as_u16(), v["error"].as_str()),
++            (403, Some("password_login_disabled"))
++        );
++    }
++}
++
++#[tokio::test]
++async fn config_names_the_provider() {
++    let dir = tempfile::tempdir().unwrap();
++    let app = oidc_app(dir.path());
++    let req = Request::get("/orcaslicer-login/api/config")
++        .body(Body::empty())
++        .unwrap();
++    let (_, _, v) = call(&app, req).await;
++    assert_eq!(v, json!({"registration_open": false, "oidc": "Kanidm"}));
++}
++
++#[tokio::test]
++async fn start_rejects_bad_requests_and_callback_an_unknown_state() {
++    let dir = tempfile::tempdir().unwrap();
++    let app = oidc_app(dir.path());
++    let req = Request::get("/orcaslicer-login/oidc/start?code_challenge=short&state=s")
++        .body(Body::empty())
++        .unwrap();
++    assert_eq!(call(&app, req).await.0.as_u16(), 400);
++    let elsewhere = format!(
++        "/orcaslicer-login/oidc/start?code_challenge={CHALLENGE}&state=s&redirect_uri=http%3A%2F%2Fevil.example%3A1%2Fcallback"
++    );
++    let req = Request::get(elsewhere).body(Body::empty()).unwrap();
++    assert_eq!(call(&app, req).await.0.as_u16(), 400);
++    let req = Request::get("/orcaslicer-login/oidc/callback?code=c&state=unknown")
++        .body(Body::empty())
++        .unwrap();
++    assert_eq!(call(&app, req).await.0.as_u16(), 400);
++}
++
++#[tokio::test]
++async fn oidc_routes_absent_without_a_provider() {
++    let (app, _, _) = test_app();
++    let req = Request::get("/orcaslicer-login/oidc/callback?code=c&state=s")
++        .body(Body::empty())
++        .unwrap();
++    assert_eq!(call(&app, req).await.0.as_u16(), 404);
++}
+diff --git a/tests/serve.rs b/tests/serve.rs
+index 9e95099..0733c50 100644
+--- a/tests/serve.rs
++++ b/tests/serve.rs
+@@ -13,6 +13,7 @@ fn cfg(dir: &std::path::Path, tls: TlsMode) -> Config {
+         hostnames_defaulted: false,
+         registration_open: true,
+         trusted_proxies: Vec::new(),
++        oidc: None,
+     }
+ }
+ 

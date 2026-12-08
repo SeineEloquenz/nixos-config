@@ -1,0 +1,270 @@
+diff --git a/Cargo.lock b/Cargo.lock
+index 8808d20..889bccd 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -1165,6 +1165,7 @@ dependencies = [
+  "hex",
+  "hmac",
+  "http-body-util",
++ "ipnet",
+  "jsonwebtoken",
+  "qrcode",
+  "rand",
+diff --git a/Cargo.toml b/Cargo.toml
+index 777af73..f44395b 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -39,6 +39,7 @@ time = "0.3.55"
+ x509-parser = "0.18.1"
+ rustls-pemfile = "2.2.0"
+ hex = "0.4.3"
++ipnet = "2"
+ hmac = "0.13"
+ sha1 = "0.11"
+ subtle = "2"
+diff --git a/README.md b/README.md
+index dcaa2c6..e7ba583 100644
+--- a/README.md
++++ b/README.md
+@@ -162,6 +162,7 @@ OrcaSlicer starts** or you sign in again.
+ | `LOC_HOSTNAMES` | container name, `localhost` | Names/IPs in the certificate — must include what your PCs use |
+ | `LOC_REGISTRATION` | `open` | Starting value for sign-ups; the `close-signup` / `open-signup` commands below override it |
+ | `LOC_TLS` | `internal` | `off` = plain HTTP, only if a reverse proxy in front does HTTPS |
++| `LOC_TRUSTED_PROXIES` | empty | Comma-separated proxy addresses or ranges (`127.0.0.1,10.0.0.0/8`). For their requests, the sign-in limits use the client address from `X-Forwarded-For` |
+ | `LOC_PORT` | `8443` (`8080` with `LOC_TLS=off`) | Main port |
+ | `LOC_CA_PORT` | `8080` | Port that serves `ca.crt` |
+ 
+diff --git a/src/config.rs b/src/config.rs
+index da9e3bd..a45f62e 100644
+--- a/src/config.rs
++++ b/src/config.rs
+@@ -1,4 +1,5 @@
+ use anyhow::{Context, bail};
++use ipnet::IpNet;
+ use std::collections::HashMap;
+ use std::path::PathBuf;
+ 
+@@ -19,6 +20,8 @@ pub struct Config {
+     /// name and `localhost`. In a container that name changes on re-creation.
+     pub hostnames_defaulted: bool,
+     pub registration_open: bool,
++    /// Proxies whose `X-Forwarded-For` header is believed.
++    pub trusted_proxies: Vec<IpNet>,
+ }
+ 
+ impl Config {
+@@ -69,6 +72,10 @@ impl Config {
+             .get("LOC_DATA")
+             .map(PathBuf::from)
+             .unwrap_or_else(|| PathBuf::from("/data"));
++        let trusted_proxies = match m.get("LOC_TRUSTED_PROXIES") {
++            Some(s) => crate::proxy::parse_list(s).context("invalid LOC_TRUSTED_PROXIES")?,
++            None => Vec::new(),
++        };
+         Ok(Config {
+             data_dir,
+             tls,
+@@ -77,6 +84,7 @@ impl Config {
+             hostnames,
+             hostnames_defaulted,
+             registration_open,
++            trusted_proxies,
+         })
+     }
+ }
+@@ -145,6 +153,7 @@ mod tests {
+             ("LOC_TLS", "maybe"),
+             ("LOC_REGISTRATION", "x"),
+             ("LOC_PORT", "abc"),
++            ("LOC_TRUSTED_PROXIES", "10.0.0.0/8,proxy"),
+         ] {
+             assert!(Config::from_map(&m(&[(k, v)])).is_err(), "{k}={v}");
+         }
+diff --git a/src/lib.rs b/src/lib.rs
+index c0f6a6d..2c648c9 100644
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -4,6 +4,7 @@ pub mod app;
+ pub mod clock;
+ pub mod config;
+ pub mod db;
++pub mod proxy;
+ pub mod routes;
+ pub mod server;
+ pub mod settings;
+diff --git a/src/proxy.rs b/src/proxy.rs
+new file mode 100644
+index 0000000..7736081
+--- /dev/null
++++ b/src/proxy.rs
+@@ -0,0 +1,142 @@
++//! The client address of requests that come through trusted reverse proxies.
++
++use axum::{
++    extract::{ConnectInfo, Request, State},
++    http::HeaderMap,
++    middleware::Next,
++    response::Response,
++};
++use ipnet::IpNet;
++use std::{
++    net::{IpAddr, SocketAddr},
++    sync::Arc,
++};
++
++/// Parses a comma-separated list of addresses and ranges, such as `127.0.0.1,10.0.0.0/8`.
++pub fn parse_list(s: &str) -> anyhow::Result<Vec<IpNet>> {
++    s.split(',')
++        .map(str::trim)
++        .filter(|p| !p.is_empty())
++        .map(|p| {
++            p.parse::<IpNet>()
++                .or_else(|_| p.parse::<IpAddr>().map(IpNet::from))
++                .map_err(|_| anyhow::anyhow!("invalid trusted proxy {p:?}"))
++        })
++        .collect()
++}
++
++/// Walks `X-Forwarded-For` from `peer` leftwards while the current hop is a
++/// trusted proxy, and returns where it stopped.
++pub fn client_ip(peer: IpAddr, headers: &HeaderMap, trusted: &[IpNet]) -> IpAddr {
++    let hops: Vec<&str> = headers
++        .get_all("x-forwarded-for")
++        .iter()
++        .filter_map(|v| v.to_str().ok())
++        .flat_map(|v| v.split(','))
++        .collect();
++    let mut client = peer.to_canonical();
++    for hop in hops.into_iter().rev() {
++        if !trusted.iter().any(|n| n.contains(&client)) {
++            break;
++        }
++        match hop.trim().parse::<IpAddr>() {
++            Ok(ip) => client = ip.to_canonical(),
++            Err(_) => break,
++        }
++    }
++    client
++}
++
++/// Middleware that replaces the peer address in `ConnectInfo` with the client address.
++pub async fn resolve(
++    State(trusted): State<Arc<[IpNet]>>,
++    mut req: Request,
++    next: Next,
++) -> Response {
++    if let Some(ConnectInfo(peer)) = req.extensions().get::<ConnectInfo<SocketAddr>>().copied() {
++        let ip = client_ip(peer.ip(), req.headers(), &trusted);
++        req.extensions_mut()
++            .insert(ConnectInfo(SocketAddr::new(ip, peer.port())));
++    }
++    next.run(req).await
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use axum::{Router, body::Body, middleware::from_fn_with_state, routing::get};
++    use http_body_util::BodyExt;
++    use tower::ServiceExt;
++
++    fn ip(s: &str) -> IpAddr {
++        s.parse().unwrap()
++    }
++
++    fn xff(values: &[&str]) -> HeaderMap {
++        let mut h = HeaderMap::new();
++        for v in values {
++            h.append("x-forwarded-for", v.parse().unwrap());
++        }
++        h
++    }
++
++    #[test]
++    fn list_parsed() {
++        assert_eq!(parse_list(" 127.0.0.1, ,10.0.0.0/8,::1 ").unwrap().len(), 3);
++        assert!(parse_list("127.0.0.1,proxy").is_err());
++        assert!(parse_list("10.0.0.0/33").is_err());
++    }
++
++    #[test]
++    fn chain_walked_from_the_right() {
++        let trusted = parse_list("10.0.0.0/8,127.0.0.1").unwrap();
++        let chain = xff(&["6.6.6.6, 1.1.1.1, 10.0.0.2"]);
++        assert_eq!(client_ip(ip("10.0.0.1"), &chain, &trusted), ip("1.1.1.1"));
++        assert_eq!(client_ip(ip("9.9.9.9"), &chain, &trusted), ip("9.9.9.9"));
++        assert_eq!(client_ip(ip("10.0.0.1"), &chain, &[]), ip("10.0.0.1"));
++        let split = xff(&["6.6.6.6", "1.1.1.1"]);
++        assert_eq!(
++            client_ip(ip("::ffff:127.0.0.1"), &split, &trusted),
++            ip("1.1.1.1")
++        );
++        let internal = xff(&["10.0.0.5, 10.0.0.2"]);
++        assert_eq!(
++            client_ip(ip("10.0.0.1"), &internal, &trusted),
++            ip("10.0.0.5")
++        );
++        let garbage = xff(&["1.1.1.1, junk"]);
++        assert_eq!(
++            client_ip(ip("127.0.0.1"), &garbage, &trusted),
++            ip("127.0.0.1")
++        );
++        assert_eq!(
++            client_ip(ip("127.0.0.1"), &HeaderMap::new(), &trusted),
++            ip("127.0.0.1")
++        );
++    }
++
++    #[tokio::test]
++    async fn middleware_rewrites_connect_info() {
++        let trusted: Arc<[IpNet]> = parse_list("127.0.0.1").unwrap().into();
++        let app = Router::new()
++            .route(
++                "/",
++                get(|ConnectInfo(a): ConnectInfo<SocketAddr>| async move { a.ip().to_string() }),
++            )
++            .layer(from_fn_with_state(trusted, resolve));
++        let req = Request::get("/")
++            .header("x-forwarded-for", "1.1.1.1")
++            .extension(ConnectInfo(SocketAddr::from(([127, 0, 0, 1], 4000))))
++            .body(Body::empty())
++            .unwrap();
++        let body = app
++            .oneshot(req)
++            .await
++            .unwrap()
++            .into_body()
++            .collect()
++            .await
++            .unwrap();
++        assert_eq!(body.to_bytes(), "1.1.1.1");
++    }
++}
+diff --git a/src/server.rs b/src/server.rs
+index 215032a..6afcc7d 100644
+--- a/src/server.rs
++++ b/src/server.rs
+@@ -185,6 +185,11 @@ pub async fn serve(cfg: Config, ready: Option<oneshot::Sender<(u16, u16)>>) -> a
+             })
+             .on_response(DefaultOnResponse::new().level(Level::INFO)),
+     );
++    let trusted: Arc<[ipnet::IpNet]> = cfg.trusted_proxies.clone().into();
++    let app = app.layer(axum::middleware::from_fn_with_state(
++        trusted,
++        crate::proxy::resolve,
++    ));
+ 
+     let scheme = if cfg.tls == TlsMode::Internal {
+         "https"
+diff --git a/tests/serve.rs b/tests/serve.rs
+index 55931ff..9e95099 100644
+--- a/tests/serve.rs
++++ b/tests/serve.rs
+@@ -12,6 +12,7 @@ fn cfg(dir: &std::path::Path, tls: TlsMode) -> Config {
+         hostnames: vec!["localhost".into()],
+         hostnames_defaulted: false,
+         registration_open: true,
++        trusted_proxies: Vec::new(),
+     }
+ }
+ 

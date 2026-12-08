@@ -29,7 +29,6 @@
     fractal
     gelly
     gnome-network-displays
-    orca-slicer
     packet
     typesetter
     tor-browser

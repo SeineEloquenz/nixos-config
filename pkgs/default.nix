@@ -4,7 +4,6 @@ self: super:
 {
   ghostfolio = self.callPackage ./ghostfolio { ghostfolio = super.ghostfolio; };
   gta-fix = self.callPackage ./gta-fix {};
-  orca-slicer = self.callPackage ./orca-slicer { orca-slicer = super.orca-slicer; };
   ubports = self.callPackage ./ubports.nix {};
   photoloc = self.callPackage ./photoloc {};
   vscode-update-helper = self.callPackage ./vscode-update-helper {};
@@ -14,5 +13,6 @@ self: super:
   gtk-office-suite = self.callPackage ./gtk-office-suite {};
   fate-of-the-galaxy = self.callPackage ./fate-of-the-galaxy {};
   rpodder = self.callPackage ./rpodder {};
+  localorcacloud = self.callPackage ./localorcacloud {};
   victory = self.callPackage ./victory {};
 }

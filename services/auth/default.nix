@@ -113,6 +113,11 @@ let
       originUrl = "https://cloud.${domain}/apps/user_oidc/code";
       originLanding = "https://cloud.${domain}";
     };
+    orcacloud = {
+      displayName = "OrcaSlicer Cloud";
+      originUrl = "https://orca.${domain}/orcaslicer-login/oidc/callback";
+      originLanding = "https://orca.${domain}";
+    };
     paperless = {
       displayName = "Paperless";
       originUrl = "https://docs.${domain}/accounts/oidc/kanidm/login/callback/";
