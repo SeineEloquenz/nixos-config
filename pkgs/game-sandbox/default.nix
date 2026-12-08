@@ -1,5 +1,5 @@
 # Sandboxes for building and running console-title compatibility layers
-# (VIctory-xmem, larp) under Proton. Not a package: `fhs` makes the bubblewrap
+# (larp) under Proton. Not a package: `fhs` makes the bubblewrap
 # environments, and `prelude` / `devices` are shell snippets for a launcher.
 #
 # A launcher sets SBX_DATA (the one host folder the sandbox may write; HOME

@@ -15,7 +15,6 @@ self: super:
   rpodder = self.callPackage ./rpodder {};
   localorcacloud = self.callPackage ./localorcacloud {};
   gameSandbox = self.callPackage ./game-sandbox {};
-  victory = self.callPackage ./victory {};
   larp = self.callPackage ./larp {};
   exe-sandbox = self.callPackage ./exe-sandbox {};
   tribler = self.callPackage ./tribler {};

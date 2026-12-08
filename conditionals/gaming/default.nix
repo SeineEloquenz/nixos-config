@@ -37,7 +37,6 @@
     piper
     fate-of-the-galaxy
     gta-fix
-    victory
     larp
     exe-sandbox
   ];
