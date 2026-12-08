@@ -1,0 +1,347 @@
+# Sandboxed build and launcher for larp (a Windows-only fork of VIctory), run
+# under Proton. The source is pinned to a reviewed commit; bump `rev` and
+# `hash` only after reviewing the diff.
+#
+# No code of larp's runs with the network: it is built and its prefix made in
+# the `build` sandbox; the `online` one only runs pinned downloads, rustup and
+# `cargo fetch`. Everything it can load besides its own code (DLLs from mods\
+# and mfg\, a winmm.dll proxy, Streamline, trainers) is kept off.
+{
+  gameSandbox,
+  fetchFromGitHub,
+  applyPatches,
+  writeShellApplication,
+  writeText,
+  directx-shader-compiler,
+  coreutils,
+  gawk,
+  systemd,
+  gnutar,
+  zstd,
+  findutils,
+}:
+
+let
+  # ed3d31d: reviewed 2026-12-07 as its diff from iceboerg00/larp-amd a02f916
+  # (reviewed 2026-12-06, itself the larp source zip 1c2a608 plus AMD fixes
+  # and ports from Darner). It lacks larp-amd's 22 own AMD commits.
+  # a8d0dee: ed3d31d..a8d0dee (144 commits) scanned 2026-12-07 for network,
+  # process, loader, dependency, build-script and launcher changes; none found.
+  # 21c1c03: a8d0dee..21c1c03 (36 commits, no Cargo or build.rs changes, repo
+  # moved to larpcity/larp) scanned 2026-12-07 for network, process, loader,
+  # dependency, build-script and launcher changes; none found.
+  # a832093: 21c1c03..a832093 (253 commits, with the v1.2.4 merge) reviewed
+  # 2026-12-08: the new crates are mimalloc 0.1.52 and libmimalloc-sys 0.1.49
+  # (checksums as on crates.io), build.rs only reorders its shader jobs, and no
+  # network, process, loader or library-loading code was added outside tests.
+  # Upstream now fixes the ray tracing copy pass itself (5598584), so the
+  # local rt.rs change is gone.
+  upstream = fetchFromGitHub {
+    owner = "larpcity";
+    repo = "larp";
+    rev = "a832093c05da0d8dd28c70ad0251b0569ab690c3";
+    hash = "sha256-oaCZqFML6xvaPmdXasnoSCNlsmvx2Eyu6u/XpNDo3gk=";
+  };
+
+  # Local changes to the reviewed source. The first is larpcity/larp PR 2207
+  # (issues 2139 and 39): the fp16 wave sum on a 64-lane host where not every
+  # lane runs, which main refuses, dropping two
+  # face-rig compute shaders (b22a16a178976e1b, a26a38d61f256901) on AMD, so
+  # faces deform. Shader-translation arithmetic only (read 2026-12-07); the
+  # part of linux-test's 44b6a8d that main lacks.
+  src = applyPatches {
+    src = upstream;
+    # The second is from linux-test's 44b6a8d (RADV on wide heaps), new files
+    # only: a GPU replacement of the face network's interpreter 0aa7934094794dbf
+    # (typed 16-bit UAV loads read stale values after a barrier on RADV; teeth
+    # under the nose, torn lips), and the binding interfaces that let the
+    # water volumetrics replacements run where their program does not translate.
+    patches = [ ./half-sum-masked-lanes.patch ./radv-face-and-water-replacements.patch ];
+  };
+
+  online = gameSandbox.fhs.online "larp";
+  build = gameSandbox.fhs.build "larp";
+  play = gameSandbox.fhs.play "larp";
+  playX11 = gameSandbox.fhs.playX11 "larp";
+  playOpen = gameSandbox.fhs.playOpen "larp";
+
+  # Pinned downloads (as VIctory-xmem's setup.sh pins them), the toolchain
+  # rust-toolchain.toml names, and the crates Cargo.lock names. Nothing of the
+  # source runs: neither rustup nor `cargo fetch` builds anything.
+  fetchScript = writeText "larp-fetch.sh" ''
+    set -euo pipefail
+    deps=$SBX_DATA/deps
+    mkdir -p "$deps"
+    fetch() {
+      curl -fsSL --retry 3 -o "$3.part" "$1"
+      echo "$2  $3.part" | sha256sum -c --quiet
+      mv "$3.part" "$3"
+    }
+    if [ ! -d "$deps/msvc/VC" ]; then
+      echo "fetching the Windows SDK"
+      fetch https://github.com/Jake-Shadle/xwin/releases/download/0.10.0/xwin-0.10.0-x86_64-unknown-linux-musl.tar.gz \
+        d870eb4b2f390878af6da1ccd3cf321d22fcb72720984853b4be732ae597fc88 "$deps/xwin.tar.gz"
+      tar -xzf "$deps/xwin.tar.gz" -C "$deps" --strip-components 1 --wildcards '*/xwin'
+      "$deps/xwin" --accept-license --cache-dir "$deps/xwin-cache" splat --use-winsysroot-style --preserve-ms-arch-notation --output "$deps/msvc" >/dev/null
+      rm -rf "$deps/xwin-cache" "$deps/xwin.tar.gz" "$deps/xwin"
+    fi
+    if [ ! -f "$deps/dxc/dxil.dll" ]; then
+      echo "fetching DXC (dxil.dll)"
+      fetch https://github.com/microsoft/DirectXShaderCompiler/releases/download/v1.9.2609/dxc_2026_09_29.zip \
+        ad31b1fc8443175d204f77a611fdb3ef2ec42759bdc2f1167368de24a4a7e7f1 "$deps/dxc.zip"
+      unzip -q -o -j "$deps/dxc.zip" 'bin?x64?dxcompiler.dll' 'bin?x64?dxil.dll' -d "$deps/dxc" || [ -f "$deps/dxc/dxil.dll" ]
+      rm "$deps/dxc.zip"
+    fi
+    # AMD's signed FidelityFX runtime (FSR 4 on the cards that have it, else
+    # FSR 3.1), at the commit of FidelityFX-SDK v2.4.0. Kept in deps, not
+    # beside larp.exe: the play script points LARP_FSR_PATH here.
+    if [ ! -f "$deps/fsr/amd_fidelityfx_framegeneration_dx12.dll" ]; then
+      echo "fetching AMD's FidelityFX runtime"
+      mkdir -p "$deps/fsr"
+      sdk=https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK/raw/7539ae8b6568ad29ed78a753404351daf3b5cca7/Kits/FidelityFX/signedbin
+      fetch "$sdk/amd_fidelityfx_loader_dx12.dll" \
+        e2191d3c0828be45eb8affd4e3ec0378f2293adc345b772a7170edcf3b021ecb "$deps/fsr/amd_fidelityfx_loader_dx12.dll"
+      fetch "$sdk/amd_fidelityfx_upscaler_dx12.dll" \
+        aad4fccccb29084a655f9a4f9f613bd22c8c03fb4a0f8840148cc6543b4ccace "$deps/fsr/amd_fidelityfx_upscaler_dx12.dll"
+      fetch "$sdk/amd_fidelityfx_framegeneration_dx12.dll" \
+        e6843252f58b0341a0d80f6a20bc0d840643ee95bc48c22cac08745344577bb6 "$deps/fsr/amd_fidelityfx_framegeneration_dx12.dll"
+    fi
+    cd "$SBX_DATA/src"
+    echo "fetching the Rust toolchain and crates"
+    rustup toolchain install >/dev/null
+    # Nixpkgs' rustup points the toolchain's binaries at a loader by absolute
+    # path, inside this folder: after the folder moves they no longer start.
+    if ! cargo --version >/dev/null 2>&1; then
+      echo "the Rust toolchain does not start (folder moved?): reinstalling it"
+      toolchain=$(rustup show active-toolchain | cut -d' ' -f1)
+      rustup toolchain uninstall "$toolchain" >/dev/null
+      rustup toolchain install >/dev/null
+    fi
+    cargo fetch --locked -q
+  '';
+
+  buildScript = writeText "larp-build.sh" ''
+    set -euo pipefail
+    sdk=$SBX_DATA/deps/msvc
+    cd "$SBX_DATA/src"
+    export CARGO_BUILD_TARGET=x86_64-pc-windows-msvc
+    export CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER=lld-link
+    export CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUSTFLAGS="-C target-cpu=x86-64-v3 -Clink-arg=/winsysroot:$sdk"
+    export CC_x86_64_pc_windows_msvc=clang-cl CXX_x86_64_pc_windows_msvc=clang-cl AR_x86_64_pc_windows_msvc=llvm-lib
+    export CFLAGS_x86_64_pc_windows_msvc="--target=x86_64-pc-windows-msvc -Wno-unused-command-line-argument -fuse-ld=lld-link -winsysroot $sdk"
+    export CXXFLAGS_x86_64_pc_windows_msvc="$CFLAGS_x86_64_pc_windows_msvc"
+    # Linux dxc with the open-source validator (libdxil.so) signs the replacement shaders.
+    export DXC=${directx-shader-compiler}/bin/dxc
+    echo "building larp"
+    cargo build --offline --locked --release -p larp -j "$(nproc)"
+  '';
+
+  # Proton makes and fills the prefix (DXVK, vkd3d-proton) on any verb but
+  # runinprefix; getcompatpath then only runs winepath.
+  prefixScript = writeText "larp-prefix.sh" ''
+    set -euo pipefail
+    export STEAM_COMPAT_DATA_PATH=$SBX_DATA/compat STEAM_COMPAT_CLIENT_INSTALL_PATH=$SBX_DATA/steam
+    mkdir -p "$STEAM_COMPAT_DATA_PATH" "$STEAM_COMPAT_CLIENT_INSTALL_PATH"
+    echo "preparing the Proton prefix"
+    python3 "$PROTON/proton" getcompatpath / >/dev/null
+  '';
+
+  playScript = writeText "larp-play.sh" ''
+    set -euo pipefail
+    win() { printf 'Z:%s' "''${1//\//\\}"; }
+    export STEAM_COMPAT_DATA_PATH=$SBX_DATA/compat STEAM_COMPAT_CLIENT_INSTALL_PATH=$SBX_DATA/steam
+    mkdir -p "$SBX_DATA/cache" "$SBX_DATA/saves"
+
+    # Nothing but larp's own code. larp loads DLLs from folders beside it
+    # (mods\, mfg\, fsr\, dittosr\, dlss\, streamline\), a winmm.dll proxy
+    # beside it, DLLs by bare name (found beside it first), and from paths
+    # in LARP_* variables; LARP_NO_MODS covers only mods\. So: no inherited
+    # variable that names a path, DLL or hook, and no DLL or such folder
+    # where larp looks.
+    for v in $(compgen -e); do
+      case "$v" in
+        LARP_*PATH*|LARP_*DLL*|LARP_*DIR*|LARP_*EXE*|LARP_MFG*|LARP_STREAMLINE*|LARP_AFTERMATH*|LARP_PIX*|\
+        LARP_HOST_NAME|LARP_TRAINER|LARP_SHADER_REPLACE|DARNER_TRAINER|DARNER_*PATH*|DARNER_*DIR*)
+          unset "$v" ;;
+      esac
+    done
+    export LARP_NO_MODS=1
+    # runinprefix does not set Proton's overrides: without them Wine's own
+    # DXGI answers, vkd3d-proton finds no matching adapter and the host GPU
+    # device fails (0x80070057). The prefix's DLLs are DXVK's and vkd3d-proton's.
+    export WINEDLLOVERRIDES="''${WINEDLLOVERRIDES:+$WINEDLLOVERRIDES;}dxgi,d3d9,d3d10core,d3d11,d3d12,d3d12core=n,b"
+    export LARP_GAME_DIR=Z:\\game
+    LARP_CACHE_DIR=$(win "$SBX_DATA/cache") LARP_DATA_DIR=$(win "$SBX_DATA/saves") LARP_DXIL=$(win "$SBX_DATA/deps/dxc/dxil.dll")
+    export LARP_CACHE_DIR LARP_DATA_DIR LARP_DXIL
+    # AMD's FidelityFX runtime, the three pinned DLLs fetched by setup, for FSR.
+    # Without them larp has no FSR; the folder is checked, not trusted blindly.
+    if [ -f "$SBX_DATA/deps/fsr/amd_fidelityfx_loader_dx12.dll" ]; then
+      LARP_FSR_PATH=$(win "$SBX_DATA/deps/fsr")
+      export LARP_FSR_PATH
+      # FSR upscaling with AMD's frame generation, 2x; each can be overridden
+      # from the environment (LARP_FRAME_GENERATION=off turns it off).
+      export LARP_UPSCALER=''${LARP_UPSCALER:-fsr}
+      export LARP_FRAME_GENERATOR=''${LARP_FRAME_GENERATOR:-fsr}
+      export LARP_FRAME_GENERATION=''${LARP_FRAME_GENERATION:-2x}
+    fi
+
+    exe=$SBX_DATA/src/target/x86_64-pc-windows-msvc/release/larp.exe
+    bin=$(dirname "$exe")
+    pfx=$STEAM_COMPAT_DATA_PATH/pfx/drive_c
+    local=$pfx/users/steamuser/AppData/Local
+    refuse() { echo "larp: refusing to start, $1 would be loaded into the game; remove it" >&2; exit 1; }
+    for d in "$bin" "$(dirname "$bin")"; do
+      for f in "$d"/*; do
+        case "''${f,,}" in *.dll|*.asi) refuse "$f" ;; esac
+      done
+      for n in mods mfg mfg-unlocker fsr dittosr dlss streamline; do
+        if [ -e "$d/$n" ]; then refuse "$d/$n"; fi
+      done
+    done
+    for p in "$local/larp/mods" "$local/larp/mfg" "$local/larp/mfg-unlocker" \
+             "$local/darner/mfg" "$local/darner/mfg-unlocker" "$pfx/Program Files/Microsoft PIX"; do
+      if [ -e "$p" ]; then refuse "$p"; fi
+    done
+    cd "$bin"
+    exec python3 "$PROTON/proton" runinprefix "$(win "$exe")" "$@"
+  '';
+in
+writeShellApplication {
+  name = "larp";
+  runtimeInputs = [ coreutils gawk systemd gnutar zstd findutils ];
+  text = ''
+    # larp steam: for a Steam shortcut (Target larp, Launch Options steam).
+    # `larp play` with X11 (Steam's Remote Play records a game's X window), run
+    # as a child of Steam so that Steam ties the window to the game. The sandbox
+    # copes with Steam's own FHS root (its symlinks are not masked).
+    # LARP_STEAM_SERVICE=1: the old way, `larp play` as a user service on the
+    # host, stopped when Steam stops this.
+    if [ "''${1:-}" = steam ]; then
+      shift
+      export LARP_X11=''${LARP_X11:-1}
+      # Steam captures a game's video from inside its process, which the sandbox
+      # blocks: no sandbox on this route (LARP_NO_SANDBOX=0 restores it).
+      export LARP_NO_SANDBOX=''${LARP_NO_SANDBOX:-1}
+      # And stay in Steam's scope, which it tracks (no memory cap of ours either).
+      export LARP_NO_SCOPE=''${LARP_NO_SCOPE:-1}
+      if [ "''${LARP_STEAM_SERVICE:-0}" != 1 ]; then exec "$0" play "$@"; fi
+      unit=larp-steam-$$
+      trap 'systemctl --user stop "$unit.service" 2>/dev/null || true; exit 143' TERM INT HUP
+      # LARP_X11=1 unless set to 0: Steam records a game's X11 window for Remote
+      # Play, and the Wayland-only sandbox has none.
+      inner=(systemd-run --user --wait --collect -q --unit "$unit" -E WAYLAND_DISPLAY \
+        -E "LARP_X11=''${LARP_X11:-1}" -E DISPLAY -E XAUTHORITY -- "$0" play "$@")
+      gamescope=/run/wrappers/bin/gamescope
+      if [ "''${LARP_GAMESCOPE:-0}" = 1 ] && [ -x "$gamescope" ]; then
+        # Steam's Remote Play records a game's X11 window, and the Wayland-only
+        # sandbox has none. gamescope, run as an X11 window of its own under
+        # Steam (SDL on X11), is that window; the game draws into the Wayland
+        # socket it exposes (WAYLAND_DISPLAY, passed on by systemd-run -E).
+        read -ra gsargs <<< "''${LARP_GAMESCOPE_ARGS:--f -W 2560 -H 1440}"
+        SDL_VIDEODRIVER=x11 "$gamescope" "''${gsargs[@]}" --expose-wayland -- "''${inner[@]}" &
+      else
+        "''${inner[@]}" &
+      fi
+      code=0
+      wait $! || code=$?
+      exit "$code"
+    fi
+
+    data=''${LARP_DATA:-''${XDG_DATA_HOME:-$HOME/.local/share}/larp}
+    conf=''${XDG_CONFIG_HOME:-$HOME/.config}/larp/game
+    mkdir -p "$data/home"
+    SBX_DATA=$data
+    cd "$data"
+    ${gameSandbox.prelude}
+
+    avail=$(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo)
+    total=$(awk '/MemTotal/{print int($2/1024)}' /proc/meminfo)
+    mode=''${1:-}
+    shift || true
+
+    capped() {
+      systemd-run --user --scope --collect -q --unit "larp-$1-$$" \
+        -p "MemoryMax=$((avail * 9 / 20))M" -p MemorySwapMax=4G -- nice -n 12 "''${@:2}"
+    }
+    built() { [ -f src/target/x86_64-pc-windows-msvc/release/larp.exe ]; }
+
+    case "$mode" in
+      setup)
+        # The pinned source, fresh; an earlier build's target/ is kept for cargo to reuse.
+        rm -rf src.new
+        cp -r --no-preserve=mode ${src} src.new
+        if [ -d src/target ]; then mv src/target src.new/target; fi
+        rm -rf src
+        mv src.new src
+        echo ${src} > src/.nix-rev
+        capped fetch ${online}/bin/larp-online ${fetchScript}
+        capped build ${build}/bin/larp-build ${buildScript}
+        capped prefix ${build}/bin/larp-build ${prefixScript}
+        echo "done: write your game folder's path to $conf, then run larp play"
+        ;;
+      build)
+        if [ "$(cat src/.nix-rev 2>/dev/null)" != ${src} ]; then echo "source missing or out of date: run larp setup"; exit 1; fi
+        capped build ${build}/bin/larp-build ${buildScript}
+        ;;
+      shell)
+        capped shell ${build}/bin/larp-build -c 'cd src 2>/dev/null; exec bash'
+        ;;
+      shell-online)
+        capped shell ${online}/bin/larp-online -c 'cd src 2>/dev/null; exec bash'
+        ;;
+      play|run)
+        if ! built || [ ! -d compat/pfx ]; then echo "not set up: run larp setup"; exit 1; fi
+        if [ ! -f "$conf" ]; then echo "write the path of your game folder to $conf"; exit 1; fi
+        SBX_GAME=$(cat "$conf")
+        if [ ! -f "$SBX_GAME/game_scarlett_master.exe" ]; then echo "no game_scarlett_master.exe in $SBX_GAME"; exit 1; fi
+        export SBX_GAME
+        ${gameSandbox.devices}
+        # play: the game with larp's defaults and any `larp run` options given;
+        # run: larp.exe with exactly the arguments given (inspect, translate, ...).
+        if [ "$mode" = play ]; then
+          set -- run 'Z:\game\game_scarlett_master.exe' --execute "$@"
+        fi
+        keep_free=''${KEEP_FREE:-$(( total <= 18432 ? 2048 : 8192 ))}
+        cap=$(( avail - keep_free < 2048 ? 2048 : avail - keep_free ))
+        sandbox=${play}/bin/larp-offline
+        if [ "''${LARP_X11:-0}" = 1 ]; then sandbox=${playX11}/bin/larp-offline-x11; fi
+        if [ "''${LARP_NO_SANDBOX:-0}" = 1 ]; then
+          echo "larp: running WITHOUT the sandbox (LARP_NO_SANDBOX=1)" >&2
+          sandbox=${playOpen}/bin/larp-open
+        fi
+        code=0
+        if [ "''${LARP_NO_SCOPE:-0}" = 1 ]; then
+          # Under Steam: its launcher puts the game in its own systemd scope
+          # (app-steam-app<id>-<pid>.scope) and tracks the game's processes and
+          # windows by it. A scope of ours would take the game out of it, and
+          # Remote Play would find no process, no window and no video.
+          systemd-inhibit --what=sleep:idle --who=larp --why="game running" \
+            "$sandbox" ${playScript} "$@" || code=$?
+        else
+          systemd-inhibit --what=sleep:idle --who=larp --why="game running" \
+            systemd-run --user --scope --collect -q --unit "larp-$mode-$$" \
+            -p "MemoryMax=''${cap}M" -p MemorySwapMax=2G -- \
+            "$sandbox" ${playScript} "$@" || code=$?
+        fi
+        if [ "$mode" = play ] && [ -n "$(ls -A saves 2>/dev/null)" ]; then
+          backups=''${XDG_STATE_HOME:-$HOME/.local/state}/larp-saves
+          mkdir -p "$backups"
+          chmod 700 "$backups"
+          tar --zstd -cf "$backups/saves-$(date +%Y%m%d-%H%M%S).tar.zst" saves
+          find "$backups" -maxdepth 1 -name 'saves-*.tar.zst' | sort -r | tail -n +$(( ''${LARP_SAVES_KEEP:-20} + 1 )) | xargs -r rm --
+          echo "saves backed up to $backups"
+        fi
+        exit "$code"
+        ;;
+      *)
+        echo "usage: larp setup | build | steam | play [larp run options] [-- title args] | run <larp.exe args> | shell | shell-online"
+        exit 1
+        ;;
+    esac
+  '';
+
+  meta = {
+    description = "Sandboxed build and launcher for larp (a VIctory fork) under Proton";
+    platforms = [ "x86_64-linux" ];
+  };
+}

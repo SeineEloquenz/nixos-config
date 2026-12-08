@@ -14,6 +14,9 @@ self: super:
   fate-of-the-galaxy = self.callPackage ./fate-of-the-galaxy {};
   rpodder = self.callPackage ./rpodder {};
   localorcacloud = self.callPackage ./localorcacloud {};
+  gameSandbox = self.callPackage ./game-sandbox {};
   victory = self.callPackage ./victory {};
+  larp = self.callPackage ./larp {};
+  exe-sandbox = self.callPackage ./exe-sandbox {};
   tribler = self.callPackage ./tribler {};
 }
