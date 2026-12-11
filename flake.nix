@@ -162,7 +162,8 @@
             servers = lib.getAttrs (lib.attrNames serverSpecs) nixosConfigurations;
           };
         }
-        // lib.getAttrs (lib.attrNames (import ./pkgs { inherit lib inputs; } pkgs pkgs)) pkgs;
+        // lib.filterAttrs (_: lib.isDerivation)
+          (lib.getAttrs (lib.attrNames (import ./pkgs { inherit lib inputs; } pkgs pkgs)) pkgs);
 
       checks.${system}.restock-watch = pkgs.runCommand "restock-watch-test" { } ''
         ${pkgs.python3}/bin/python3 ${./services/restock}/test_restock_watch.py && touch $out
