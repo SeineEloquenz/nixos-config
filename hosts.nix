@@ -148,7 +148,7 @@ rec {
     cache = {
       services = [ ./services/cache ];
       targetHost = "10.0.0.129";
-      vm = { cores = 6; sockets = 1; memory = 16384; disk = 69; storage = "vmpool"; };
+      vm = { cores = 6; sockets = 1; memory = 4096; disk = 69; storage = "vmpool"; };
       cache = false;
       sv = "26.11";
     };
@@ -170,7 +170,7 @@ rec {
     code = {
       services = [ (import ./services/forgejo { domain = "eloque.nz"; }) ];
       targetHost = "10.0.0.245";
-      vm = { cores = 2; sockets = 1; memory = 4096; disk = 50; storage = "vmpool"; };
+      vm = { cores = 2; sockets = 1; memory = 2048; disk = 50; storage = "vmpool"; };
       tags = [ "stateful" ];
       sv = "26.11";
     };
@@ -291,7 +291,7 @@ rec {
     navidrome = {
       services = [ ./services/navidrome ];
       targetHost = "10.0.0.254";
-      vm = { cores = 6; sockets = 2; memory = 8192; disk = 200; storage = "vmpool"; };
+      vm = { cores = 6; sockets = 2; memory = 4096; disk = 200; storage = "vmpool"; };
       tags = [ "stateful" ];
       sv = "26.11";
     };
@@ -329,7 +329,7 @@ rec {
     trove = {
       services = [ ./services/stash ];
       targetHost = "10.0.0.251";
-      vm = { cores = 6; sockets = 1; memory = 8192; disk = 96; storage = "vmpool"; };
+      vm = { cores = 6; sockets = 1; memory = 4096; disk = 96; storage = "vmpool"; };
       tags = [ "stateful" ];
       sv = "26.11";
     };
@@ -337,7 +337,7 @@ rec {
     vault = {
       services = [ (import ./services/vaultwarden { domain = "eloque.nz"; mailHost = "eloque.nz"; }) ];
       targetHost = "10.0.0.252";
-      vm = { cores = 2; sockets = 1; memory = 4096; disk = 10; storage = "local-zfs"; };
+      vm = { cores = 2; sockets = 1; memory = 2048; disk = 10; storage = "local-zfs"; };
       tags = [ "stateful" ];
       sv = "26.11";
     };
