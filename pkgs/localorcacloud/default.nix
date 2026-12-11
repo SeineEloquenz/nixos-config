@@ -8,22 +8,16 @@
 
 rustPlatform.buildRustPackage {
   pname = "localorcacloud";
-  version = "0.1.0-unstable-2026-12-07";
+  version = "0.2.1-unstable-2026-12-11";
 
   src = fetchFromGitHub {
     owner = "Menisk7";
     repo = "LocalOrcaCloud";
-    rev = "2a852f836d34ad9848ee3cefa68eb6adc317a52a";
-    hash = "sha256-FCKFbIAeQ+1+bCrvZh/7eBx9h1I1DbVKNn+r8wjm4/g=";
+    rev = "ea88976d4364cd7e5f188604a665fc8fbc98e410";
+    hash = "sha256-OxcnEBYBCw7zAXJoR4Amq/YKfv5d+z+iz1h3WvwcTYI=";
   };
 
-  # The patches touch Cargo.lock, so they have to reach the vendored dependencies too.
-  cargoPatches = [
-    ./trust-proxy.patch
-    ./oidc.patch
-  ];
-
-  cargoHash = "sha256-Ef8U/5zdtHNUy7JMMLeWz1fefqlE7Pmih/CLJPZsRxo=";
+  cargoHash = "sha256-FqIUXbp5s0mxC1qEBxuUvHLHebqIADiGOpW1HY2yWqo=";
 
   nativeBuildInputs = [ pkg-config ];
   buildInputs = [ sqlite ];

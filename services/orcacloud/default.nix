@@ -21,12 +21,13 @@ in
       LOC_DATA = "/var/lib/localorcacloud";
       LOC_TLS = "off";
       LOC_PORT = toString port;
-      LOC_TRUSTED_PROXIES = "127.0.0.1,::1";
+      LOC_CLIENT_IP_SOURCE = "RightmostXForwardedFor";
       LOC_PUBLIC_URL = "https://${domain}";
       LOC_OIDC_ISSUER = sso.issuer "orcacloud";
       LOC_OIDC_CLIENT_ID = "orcacloud";
       LOC_OIDC_CLIENT_SECRET_FILE = "%d/oidc-secret";
       LOC_OIDC_NAME = "Kanidm";
+      LOC_PASSWORD_LOGIN = "off";
     };
 
     serviceConfig = {

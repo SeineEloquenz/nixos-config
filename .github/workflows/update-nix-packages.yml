@@ -17,8 +17,6 @@ jobs:
             version: branch
             subpackages: node_modules
           - package: localorcacloud
-            # follows main, which has no release tags
-            version: branch
           - package: terraform-provider-desec
             # meta.position points into nixpkgs' mkProvider
             package-file: pkgs/terraform-provider-desec/default.nix
