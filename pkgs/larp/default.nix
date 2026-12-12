@@ -9,7 +9,6 @@
 {
   gameSandbox,
   fetchFromGitHub,
-  applyPatches,
   writeShellApplication,
   writeText,
   directx-shader-compiler,
@@ -34,29 +33,17 @@ let
   # 2026-12-08: the new crates are mimalloc 0.1.52 and libmimalloc-sys 0.1.49
   # (checksums as on crates.io), build.rs only reorders its shader jobs, and no
   # network, process, loader or library-loading code was added outside tests.
-  # Upstream now fixes the ray tracing copy pass itself (5598584), so the
-  # local rt.rs change is gone.
-  upstream = fetchFromGitHub {
+  # 2b581cc: a832093..2b581cc (1153 commits, with 44b6a8d and #5459) reviewed
+  # 2026-12-12. No new crates, and build.rs only adds a git lookup of the
+  # commit and a PATH lookup of dxc. The new achievements record is local and
+  # the DNS changes only harden blocked lookups. New DLL lookups (MFG Unlocker
+  # and OptiScaler) are in larp's own folder, which the play script refuses.
+  # No new variable names a path or DLL, and safe mode only turns things off.
+  src = fetchFromGitHub {
     owner = "larpcity";
     repo = "larp";
-    rev = "a832093c05da0d8dd28c70ad0251b0569ab690c3";
-    hash = "sha256-oaCZqFML6xvaPmdXasnoSCNlsmvx2Eyu6u/XpNDo3gk=";
-  };
-
-  # Local changes to the reviewed source. The first is larpcity/larp PR 2207
-  # (issues 2139 and 39): the fp16 wave sum on a 64-lane host where not every
-  # lane runs, which main refuses, dropping two
-  # face-rig compute shaders (b22a16a178976e1b, a26a38d61f256901) on AMD, so
-  # faces deform. Shader-translation arithmetic only (read 2026-12-07); the
-  # part of linux-test's 44b6a8d that main lacks.
-  src = applyPatches {
-    src = upstream;
-    # The second is from linux-test's 44b6a8d (RADV on wide heaps), new files
-    # only: a GPU replacement of the face network's interpreter 0aa7934094794dbf
-    # (typed 16-bit UAV loads read stale values after a barrier on RADV; teeth
-    # under the nose, torn lips), and the binding interfaces that let the
-    # water volumetrics replacements run where their program does not translate.
-    patches = [ ./half-sum-masked-lanes.patch ./radv-face-and-water-replacements.patch ];
+    rev = "2b581cc9c85a508a43ccb9dfa9870f22e5bc1831";
+    hash = "sha256-uS/wbjn/Xjsi2/ongU79Vts14vpPyEnMEQv0t9knBEk=";
   };
 
   online = gameSandbox.fhs.online "larp";
