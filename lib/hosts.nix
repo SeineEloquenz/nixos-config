@@ -80,7 +80,7 @@ rec {
     inherit (node) specialArgs;
     modules = node.modules ++ [ { nixpkgs.pkgs = node.pkgs; } ];
     extraModules = [
-      inputs.colmena.nixosModules.deploymentOptions
+      (import "${node.pkgs.colmena.src}/src/nix/hive/options.nix").deploymentOptions
     ];
   };
 }

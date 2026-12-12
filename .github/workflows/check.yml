@@ -22,7 +22,7 @@ jobs:
       - uses: DeterminateSystems/magic-nix-cache-action@v14
 
       - name: Check flake
-        run: nix flake check --no-build
+        run: nix flake check
 
       # flake check skips colmenaHive, which is what colmena deploys
       - name: Evaluate fleet

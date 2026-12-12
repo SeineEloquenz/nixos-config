@@ -23,10 +23,6 @@
     nc-sync.url = "github:SeineEloquenz/nc-sync";
     nc-sync.inputs.nixpkgs.follows = "nixpkgs";
 
-    colmena.url = "github:nix-community/colmena";
-    colmena.inputs.nixpkgs.follows = "nixpkgs";
-    colmena.inputs.stable.follows = "nixpkgs";
-
     quits.url = "github:SeineEloquenz/quits";
     quits.inputs.nixpkgs.follows = "nixpkgs";
     quits.inputs.rust-overlay.follows = "lanzaboote/rust-overlay";
@@ -63,7 +59,7 @@
   };
 
   outputs =
-    inputs@{ self, nixpkgs, home-manager, colmena, navidrome-dl, ... }:
+    inputs@{ self, nixpkgs, home-manager, navidrome-dl, ... }:
     let
       system = "x86_64-linux";
 
@@ -142,7 +138,7 @@
     {
       inherit nixosConfigurations;
 
-      colmenaHive = colmena.lib.makeHive ({
+      colmenaHive = pkgs.colmena.makeHive ({
         meta = {
           description = "Fleet";
           nixpkgs = pkgs;
