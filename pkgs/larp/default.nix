@@ -93,6 +93,17 @@ let
       fetch "$sdk/amd_fidelityfx_framegeneration_dx12.dll" \
         e6843252f58b0341a0d80f6a20bc0d840643ee95bc48c22cac08745344577bb6 "$deps/fsr/amd_fidelityfx_framegeneration_dx12.dll"
     fi
+    # AMD's FSR 4.1.1 runtime for GE-Proton's amdxc64.dll, as listed in GE-Proton's upscaler manifest.
+    if [ ! -f "$deps/fsr4/amdxcffx64.dll" ]; then
+      echo "fetching AMD's FSR 4 runtime"
+      mkdir -p "$deps/fsr4"
+      fetch https://loathingkernel.github.io/proton-upscalers/amdxcffx64_v4.1.1_398EA93C15D554EFB7ECE1F4CD057554.xz \
+        5de9b6d9f5475a0f2622e4cbce88cde46c68929d9bd0bbc353c70056997bb771 "$deps/fsr4/amdxcffx64.dll.xz"
+      xz -dc "$deps/fsr4/amdxcffx64.dll.xz" > "$deps/fsr4/amdxcffx64.dll.part"
+      echo "4e7dc37aebea3a90e3d3cc43e24cb2b54176b2535315f20dbe63b3b7cfc56b1e  $deps/fsr4/amdxcffx64.dll.part" | sha256sum -c --quiet
+      mv "$deps/fsr4/amdxcffx64.dll.part" "$deps/fsr4/amdxcffx64.dll"
+      rm "$deps/fsr4/amdxcffx64.dll.xz"
+    fi
     cd "$SBX_DATA/src"
     echo "fetching the Rust toolchain and crates"
     rustup toolchain install >/dev/null
@@ -131,6 +142,10 @@ let
     mkdir -p "$STEAM_COMPAT_DATA_PATH" "$STEAM_COMPAT_CLIENT_INSTALL_PATH"
     echo "preparing the Proton prefix"
     python3 "$PROTON/proton" getcompatpath / >/dev/null
+    # FidelityFX frame generation does not start on the Windows 10 build a
+    # prefix reports, so larp.exe alone is told Windows 11.
+    python3 "$PROTON/proton" runinprefix reg add 'HKCU\Software\Wine\AppDefaults\larp.exe' \
+      /v Version /t REG_SZ /d win11 /f >/dev/null
   '';
 
   playScript = writeText "larp-play.sh" ''
@@ -170,6 +185,25 @@ let
       export LARP_UPSCALER=''${LARP_UPSCALER:-fsr}
       export LARP_FRAME_GENERATOR=''${LARP_FRAME_GENERATOR:-fsr}
       export LARP_FRAME_GENERATION=''${LARP_FRAME_GENERATION:-2x}
+    fi
+    # Not PROTON_FSR4_UPGRADE, which makes Proton download the runtime at every start.
+    ffx4=$SBX_DATA/deps/fsr4/amdxcffx64.dll
+    sys32=$STEAM_COMPAT_DATA_PATH/pfx/drive_c/windows/system32
+    if [ -f "$ffx4" ] && ! cmp -s "$ffx4" "$sys32/amdxcffx64.dll"; then
+      cp "$ffx4" "$sys32/amdxcffx64.dll"
+    fi
+    if [ -f "$sys32/amdxcffx64.dll" ]; then
+      export FSR4_UPGRADE=''${FSR4_UPGRADE:-1}
+    fi
+
+    export VKD3D_CONFIG=''${VKD3D_CONFIG:-pipeline_library_app_cache}
+    dstorage=$(( $(nproc) * 2 / 3 ))
+    dstorage=$(( dstorage < 4 ? 4 : dstorage > 16 ? 16 : dstorage ))
+    export LARP_DSTORAGE_WORKERS=''${LARP_DSTORAGE_WORKERS:-$dstorage}
+    export LARP_DSTORAGE_STAGING_MB=''${LARP_DSTORAGE_STAGING_MB:-128}
+    export LARP_DSTORAGE_CACHE_GB=''${LARP_DSTORAGE_CACHE_GB:-64}
+    if [ "''${LARP_RADV_TRANSFER_QUEUE:-0}" = 1 ]; then
+      export RADV_EXPERIMENTAL=''${RADV_EXPERIMENTAL:+$RADV_EXPERIMENTAL,}transfer_queue
     fi
 
     exe=$SBX_DATA/src/target/x86_64-pc-windows-msvc/release/larp.exe
