@@ -7,8 +7,6 @@
 , pkgsFor }:
 rec {
 
-  mkHost = spec: if spec.class == "server" then mkServer spec else mkPersonal spec;
-
   mkHome = { username, hostname, stateVersion }: {
     imports = [
       (import ../home/default.nix { inherit username stateVersion; })
@@ -69,18 +67,6 @@ rec {
         system.stateVersion = sv;
         deviceClass = "server";
       }
-    ];
-  };
-
-  mkServer = spec:
-  let
-    node = serverSpec spec;
-  in lib.nixosSystem {
-    inherit lib;
-    inherit (node) specialArgs;
-    modules = node.modules ++ [ { nixpkgs.pkgs = node.pkgs; } ];
-    extraModules = [
-      (import "${node.pkgs.colmena.src}/src/nix/hive/options.nix").deploymentOptions
     ];
   };
 }

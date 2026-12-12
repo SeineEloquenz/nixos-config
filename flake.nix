@@ -130,13 +130,8 @@
 
       buildableHosts = lib.filterAttrs (name: value: value.class != "foreign") hostsInfo.hosts;
 
-      nixosConfigurations = lib.mapAttrs (name: value: hostBuilders.mkHost value) buildableHosts;
-
       serverSpecs = lib.mapAttrs (name: value: hostBuilders.serverSpec value)
         (lib.filterAttrs (name: value: value.class == "server") hostsInfo.hosts);
-    in
-    {
-      inherit nixosConfigurations;
 
       colmenaHive = pkgs.colmena.makeHive ({
         meta = {
@@ -146,6 +141,13 @@
           nodeSpecialArgs = lib.mapAttrs (name: value: value.specialArgs) serverSpecs;
         };
       } // lib.mapAttrs (name: value: { imports = value.modules; }) serverSpecs);
+
+      nixosConfigurations = lib.mapAttrs (name: value:
+        if value.class == "server" then colmenaHive.nodes.${name} else hostBuilders.mkPersonal value
+      ) buildableHosts;
+    in
+    {
+      inherit nixosConfigurations colmenaHive;
 
       hosts = hostsInfo;
 

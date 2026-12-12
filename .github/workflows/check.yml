@@ -23,8 +23,3 @@ jobs:
 
       - name: Check flake
         run: nix flake check
-
-      # flake check skips colmenaHive, which is what colmena deploys
-      - name: Evaluate fleet
-        run: |
-          nix eval --json .#colmenaHive.toplevel --apply 'builtins.mapAttrs (_: t: t.drvPath)'
