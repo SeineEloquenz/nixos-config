@@ -6,7 +6,6 @@ self: super:
   gta-fix = self.callPackage ./gta-fix {};
   ubports = self.callPackage ./ubports.nix {};
   photoloc = self.callPackage ./photoloc {};
-  vscode-update-helper = self.callPackage ./vscode-update-helper {};
   wa-restore-exif = self.callPackage ./wa-restore-exif {};
   somedl = self.callPackage ./somedl {};
   terraform-provider-desec = self.callPackage ./terraform-provider-desec {};

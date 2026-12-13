@@ -3,20 +3,9 @@
 let
   flake = ''(builtins.getFlake "${osConfig.programs.nh.flake}")'';
   host = "${flake}.nixosConfigurations.${osConfig.networking.hostName}";
-
-  extraExtensions = pkgs.vscode-utils.extensionsFromVscodeMarketplace [
-    {
-      name = "sqltools";
-      publisher = "mtxr";
-      version = "0.28.5";
-      sha256 = "13za2a9s1jrl26rakfww4hf3pkvkvkkkqx76kji7flwdqr20366q";
-    }
-  ];
 in
 
 {
-  home.packages = with pkgs; [ vscode-update-helper ];
-
   programs.vscodium = {
     enable = true;
 
@@ -32,7 +21,7 @@ in
         jnoortheen.nix-ide
         rust-lang.rust-analyzer
         k--kato.intellij-idea-keybindings
-      ] ++ extraExtensions;
+      ];
 
       userSettings = {
         "redhat.telemetry.enabled" = false;
