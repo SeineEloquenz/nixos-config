@@ -17,7 +17,6 @@ in
         fill-labs.dependi
         ms-python.python
         redhat.vscode-yaml
-        ms-azuretools.vscode-docker
         jnoortheen.nix-ide
         rust-lang.rust-analyzer
         k--kato.intellij-idea-keybindings
