@@ -27,7 +27,8 @@ write_secrets() {
 create() {
   if [ "$#" -ne 2 ]; then
     echo "Usage: infra create <guest> <host-key-file>"
-    echo "  <host-key-file> is the pre-generated ed25519 private host key. Run"
+    echo "  <host-key-file> is the pre-generated ed25519 private host key, with its"
+    echo "  post-quantum age key next to it as <host-key-file>.age. Run"
     echo "  tools/add-host.sh first so its age recipient is in .sops.yaml and the"
     echo "  shared secret is re-encrypted, so the guest can decrypt on first boot."
     exit 1
@@ -36,8 +37,8 @@ create() {
   local name="$1" keyfile guest ip lxc vmid image build
   keyfile=$(cd "$start" && realpath -m -- "$2")
 
-  if [ ! -f "$keyfile" ] || [ ! -f "$keyfile.pub" ]; then
-    echo "host key pair not found: ${keyfile}[.pub]" >&2
+  if [ ! -f "$keyfile" ] || [ ! -f "$keyfile.pub" ] || [ ! -f "$keyfile.age" ]; then
+    echo "host keys not found: ${keyfile}[.pub|.age]" >&2
     exit 1
   fi
 
@@ -78,13 +79,15 @@ create() {
   echo "Waiting for $name ($ip) to boot..."
   until ssh "${sshopts[@]}" "alexa@$ip" true 2>/dev/null; do sleep 3; done
 
-  echo "Seeding host key and rebooting $name..."
+  echo "Seeding host keys and rebooting $name..."
   scp "${sshopts[@]}" "$keyfile" "alexa@$ip:/tmp/hostkey"
   scp "${sshopts[@]}" "$keyfile.pub" "alexa@$ip:/tmp/hostkey.pub"
+  scp "${sshopts[@]}" "$keyfile.age" "alexa@$ip:/tmp/hostkey.age"
   ssh "${sshopts[@]}" "alexa@$ip" "\
     sudo install -m600 /tmp/hostkey /etc/ssh/ssh_host_ed25519_key && \
     sudo install -m644 /tmp/hostkey.pub /etc/ssh/ssh_host_ed25519_key.pub && \
-    sudo rm -f /tmp/hostkey /tmp/hostkey.pub"
+    sudo install -D -m600 /tmp/hostkey.age /var/lib/sops-nix/key.txt && \
+    sudo rm -f /tmp/hostkey /tmp/hostkey.pub /tmp/hostkey.age"
   ssh "${sshopts[@]}" "alexa@$ip" sudo reboot || true
 
   echo "$name is rebooting with its real host key, sops decrypts on boot."

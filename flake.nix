@@ -155,6 +155,7 @@
         {
           infra = pkgs.callPackage ./tools/infra.nix { };
           wg-keys = pkgs.callPackage ./tools/wg-keys.nix { };
+          sops-keys = pkgs.callPackage ./tools/sops-keys.nix { };
           infra-config = pkgs.callPackage ./tools/infra-config.nix {
             inherit (inputs) terranix;
             inherit hostsInfo;
@@ -169,7 +170,7 @@
       '';
 
       devShells.${system}.default = pkgs.mkShell {
-        buildInputs = [ pkgs.sops pkgs.age pkgs.ssh-to-age pkgs.colmena pkgs.openssl ];
+        buildInputs = [ pkgs.sops pkgs.age pkgs.colmena pkgs.openssl ];
       };
     };
 }
