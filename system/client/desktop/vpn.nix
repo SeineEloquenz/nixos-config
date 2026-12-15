@@ -1,6 +1,7 @@
-{ config, hostsInfo, ... }:
+{ config, lib, hostsInfo, ... }:
 let
   inherit (hostsInfo) vpn;
+  psk = "wg-psk/${config.networking.hostName}";
 in
 {
   networking.networkmanager.unmanaged = [ "mcg" ];
@@ -11,6 +12,8 @@ in
     format = "yaml";
   };
 
+  sops.secrets.${psk}.sopsFile = lib.mine.secretFile vpn.pskFile;
+
   networking.wireguard.interfaces."mcg" = {
     ips = [ "${vpn.ip config.networking.hostName}/24" ];
     privateKeyFile = "/run/secrets/mcg-vpn/${config.networking.hostName}";
@@ -18,6 +21,7 @@ in
     peers = [
       {
         publicKey = vpn.serverKey;
+        presharedKeyFile = config.sops.secrets.${psk}.path;
         allowedIPs = [ vpn.cidr hostsInfo.guestNet.cidr hostsInfo.lan.cidr ];
         inherit (vpn) endpoint;
         persistentKeepalive = 25;

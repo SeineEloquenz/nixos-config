@@ -40,6 +40,7 @@ rec {
     port = 51820;
     endpoint = "eloque.nz:${toString port}";
     serverKey = "bPmzguRkP08IsdOY36CQVVnSAoZ9I3E7rr9TRs/oDzU=";
+    pskFile = "dns/wireguard-psk.yaml";
     ip = name: "${prefix}.${toString peers.${name}.id}";
 
     peers = {

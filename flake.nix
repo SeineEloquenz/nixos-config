@@ -154,6 +154,7 @@
       packages.${system} =
         {
           infra = pkgs.callPackage ./tools/infra.nix { };
+          wg-keys = pkgs.callPackage ./tools/wg-keys.nix { };
           infra-config = pkgs.callPackage ./tools/infra-config.nix {
             inherit (inputs) terranix;
             inherit hostsInfo;

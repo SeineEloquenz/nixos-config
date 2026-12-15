@@ -1,6 +1,7 @@
 { interface }:
 
-{ lib
+{ config
+, lib
 , hostsInfo
 , ... }:
 let
@@ -9,13 +10,19 @@ let
 
   inherit (hostsInfo) vpn;
 
+  pskSecret = name: "wg-psk/${name}";
+
 in
 {
-  sops.secrets.wg-private = {
-    sopsFile = lib.mine.secretFile "dns/wireguard-private";
-    format = "binary";
-    path = "/etc/wireguard/private";
-  };
+  sops.secrets = {
+    wg-private = {
+      sopsFile = lib.mine.secretFile "dns/wireguard-private";
+      format = "binary";
+      path = "/etc/wireguard/private";
+    };
+  } // lib.genAttrs (map pskSecret (lib.attrNames vpn.peers)) (_: {
+    sopsFile = lib.mine.secretFile vpn.pskFile;
+  });
 
   networking.nat.enable = true;
   networking.nat.externalInterface = interface;
@@ -29,7 +36,10 @@ in
 
     privateKeyFile = "/etc/wireguard/private";
 
-    peers = map (name: { inherit (vpn.peers.${name}) publicKey; allowedIPs = [ "${vpn.ip name}/32" ]; })
-      (lib.sort (a: b: vpn.peers.${a}.id < vpn.peers.${b}.id) (lib.attrNames vpn.peers));
+    peers = map (name: {
+      inherit (vpn.peers.${name}) publicKey;
+      presharedKeyFile = config.sops.secrets.${pskSecret name}.path;
+      allowedIPs = [ "${vpn.ip name}/32" ];
+    }) (lib.sort (a: b: vpn.peers.${a}.id < vpn.peers.${b}.id) (lib.attrNames vpn.peers));
   };
 }
