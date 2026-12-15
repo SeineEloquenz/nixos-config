@@ -47,7 +47,7 @@ cmd_rotate() {
 cmd_host() {
   local host="${1:-}"
   [ -n "$host" ] || die "usage: host <name>"
-  grep -qE "^  - &${host}_pq " .sops.yaml || die "no &${host}_pq anchor in .sops.yaml, run tools/add-host.sh first"
+  grep -qE "^  - &${host} " .sops.yaml || die "no &${host} anchor in .sops.yaml, run tools/add-host.sh first"
 
   local ip
   ip="$(nix eval --raw .#hosts --apply "h: h.hosts.\"$host\".targetHost")"
@@ -66,10 +66,10 @@ EOF
 )"
   [[ "$pub" == age1pq1* ]] || die "$host did not return a post-quantum public key"
 
-  sed -i -E "s|^(  - &${host}_pq ).*$|\1$pub|" .sops.yaml
+  sed -i -E "s|^(  - &${host} ).*$|\1$pub|" .sops.yaml
 
   cmd_updatekeys
-  echo "$host: key in $keyfile, recipient ${host}_pq set"
+  echo "$host: key in $keyfile, recipient ${host} set"
 }
 
 cmd="${1:-}"

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Create this laptop's post-quantum age keys for sops: a system key for sops-nix and a
 # user key for home-manager. Existing keys are kept. The public keys land in
-# keys/<host>-pq.pub and keys/<host>-<user>-pq.pub for adding to .sops.yaml.
+# keys/<host>.age.pub and keys/<host>-<user>.age.pub for adding to .sops.yaml.
 set -euo pipefail
 umask 077
 
@@ -28,6 +28,6 @@ fi
 
 mkdir -p "$repo/keys"
 system_pub="$(sudo "$age/age-keygen" -y "$system_key")"
-printf '%s\n' "$system_pub" > "$repo/keys/$host-pq.pub"
-grep '^AGE-SECRET-KEY-PQ-1' "$user_key" | "$age/age-keygen" -y > "$repo/keys/$host-$(id -un)-pq.pub"
-echo "wrote keys/$host-pq.pub and keys/$host-$(id -un)-pq.pub"
+printf '%s\n' "$system_pub" > "$repo/keys/$host.age.pub"
+grep '^AGE-SECRET-KEY-PQ-1' "$user_key" | "$age/age-keygen" -y > "$repo/keys/$host-$(id -un).age.pub"
+echo "wrote keys/$host.age.pub and keys/$host-$(id -un).age.pub"

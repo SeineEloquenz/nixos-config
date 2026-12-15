@@ -22,7 +22,7 @@ for b in ssh-keygen sops age-keygen; do
 done
 grep -qE "^[[:space:]]*$host = " hosts.nix \
   || { echo "no '$host = { ... }' block in hosts.nix — add the host entry first" >&2; exit 1; }
-grep -qE "^  - &${host}_pq " .sops.yaml && { echo "$host already present in .sops.yaml" >&2; exit 1; }
+grep -qE "^  - &${host} " .sops.yaml && { echo "$host already present in .sops.yaml" >&2; exit 1; }
 
 if [ -f "$keyfile" ]; then
   echo "reusing existing key $keyfile"
@@ -36,18 +36,18 @@ if [ ! -f "$keyfile.age" ]; then
   (umask 077; age-keygen -pq -o "$keyfile.age" 2>/dev/null)
   echo "generated $keyfile.age"
 fi
-age_pq="$(age-keygen -y "$keyfile.age")"
+age_pub="$(age-keygen -y "$keyfile.age")"
 
 tmp="$(mktemp)"
-awk -v host="$host" -v age_pq="$age_pq" '
+awk -v host="$host" -v age_pub="$age_pub" '
   /^creation_rules:/ && !done {
-    print "  - &" host "_pq " age_pq
+    print "  - &" host " " age_pub
     print
     print "  - path_regex: ^secrets/" host "/"
     print "    key_groups:"
     print "      - age:"
-    print "          - *admin_pq"
-    print "          - *" host "_pq"
+    print "          - *admin"
+    print "          - *" host
     done = 1
     next
   }
