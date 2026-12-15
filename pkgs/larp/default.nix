@@ -331,6 +331,13 @@ writeShellApplication {
           sandbox=${playOpen}/bin/larp-open
         fi
         code=0
+        # A stop on purpose (Steam's Stop, Ctrl+C) kills the game, and larp then
+        # takes the run for a crash and starts Safe Mode (windowed, no frame
+        # generation, a Series S profile) next time. The signal only notes the
+        # stop; the marker is cleared once the game is gone. A real crash sends
+        # no signal here, so it still arms Safe Mode.
+        stopped=0
+        trap 'stopped=1' TERM INT HUP
         if [ "''${LARP_NO_SCOPE:-0}" = 1 ]; then
           # Under Steam: its launcher puts the game in its own systemd scope
           # (app-steam-app<id>-<pid>.scope) and tracks the game's processes and
@@ -344,6 +351,8 @@ writeShellApplication {
             -p "MemoryMax=''${cap}M" -p MemorySwapMax=2G -- \
             "$sandbox" ${playScript} "$@" || code=$?
         fi
+        trap - TERM INT HUP
+        if [ "$stopped" = 1 ]; then rm -f cache/safe-mode.marker; fi
         if [ "$mode" = play ] && [ -n "$(ls -A saves 2>/dev/null)" ]; then
           backups=''${XDG_STATE_HOME:-$HOME/.local/state}/larp-saves
           mkdir -p "$backups"
