@@ -1,4 +1,4 @@
-{ lib, hostsInfo, certDomains, tfName, tf, ... }:
+{ lib, hostsInfo, servers, certDomains, tfName, tf, ... }:
 let
   mailIp = hostsInfo.hosts.mail.targetHost;
 
@@ -28,24 +28,34 @@ let
     mail = { subname = "mail"; type = "A"; rdata = [ mailIp ]; };
   };
 
-  dkim = key: { subname = "mail._domainkey"; type = "TXT"; rdata = [ ''"v=DKIM1; k=rsa; p=${key}"'' ]; };
+  txtChunks = s:
+    if lib.stringLength s <= 255 then [ s ]
+    else [ (lib.substring 0 255 s) ] ++ txtChunks (lib.substring 255 (lib.stringLength s) s);
+
+  dkimKeys = lib.foldl' lib.recursiveUpdate { } (map (host:
+    lib.mapAttrs (_: domain: lib.filterAttrs (_: key: key != null) (lib.mapAttrs (_: s: s.publicKey) domain.selectors))
+      (host.config.mailserver.dkim.domains or { })) (lib.attrValues servers));
+
+  dkimRecords = domain: lib.mapAttrs' (selector: key: lib.nameValuePair "dkim ${selector}" {
+    subname = "${selector}._domainkey";
+    type = "TXT";
+    rdata = [ (lib.concatMapStringsSep " " (s: ''"${s}"'') (txtChunks "v=DKIM1; k=rsa; p=${key}")) ];
+  }) (dkimKeys.${domain} or { });
 
   zones = {
     "eloque.nz" = {
-      rrsets = mailRecords "eloque.nz" // {
+      rrsets = mailRecords "eloque.nz" // dkimRecords "eloque.nz" // {
         caa = { subname = ""; type = "CAA"; rdata = [ ''128 issue "letsencrypt.org"'' ]; };
         mx = { subname = ""; type = "MX"; rdata = [ "10 mail.eloque.nz." ]; };
-        dkim = dkim "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDLrUdtAOEbLmfBVz6pgpwlRDZajoSHEen2KnnXGbVR/cBmndkJNgM36OoYG+qblPwxCZZw6/BrHOGqa2zU3QlcmyrnE1196vzzu2xvvvzOVxnLC6elEnzWdqxzlEXCCZUZW+S1RlifPX1a6Zop57t1fO/jG2gSF1HvxpIBohx5MwIDAQAB";
         mollysocket = { subname = "mollysocket"; type = "A"; rdata = [ mailIp ]; };
       };
     };
 
     "a-linder.de" = {
-      rrsets = mailRecords "a-linder.de" // {
+      rrsets = mailRecords "a-linder.de" // dkimRecords "a-linder.de" // {
         apex = { subname = ""; type = "A"; rdata = [ "46.38.243.234" ]; };
         www = { subname = "www"; type = "CNAME"; rdata = [ "a-linder.de." ]; };
         mx = { subname = ""; type = "MX"; rdata = [ "10 mail.a-linder.de." ]; };
-        dkim = dkim "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDLUsnTVYuRHcAW8pezFrazC6k+a2iDkZx4rxpdDc/M8XvCJYr8RTstE+Q1kABVQ5sruHLEYTpAXMUj9/78iXXeIjAfogwhWQzxFhmArxAQgE7qZ5IwQ9b1XF5x1f2OP/wpMruCmpu3qEeikbWzNm2Nqae85xyJrB6ozMwkvED17QIDAQAB";
       };
     };
   };
