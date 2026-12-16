@@ -93,6 +93,8 @@ create() {
   echo "$name is rebooting with its real host key, sops decrypts on boot."
 }
 
+rbw unlocked 2>/dev/null || rbw unlock
+
 start=$PWD
 repo=$(git rev-parse --show-toplevel)
 cd "$repo/infra"

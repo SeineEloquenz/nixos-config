@@ -5,7 +5,7 @@ let
 in
 pkgs.writeShellApplication {
   name = "infra";
-  runtimeInputs = [ tofu pkgs.sops pkgs.git pkgs.openssh pkgs.jq ];
+  runtimeInputs = [ tofu pkgs.sops pkgs.git pkgs.openssh pkgs.jq pkgs.rbw ];
   excludeShellChecks = [ "SC2029" ];
   text = builtins.readFile ./infra.sh;
 }
