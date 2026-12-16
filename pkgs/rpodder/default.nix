@@ -13,16 +13,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rpodder";
-  version = "0-unstable-2026-11-23";
+  version = "0-unstable-2026-12-16";
 
   src = fetchFromGitHub {
     owner = "SeineEloquenz";
     repo = "rpodder";
-    rev = "401bae6c0029c0a5b04f1c089965965f911d78ac";
-    hash = "sha256-N0uiFdW16CZW1TYzn+uJfnd40gaNiKDbL+AkgQQRCI4=";
+    rev = "5c3c3bc5bc83586c234aac1465bfc8da11e09431";
+    hash = "sha256-ElKdAYMnhnlO/7lD1xdlL4A1rOab5ovUEKDwydGixCc=";
   };
 
-  cargoHash = "sha256-EZGEP0ZUJc3Z4mITGdzNH6Z8UhBeoe1Tvr7q2y3d2pg=";
+  cargoHash = "sha256-9TqHQSvQns8kN59pUGzVjEN0AplZ7zTb/sRtMFcce3g=";
 
   node_modules = stdenvNoCC.mkDerivation {
     pname = "${finalAttrs.pname}-node_modules";

@@ -137,7 +137,6 @@ let
       displayName = "rpodder";
       originUrl = "https://podcasts.${domain}/auth/sso/callback";
       originLanding = "https://podcasts.${domain}";
-      allowInsecureClientDisablePkce = true;
     };
     tandoor = {
       displayName = "Tandoor";
