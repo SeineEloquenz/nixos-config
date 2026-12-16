@@ -231,6 +231,22 @@
         "type": "github"
       }
     },
+    "larp-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797433432,
+        "narHash": "sha256-3DcCWmD+VSt1KVv1ui1ZKPmGlRRwoffuRMrXsTNZ3Dg=",
+        "ref": "refs/heads/main",
+        "rev": "35217c54f1738a6b59528b9f285cc6718bde77b4",
+        "revCount": 1,
+        "type": "git",
+        "url": "ssh://forgejo@code.i.eloque.nz/SeineEloquenz/larp.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://forgejo@code.i.eloque.nz/SeineEloquenz/larp.git"
+      }
+    },
     "navidrome-dl": {
       "inputs": {
         "nixpkgs": [
@@ -439,6 +455,7 @@
         "idrac-kvm": "idrac-kvm",
         "justshop": "justshop",
         "lanzaboote": "lanzaboote",
+        "larp-src": "larp-src",
         "navidrome-dl": "navidrome-dl",
         "nc-sync": "nc-sync",
         "neotinea": "neotinea",

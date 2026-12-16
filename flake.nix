@@ -30,6 +30,12 @@
     quits-web.url = "github:SeineEloquenz/quits/web";
     quits-web.flake = false;
 
+    # larp's source, a snapshot of larpcity/larp at 2b581cc (upstream was blocked
+    # on GitHub on 2026-12-16). Over SSH with the key of whoever evaluates this
+    # flake; nothing inside a build needs it, the tree is a plain input.
+    larp-src.url = "git+ssh://forgejo@code.i.eloque.nz/SeineEloquenz/larp.git";
+    larp-src.flake = false;
+
     nixos-mail.url = "gitlab:simple-nixos-mailserver/nixos-mailserver";
     nixos-mail.inputs.nixpkgs.follows = "nixpkgs";
 

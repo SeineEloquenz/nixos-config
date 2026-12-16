@@ -1,6 +1,6 @@
 # Sandboxed build and launcher for larp (a Windows-only fork of VIctory), run
-# under Proton. The source is pinned to a reviewed commit; bump `rev` and
-# `hash` only after reviewing the diff.
+# under Proton. The source is pinned to a reviewed commit (flake input larp-src);
+# only move the pin after reviewing the diff.
 #
 # No code of larp's runs with the network: it is built and its prefix made in
 # the `build` sandbox; the `online` one only runs pinned downloads, rustup and
@@ -8,7 +8,7 @@
 # and mfg\, a winmm.dll proxy, Streamline, trainers) is kept off.
 {
   gameSandbox,
-  fetchFromGitHub,
+  larp-src,
   writeShellApplication,
   writeText,
   directx-shader-compiler,
@@ -39,12 +39,13 @@ let
   # the DNS changes only harden blocked lookups. New DLL lookups (MFG Unlocker
   # and OptiScaler) are in larp's own folder, which the play script refuses.
   # No new variable names a path or DLL, and safe mode only turns things off.
-  src = fetchFromGitHub {
-    owner = "larpcity";
-    repo = "larp";
-    rev = "2b581cc9c85a508a43ccb9dfa9870f22e5bc1831";
-    hash = "sha256-uS/wbjn/Xjsi2/ongU79Vts14vpPyEnMEQv0t9knBEk=";
-  };
+  #
+  # Upstream larpcity/larp was blocked on GitHub on 2026-12-16 (DMCA), so the
+  # source is the flake input `larp-src`: a snapshot of that 2b581cc tree,
+  # identical to the earlier fetchFromGitHub output, in the owner's own forge
+  # and fetched over SSH when the flake is evaluated, with the evaluating
+  # user's key. Its commit and hash are in flake.lock.
+  src = larp-src;
 
   online = gameSandbox.fhs.online "larp";
   build = gameSandbox.fhs.build "larp";
