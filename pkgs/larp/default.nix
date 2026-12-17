@@ -70,8 +70,19 @@ let
       fetch https://github.com/Jake-Shadle/xwin/releases/download/0.10.0/xwin-0.10.0-x86_64-unknown-linux-musl.tar.gz \
         d870eb4b2f390878af6da1ccd3cf321d22fcb72720984853b4be732ae597fc88 "$deps/xwin.tar.gz"
       tar -xzf "$deps/xwin.tar.gz" -C "$deps" --strip-components 1 --wildcards '*/xwin'
-      "$deps/xwin" --accept-license --cache-dir "$deps/xwin-cache" splat --use-winsysroot-style --preserve-ms-arch-notation --output "$deps/msvc" >/dev/null
-      rm -rf "$deps/xwin-cache" "$deps/xwin.tar.gz" "$deps/xwin"
+      # Visual Studio 17.14.47. xwin checks every payload against the package
+      # manifest but downloads that manifest unchecked, so it is pinned into
+      # xwin's cache under the name xwin looks for.
+      vs=https://download.visualstudio.microsoft.com/download/pr/818333a1-5ddd-4c7f-90ab-8c5c9d9fe944
+      fetch "$vs/ed3b9b0dbf7910ab676d62db93031fe6709954463e9da2d13c1bd62f36328991/VisualStudio.17.Release.chman" \
+        14ccdd4929aa08b2a381f35cb19b2fd65242db2fa2a7dd387c595b817a7ed99b "$deps/vs.chman"
+      mkdir -p "$deps/xwin-cache/dl"
+      fetch "$vs/f026598c793676fad0c8dfd413108f108123689687c6f04063d6d8119c11bcb4/VisualStudio.vsman" \
+        bd78f6c7cb9edc1e9247ef071a42c47fb0a5fe5c5636a118744c8388d801dae1 \
+        "$deps/xwin-cache/dl/pkg_manifest_f026598c793676fad0c8dfd413108f108123689687c6f04063d6d8119c11bcb4.vsman"
+      "$deps/xwin" --accept-license --cache-dir "$deps/xwin-cache" --manifest "$deps/vs.chman" \
+        splat --use-winsysroot-style --preserve-ms-arch-notation --output "$deps/msvc" >/dev/null
+      rm -rf "$deps/xwin-cache" "$deps/xwin.tar.gz" "$deps/xwin" "$deps/vs.chman"
     fi
     if [ ! -f "$deps/dxc/dxil.dll" ]; then
       echo "fetching DXC (dxil.dll)"
@@ -173,9 +184,9 @@ let
     # DXGI answers, vkd3d-proton finds no matching adapter and the host GPU
     # device fails (0x80070057). The prefix's DLLs are DXVK's and vkd3d-proton's.
     export WINEDLLOVERRIDES="''${WINEDLLOVERRIDES:+$WINEDLLOVERRIDES;}dxgi,d3d9,d3d10core,d3d11,d3d12,d3d12core=n,b"
-    export LARP_GAME_DIR=Z:\\game
+    LARP_GAME_DIR=$(win "''${GAME:-/game}")
     LARP_CACHE_DIR=$(win "$SBX_DATA/cache") LARP_DATA_DIR=$(win "$SBX_DATA/saves") LARP_DXIL=$(win "$SBX_DATA/deps/dxc/dxil.dll")
-    export LARP_CACHE_DIR LARP_DATA_DIR LARP_DXIL
+    export LARP_GAME_DIR LARP_CACHE_DIR LARP_DATA_DIR LARP_DXIL
     # AMD's FidelityFX runtime, the three pinned DLLs fetched by setup, for FSR.
     # Without them larp has no FSR; the folder is checked, not trusted blindly.
     if [ -f "$SBX_DATA/deps/fsr/amd_fidelityfx_loader_dx12.dll" ]; then
@@ -207,23 +218,39 @@ let
       export RADV_EXPERIMENTAL=''${RADV_EXPERIMENTAL:+$RADV_EXPERIMENTAL,}transfer_queue
     fi
 
-    exe=$SBX_DATA/src/target/x86_64-pc-windows-msvc/release/larp.exe
+    exe=''${SBX_EXE:-$SBX_DATA/src/target/x86_64-pc-windows-msvc/release/larp.exe}
     bin=$(dirname "$exe")
     pfx=$STEAM_COMPAT_DATA_PATH/pfx/drive_c
     local=$pfx/users/steamuser/AppData/Local
     refuse() { echo "larp: refusing to start, $1 would be loaded into the game; remove it" >&2; exit 1; }
+    # Wine resolves names without regard to case, so every check here must too.
+    icase() {
+      local p=$1 part e b found
+      local -a parts
+      IFS=/ read -ra parts <<< "$2"
+      for part in "''${parts[@]}"; do
+        found=
+        for e in "$p"/*; do
+          b=''${e##*/}
+          if [ -e "$e" ] && [ "''${b,,}" = "''${part,,}" ]; then found=$e; break; fi
+        done
+        if [ -z "$found" ]; then return 1; fi
+        p=$found
+      done
+      printf '%s' "$p"
+    }
     for d in "$bin" "$(dirname "$bin")"; do
       for f in "$d"/*; do
-        case "''${f,,}" in *.dll|*.asi) refuse "$f" ;; esac
-      done
-      for n in mods mfg mfg-unlocker fsr dittosr dlss streamline; do
-        if [ -e "$d/$n" ]; then refuse "$d/$n"; fi
+        b=''${f##*/}
+        case "''${b,,}" in
+          *.dll|*.asi|mods|mfg|mfg-unlocker|fsr|dittosr|dlss|streamline) refuse "$f" ;;
+        esac
       done
     done
-    for p in "$local/larp/mods" "$local/larp/mfg" "$local/larp/mfg-unlocker" \
-             "$local/darner/mfg" "$local/darner/mfg-unlocker" "$pfx/Program Files/Microsoft PIX"; do
-      if [ -e "$p" ]; then refuse "$p"; fi
+    for p in larp/mods larp/mfg larp/mfg-unlocker darner/mfg darner/mfg-unlocker; do
+      if f=$(icase "$local" "$p"); then refuse "$f"; fi
     done
+    if f=$(icase "$pfx" "program files/microsoft pix"); then refuse "$f"; fi
     cd "$bin"
     exec python3 "$PROTON/proton" runinprefix "$(win "$exe")" "$@"
   '';
@@ -235,16 +262,15 @@ writeShellApplication {
     # larp steam: for a Steam shortcut (Target larp, Launch Options steam).
     # `larp play` with X11 (Steam's Remote Play records a game's X window), run
     # as a child of Steam so that Steam ties the window to the game. The sandbox
-    # copes with Steam's own FHS root (its symlinks are not masked).
+    # copes with Steam's own FHS root (its symlinks are not masked). Remote Play
+    # captures video from inside the game's process, which the sandbox blocks,
+    # so streaming needs LARP_NO_SANDBOX=1 in the Launch Options.
     # LARP_STEAM_SERVICE=1: the old way, `larp play` as a user service on the
     # host, stopped when Steam stops this.
     if [ "''${1:-}" = steam ]; then
       shift
       export LARP_X11=''${LARP_X11:-1}
-      # Steam captures a game's video from inside its process, which the sandbox
-      # blocks: no sandbox on this route (LARP_NO_SANDBOX=0 restores it).
-      export LARP_NO_SANDBOX=''${LARP_NO_SANDBOX:-1}
-      # And stay in Steam's scope, which it tracks (no memory cap of ours either).
+      # Stay in Steam's scope, which it tracks (no memory cap of ours either).
       export LARP_NO_SCOPE=''${LARP_NO_SCOPE:-1}
       if [ "''${LARP_STEAM_SERVICE:-0}" != 1 ]; then exec "$0" play "$@"; fi
       unit=larp-steam-$$
@@ -273,6 +299,7 @@ writeShellApplication {
     conf=''${XDG_CONFIG_HOME:-$HOME/.config}/larp/game
     mkdir -p "$data/home"
     SBX_DATA=$data
+    start=$PWD
     cd "$data"
     ${gameSandbox.prelude}
 
@@ -304,6 +331,26 @@ writeShellApplication {
       build)
         if [ "$(cat src/.nix-rev 2>/dev/null)" != ${src} ]; then echo "source missing or out of date: run larp setup"; exit 1; fi
         capped build ${build}/bin/larp-build ${buildScript}
+        ;;
+      export)
+        # The built game and a launcher for hosts without Nix, see bazzite.sh.
+        if ! built; then echo "not built: run larp setup"; exit 1; fi
+        out=$(cd "$start" && realpath "''${1:-.}")
+        stage=$(mktemp -d)
+        trap 'rm -rf "$stage"' EXIT
+        mkdir -p "$stage/bin" "$stage/deps"
+        cp src/target/x86_64-pc-windows-msvc/release/larp.exe "$stage/bin/"
+        for d in dxc fsr fsr4; do
+          if [ -d "deps/$d" ]; then cp -r "deps/$d" "$stage/deps/"; fi
+        done
+        install -m 755 ${./bazzite.sh} "$stage/larp"
+        install -m 644 ${playScript} "$stage/play.sh"
+        install -m 644 ${prefixScript} "$stage/prefix.sh"
+        install -m 644 ${./shortcut.py} "$stage/shortcut.py"
+        echo ${src.rev} > "$stage/REV"
+        file=$out/larp-bazzite-${builtins.substring 0 7 src.rev}.tar.zst
+        tar --zstd -cf "$file" -C "$stage" larp play.sh prefix.sh shortcut.py REV bin deps
+        echo "wrote $file"
         ;;
       shell)
         capped shell ${build}/bin/larp-build -c 'cd src 2>/dev/null; exec bash'
@@ -365,7 +412,7 @@ writeShellApplication {
         exit "$code"
         ;;
       *)
-        echo "usage: larp setup | build | steam | play [larp run options] [-- title args] | run <larp.exe args> | shell | shell-online"
+        echo "usage: larp setup | build | export [dir] | steam | play [larp run options] [-- title args] | run <larp.exe args> | shell | shell-online"
         exit 1
         ;;
     esac
