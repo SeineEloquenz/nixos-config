@@ -17,7 +17,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Get latest upstream version
         id: get-latest
@@ -69,7 +69,7 @@ jobs:
 
       - name: Commit and Create Pull Request
         if: steps.check-update.outputs.updated == 'true'
-        uses: peter-evans/create-pull-request@v6
+        uses: peter-evans/create-pull-request@v7
         with:
           commit-message: "Update ${{ matrix.service }} to ${{ steps.get-latest.outputs.version }}"
           title: "Update ${{ matrix.service }} to ${{ steps.get-latest.outputs.version }}"
