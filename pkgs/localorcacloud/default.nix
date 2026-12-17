@@ -8,7 +8,7 @@
 
 rustPlatform.buildRustPackage {
   pname = "localorcacloud";
-  version = "0.2.1-unstable-2026-12-11";
+  version = "0.3.1";
 
   src = fetchFromGitHub {
     owner = "Menisk7";
