@@ -10,26 +10,9 @@
     };
     graph = {
       enable = true;
-      concurrency = 2;
-      regions = [
-        "europe/finland"
-        "europe/france"
-        "europe/luxembourg"
-        "europe/netherlands"
-        "europe/belgium"
-        "europe/spain"
-        "europe/germany"
-        "europe/austria"
-        "europe/switzerland"
-        "europe/denmark"
-        "europe/lithuania"
-        "europe/cyprus"
-        "europe/iceland"
-        "europe/united-kingdom/wales"
-        "australia-oceania/new-zealand"
-        "north-america/canada/british-columbia"
-        "north-america/canada/quebec"
-      ];
+      source = "download";
+      # openmaps-data starts its build Monday 06:00 UTC and publishes the graph later that day.
+      schedule = "Tue *-*-* 04:00:00";
     };
   };
 }
