@@ -112,6 +112,7 @@ rec {
     idrac-0 = mkForeign "192.168.100.130";
     "luks.rack-0.pve" = mkForeign "192.168.100.128";
     "rack-0.pve" = mkForeign "192.168.100.131";
+    u1 = mkForeign "192.168.101.58";
 
     ## Nix hosts
     actual = {
